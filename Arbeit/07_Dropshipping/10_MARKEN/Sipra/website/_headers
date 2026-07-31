@@ -1,0 +1,49 @@
+/*
+  X-Frame-Options: SAMEORIGIN
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+
+# Bewusst KEIN payment=() in der Permissions-Policy: das schaltet die
+# Payment Request API ab. Heute unschaedlich, weil die Kasse bei Shopify
+# liegt — sobald ein Express-Button eingebettet wird, blockiert genau
+# diese Zeile ihn, und der Fehler ist von aussen kaum zu finden.
+
+# ⚠️ Am 25.07. LIVE SCHIEFGEGANGEN, deshalb steht das hier ausfuehrlich:
+# Vorher stand hier max-age=3600 OHNE Versionsstempel an den Dateinamen.
+# Folge nach einem Deploy: Netlify liefert das HTML frisch aus, brand.css aber
+# eine Stunde lang aus dem Browser-Cache. Die Seite lud also NEUES HTML mit
+# ALTEM CSS — das Produktraster war voellig ungestylt, waehrend der Hero
+# korrekt aussah. Von aussen sieht das wie ein kaputtes Stylesheet aus.
+#
+# Loesung: Alle HTML-Dateien haengen jetzt ?v=<zeitstempel> an brand.css,
+# cart.js, kauf.js, site.js, consent.js und favicon.svg. Jeder Deploy mit
+# geaenderten Assets bekommt eine neue Version = eine neue URL = kein alter
+# Cache. Damit darf die Cache-Zeit lang sein, das ist sogar besser.
+# ⚠️ Beim naechsten Asset-Update den Stempel in ALLEN HTML-Dateien neu setzen,
+#    sonst sehen Bestandsbesucher die Aenderung ein Jahr lang nicht.
+/brand.css
+  Cache-Control: public, max-age=31536000
+/cart.js
+  Cache-Control: public, max-age=31536000
+/kauf.js
+  Cache-Control: public, max-age=31536000
+/site.js
+  Cache-Control: public, max-age=31536000
+/consent.js
+  Cache-Control: public, max-age=31536000
+
+/Logo.jpg
+  Cache-Control: public, max-age=31536000, immutable
+
+/fonts/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# Bilder tragen ihren Zuschnitt im Dateinamen (halme-masse.jpg, halme-eiskaffee.jpg,
+# dazu je eine -160.jpg fuer die Thumbnails). Ein geaenderter Zuschnitt bekommt einen
+# neuen Namen — deshalb ist "immutable" hier gefahrlos und es braucht keinen
+# ?v=-Stempel wie bei CSS/JS.
+# ⚠️ Wer ein Bild unter GLEICHEM Namen austauscht, muss den Namen mit aendern,
+#    sonst sehen Bestandsbesucher ein Jahr lang das alte.
+/bilder/*
+  Cache-Control: public, max-age=31536000, immutable

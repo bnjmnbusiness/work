@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 100" role="img" aria-label="Kurogane">
+  <!-- Lockup horizontal: Tsuba links, Wortmarke rechts, Abstand = halbe
+       Scheibenbreite.
+       ⚠️ Die Wortmarke steht hier als <text> in Zen Old Mincho. Das reicht
+       für Web und Vorschau, NICHT für Druck, Stickerei oder das GPSR-Label —
+       dort fehlt die Schrift und der Text fällt auf eine Ersatzschrift zurück.
+       Vor dem ersten Druckauftrag die Wortmarke einmal in Pfade umwandeln
+       (Inkscape: Pfad → Objekt in Pfad umwandeln) und als lockup-pfade.svg
+       daneben legen. -->
+  <path fill="currentColor" fill-rule="evenodd" d="
+    M4 50a46 46 0 1 1 92 0a46 46 0 1 1-92 0z
+    M50 22l9 11.5v33L50 78l-9-11.5v-33z
+    M18 50a7 7 0 1 1 14 0a7 7 0 1 1-14 0z
+    M68 50a7 7 0 1 1 14 0a7 7 0 1 1-14 0z"/>
+  <text x="146" y="66" fill="currentColor"
+        font-family="Zen Old Mincho, Iowan Old Style, Georgia, serif"
+        font-size="46" letter-spacing="7.5">KUROGANE</text>
+</svg>

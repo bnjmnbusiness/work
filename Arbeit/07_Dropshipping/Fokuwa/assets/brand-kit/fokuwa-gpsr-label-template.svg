@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="60mm" height="40mm" viewBox="0 0 60 40">
+<rect width="60" height="40" fill="#FFFFFF"/>
+<path d="M 12.19 3.69 A 6.2 6.2 0 0 0 3.69 12.19" fill="none" stroke="#2E3D34" stroke-width="0.806" stroke-linecap="round"/><path d="M 5.81 14.31 A 6.2 6.2 0 0 0 14.31 5.81" fill="none" stroke="#2E3D34" stroke-width="0.806" stroke-linecap="round"/><path d="M 11.11 5.40 L 8.75 5.40 A 0.99 0.99 0 0 0 7.76 6.40 L 7.76 12.22" fill="none" stroke="#2E3D34" stroke-width="0.93" stroke-linecap="round" stroke-linejoin="round"/><line x1="7.76" y1="8.88" x2="10.36" y2="8.88" stroke="#2E3D34" stroke-width="0.93" stroke-linecap="round"/><circle cx="11.60" cy="8.88" r="0.65" fill="#C4995B"/>
+<text x="17" y="11.2" font-family="DejaVu Sans" font-size="4.6" fill="#2E3D34" font-weight="bold">Fokuwa</text>
+<g font-family="DejaVu Sans" fill="#1B201C">
+<text x="4" y="18.5" font-size="2.5" font-weight="bold">[PRODUKTNAME] · Modell/Charge: [___]</text>
+<text x="4" y="22" font-size="2.3">EU-verantwortliche Person / Importeur:</text>
+<text x="4" y="25" font-size="2.3">[VOR- UND NACHNAME]</text>
+<text x="4" y="28" font-size="2.3">[STRASSE NR.], [PLZ ORT], Germany</text>
+<text x="4" y="31" font-size="2.3">[E-MAIL] · fokuwa.de</text>
+<text x="4" y="35.5" font-size="2.2">Made in China</text>
+</g>
+<rect x="47" y="28" width="9" height="8" fill="none" stroke="#1B201C" stroke-width="0.35"/>
+<text x="51.5" y="33.2" font-family="DejaVu Sans" font-size="2.6" fill="#1B201C" text-anchor="middle">CE</text>
+</svg>

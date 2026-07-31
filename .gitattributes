@@ -1,0 +1,14 @@
+# Dieses Repo ist ein BACKUP. Dateien muessen byteidentisch zurueckkommen.
+#
+# Ohne diese Zeile wandelt Git auf Windows beim Auschecken LF in CRLF um
+# (core.autocrlf). Fuer ein normales Code-Repo ist das gewollt — fuer ein
+# Backup ist es Datenverfaelschung: Die zurueckgeholte Datei hat andere Bytes
+# als das Original, jede SHA-256-Pruefung schlaegt fehl, und man weiss nicht
+# mehr, ob das an der Umwandlung liegt oder an einem echten Fehler.
+#
+# In diesem Projekt kommt dazu, dass Kodierung mehrfach Schaden angerichtet hat
+# (Mojibake durch perl, .ps1 ohne BOM). Genau hier will man keine stille
+# Umformung durch das Versionswerkzeug.
+#
+# "-text" heisst: nicht als Text behandeln, nichts umwandeln, Bytes durchreichen.
+* -text

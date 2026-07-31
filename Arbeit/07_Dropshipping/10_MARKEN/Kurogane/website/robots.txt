@@ -1,0 +1,15 @@
+# KUROGANE
+#
+# ⚠️ Der Shop ist NICHT eröffnet. Preise, Produktseite und Rechtstexte
+# enthalten noch Platzhalter, und bestellen kann man nichts.
+# Solange das so ist, hat die Seite in keinem Suchindex etwas verloren —
+# eine halbfertige Produktseite im Google-Cache bekommt man nur schwer
+# wieder heraus.
+#
+# ZUM LIVEGANG: die Disallow-Zeile löschen und die Sitemap-Zeile stehen
+# lassen. Danach die Domain in sitemap.xml prüfen.
+
+User-agent: *
+Disallow: /
+
+# Sitemap: https://kurogane.de/sitemap.xml

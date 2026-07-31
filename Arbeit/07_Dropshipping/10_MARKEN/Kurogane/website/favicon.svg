@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img" aria-label="Kurogane">
+  <!-- Die Tsuba: das Stichblatt zwischen Klinge und Griff.
+       Wer Schwerter kennt, sieht sofort eine Tsuba. Wer nicht, sieht ein
+       Siegel, eine Münze, einen Knopf. Genau diese Doppeldeutigkeit ist
+       gewollt — sie belohnt Kenner, ohne alle anderen auszuschließen.
+       Reine Geometrie, keine Schrift: so bleibt die Marke stickbar,
+       druckbar und bei 16 px scharf. -->
+  <rect width="100" height="100" fill="#0A0A0A"/>
+  <path fill="#F7F5F2" fill-rule="evenodd" d="
+    M12 50a38 38 0 1 1 76 0a38 38 0 1 1-76 0z
+    M50 27l7.5 9.5v27L50 73l-7.5-9.5v-27z
+    M23.5 50a6 6 0 1 1 12 0a6 6 0 1 1-12 0z
+    M64.5 50a6 6 0 1 1 12 0a6 6 0 1 1-12 0z"/>
+</svg>

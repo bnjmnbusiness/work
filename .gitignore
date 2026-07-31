@@ -1,0 +1,50 @@
+# Dieses Repo ist ein OFFSITE-BACKUP des Geschaeftsordners — es soll bewusst
+# fast alles enthalten, auch Einkaufspreise und Lieferanten-IDs. Deshalb ist
+# diese Liste kurz.
+#
+# ZWEI BEDINGUNGEN, die nicht verhandelbar sind:
+#   1. Das Repo bleibt PRIVAT. Einkaufspreise und Lieferantenquellen sind der
+#      Kern des Geschaeftsmodells; oeffentlich waeren sie in Minuten kopiert.
+#   2. Es kommen KEINE Zugangsdaten hinein. Ein einmal gepushtes Token bleibt
+#      in der Git-Historie, auch wenn die Datei spaeter geloescht wird —
+#      "geloescht" heisst bei Git nur "in einem aelteren Commit".
+#
+# Stand 31.07.2026 geprueft: im Ordner liegen keine API-Schluessel, keine
+# Tokens, keine privaten Schluessel und keine echte IBAN. Die Muster unten
+# sind Vorsorge fuer spaeter, nicht Reaktion auf einen Fund.
+
+# --- Zugangsdaten: niemals ---------------------------------------------------
+.env
+.env.*
+*.pem
+*.key
+*.pfx
+*.p12
+id_rsa*
+*secret*
+*credential*
+.claude.json
+.npmrc
+.netrc
+
+# --- Maschinengebundenes / Muell ---------------------------------------------
+Thumbs.db
+desktop.ini
+.DS_Store
+*.tmp
+*.temp
+~$*
+
+# --- Abhaengigkeiten (aktuell keine, aber Vorsorge) --------------------------
+node_modules/
+__pycache__/
+.venv/
+venv/
+
+# --- Claude-Code-Sitzungsdaten, falls sie je hierher wandern -----------------
+# Die Verlaeufe koennen Zwischenstaende und Schluessel aus Fehlermeldungen
+# enthalten. Sie gehoeren auf den USB-Stick, nicht ins Repo.
+.claude/projects/
+.claude/shell-snapshots/
+.claude/telemetry/
+.claude/session-env/

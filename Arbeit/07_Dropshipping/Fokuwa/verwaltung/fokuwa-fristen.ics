@@ -1,0 +1,118 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Fokuwa//Fristen und Routinen//DE
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Fokuwa – Fristen & Routinen
+X-WR-TIMEZONE:Europe/Berlin
+X-WR-CALDESC:Steuer- und Meldefristen sowie Monatsroutinen für Fokuwa (Einzelunternehmen Benjamin Nino Zänker). Erinnerungen 4 Wochen und 1 Woche vorher.
+
+BEGIN:VEVENT
+UID:fokuwa-lucid-mengenmeldung@fokuwa.de
+DTSTAMP:20260719T180000Z
+DTSTART;VALUE=DATE:20270515
+DTEND;VALUE=DATE:20270516
+RRULE:FREQ=YEARLY;BYMONTH=5;BYMONTHDAY=15
+SUMMARY:LUCID – Jahres-Mengenmeldung fällig
+DESCRIPTION:Gemeldete Verpackungsmengen des Vorjahres im Verpackungsregister LUCID eintragen. Muss mit der Meldung ans duale System übereinstimmen.\n\nPortal: lucid.verpackungsregister.org\nUnterlagen: verwaltung/dokumente/lucid/\n\nWICHTIG: Versäumnis kann ein Vertriebsverbot und ein Bußgeld nach sich ziehen.
+CATEGORIES:Pflichtmeldung
+PRIORITY:1
+BEGIN:VALARM
+TRIGGER:-P28D
+ACTION:DISPLAY
+DESCRIPTION:In 4 Wochen: LUCID-Mengenmeldung. Zahlen aus dem Buchhaltungstool zusammenstellen.
+END:VALARM
+BEGIN:VALARM
+TRIGGER:-P7D
+ACTION:DISPLAY
+DESCRIPTION:In 1 Woche: LUCID-Mengenmeldung einreichen.
+END:VALARM
+END:VEVENT
+
+BEGIN:VEVENT
+UID:fokuwa-duales-system-meldung@fokuwa.de
+DTSTAMP:20260719T180000Z
+DTSTART;VALUE=DATE:20270501
+DTEND;VALUE=DATE:20270502
+RRULE:FREQ=YEARLY;BYMONTH=5;BYMONTHDAY=1
+SUMMARY:Duales System – Jahresmeldung der Verpackungsmengen
+DESCRIPTION:Mengenmeldung beim Lizenzierungsanbieter einreichen. Muss zur LUCID-Meldung passen (zwei Wochen später fällig).\n\nAnbieter und Zugang: verwaltung/cockpit.md
+CATEGORIES:Pflichtmeldung
+BEGIN:VALARM
+TRIGGER:-P28D
+ACTION:DISPLAY
+DESCRIPTION:In 4 Wochen: Meldung ans duale System.
+END:VALARM
+BEGIN:VALARM
+TRIGGER:-P7D
+ACTION:DISPLAY
+DESCRIPTION:In 1 Woche: Meldung ans duale System.
+END:VALARM
+END:VEVENT
+
+BEGIN:VEVENT
+UID:fokuwa-est-euer@fokuwa.de
+DTSTAMP:20260719T180000Z
+DTSTART;VALUE=DATE:20270731
+DTEND;VALUE=DATE:20270801
+RRULE:FREQ=YEARLY;BYMONTH=7;BYMONTHDAY=31
+SUMMARY:Einkommensteuererklärung + Anlage EÜR + Anlage G abgeben
+DESCRIPTION:Über ELSTER einreichen. Als Kleinunternehmer nach § 19 UStG keine Umsatzsteuer-Voranmeldungen.\n\nVorbereitung: EÜR-Export aus dem Buchhaltungstool, Belege vollständig in buchhaltung/belege/\n\nHINWEIS: Die exakte Frist kann abweichen (Fristverlängerung bei Steuerberatung). Vorher prüfen.
+CATEGORIES:Steuer
+PRIORITY:1
+BEGIN:VALARM
+TRIGGER:-P28D
+ACTION:DISPLAY
+DESCRIPTION:In 4 Wochen: Steuererklärung. Jetzt EÜR-Export ziehen und Belege prüfen.
+END:VALARM
+BEGIN:VALARM
+TRIGGER:-P7D
+ACTION:DISPLAY
+DESCRIPTION:In 1 Woche: Steuererklärung einreichen.
+END:VALARM
+END:VEVENT
+
+BEGIN:VEVENT
+UID:fokuwa-quartals-check@fokuwa.de
+DTSTAMP:20260719T180000Z
+DTSTART;VALUE=DATE:20260930
+DTEND;VALUE=DATE:20261001
+RRULE:FREQ=MONTHLY;INTERVAL=3;BYMONTHDAY=30
+SUMMARY:Quartals-Check – § 19-Umsatzgrenze
+DESCRIPTION:Umsatz seit Jahresbeginn gegen die Kleinunternehmer-Grenze prüfen.\n\nAmpel:\nGRÜN unter 60 Prozent der Grenze\nGELB 60 bis 85 Prozent – Steuerberater informieren\nROT über 85 Prozent – Wechsel zur Regelbesteuerung vorbereiten\n\nOffene Fragen sammeln in legal/steuerberater-fragen.md
+CATEGORIES:Finanzen
+BEGIN:VALARM
+TRIGGER:-P7D
+ACTION:DISPLAY
+DESCRIPTION:Nächste Woche: Quartals-Check § 19-Grenze.
+END:VALARM
+END:VEVENT
+
+BEGIN:VEVENT
+UID:fokuwa-monatsroutine@fokuwa.de
+DTSTAMP:20260719T180000Z
+DTSTART;VALUE=DATE:20260803
+DTEND;VALUE=DATE:20260804
+RRULE:FREQ=MONTHLY;BYMONTHDAY=3
+SUMMARY:Monatsroutine Buchhaltung (30 Minuten)
+DESCRIPTION:1. Belege vollständig? Wareneinkauf, Gebühren, Werbung, Sonstiges\n2. Bankkonto abgeglichen\n3. Einnahmen und Ausgaben kategorisiert\n4. Steuer-Rücklage überweisen: 25 bis 30 Prozent vom Monatsgewinn aufs Rücklagenkonto\n5. Cockpit-Ampeln prüfen und neue Dokumente ablegen\n\nDetails: verwaltung/cockpit.md
+CATEGORIES:Finanzen
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:Morgen: Monatsroutine Buchhaltung.
+END:VALARM
+END:VEVENT
+
+BEGIN:VEVENT
+UID:fokuwa-wochenreview@fokuwa.de
+DTSTAMP:20260719T180000Z
+DTSTART;VALUE=DATE:20260724
+DTEND;VALUE=DATE:20260725
+RRULE:FREQ=WEEKLY;BYDAY=FR
+SUMMARY:Wochenreview – Zahlen und Entscheidungen
+DESCRIPTION:Spend, CPC, CTR, Conversion-Rate, AOV und ROAS je Produkt durchgehen.\n\nKill-Regel: Creative ohne Kauf bei Spend gleich 1,5-fachem Ziel-CPA – aus.\nScale-Regel: ROAS über Ziel an drei Tagen in Folge – Budget plus 20 Prozent pro Tag.\n\nZiel-CPA und Break-even-ROAS je Produkt: plan/unit-economics.md
+CATEGORIES:Marketing
+END:VEVENT
+
+END:VCALENDAR

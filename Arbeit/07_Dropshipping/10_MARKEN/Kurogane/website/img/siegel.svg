@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img" aria-label="Kurogane Siegel">
+  <!-- Sekundärmarke: das rote Siegel (Hanko). Für Verpackungsverschluss,
+       Dankeskarte, Foto-Ecke.
+       Bewusst KEIN Kanji — weder ein erfundenes noch ein echtes, dessen
+       Bedeutung niemand geprüft hat. Und bewusst kein gesetzter Buchstabe:
+       ein <text>-Element wäre von einer installierten Schrift abhängig und
+       damit für Druck und Stickerei unbrauchbar. Stattdessen dieselbe
+       Tsuba-Geometrie wie die Bildmarke, weiß aus dem Rot ausgespart. -->
+  <rect width="100" height="100" fill="#C8102E"/>
+  <path fill="#FFFFFF" fill-rule="evenodd" d="
+    M16 50a34 34 0 1 1 68 0a34 34 0 1 1-68 0z
+    M50 29l6.5 8.5v25L50 71l-6.5-8.5v-25z
+    M26 50a5.5 5.5 0 1 1 11 0a5.5 5.5 0 1 1-11 0z
+    M63 50a5.5 5.5 0 1 1 11 0a5.5 5.5 0 1 1-11 0z"/>
+</svg>

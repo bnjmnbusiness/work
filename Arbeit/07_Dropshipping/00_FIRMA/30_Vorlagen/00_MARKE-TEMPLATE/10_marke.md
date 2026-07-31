@@ -1,0 +1,41 @@
+# MARKE — <MARKE>
+
+*Stand: JJJJ-MM-TT · Wer diese Marke ist. Alles, was den Wiedererkennungswert ausmacht.*
+
+## Name & Claim
+- **Name:** <MARKE>
+- **Claim:** <ein Satz>
+- **Bedeutung/Herkunft:** <woher kommt der Name>
+
+## Positionierung
+- **Sortiment:** <was wird verkauft>
+- **Zielgruppe:** <wer kauft das, in einem Satz — keine Persona-Romane>
+- **Abgrenzung:** <was diese Marke bewusst *nicht* ist>
+
+## Optik
+| Element | Wert |
+|---|---|
+| Schrift Überschriften | <z. B. Newsreader> |
+| Schrift Fließtext | <z. B. Figtree> |
+| **Schriftlizenz** | <Google Fonts / gekauft — bei gekauften: Lizenzumfang notieren> |
+| Primärfarbe | `#______` <Name> |
+| Textfarbe | `#______` |
+| Hintergrund | `#______` |
+| Akzent/CTA | `#______` |
+
+Die Farben stehen als CSS-Variablen in `website/brand.css` — **dort** werden sie geändert, hier nur dokumentiert.
+
+## Tonfall
+- **So klingt die Marke:** <3–4 Stichworte, z. B. ruhig, sachlich, erwachsen>
+- **So klingt sie nicht:** <z. B. verspielt, hektisch, marktschreierisch>
+- **Ansprache:** du / Sie
+- **Verboten:** Fake-Bewertungen · erfundene Statistiken · „Tauche ein" und ähnliche KI-Floskeln ·
+  künstliche Verknappung · Wirkversprechen
+
+## Bildsprache
+<Wie sollen Produktfotos aussehen: Hintergrund, Licht, Situation, was nie zu sehen sein darf
+(fremde Marken/Logos auf Stockfotos!)>
+
+## Modellcode-Schema
+`<KÜRZEL>-<TYP><NR>` — Beispiel: `ORD-TA01` für Ordvik Tasche 01.
+Zweck: eindeutige Referenz in Support, Bestellungen und Lieferantenkommunikation.

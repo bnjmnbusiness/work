@@ -1,0 +1,261 @@
+/* ================================================================
+   LYFTRA — Design-System (geteilt von allen Seiten)
+   Marke: smarte Reise-Tools, Platz sparen · Palette: Ink-Navy / Ice-Blue / Snow
+   Font: Space Grotesk (Display) + Inter (Text) — bewusst Sans, kein Serifen-Look
+   der Schwestermarken (Mysvik/Ordvik/Kvistra).
+   ================================================================ */
+:root{
+  --paper:#f4f6f7; --paper-2:#e7ecef; --paper-3:#d9e1e5;
+  --ink:#1c2b36; --ink-soft:#5c6b74;
+  --char:#12202a; --char-2:#182833;
+  --ice:#7fa9bd; --teal:#2e8b9e; --teal-deep:#24707f;
+  --line:rgba(28,43,54,.12);
+  --ease:cubic-bezier(.19,1,.22,1);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',system-ui,sans-serif;color:var(--ink);background:var(--paper);line-height:1.62;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3,h4{font-family:'Space Grotesk','Inter',sans-serif;font-weight:600;line-height:1.06;letter-spacing:-.018em}
+.wrap{width:min(1180px,90%);margin:0 auto}
+.eyebrow{font-size:.72rem;font-weight:600;letter-spacing:.26em;text-transform:uppercase;color:var(--teal-deep)}
+.accent-i{color:var(--teal);font-style:normal}
+
+/* ---------- Buttons ---------- */
+.btn{display:inline-flex;align-items:center;gap:.7em;background:var(--teal);color:#fff;text-decoration:none;font-weight:600;font-size:.96rem;padding:1em 2em;border-radius:8px;border:0;cursor:pointer;transition:background .35s var(--ease),transform .35s var(--ease),box-shadow .35s var(--ease)}
+.btn:hover{background:var(--teal-deep);transform:translateY(-2px);box-shadow:0 10px 26px rgba(46,139,158,.28)}
+.btn .arw{transition:transform .4s var(--ease)}
+.btn:hover .arw{transform:translateX(5px)}
+.btn.dark{background:var(--ink)}
+.btn.dark:hover{background:var(--char)}
+.btn.light{background:#fff;color:var(--ink)}
+.btn.light:hover{background:var(--ice);color:var(--char)}
+.btn.ghost{background:transparent;border:1px solid rgba(244,246,247,.5);color:#fff}
+.btn.ghost:hover{background:#fff;color:var(--ink);border-color:#fff}
+.btn.soon{background:var(--paper-3);color:var(--ink-soft);pointer-events:none;transform:none;box-shadow:none}
+/* Farb-/Größen-Auswahl (PDP) */
+.sizelabel{font-size:.78rem;letter-spacing:.13em;text-transform:uppercase;color:var(--ink-soft);margin:4px 0 8px;display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.sizelabel a{font-size:.82rem;color:var(--teal-deep);text-decoration:underline;text-transform:none;letter-spacing:0}
+.sizepick{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px}
+.sizepick button{background:#fff;border:1px solid var(--line);color:var(--ink);border-radius:8px;padding:10px 15px;cursor:pointer;font:inherit;font-size:.92rem;transition:border-color .25s var(--ease),background .25s}
+.sizepick button:hover{border-color:var(--ice)}
+.sizepick button.on{border-color:var(--teal);background:rgba(46,139,158,.10);font-weight:600}
+.sizehint{font-size:.85rem;color:var(--teal-deep);margin:6px 0 16px;min-height:1.2em}
+
+/* ---------- Reveal ---------- */
+.js .rise{opacity:0;transform:translateY(24px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.js .rise.in{opacity:1;transform:none}
+
+/* ---------- Header ---------- */
+header.site{position:fixed;inset:0 0 auto;z-index:60;transition:background .4s var(--ease),box-shadow .4s var(--ease)}
+header.site .bar{display:flex;align-items:center;justify-content:space-between;padding:22px 0;transition:padding .4s var(--ease)}
+.brand{font-family:'Space Grotesk',sans-serif;font-size:1.4rem;font-weight:700;letter-spacing:.14em;text-decoration:none;color:#fff;transition:color .4s var(--ease)}
+.brand .dot{color:var(--ice)}
+header.site nav{display:flex;align-items:center;gap:28px}
+header.site nav a{color:#fff;opacity:.85;text-decoration:none;font-size:.85rem;letter-spacing:.02em;transition:opacity .3s,color .4s var(--ease)}
+header.site nav a:hover{opacity:1}
+header.site nav .navcta{border:1px solid rgba(244,246,247,.45);padding:9px 18px;border-radius:8px;opacity:1}
+header.site.solid{background:rgba(244,246,247,.92);backdrop-filter:blur(16px);box-shadow:0 1px 0 var(--line)}
+header.site.solid .bar{padding:12px 0}
+header.site.solid .brand,header.site.solid nav a{color:var(--ink)}
+header.site.solid nav .navcta{border-color:var(--line)}
+header.site.on-light{background:rgba(244,246,247,.92);backdrop-filter:blur(16px);box-shadow:0 1px 0 var(--line)}
+header.site.on-light .brand,header.site.on-light nav a{color:var(--ink)}
+header.site.on-light nav .navcta{border-color:var(--line)}
+@media(max-width:720px){header.site nav a.hide-m{display:none}}
+
+/* ---------- Footer ---------- */
+footer.site{background:var(--char);color:rgba(244,246,247,.62);padding:60px 0 40px;font-size:.9rem}
+footer.site .top{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap;align-items:flex-start;padding-bottom:34px;border-bottom:1px solid rgba(244,246,247,.12)}
+footer.site .brand{color:#fff;font-size:1.4rem}
+footer.site .cols{display:flex;gap:60px;flex-wrap:wrap}
+footer.site nav a{display:block;color:rgba(244,246,247,.82);text-decoration:none;margin:8px 0;font-size:.9rem}
+footer.site nav a:hover{color:var(--ice)}
+footer.site .legal{margin-top:26px;font-size:.82rem;opacity:.7;line-height:1.7}
+
+/* ---------- Sektionen allgemein ---------- */
+.sec{padding:clamp(66px,10vh,120px) 0}
+.sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;margin-bottom:42px}
+.sec-head h2{font-size:clamp(2rem,3.8vw,3.1rem);max-width:18ch}
+.sec-head .lead{color:var(--ink-soft);max-width:38ch}
+
+/* ---------- Startseite: Marken-Hero (fallback ohne Bild) ---------- */
+.hero-brand{position:relative;min-height:92svh;display:flex;align-items:center;color:#fff;background:var(--char);isolation:isolate;overflow:hidden}
+.hero-brand::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(80% 120% at 78% 10%,rgba(127,169,189,.32),transparent 58%)}
+.hero-brand::after{content:"";position:absolute;right:-8%;bottom:-14%;width:46vw;height:46vw;max-width:640px;max-height:640px;border-radius:50%;border:1px solid rgba(244,246,247,.10);z-index:-1}
+.hero-brand .wrap{padding:120px 0 90px}
+.hero-brand h1{font-size:clamp(3rem,8vw,6.2rem);max-width:15ch;margin:.22em 0 .42em;font-weight:600}
+.hero-brand p{font-size:clamp(1.05rem,1.7vw,1.28rem);max-width:46ch;color:rgba(244,246,247,.82)}
+.hero-brand .cta-row{display:flex;gap:14px;flex-wrap:wrap;margin-top:36px}
+
+/* ---------- Werte-Reihe ---------- */
+.values{background:var(--paper-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.values .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:26px;padding:40px 0}
+.values .v svg{width:24px;height:24px;color:var(--teal-deep);margin-bottom:8px}
+.values .v b{display:block;font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:1.02rem;margin-bottom:3px}
+.values .v span{font-size:.9rem;color:var(--ink-soft)}
+@media(max-width:720px){.values .wrap{grid-template-columns:1fr 1fr;gap:22px}}
+
+/* ---------- Shop-Grid + Produktkarten ---------- */
+.shop-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+@media(max-width:980px){.shop-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:520px){.shop-grid{grid-template-columns:1fr}}
+.pcard{display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;text-decoration:none;color:var(--ink);transition:transform .5s var(--ease),box-shadow .5s var(--ease)}
+.pcard:hover{transform:translateY(-4px);box-shadow:0 18px 44px rgba(28,43,54,.13)}
+.pcard-media{aspect-ratio:4/5;position:relative;overflow:hidden;background:#fff}
+.pcard-media img{width:100%;height:100%;object-fit:contain;transition:transform 1.1s var(--ease)}
+.pcard:hover .pcard-media img{transform:scale(1.04)}
+.pcard-tag{position:absolute;top:12px;left:12px;font-size:.62rem;letter-spacing:.16em;text-transform:uppercase;background:var(--ink);color:#fff;padding:4px 9px;border-radius:6px}
+.pcard-tag.soon{background:var(--teal-deep)}
+.pcard-tag.new{background:var(--teal)}
+.pcard-body{padding:15px 17px 19px;display:flex;flex-direction:column;gap:4px;flex:1}
+.pcard-body h3{font-size:1.1rem;font-weight:600;line-height:1.16}
+.pcard-sub{font-size:.83rem;color:var(--ink-soft)}
+.pcard-foot{margin-top:auto;display:flex;align-items:center;justify-content:space-between;padding-top:13px}
+.pcard-price{font-family:'Space Grotesk',sans-serif;font-size:1.1rem;font-weight:600}
+.pcard-cta{font-size:.78rem;color:var(--teal-deep)}
+
+/* ---------- Platzhalter-Foto ---------- */
+.ph{background:repeating-linear-gradient(45deg,var(--paper-2),var(--paper-2) 15px,var(--paper-3) 15px,var(--paper-3) 30px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;color:var(--ink-soft);width:100%;height:100%;text-align:center;padding:16px}
+.ph.plain{background:var(--paper-2)}
+.ph svg{width:38px;height:38px;opacity:.42}
+.ph span{font-size:.66rem;letter-spacing:.2em;text-transform:uppercase;opacity:.7}
+
+/* ---------- Story-Band ---------- */
+.story{background:var(--char);color:#fff}
+.story .grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,6vw,80px);align-items:center}
+.story h2{color:#fff;font-size:clamp(2rem,3.8vw,3rem)}
+.story p{color:rgba(244,246,247,.8);margin-top:1.1em;max-width:46ch}
+.story .art{aspect-ratio:4/3;border-radius:12px;overflow:hidden;background:var(--char-2)}
+.story .art img{width:100%;height:100%;object-fit:cover}
+@media(max-width:820px){.story .grid{grid-template-columns:1fr;gap:32px}}
+
+/* ================================================================
+   PRODUKTSEITE (PDP)
+   ================================================================ */
+.pdp{padding:clamp(98px,13vh,148px) 0 clamp(40px,6vh,70px)}
+.pdp .grid{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(28px,5vw,64px);align-items:start}
+.pdp-gallery{position:sticky;top:88px;display:flex;flex-direction:column;gap:12px}
+.pdp-main{aspect-ratio:4/5;border-radius:14px;overflow:hidden;background:#fff}
+.pdp-main img{width:100%;height:100%;object-fit:contain}
+.pdp-thumbs{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.pdp-thumbs .t{aspect-ratio:1;border-radius:9px;overflow:hidden;background:#fff;border:1px solid var(--line)}
+.pdp-thumbs .t img{width:100%;height:100%;object-fit:contain}
+.pdp-info .eyebrow{display:block;margin-bottom:12px}
+.pdp-info h1{font-size:clamp(2.2rem,4vw,3.2rem);margin-bottom:.28em}
+.pdp-info .lead{color:var(--ink-soft);font-size:1.06rem;max-width:46ch}
+.pdp-price{font-family:'Space Grotesk',sans-serif;font-size:2rem;font-weight:600;margin:22px 0 4px}
+.pdp-price small{display:block;font-family:'Inter';font-size:.8rem;font-weight:400;color:var(--ink-soft);margin-top:4px}
+.pdp-soon{display:inline-flex;align-items:center;gap:8px;font-size:.74rem;letter-spacing:.16em;text-transform:uppercase;color:var(--teal-deep);border:1px solid var(--teal);border-radius:8px;padding:8px 14px;margin-bottom:8px}
+.pdp-buy{margin:22px 0 20px}
+.pdp-buy .btn{width:100%;max-width:430px;justify-content:center}
+.pdp-trust{display:flex;flex-direction:column;gap:9px;font-size:.92rem;color:var(--ink-soft)}
+.pdp-trust div{display:flex;gap:10px;align-items:center}
+.pdp-trust b{color:var(--teal-deep)}
+.pdp-pays{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+.pdp-pays span{border:1px solid var(--line);border-radius:7px;padding:5px 11px;font-size:.74rem;color:var(--ink-soft)}
+@media(max-width:860px){.pdp .grid{grid-template-columns:1fr;gap:26px}.pdp-gallery{position:static}.pdp-thumbs{grid-template-columns:repeat(5,1fr)}}
+
+/* Feature-Reihen */
+.features{padding:clamp(46px,8vh,96px) 0}
+.feature{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,64px);align-items:center;padding:clamp(22px,4vh,46px) 0}
+.feature:nth-child(even) .fart{order:2}
+.feature .fart{aspect-ratio:4/3;border-radius:12px;overflow:hidden;background:#fff}
+.feature .fart img{width:100%;height:100%;object-fit:contain;transition:transform 1.3s var(--ease)}
+.feature:hover .fart img{transform:scale(1.04)}
+.feature .num{font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:1.1rem;color:var(--teal-deep)}
+.feature h3{font-size:clamp(1.6rem,3vw,2.4rem);margin:.25em 0 .45em}
+.feature p{color:var(--ink-soft);max-width:44ch}
+@media(max-width:820px){.feature,.feature:nth-child(even) .fart{grid-template-columns:1fr;order:0}}
+
+/* Spezifikationen */
+.specs{background:var(--paper-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.specs .wrap{max-width:820px}
+.specs h2{font-size:clamp(1.7rem,3vw,2.3rem);margin-bottom:20px}
+.specs table{width:100%;border-collapse:collapse}
+.specs td{padding:15px 0;border-bottom:1px solid var(--line);font-size:.96rem}
+.specs td:first-child{color:var(--ink-soft);width:42%}
+.specs td:last-child{font-family:'Space Grotesk',sans-serif;font-weight:500}
+.specs tr:last-child td{border-bottom:0}
+
+/* FAQ */
+.faq .wrap{max-width:820px}
+.faq h2{font-size:clamp(1.9rem,3.4vw,2.7rem);margin-bottom:28px}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:20px;padding:24px 0;font-size:1.08rem;font-family:'Space Grotesk',sans-serif;font-weight:600}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary .pm{font-size:1.5rem;color:var(--teal-deep);transition:transform .3s var(--ease);line-height:1}
+.faq details[open] summary .pm{transform:rotate(45deg)}
+.faq details p{padding:0 0 24px;color:var(--ink-soft);max-width:64ch}
+
+/* Cross-Sell */
+.cross{border-top:1px solid var(--line)}
+
+/* GPSR */
+.gpsr{background:#e7edf0;color:#1c2b36;padding:clamp(44px,7vh,72px) 0;border-top:1px solid rgba(0,0,0,.07)}
+.gpsr .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:26px;font-size:.93rem;line-height:1.65;margin-top:14px}
+.gpsr strong{display:block;margin-bottom:6px}
+
+/* Mobile Kaufleiste */
+.buybar{position:fixed;left:0;right:0;bottom:0;z-index:70;display:none;align-items:center;justify-content:space-between;gap:14px;background:rgba(18,32,42,.96);backdrop-filter:blur(10px);color:#fff;padding:11px 18px calc(11px + env(safe-area-inset-bottom))}
+.buybar .p{font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:1.25rem;line-height:1}
+.buybar .p small{display:block;font-family:'Inter';font-weight:400;font-size:.7rem;opacity:.7}
+.buybar .btn{padding:.8em 1.4em;font-size:.9rem}
+@media(max-width:720px){.buybar{display:flex}body.has-buybar{padding-bottom:74px}}
+
+/* ================================================================
+   STARTSEITE — WOW-Sektionen
+   ================================================================ */
+.hero-img{position:relative;min-height:100svh;display:flex;align-items:flex-end;color:#fff;isolation:isolate}
+.hero-img .bg{position:absolute;inset:0;z-index:-2;background-size:cover;background-position:center}
+.hero-img::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(18,32,42,.52) 0%,rgba(18,32,42,.12) 34%,rgba(18,32,42,.5) 74%,rgba(18,32,42,.88) 100%)}
+.hero-img .wrap{padding:0 0 clamp(56px,9vh,110px)}
+.hero-img .eyebrow{color:rgba(244,246,247,.9)}
+.hero-img h1{font-size:clamp(3rem,8.4vw,6.6rem);max-width:15ch;margin:.2em 0 .32em;font-weight:600}
+.hero-img p{font-size:clamp(1.05rem,1.7vw,1.28rem);max-width:44ch;color:rgba(244,246,247,.92)}
+.hero-img .cta-row{display:flex;gap:14px;flex-wrap:wrap;margin-top:32px}
+.scrollcue{position:absolute;left:50%;bottom:20px;transform:translateX(-50%);font-size:.66rem;letter-spacing:.3em;text-transform:uppercase;color:rgba(244,246,247,.6);z-index:1}
+
+/* Intro-Statement */
+.statement{padding:clamp(66px,10vh,120px) 0;text-align:center}
+.statement .big{font-family:'Space Grotesk',sans-serif;font-size:clamp(1.8rem,4vw,3rem);line-height:1.16;max-width:24ch;margin:.4em auto 0;font-weight:600;letter-spacing:-.02em}
+.statement .big em{font-style:normal;color:var(--teal)}
+.statement .kw{display:flex;gap:26px;justify-content:center;flex-wrap:wrap;margin-top:32px;font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;color:var(--ink-soft)}
+.statement .kw span{position:relative;padding-left:24px}
+.statement .kw span::before{content:"";position:absolute;left:0;top:50%;width:8px;height:8px;border:1px solid var(--teal);border-radius:50%;transform:translateY(-50%)}
+
+/* Zitat-Band */
+.qband{background:var(--char);color:#fff;text-align:center;padding:clamp(80px,15vh,170px) 0}
+.qband blockquote{font-family:'Space Grotesk',sans-serif;font-size:clamp(2rem,5vw,3.6rem);line-height:1.12;max-width:20ch;margin:0 auto;font-weight:600;letter-spacing:-.02em}
+.qband blockquote em{font-style:normal;color:var(--ice)}
+.qband cite{display:block;margin-top:24px;font-style:normal;font-size:.76rem;letter-spacing:.24em;text-transform:uppercase;opacity:.62}
+
+/* Spotlight */
+.spotlight .grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,70px);align-items:center}
+.spotlight .art{aspect-ratio:4/5;border-radius:14px;overflow:hidden;background:var(--paper-2)}
+.spotlight .art img{width:100%;height:100%;object-fit:cover;transition:transform 1.3s var(--ease)}
+.spotlight:hover .art img{transform:scale(1.03)}
+.spotlight h2{font-size:clamp(2rem,4vw,3.2rem);margin:.2em 0 .4em}
+.spotlight .lead{color:var(--ink-soft);max-width:44ch;margin-bottom:20px}
+.spotlight .price{font-family:'Space Grotesk',sans-serif;font-size:1.4rem;font-weight:600;margin-bottom:20px}
+@media(max-width:820px){.spotlight .grid{grid-template-columns:1fr;gap:26px}.spotlight .art{order:-1}}
+
+/* Finales CTA-Band */
+.cta-band{background:var(--char);color:#fff;text-align:center;padding:clamp(70px,12vh,140px) 0;position:relative;isolation:isolate;overflow:hidden}
+.cta-band::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(70% 120% at 50% 0%,rgba(127,169,189,.28),transparent 60%)}
+.cta-band h2{color:#fff;font-size:clamp(2.2rem,4.6vw,3.6rem);margin-bottom:.4em}
+.cta-band p{color:rgba(244,246,247,.8);max-width:42ch;margin:0 auto 30px}
+
+/* Cookie-Consent-Banner */
+.cookiebar{position:fixed;left:12px;right:12px;bottom:12px;z-index:200;max-width:840px;margin:0 auto;background:var(--char);color:#fff;border:1px solid var(--teal);border-radius:14px;padding:20px 24px;box-shadow:0 22px 60px rgba(0,0,0,.42);display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}
+.cookiebar .cc-txt{flex:1;min-width:250px;font-size:.93rem;line-height:1.6}
+.cookiebar .cc-txt strong{display:block;font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:1.1rem;margin-bottom:5px}
+.cookiebar .cc-txt a{color:var(--ice);text-decoration:underline}
+.cookiebar .cc-btns{display:flex;gap:12px;flex-shrink:0}
+.cookiebar button{border-radius:8px;padding:11px 20px;cursor:pointer;font-family:inherit;font-size:.9rem}
+.cookiebar .cc-no{background:transparent;border:1px solid rgba(255,255,255,.35);color:#fff}
+.cookiebar .cc-yes{background:#fff;border:0;color:var(--char);font-weight:600}
+@media(max-width:560px){.cookiebar .cc-btns{width:100%}.cookiebar .cc-yes{flex:1}}
+
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rise{opacity:1;transform:none}}
