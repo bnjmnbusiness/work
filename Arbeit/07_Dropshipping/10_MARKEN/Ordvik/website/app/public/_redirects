@@ -1,0 +1,30 @@
+# Ordvik — Weiterleitungen für Netlify (React-Redesign)
+
+# Netlify-Adresse auf die eigene Domain umleiten (kein Duplicate Content).
+# Das Rufzeichen hinter 301 ist PFLICHT, sonst greift die Regel nicht bei
+# existierenden Dateien.
+http://ordvik.netlify.app/*   https://ordvik.de/:splat   301!
+https://ordvik.netlify.app/*  https://ordvik.de/:splat   301!
+
+# Alte .html-Adressen auf die endungslosen Routen (Linkbestand + Lesezeichen).
+# Die Routen selbst kann die SPA auch direkt — die 301 ist die saubere
+# Anweisung an Google, den Bestand umzuziehen.
+/index.html                   /                          301!
+/reise-spender.html           /reise-spender             301
+/packwuerfel.html             /packwuerfel               301
+/kabel-organizer.html         /kabel-organizer           301
+/kulturbeutel.html            /kulturbeutel              301
+/organizer-tasche.html        /organizer-tasche          301
+/vakuum-reisebeutel.html      /vakuum-reisebeutel        301
+/faltbare-reisetasche.html    /faltbare-reisetasche      301
+/bordtasche.html              /bordtasche                301
+/vakuum-koffer.html           /vakuum-koffer             301
+/impressum.html               /impressum                 301
+/datenschutz.html             /datenschutz               301
+/agb.html                     /agb                       301
+/widerruf.html                /widerruf                  301
+/versand.html                 /versand                   301
+/kontakt.html                 /kontakt                   301
+
+# Single-Page-App: alle übrigen Routen liefert die App selbst aus.
+/*                            /index.html                200

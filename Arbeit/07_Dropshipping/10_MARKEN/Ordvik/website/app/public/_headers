@@ -1,0 +1,26 @@
+# Ordvik — HTTP-Header für Netlify (React-Redesign)
+
+/*
+  X-Frame-Options: SAMEORIGIN
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
+  X-Robots-Tag: index, follow, max-image-preview:large
+
+# Bewusst KEINE Content-Security-Policy (Begründung siehe altes _headers:
+# Meta-Pixel, Klaviyo, Shopify müssten einzeln erlaubt werden — eine falsche
+# CSP bricht Tracking/Anmeldung lautlos).
+
+# Bilder, Videos, Schriften: ändern sich nie unter demselben Namen.
+/img/*
+  Cache-Control: public, max-age=31536000, immutable
+/fonts/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# Vite baut JS/CSS MIT Hash im Dateinamen — langes Caching ist hier sicher.
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# Die App-Hülle selbst immer frisch prüfen.
+/index.html
+  Cache-Control: public, max-age=0, must-revalidate

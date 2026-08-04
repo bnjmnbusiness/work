@@ -1,0 +1,1948 @@
+{
+ "products": [
+  {
+   "slug": "reise-spender",
+   "metaTitle": "Reise-Spender 4-in-1, auslaufsicher & nachfüllbar | Ordvik",
+   "metaDescription": "Ordvik Reise-Spender: vier Kammern für Shampoo, Duschgel, Conditioner und Lotion in einem auslaufsicheren Behälter. Nachfüllbar, leicht, 2 Farben. 24,95 €, kostenloser Versand.",
+   "canonical": "https://ordvik.de/reise-spender",
+   "eyebrow": "Reise-Spender · 4-in-1",
+   "h1": "Vier Flaschen. <span class=\"serif-i\">Ein Spender.</span>",
+   "lead": "Shampoo, Duschgel, Conditioner und Lotion in einem auslaufsicheren Behälter – statt vier Einzelflaschen, die im Kulturbeutel Platz fressen und auslaufen können. Befüllen, zuklappen, einpacken.",
+   "priceText": "24,95 €",
+   "priceSmall": "Endpreis · kostenloser Versand · Lieferung in 10–15 Werktagen · 14 Tage Widerruf",
+   "variantId": "54111718015319",
+   "cartName": "Reise-Spender",
+   "price": 24.95,
+   "colors": [
+    {
+     "name": "Grün",
+     "sw": "#9BB8A3",
+     "img": null
+    },
+    {
+     "name": "Weiß",
+     "sw": "#EFEFEA",
+     "img": null
+    }
+   ],
+   "tiers": [
+    {
+     "q": 1,
+     "h": "1 Stück",
+     "badge": null,
+     "s": "Vier Kammern für eine Person",
+     "now": "24,95 €",
+     "was": null,
+     "unit": "24,95 € pro Stück",
+     "tipp": false
+    },
+    {
+     "q": 2,
+     "h": "2 Stück",
+     "badge": "Du sparst 9,98 €",
+     "s": "Einer bleibt im Bad, einer im Koffer – beide in der gewählten Farbe",
+     "now": "39,92 €",
+     "was": "statt 49,90 €",
+     "unit": "19,96 € pro Stück",
+     "tipp": true
+    },
+    {
+     "q": 3,
+     "h": "3 Stück",
+     "badge": "Du sparst 14,97 €",
+     "s": "Für die Familie – jeder hat seinen eigenen",
+     "now": "59,88 €",
+     "was": "statt 74,85 €",
+     "unit": "19,96 € pro Stück",
+     "tipp": false
+    },
+    {
+     "q": 5,
+     "h": "5 Stück",
+     "badge": "Du sparst 24,95 €",
+     "s": "Rechnerisch einer geschenkt",
+     "now": "99,80 €",
+     "was": "statt 124,75 €",
+     "unit": "19,96 € pro Stück",
+     "tipp": false
+    }
+   ],
+   "soon": false,
+   "soonLabel": null,
+   "colornote": "Farbdarstellung am Bildschirm kann leicht abweichen.",
+   "trust": [
+    "4 Kammern, getrennt befüllbar",
+    "Auslaufsicher verschlossen",
+    "Nachfüllbar & wiederverwendbar",
+    "Kostenloser Versand · 14 Tage Widerruf"
+   ],
+   "pays": [
+    "PayPal",
+    "Klarna",
+    "Visa",
+    "Mastercard",
+    "Apple Pay"
+   ],
+   "gallery": [
+    {
+     "src": "img/reise-spender.jpg",
+     "alt": "Der 4-in-1 Reise-Spender mit vier Kammern und den Nachfüllflaschen"
+    },
+    {
+     "src": "img/reise-spender-2.jpg",
+     "alt": "Der Spender neben den vier Nachfüllflaschen mit Milliliter-Skala"
+    },
+    {
+     "src": "img/reise-spender-3.jpg",
+     "alt": "Eine Hand drückt den Spender, die Lotion läuft in die Handfläche"
+    },
+    {
+     "src": "img/reise-spender-4.jpg",
+     "alt": "Der Spender in Weiß und in Grün liegt im gepackten Koffer"
+    },
+    {
+     "src": "img/reise-spender-6.jpg",
+     "alt": "Eine Kammer wird mit einem Trichter befüllt"
+    }
+   ],
+   "galleryPlaceholder": false,
+   "features": [
+    {
+     "num": "I",
+     "h3": "Das ganze Bad in einer Hand",
+     "p": "Vier getrennte Kammern nehmen Shampoo, Duschgel, Conditioner und Lotion auf – jede mit eigener Ausgabe. Statt vier Flaschen zu stopfen, steckst du einen Spender ein und weißt, wo alles ist.",
+     "img": "img/reise-spender-2.jpg",
+     "alt": "Vier getrennte Kammern in einem Behälter",
+     "cap": null,
+     "phLabel": null
+    },
+    {
+     "num": "II",
+     "h3": "Zu heißt zu",
+     "p": "Der Behälter schließt auslaufsicher – kein Shampoo-Film über dem halben Kulturbeutel, wenn der Koffer unterwegs gestaucht wird. Ausgegeben wird nur, wenn du drückst.",
+     "img": "img/reise-spender-3.jpg",
+     "alt": "Ausgabe auf Knopfdruck, auslaufsicher verschlossen",
+     "cap": null,
+     "phLabel": null
+    },
+    {
+     "num": "III",
+     "h3": "Nachfüllen statt nachkaufen",
+     "p": "Vor jeder Reise füllst du die Kammern aus deinen großen Flaschen zu Hause auf. Das spart die Mini-Reisegrößen aus der Drogerie – und den Müll, den sie hinterlassen.",
+     "img": "img/reise-spender-6.jpg",
+     "alt": "Nachfüllen der Kammern aus großen Flaschen",
+     "cap": null,
+     "phLabel": null
+    }
+   ],
+   "specsTitle": "Auf einen Blick",
+   "specs": [
+    [
+     "Kammern",
+     "4, getrennt befüllbar, je eigene Ausgabe"
+    ],
+    [
+     "Geeignet für",
+     "Shampoo, Duschgel, Conditioner, Lotion"
+    ],
+    [
+     "Verschluss",
+     "auslaufsicher"
+    ],
+    [
+     "Wiederverwendbar",
+     "ja, nachfüllbar und abwaschbar"
+    ],
+    [
+     "Farben",
+     "Grün · Weiß"
+    ],
+    [
+     "Versand",
+     "kostenlos · 10–15 Werktage"
+    ]
+   ],
+   "faq": [
+    {
+     "q": "Wie befülle ich die Kammern?",
+     "a": "Öffnen, aus deiner großen Flasche einfüllen, zuklappen. Jede Kammer ist einzeln zugänglich – du kannst also auch nur eine nachfüllen, wenn der Rest noch voll ist."
+    },
+    {
+     "q": "Darf der Spender ins Handgepäck?",
+     "a": "Im Handgepäck gilt die 100-ml-Regel pro Behältnis plus der wiederverschließbare 1-Liter-Beutel. Ob der befüllte Spender durchgeht, entscheidet die Kontrolle vor Ort – im aufgegebenen Koffer gibt es keine Beschränkung. Dort spielt er seine Stärke ohnehin am besten aus."
+    },
+    {
+     "q": "Wie reinige ich ihn?",
+     "a": "Kammern mit warmem Wasser ausspülen und offen trocknen lassen. Vor einem Wechsel des Inhalts (z. B. von Shampoo zu Lotion) gründlich ausspülen."
+    },
+    {
+     "q": "Für welche Produkte ist er gedacht?",
+     "a": "Für flüssige Kosmetik- und Pflegeprodukte wie Shampoo, Duschgel, Conditioner und Lotion. Nicht geeignet für Lebensmittel oder ölbasierte, sehr dünnflüssige Produkte."
+    }
+   ],
+   "gpsr": {
+    "product": "<strong>Produkt</strong>Ordvik Reise-Spender (4-in-1, nachfüllbar)<br/>Kunststoffbehälter mit vier Kammern und Ausgabemechanik",
+    "safety": "<strong>Sicherheitshinweise</strong>Kein Spielzeug – von Kleinkindern fernhalten. Nur für flüssige Kosmetik- und Pflegeprodukte verwenden, nicht für Lebensmittel. Vor einem Produktwechsel gründlich ausspülen.",
+    "title": "Sicherheit & Verantwortlichkeit",
+    "eyebrow": "Produktsicherheit · GPSR"
+   },
+   "extraSections": [],
+   "cross": [
+    {
+     "slug": "kulturbeutel",
+     "h3": "Hängender Kulturbeutel",
+     "sub": "Das Zuhause für den Spender",
+     "price": "29,95 €",
+     "img": "img/kulturbeutel.jpg",
+     "alt": "Ordvik hängender Kulturbeutel",
+     "soon": false
+    },
+    {
+     "slug": "packwuerfel",
+     "h3": "Kompressions-Packwürfel",
+     "sub": "4-teilig · 2 Farben",
+     "price": "34,95 €",
+     "img": "img/packwuerfel.jpg",
+     "alt": "Ordvik Kompressions-Packwürfel-Set",
+     "soon": false
+    },
+    {
+     "slug": "kabel-organizer",
+     "h3": "Kabel- & Tech-Organizer",
+     "sub": "Doppellagig · kein Kabelsalat",
+     "price": "29,95 €",
+     "img": "img/kabel-organizer.jpg",
+     "alt": "Ordvik Kabel-Organizer",
+     "soon": false
+    },
+    {
+     "slug": "organizer-tasche",
+     "h3": "Organizer-Tasche",
+     "sub": "15 Fächer · 14″-Laptopfach",
+     "price": "54,95 €",
+     "img": "img/organizer-tasche.jpg",
+     "alt": "Ordvik Organizer-Tasche",
+     "soon": false
+    }
+   ]
+  },
+  {
+   "slug": "packwuerfel",
+   "metaTitle": "Kompressions-Packwürfel-Set, 4-teilig | Ordvik",
+   "metaDescription": "Ordvik Packwürfel-Set: 4 Kompressions-Würfel teilen den Koffer in klare Zonen und pressen Luft heraus. Wasserabweisend, leicht, 2 Farben. 34,95 €, kostenloser Versand.",
+   "canonical": "https://ordvik.de/packwuerfel",
+   "eyebrow": "Reise-Organizer · 4-teilig",
+   "h1": "Der Koffer, endlich <span class=\"serif-i\">sortiert.</span>",
+   "lead": "Vier Kompressions-Würfel teilen dein Gepäck in klare Zonen – Oberteile, Hosen, Wäsche. Ein zusätzlicher Reißverschluss presst die Luft heraus. Du packst schneller und findest alles auf einen Griff.",
+   "priceText": "34,95 €",
+   "priceSmall": "Endpreis · kostenloser Versand · Lieferung in 10–15 Werktagen · 14 Tage Widerruf",
+   "variantId": "54019063710039",
+   "cartName": "Packwürfel-Set",
+   "price": 34.95,
+   "colors": [
+    {
+     "name": "Beige",
+     "sw": "#DECFBA",
+     "img": "img/packwuerfel.jpg"
+    },
+    {
+     "name": "Rosé",
+     "sw": "#D78D88",
+     "img": "img/packwuerfel-rose.jpg"
+    }
+   ],
+   "tiers": [
+    {
+     "q": 1,
+     "h": "1 Set",
+     "badge": null,
+     "s": "Vier Würfel – für einen Koffer",
+     "now": "34,95 €",
+     "was": null,
+     "unit": "34,95 € pro Set",
+     "tipp": false
+    },
+    {
+     "q": 2,
+     "h": "2 Sets",
+     "badge": "Du sparst 13,98 €",
+     "s": "Zwei Koffer, zwei Systeme – beide Sets in der gewählten Farbe",
+     "now": "55,92 €",
+     "was": "statt 69,90 €",
+     "unit": "27,96 € pro Set",
+     "tipp": true
+    },
+    {
+     "q": 3,
+     "h": "3 Sets",
+     "badge": "Du sparst 20,97 €",
+     "s": "Für die Familie – jeder packt seinen eigenen Koffer",
+     "now": "83,88 €",
+     "was": "statt 104,85 €",
+     "unit": "27,96 € pro Set",
+     "tipp": false
+    }
+   ],
+   "soon": false,
+   "soonLabel": null,
+   "colornote": "Farbdarstellung am Bildschirm kann leicht abweichen.",
+   "trust": [
+    "4 Würfel in gestaffelten Größen",
+    "Kompression per Extra-Reißverschluss",
+    "Wasserabweisend, nur ca. 0,28 kg",
+    "Kostenloser Versand · 14 Tage Widerruf"
+   ],
+   "pays": [
+    "PayPal",
+    "Klarna",
+    "Visa",
+    "Mastercard",
+    "Apple Pay"
+   ],
+   "gallery": [
+    {
+     "src": "img/packwuerfel.jpg",
+     "alt": "Ordvik Kompressions-Packwürfel-Set"
+    },
+    {
+     "src": "img/packwuerfel-vorher-nachher.jpg",
+     "alt": "In drei Schritten: Kleidung einlegen, flach drücken, fertig"
+    },
+    {
+     "src": "img/packwuerfel-5.jpg",
+     "alt": "Der Kompressionsdeckel wird geöffnet"
+    },
+    {
+     "src": "img/packwuerfel-4.jpg",
+     "alt": "Die Packwürfel neben Koffer und Schuhen"
+    }
+   ],
+   "galleryPlaceholder": false,
+   "video": {
+    "src": "img/packwuerfel-video.mp4",
+    "poster": "img/packwuerfel-video-poster.jpg",
+    "aria": "Die Packwürfel im Einsatz: Kleidung einlegen, zusammendrücken, in den Koffer"
+   },
+   "features": [
+    {
+     "num": "I",
+     "h3": "Kompression, die Platz schafft",
+     "p": "Jeder Würfel hat einen zweiten Reißverschluss, der die Luft herausdrückt. Dicke Pullover schrumpfen sichtbar, und im Koffer bleibt Platz für das, was du sonst zu Hause lässt.",
+     "img": "img/packwuerfel-vorher-nachher.jpg",
+     "alt": "In drei Schritten: Kleidung einlegen, flach drücken, fertig",
+     "cap": null,
+     "phLabel": null
+    },
+    {
+     "num": "II",
+     "h3": "Vier Größen, vier Zonen",
+     "p": "Das Set staffelt sich von groß bis klein: Oberteile in die großen, Wäsche und Socken in die kleinen. Die Netz-Oberseite zeigt dir, was drin ist, ohne dass du alles wieder auspackst.",
+     "img": "img/packwuerfel.jpg",
+     "alt": "Vier Packwürfel in gestaffelten Größen",
+     "cap": null,
+     "phLabel": null
+    },
+    {
+     "num": "III",
+     "h3": "280 Gramm für vier Würfel",
+     "p": "Wasserabweisendes Gewebe, Netz-Oberseite, an jedem Würfel ein Griff zum Herausheben. Das Set wiegt zusammen rund 0,28 kg – deutlich weniger, als die Kompression an Platz zurückgibt. Was wir dir <em>nicht</em> versprechen: dass der Kompressions-Reißverschluss ewig hält. Er ist bei Packwürfeln das empfindlichste Teil, bei jedem Hersteller. <a href=\"#zip\">Wie du ihn schonst, steht in den Fragen unten.</a>",
+     "img": "img/packwuerfel-4.jpg",
+     "alt": "Gepackte Würfel neben dem Koffer",
+     "cap": null,
+     "phLabel": null
+    }
+   ],
+   "specsTitle": "Alle Details",
+   "specs": [
+    [
+     "Set-Umfang",
+     "4 Packwürfel (gestaffelte Größen)"
+    ],
+    [
+     "Funktion",
+     "Kompression per Extra-Reißverschluss"
+    ],
+    [
+     "Material",
+     "wasserabweisendes Polyestergewebe"
+    ],
+    [
+     "Oberseite",
+     "Netz für Übersicht"
+    ],
+    [
+     "Gewicht",
+     "ca. 0,28 kg (Set)"
+    ],
+    [
+     "Griff",
+     "zum Herausheben aus dem Koffer"
+    ],
+    [
+     "Farben",
+     "Beige · Rosé"
+    ],
+    [
+     "Pflege",
+     "feucht abwischbar"
+    ],
+    [
+     "Lieferzeit",
+     "10–15 Werktage · kostenloser Versand"
+    ]
+   ],
+   "faq": [
+    {
+     "q": "Wie viele Teile hat das Set?",
+     "a": "Vier Packwürfel in gestaffelten Größen – vom großen für Oberteile bis zum kleinen für Wäsche und Socken."
+    },
+    {
+     "q": "Wie funktioniert die Kompression?",
+     "a": "Jeder Würfel hat einen zweiten Reißverschluss. Ziehst du ihn zu, wird die Luft herausgepresst und der Inhalt flacher – so passt mehr in den Koffer."
+    },
+    {
+     "q": "Passen die in jeden Koffer?",
+     "a": "Ja. Durch die gestaffelten Größen lässt sich das Set flexibel packen – für Handgepäck genauso wie für den großen Koffer."
+    },
+    {
+     "q": "Welche Farbe soll ich wählen?",
+     "a": "Beige ist der ruhige Allrounder, Rosé setzt einen Akzent. Die Farbe wählst du oben im Kaufbereich – im Warenkorb ist sie dann festgelegt. Die Farbfelder oben zeigen den Ton, den wir am Produktfoto gemessen haben – nicht eine schön gerechnete Wunschfarbe."
+    },
+    {
+     "q": "Hält der Reißverschluss die Kompression aus?",
+     "a": "Der Kompressions-Reißverschluss ist das Bauteil, das bei Packwürfeln am ehesten aufgibt – bei jedem Hersteller. Deshalb zwei ehrliche Hinweise statt eines Versprechens: Zieh ihn gleichmäßig zu statt ruckartig, und pack den Würfel nicht bis zum Anschlag voll, bevor du komprimierst. Geht trotzdem etwas kaputt, melde dich – das regeln wir."
+    },
+    {
+     "q": "Riecht das neu? Und kommt es zerknittert an?",
+     "a": "Ja, gut möglich beides. Die Würfel sind aus beschichtetem Gewebe und reisen platzsparend zusammengefaltet in einem Folienbeutel zu dir. Direkt nach dem Auspacken kann es deshalb nach „neu“ riechen und Falten haben. Einen Tag ausgebreitet an der Luft liegen lassen – dann ist beides weg. Wir sagen das lieber vorher, als dass du dich beim Öffnen wunderst."
+    }
+   ],
+   "gpsr": {
+    "product": "<strong>Produkt</strong>Ordvik Kompressions-Packwürfel-Set · 4-teilig<br/>Material: wasserabweisendes Polyestergewebe, Netz-Oberseite, Reißverschlüsse aus Kunststoff/Metall",
+    "safety": "<strong>Sicherheitshinweise</strong>Kein Spielzeug – von Kleinkindern fernhalten (Kleinteile/Erstickungsgefahr). Nicht bis zum Anschlag füllen, bevor der Kompressions-Reißverschluss geschlossen wird. Von offenem Feuer fernhalten.",
+    "title": "Sicherheit & Verantwortlichkeit",
+    "eyebrow": "Produktsicherheit · GPSR"
+   },
+   "extraSections": [],
+   "cross": [
+    {
+     "slug": "reise-spender",
+     "h3": "Reise-Spender 4-in-1",
+     "sub": "Auslaufsicher · nachfüllbar",
+     "price": "24,95 €",
+     "img": "img/reise-spender.jpg",
+     "alt": "Ordvik 4-in-1 Reise-Spender",
+     "soon": false
+    },
+    {
+     "slug": "kabel-organizer",
+     "h3": "Kabel- & Tech-Organizer",
+     "sub": "Doppellagig · kein Kabelsalat",
+     "price": "29,95 €",
+     "img": "img/kabel-organizer.jpg",
+     "alt": "Ordvik Kabel-Organizer",
+     "soon": false
+    },
+    {
+     "slug": "kulturbeutel",
+     "h3": "Hängender Kulturbeutel",
+     "sub": "Wasserabweisend · mit Haken",
+     "price": "29,95 €",
+     "img": "img/kulturbeutel.jpg",
+     "alt": "Ordvik hängender Kulturbeutel",
+     "soon": false
+    },
+    {
+     "slug": "organizer-tasche",
+     "h3": "Organizer-Tasche",
+     "sub": "15 Fächer · 14″-Laptopfach",
+     "price": "54,95 €",
+     "img": "img/organizer-tasche.jpg",
+     "alt": "Ordvik Organizer-Tasche",
+     "soon": false
+    }
+   ]
+  },
+  {
+   "slug": "kabel-organizer",
+   "metaTitle": "Kabel- & Tech-Organizer, doppellagig | Ordvik",
+   "metaDescription": "Ordvik Kabel-Organizer: elastische Schlaufen und Netzfächer auf zwei Ebenen für Kabel, Powerbank, Adapter und Kopfhörer. Gepolstert, 3 Farben. 29,95 €, kostenloser Versand.",
+   "canonical": "https://ordvik.de/kabel-organizer",
+   "eyebrow": "Tech-Organizer · doppellagig",
+   "h1": "Schluss mit <span class=\"serif-i\">Kabelsalat.</span>",
+   "lead": "Elastische Schlaufen und Netzfächer auf zwei Ebenen – jedes Ladekabel, die Powerbank, Adapter und Kopfhörer haben ihren festen Platz. Du greifst rein und ziehst genau das Kabel, das du suchst.",
+   "priceText": "29,95 €",
+   "priceSmall": "Endpreis · kostenloser Versand · Lieferung in 10–15 Werktagen · 14 Tage Widerruf",
+   "variantId": "54019075735895",
+   "cartName": "Kabel-Organizer",
+   "price": 29.95,
+   "colors": [
+    {
+     "name": "Schwarz",
+     "sw": "#383839",
+     "img": "img/kabel-organizer-schwarz.jpg"
+    },
+    {
+     "name": "Grau",
+     "sw": "#747477",
+     "img": "img/kabel-organizer-grau.jpg"
+    },
+    {
+     "name": "Blau",
+     "sw": "#485667",
+     "img": "img/kabel-organizer-blau.jpg"
+    }
+   ],
+   "tiers": [
+    {
+     "q": 1,
+     "h": "1 Stück",
+     "badge": null,
+     "s": "Für Laptoptasche oder Koffer",
+     "now": "29,95 €",
+     "was": null,
+     "unit": "29,95 € pro Stück",
+     "tipp": false
+    },
+    {
+     "q": 2,
+     "h": "2 Stück",
+     "badge": "Du sparst 11,98 €",
+     "s": "Einer für die Tasche, einer für den Koffer – beide in der gewählten Farbe",
+     "now": "47,92 €",
+     "was": "statt 59,90 €",
+     "unit": "23,96 € pro Stück",
+     "tipp": true
+    },
+    {
+     "q": 3,
+     "h": "3 Stück",
+     "badge": "Du sparst 17,97 €",
+     "s": "Arbeit, Reise, Schreibtisch – überall einer",
+     "now": "71,88 €",
+     "was": "statt 89,85 €",
+     "unit": "23,96 € pro Stück",
+     "tipp": false
+    }
+   ],
+   "soon": false,
+   "soonLabel": null,
+   "colornote": "Farbdarstellung am Bildschirm kann leicht abweichen.",
+   "trust": [
+    "Zwei Ebenen: Schlaufen + Netzfächer",
+    "Für Kabel, Powerbank, Adapter, Kopfhörer",
+    "Gepolstert, Doppel-Reißverschluss",
+    "Kostenloser Versand · 14 Tage Widerruf"
+   ],
+   "pays": [
+    "PayPal",
+    "Klarna",
+    "Visa",
+    "Mastercard",
+    "Apple Pay"
+   ],
+   "gallery": [
+    {
+     "src": "img/kabel-organizer.jpg",
+     "alt": "Der geschlossene Kabel-Organizer von oben, umgeben von Technikzubehör"
+    },
+    {
+     "src": "img/kabel-organizer-lifestyle.jpg",
+     "alt": "Der Organizer auf dem Schreibtisch, umgeben von Kabeln und Technikzubehör"
+    },
+    {
+     "src": "img/kabel-organizer-5.jpg",
+     "alt": "Der Organizer in Schwarz, Blau und Grau"
+    },
+    {
+     "src": "img/kabel-organizer-2.jpg",
+     "alt": "Beide Ebenen geöffnet, mit Kabeln bestückt"
+    },
+    {
+     "src": "img/kabel-organizer-3.jpg",
+     "alt": "Kabel-Organizer Netzfächer"
+    }
+   ],
+   "galleryPlaceholder": false,
+   "features": [
+    {
+     "num": "I",
+     "h3": "Zwei Ebenen, alles griffbereit",
+     "p": "Die eine Seite hält Kabel in elastischen Schlaufen, die andere Powerbank, Adapter und Festplatte in Netzfächern. Nichts verheddert sich, nichts fällt heraus, wenn du die Hülle öffnest.",
+     "img": "img/kabel-organizer-2.jpg",
+     "alt": "Zwei Ebenen mit Schlaufen und Netzfächern",
+     "cap": null,
+     "phLabel": null
+    },
+    {
+     "num": "II",
+     "h3": "Gepolstert, mit Doppel-Reißverschluss",
+     "p": "Dicht gewebtes Gewebe außen, weiche Polsterung innen, Doppel-Reißverschluss rundherum. Die Polsterung liegt zwischen deiner Technik und allem anderen im Gepäck – auch wenn die Hülle neben einer Wasserflasche liegt.",
+     "img": "img/kabel-organizer-4.jpg",
+     "alt": "Wasser perlt vom Gewebe der geschlossenen Hülle ab",
+     "cap": null,
+     "phLabel": null
+    },
+    {
+     "num": "III",
+     "h3": "Ein Ort für den ganzen Salat",
+     "p": "Handlich genug für die Laptoptasche oder das Handgepäck. Statt in jeder Tasche einzeln nach dem Ladekabel zu suchen, hast du alles an einem Ort – und weißt immer, wo es liegt.",
+     "img": "img/kabel-organizer-3.jpg",
+     "alt": "Geöffneter Organizer mit Kabeln, Powerbank und Adaptern",
+     "cap": null,
+     "phLabel": null
+    }
+   ],
+   "specsTitle": "Alle Details",
+   "specs": [
+    [
+     "Aufteilung",
+     "2 Ebenen: elastische Schlaufen + Netzfächer"
+    ],
+    [
+     "Passt für",
+     "Kabel, Powerbank, Adapter, Kopfhörer, SD-Karten, kleine Festplatte"
+    ],
+    [
+     "Material",
+     "dicht gewebtes Gewebe, innen gepolstert"
+    ],
+    [
+     "Verschluss",
+     "umlaufender Doppel-Reißverschluss"
+    ],
+    [
+     "Farben",
+     "Schwarz · Grau · Blau"
+    ],
+    [
+     "Einsatz",
+     "Reise & Alltag"
+    ],
+    [
+     "Pflege",
+     "feucht abwischbar"
+    ],
+    [
+     "Lieferzeit",
+     "10–15 Werktage · kostenloser Versand"
+    ]
+   ],
+   "faq": [
+    {
+     "q": "Was passt alles rein?",
+     "a": "Ladekabel, Powerbank, Netzteil, Adapter, Kopfhörer, SD-Karten und eine kleine externe Festplatte – alles an seinem festen Platz."
+    },
+    {
+     "q": "Wie groß ist sie?",
+     "a": "Kompakt und handlich – passt in die Laptoptasche, den Rucksack oder das Handgepäck."
+    },
+    {
+     "q": "Ist meine Technik geschützt?",
+     "a": "Ja. Die Hülle ist innen gepolstert und mit einem stabilen Doppel-Reißverschluss verschlossen, damit nichts drückt oder herausfällt."
+    },
+    {
+     "q": "Welche Farbe soll ich wählen?",
+     "a": "Schwarz und Grau sind die zurückhaltenden Klassiker, Blau der ruhige Akzent. Die Auswahl triffst du im Warenkorb. Jede Farbe hat ihr eigenes Foto, und die Farbfelder zeigen den am Produkt gemessenen Ton."
+    },
+    {
+     "q": "Riecht das neu? Und kommt es zerknittert an?",
+     "a": "Ja, gut möglich beides. Die Tasche ist aus beschichtetem Gewebe und reist flach gepresst in einem Folienbeutel zu dir. Frisch ausgepackt kann sie deshalb nach „neu“ riechen und Falten haben. Einen Tag offen liegen lassen – dann ist beides weg."
+    }
+   ],
+   "gpsr": {
+    "product": "<strong>Produkt</strong>Ordvik Kabel-Organizer · Tech-Tasche, doppellagig<br/>Material: dicht gewebtes Gewebe, innen gepolstert, elastische Schlaufen und Netzfächer. Kein elektrisches Bauteil.",
+    "safety": "<strong>Sicherheitshinweise</strong>Kein Spielzeug – von Kleinkindern fernhalten (Kleinteile und Kabel: Erstickungs- und Strangulationsgefahr). Keine beschädigten Netzteile oder Akkus einlagern. Von offenem Feuer fernhalten.",
+    "title": "Sicherheit & Verantwortlichkeit",
+    "eyebrow": "Produktsicherheit · GPSR"
+   },
+   "extraSections": [],
+   "cross": [
+    {
+     "slug": "reise-spender",
+     "h3": "Reise-Spender 4-in-1",
+     "sub": "Auslaufsicher · nachfüllbar",
+     "price": "24,95 €",
+     "img": "img/reise-spender.jpg",
+     "alt": "Ordvik 4-in-1 Reise-Spender",
+     "soon": false
+    },
+    {
+     "slug": "packwuerfel",
+     "h3": "Kompressions-Packwürfel",
+     "sub": "4-teilig · 2 Farben",
+     "price": "34,95 €",
+     "img": "img/packwuerfel.jpg",
+     "alt": "Ordvik Kompressions-Packwürfel",
+     "soon": false
+    },
+    {
+     "slug": "kulturbeutel",
+     "h3": "Hängender Kulturbeutel",
+     "sub": "Wasserabweisend · mit Haken",
+     "price": "29,95 €",
+     "img": "img/kulturbeutel.jpg",
+     "alt": "Ordvik hängender Kulturbeutel",
+     "soon": false
+    },
+    {
+     "slug": "organizer-tasche",
+     "h3": "Organizer-Tasche",
+     "sub": "15 Fächer · 14″-Laptopfach",
+     "price": "54,95 €",
+     "img": "img/organizer-tasche.jpg",
+     "alt": "Ordvik Organizer-Tasche",
+     "soon": false
+    }
+   ]
+  },
+  {
+   "slug": "kulturbeutel",
+   "metaTitle": "Hängender Kulturbeutel, wasserabweisend mit Haken | Ordvik",
+   "metaDescription": "Ordvik Kulturbeutel zum Aufhängen: Metallhaken, mehrere Fächer, wasserabweisendes Oxford-Gewebe. Faltbar, leicht, 3 Farben. 29,95 €, kostenloser Versand.",
+   "canonical": "https://ordvik.de/kulturbeutel",
+   "eyebrow": "Reise-Kulturbeutel · hängend",
+   "h1": "Dein Bad, <span class=\"serif-i\">überall dabei.</span>",
+   "lead": "Aufklappen, Haken an Tür oder Duschstange, fertig – alles steht griffbereit vor dir statt am schmalen Waschbeckenrand. Wasserabweisendes Oxford-Gewebe, das ein Spritzer nicht stört.",
+   "priceText": "29,95 €",
+   "priceSmall": "Endpreis · kostenloser Versand · Lieferung in 10–15 Werktagen · 14 Tage Widerruf",
+   "variantId": "54019084714327",
+   "cartName": "Kulturbeutel",
+   "price": 29.95,
+   "colors": [
+    {
+     "name": "Grau",
+     "sw": "#67696D",
+     "img": "img/kulturbeutel-grau.jpg"
+    },
+    {
+     "name": "Dunkelblau",
+     "sw": "#314461",
+     "img": "img/kulturbeutel-dunkelblau.jpg"
+    },
+    {
+     "name": "Schwarz",
+     "sw": "#1D1F23",
+     "img": "img/kulturbeutel-schwarz.jpg"
+    }
+   ],
+   "tiers": [
+    {
+     "q": 1,
+     "h": "1 Stück",
+     "badge": null,
+     "s": "Für dein Reisegepäck",
+     "now": "29,95 €",
+     "was": null,
+     "unit": "29,95 € pro Stück",
+     "tipp": false
+    },
+    {
+     "q": 2,
+     "h": "2 Stück",
+     "badge": "Du sparst 11,98 €",
+     "s": "Einer bleibt gepackt zu Hause – beide in der gewählten Farbe",
+     "now": "47,92 €",
+     "was": "statt 59,90 €",
+     "unit": "23,96 € pro Stück",
+     "tipp": true
+    },
+    {
+     "q": 3,
+     "h": "3 Stück",
+     "badge": "Du sparst 17,97 €",
+     "s": "Für die Familie – jeder hat seinen eigenen",
+     "now": "71,88 €",
+     "was": "statt 89,85 €",
+     "unit": "23,96 € pro Stück",
+     "tipp": false
+    }
+   ],
+   "soon": false,
+   "soonLabel": null,
+   "colornote": "Farbdarstellung am Bildschirm kann leicht abweichen.",
+   "trust": [
+    "Metallhaken zum Aufhängen",
+    "Mehrere Reißverschluss- & Netzfächer",
+    "Wasserabweisend, faltbar, nur ca. 0,16 kg",
+    "Kostenloser Versand · 14 Tage Widerruf"
+   ],
+   "pays": [
+    "PayPal",
+    "Klarna",
+    "Visa",
+    "Mastercard",
+    "Apple Pay"
+   ],
+   "gallery": [
+    {
+     "src": "img/kulturbeutel.jpg",
+     "alt": "Der Kulturbeutel aufgeklappt, gefüllt mit Zahnbürsten und Pflegeartikeln"
+    },
+    {
+     "src": "img/kulturbeutel-dunkelblau.jpg",
+     "alt": "Der Kulturbeutel in Dunkelblau"
+    },
+    {
+     "src": "img/kulturbeutel-grau.jpg",
+     "alt": "Der Kulturbeutel in Grau"
+    },
+    {
+     "src": "img/kulturbeutel-schwarz.jpg",
+     "alt": "Der Kulturbeutel in Schwarz"
+    }
+   ],
+   "galleryPlaceholder": false,
+   "features": [
+    {
+     "num": "I",
+     "h3": "Aufhängen statt ausräumen",
+     "p": "Der stabile Metallhaken kommt an Tür, Spiegel, Haken oder Duschstange. Statt alles auf dem schmalen Waschbeckenrand zu stapeln, hängt der Beutel offen vor dir – jedes Fach auf einen Blick.",
+     "img": "img/kulturbeutel.jpg",
+     "alt": "Der aufgeklappte Kulturbeutel mit Aufhängehaken oben",
+     "cap": null,
+     "phLabel": null
+    },
+    {
+     "num": "II",
+     "h3": "Platz für die ganze Pflege",
+     "p": "Mehrere Reißverschluss- und Netzfächer sortieren Zahnbürste, Cremes, Rasur und Kosmetik. Großes Fassungsvermögen für eine Woche unterwegs, und trotzdem faltet er flach zusammen.",
+     "img": "img/kulturbeutel-dunkelblau.jpg",
+     "alt": "Aufgeklappt mit Reißverschluss- und Netzfächern",
+     "cap": null,
+     "phLabel": null
+    },
+    {
+     "num": "III",
+     "h3": "Wasserabweisend und leicht",
+     "p": "Robustes Oxford-Gewebe, dem das feuchte Bad nichts ausmacht und das sich einfach abwischen lässt. Mit rund 0,16 kg wiegt der Beutel fast nichts im Koffer.",
+     "img": "img/kulturbeutel-3.jpg",
+     "alt": "Zusammengefaltet in zwei Händen – flach und leicht",
+     "cap": null,
+     "phLabel": null
+    }
+   ],
+   "specsTitle": "Alle Details",
+   "specs": [
+    [
+     "Aufhängung",
+     "stabiler Metallhaken"
+    ],
+    [
+     "Fächer",
+     "mehrere Reißverschluss- + Netzfächer"
+    ],
+    [
+     "Material",
+     "wasserabweisendes Oxford-Gewebe"
+    ],
+    [
+     "Gewicht",
+     "ca. 0,16 kg"
+    ],
+    [
+     "Faltbar",
+     "ja, flach zusammenlegbar"
+    ],
+    [
+     "Farben",
+     "Grau · Dunkelblau · Schwarz"
+    ],
+    [
+     "Einsatz",
+     "Reise & Bad"
+    ],
+    [
+     "Pflege",
+     "feucht abwischbar"
+    ],
+    [
+     "Lieferzeit",
+     "10–15 Werktage · kostenloser Versand"
+    ]
+   ],
+   "faq": [
+    {
+     "q": "Wo kann ich ihn aufhängen?",
+     "a": "Der stabile Metallhaken passt an Tür, Spiegel, Handtuchhaken oder Duschstange – überall dort, wo im Hotelbad oder zu Hause Platz ist."
+    },
+    {
+     "q": "Wie viel passt rein?",
+     "a": "Genug Kosmetik, Pflege und Rasur für etwa eine Woche unterwegs. Trotzdem faltet der Beutel flach zusammen und nimmt im Koffer kaum Platz."
+    },
+    {
+     "q": "Ist er wirklich wasserabweisend?",
+     "a": "Ja. Das Oxford-Gewebe hält Spritzern und Feuchtigkeit im Bad stand und lässt sich einfach feucht abwischen."
+    },
+    {
+     "q": "Welche Farbe soll ich wählen?",
+     "a": "Grau, Dunkelblau und Schwarz – alle drei zurückhaltend und alltagstauglich. Die Auswahl triffst du im Warenkorb. Jede Farbe hat ihr eigenes Foto, und die Farbfelder zeigen den am Produkt gemessenen Ton – du siehst also, was ankommt."
+    },
+    {
+     "q": "Riecht das neu? Und kommt es zerknittert an?",
+     "a": "Ja, gut möglich beides. Der Beutel ist aus beschichtetem Oxford-Gewebe und reist flach gefaltet in einem Folienbeutel zu dir. Frisch ausgepackt kann er deshalb nach „neu“ riechen und Falten haben. Einen Tag offen aufhängen – dann ist beides weg. Wir sagen das lieber vorher."
+    }
+   ],
+   "gpsr": {
+    "product": "<strong>Produkt</strong>Ordvik Kulturbeutel · hängend, mit Haken<br/>Material: wasserabweisendes Oxford-Gewebe, Metallhaken, Reißverschlüsse aus Kunststoff",
+    "safety": "<strong>Sicherheitshinweise</strong>Kein Spielzeug – von Kleinkindern fernhalten (Kleinteile/Erstickungsgefahr). Den Haken nur an tragfähigen Stangen oder Türen einhängen und nicht überladen – herabfallende Flaschen können verletzen. Von offenem Feuer fernhalten.",
+    "title": "Sicherheit & Verantwortlichkeit",
+    "eyebrow": "Produktsicherheit · GPSR"
+   },
+   "extraSections": [],
+   "cross": [
+    {
+     "slug": "reise-spender",
+     "h3": "Reise-Spender 4-in-1",
+     "sub": "Auslaufsicher · nachfüllbar",
+     "price": "24,95 €",
+     "img": "img/reise-spender.jpg",
+     "alt": "Ordvik 4-in-1 Reise-Spender",
+     "soon": false
+    },
+    {
+     "slug": "packwuerfel",
+     "h3": "Kompressions-Packwürfel",
+     "sub": "4-teilig · 2 Farben",
+     "price": "34,95 €",
+     "img": "img/packwuerfel.jpg",
+     "alt": "Ordvik Kompressions-Packwürfel",
+     "soon": false
+    },
+    {
+     "slug": "kabel-organizer",
+     "h3": "Kabel- & Tech-Organizer",
+     "sub": "Doppellagig · kein Kabelsalat",
+     "price": "29,95 €",
+     "img": "img/kabel-organizer.jpg",
+     "alt": "Ordvik Kabel-Organizer",
+     "soon": false
+    },
+    {
+     "slug": "organizer-tasche",
+     "h3": "Organizer-Tasche",
+     "sub": "15 Fächer · 14″-Laptopfach",
+     "price": "54,95 €",
+     "img": "img/organizer-tasche.jpg",
+     "alt": "Ordvik Organizer-Tasche",
+     "soon": false
+    }
+   ]
+  },
+  {
+   "slug": "organizer-tasche",
+   "metaTitle": "Organizer-Tasche – 15 Fächer & 14″-Laptopfach | Ordvik",
+   "metaDescription": "Die Ordvik Organizer-Tasche: 15 durchdachte Fächer, gepolstertes 14-Zoll-Laptopfach, aufrechtes Flaschenfach, robustes Nylon. 54,95 €, kostenloser Versand. Schluss mit Kramen.",
+   "canonical": "https://ordvik.de/organizer-tasche",
+   "eyebrow": "Organizer-Tasche · 15 Fächer",
+   "h1": "Schluss mit <span class=\"serif-i\">Kramen.</span>",
+   "lead": "Fünfzehn durchdachte Fächer geben allem einen festen Platz – vom 14-Zoll-Laptop bis zum Lippenstift. Du greifst rein und hast es. Beim ersten Mal.",
+   "priceText": "54,95 €",
+   "priceSmall": "Endpreis · kostenloser Versand · Lieferung in 10–15 Werktagen · 14 Tage Widerruf",
+   "variantId": "54012517089623",
+   "cartName": "Organizer-Tasche",
+   "price": 54.95,
+   "colors": [],
+   "tiers": [
+    {
+     "q": 1,
+     "h": "1 Stück",
+     "badge": null,
+     "s": "15 Fächer, Laptopfach bis 14 Zoll",
+     "now": "54,95 €",
+     "was": null,
+     "unit": "54,95 € pro Stück",
+     "tipp": false
+    },
+    {
+     "q": 2,
+     "h": "2 Stück",
+     "badge": "Du sparst 21,98 €",
+     "s": "Eine für dich, eine zum Verschenken",
+     "now": "87,92 €",
+     "was": "statt 109,90 €",
+     "unit": "43,96 € pro Stück",
+     "tipp": true
+    }
+   ],
+   "soon": false,
+   "soonLabel": null,
+   "colornote": null,
+   "trust": [
+    "15 Fächer & gepolstertes 14″-Laptopfach",
+    "Robustes Nylon, nur 0,65 kg – handgepäcktauglich",
+    "Kostenloser Versand mit Sendungsverfolgung",
+    "14 Tage Widerrufsrecht · sichere SSL-Zahlung"
+   ],
+   "pays": [
+    "PayPal",
+    "Klarna",
+    "Visa",
+    "Mastercard",
+    "Apple Pay"
+   ],
+   "gallery": [
+    {
+     "src": "img/organizer-tasche.jpg",
+     "alt": "Ordvik Organizer-Tasche in Schwarz"
+    },
+    {
+     "src": "img/organizer-tasche-faecher-gefuellt.jpg",
+     "alt": "Die Außenfächer mit Sonnenbrille und Handy bestückt"
+    },
+    {
+     "src": "img/organizer-tasche-bepackt.jpg",
+     "alt": "Die Tasche von der Seite, gepackt mit Powerbank, Stiften und Kopfhörern"
+    },
+    {
+     "src": "img/organizer-tasche-faecher.jpg",
+     "alt": "Die Innenaufteilung mit nummerierten Fächern"
+    }
+   ],
+   "galleryPlaceholder": false,
+   "features": [
+    {
+     "num": "I",
+     "h3": "Gepolstertes Laptopfach",
+     "p": "Für Laptops bis 14 Zoll – sicher und separat vom Rest, damit nichts drückt oder verkratzt. Daneben ein aufrechtes Flaschenfach, in dem die 750-ml-Trinkflasche steht statt auf den Laptop zu tropfen.",
+     "img": "img/organizer-tasche.jpg",
+     "alt": "Die Organizer-Tasche mit abnehmbarem Schulterriemen",
+     "cap": null,
+     "phLabel": null
+    },
+    {
+     "num": "II",
+     "h3": "Fünfzehn Fächer. Null Suchen.",
+     "p": "<strong>Die Aufteilung siehst du oben im Bild.</strong> Schnellzugriff-Fach außen fürs Handy, Schlüsselfach, zwei Reißverschluss-Sicherheitsfächer für Karten und Geld, dazu vier Innen- und vier Steckfächer für Ladekabel, Powerbank, Kopfhörer und Notizbuch. Jedes Ding an seinem Platz.",
+     "img": "img/organizer-tasche-faecher.jpg",
+     "alt": "Die Innenaufteilung mit neun nummerierten Innenfächern, oben leer, unten gepackt",
+     "cap": "Schema der Innenaufteilung. Zur besseren Erkennbarkeit an der hellen Ausführung dargestellt — deine Tasche ist außen wie innen schwarz.",
+     "phLabel": null
+    },
+    {
+     "num": "III",
+     "h3": "Vom Büro bis zum Gate.",
+     "p": "Robustes, dicht gewebtes Nylon, feucht abwischbar, mit breitem, verstellbarem und abnehmbarem Schulterriemen. Mit 36 × 26 × 14 cm ist die Tasche bei den meisten Airlines als Personal Item zugelassen. Auf der Rückseite sitzt eine <strong>Trolley-Schlaufe</strong>: Du schiebst die Tasche einfach über den Koffergriff, statt sie durch den ganzen Bahnhof zu tragen.",
+     "img": "img/organizer-tasche.jpg",
+     "alt": "Die Organizer-Tasche mit abnehmbarem Schulterriemen",
+     "cap": null,
+     "phLabel": null
+    }
+   ],
+   "specsTitle": "Alle Details",
+   "specs": [
+    [
+     "Maße (B × H × T)",
+     "36 × 26 × 14 cm"
+    ],
+    [
+     "Gewicht",
+     "0,65 kg"
+    ],
+    [
+     "Volumen",
+     "ca. 12 Liter"
+    ],
+    [
+     "Fächer",
+     "15 (inkl. gepolstertem Laptopfach)"
+    ],
+    [
+     "Laptopfach",
+     "bis 14 Zoll"
+    ],
+    [
+     "Material",
+     "Robustes, dicht gewebtes Nylon"
+    ],
+    [
+     "Schulterriemen",
+     "breit, verstellbar, abnehmbar"
+    ],
+    [
+     "Trolley-Schlaufe",
+     "ja – die Tasche lässt sich auf den Koffergriff schieben"
+    ],
+    [
+     "Handgepäck",
+     "als Personal Item bei den meisten Airlines zugelassen"
+    ],
+    [
+     "Pflege",
+     "feucht abwischbar"
+    ],
+    [
+     "Lieferzeit",
+     "10–15 Werktage · kostenloser Versand"
+    ]
+   ],
+   "faq": [
+    {
+     "q": "Wie groß und schwer ist die Tasche?",
+     "a": "36 × 26 × 14 cm, Volumen ca. 12 Liter, Eigengewicht nur 0,65 kg – groß genug für den Alltag, leicht genug für den ganzen Tag auf der Schulter."
+    },
+    {
+     "q": "Passt sie unter den Flugzeugsitz?",
+     "a": "Ja – mit 36 × 26 × 14 cm ist die Tasche als Personal Item bei den meisten Airlines zugelassen und ideal als Zweittasche zum Koffer."
+    },
+    {
+     "q": "Aus welchem Material ist sie?",
+     "a": "Robustes, dicht gewebtes Nylon mit stabilen Reißverschlüssen – unempfindlich im Alltag und einfach feucht abwischbar."
+    },
+    {
+     "q": "Riecht die Tasche neu? Und kommt sie zerknittert an?",
+     "a": "Ja, gut möglich beides. Die Tasche ist aus beschichtetem Nylon und reist zusammengefaltet in einem Folienbeutel zu dir. Frisch ausgepackt kann sie deshalb nach „neu“ riechen und Falten haben. Einen Tag befüllt stehen lassen und offen lüften – dann gibt sich beides. Wir sagen das lieber vorher, als dass du dich beim Öffnen wunderst."
+    },
+    {
+     "q": "Was, wenn sie mir nicht gefällt?",
+     "a": "Du hast 14 Tage gesetzliches Widerrufsrecht – Tasche zurück, Geld zurück, ohne Angabe von Gründen."
+    }
+   ],
+   "gpsr": {
+    "product": "<strong>Produkt</strong>Ordvik Organizer-Tasche · für Laptops bis 14″<br/>Material: Robustes Nylon-/Polyestergewebe, Reißverschlüsse aus Metall/Kunststoff",
+    "safety": "<strong>Sicherheitshinweise</strong>Kein Spielzeug – von Kleinkindern fernhalten (Kleinteile/Erstickungsgefahr). Nicht überladen und auf ebener Fläche abstellen. Nicht als Trage für Personen oder Tiere verwenden.",
+    "title": "Sicherheit & Verantwortlichkeit",
+    "eyebrow": "Produktsicherheit · GPSR"
+   },
+   "extraSections": [],
+   "cross": [
+    {
+     "slug": "reise-spender",
+     "h3": "Reise-Spender 4-in-1",
+     "sub": "Auslaufsicher · nachfüllbar",
+     "price": "24,95 €",
+     "img": "img/reise-spender.jpg",
+     "alt": "Ordvik 4-in-1 Reise-Spender",
+     "soon": false
+    },
+    {
+     "slug": "packwuerfel",
+     "h3": "Kompressions-Packwürfel",
+     "sub": "4-teilig · 2 Farben",
+     "price": "34,95 €",
+     "img": "img/packwuerfel.jpg",
+     "alt": "Ordvik Kompressions-Packwürfel",
+     "soon": false
+    },
+    {
+     "slug": "kabel-organizer",
+     "h3": "Kabel- & Tech-Organizer",
+     "sub": "Doppellagig · kein Kabelsalat",
+     "price": "29,95 €",
+     "img": "img/kabel-organizer.jpg",
+     "alt": "Ordvik Kabel-Organizer",
+     "soon": false
+    },
+    {
+     "slug": "kulturbeutel",
+     "h3": "Hängender Kulturbeutel",
+     "sub": "Wasserabweisend · mit Haken",
+     "price": "29,95 €",
+     "img": "img/kulturbeutel.jpg",
+     "alt": "Ordvik hängender Kulturbeutel",
+     "soon": false
+    }
+   ]
+  },
+  {
+   "slug": "vakuum-reisebeutel",
+   "metaTitle": "Vakuum-Reisebeutel-Set, ohne Pumpe | Ordvik",
+   "metaDescription": "Vakuum-Reisebeutel mit Ein-Weg-Ventil: halbes Koffervolumen, ganz ohne Pumpe. Bald bei Ordvik.",
+   "canonical": "https://ordvik.de/vakuum-reisebeutel",
+   "eyebrow": "Platz sparen · in Vorbereitung",
+   "h1": "Vakuum-Reisebeutel-Set",
+   "lead": "Kleidung rein, aufrollen, fertig: Die Luft entweicht durch ein Ein-Weg-Ventil und dein Stapel wird zur flachen Platte. Bis zu 50 % weniger Volumen im Koffer – ganz ohne Staubsauger oder Pumpe.",
+   "priceText": "29,95 € Set aus 4 Beuteln in 2 Größen · Endpreis · kostenloser Versand",
+   "priceSmall": "Set aus 4 Beuteln in 2 Größen · Endpreis · kostenloser Versand",
+   "variantId": null,
+   "colors": [],
+   "tiers": [],
+   "soon": true,
+   "soonLabel": "Bald verfügbar",
+   "colornote": "Dieses Produkt ist in Vorbereitung. Sobald Lieferant und eigene Fotos stehen, kannst du es bestellen.",
+   "trust": [
+    "Bis zu 50 % weniger Volumen – ohne Strom",
+    "Wiederverwendbar & auslaufsicher verschweißt",
+    "Trennt sauber von schmutzig · ideal für Rückreise",
+    "Kostenloser Versand · 14 Tage Widerruf"
+   ],
+   "pays": [
+    "PayPal",
+    "Klarna",
+    "Kreditkarte",
+    "Apple Pay"
+   ],
+   "gallery": [],
+   "galleryPlaceholder": true,
+   "features": [
+    {
+     "num": "01",
+     "h3": "Aus dickem Stapel wird eine flache Platte",
+     "p": "Pullis, Jacken, Handtücher – genau die sperrigen Sachen fressen den halben Koffer. Rein in den Beutel, aufrollen, und die eingeschlossene Luft entweicht durch das Ventil. Was vorher nicht zuging, passt jetzt locker rein.",
+     "img": null,
+     "alt": null,
+     "cap": null,
+     "phLabel": "Vorher / Nachher"
+    },
+    {
+     "num": "02",
+     "h3": "Kein Staubsauger, keine Pumpe nötig",
+     "p": "Anders als klassische Vakuumbeutel brauchst du hier nichts außer deinen Händen. Zip zu, von einer Seite aufrollen – das Ein-Weg-Ventil hält die Luft draußen. Funktioniert im Hotel, im Camper, überall – ohne Steckdose und ohne Zubehör, das man mitschleppen muss.",
+     "img": null,
+     "alt": null,
+     "cap": null,
+     "phLabel": "Kein Werkzeug"
+    },
+    {
+     "num": "03",
+     "h3": "4 Beutel, 2 Größen – für Kleidung und Sperriges",
+     "p": "Zwei mittlere Beutel für Shirts, Wäsche und Handtücher, zwei große für Pullis und Jacken. Einen davon hältst du am besten für die Schmutzwäsche auf dem Rückweg frei – sauber getrennt vom Rest.",
+     "img": null,
+     "alt": null,
+     "cap": null,
+     "phLabel": "2 Größen"
+    }
+   ],
+   "specsTitle": "Auf einen Blick",
+   "specs": [
+    [
+     "Set-Umfang",
+     "4 Beutel · 2 Größen (2× M 45 × 35 cm, 2× L 55 × 40 cm)"
+    ],
+    [
+     "Kompression",
+     "bis zu ~50 % Volumenreduktion (je nach Inhalt)"
+    ],
+    [
+     "Bedienung",
+     "Roll-Kompression, Ein-Weg-Ventil – ohne Pumpe/Strom"
+    ],
+    [
+     "Material",
+     "reißfeste, verschweißte PA/PE-Folie, BPA-frei"
+    ],
+    [
+     "Wiederverwendbar",
+     "ja, abwischbar"
+    ],
+    [
+     "Versand",
+     "kostenlos · 10–15 Werktage"
+    ]
+   ],
+   "faq": [
+    {
+     "q": "Brauche ich eine Pumpe?",
+     "a": "Nein. Du rollst den Beutel einfach von einer Seite auf, die Luft entweicht durchs Ventil. Genau das ist der Punkt: kein Zubehör, kein Strom, keine Steckdose – funktioniert auch im Hotelzimmer oder im Camper."
+    },
+    {
+     "q": "Sind die Beutel wiederverwendbar?",
+     "a": "Ja. Öffnen, ausräumen, bei Bedarf innen auswischen – und beim nächsten Trip wieder benutzen. Das Ventil ist auf viele Zyklen ausgelegt."
+    },
+    {
+     "q": "Werden meine Klamotten dabei knittrig?",
+     "a": "Rollen statt falten reduziert Knitter deutlich. Empfindliche Stücke legst du am besten glatt gerollt hinein. Ein leichter Reise-Knitter kann bleiben – das gilt aber für jede Packmethode."
+    },
+    {
+     "q": "Wie schnell ist die Lieferung?",
+     "a": "Wir versenden nach Deutschland, in der Regel 10–15 Werktage, kostenlos. Du bekommst eine Sendungsverfolgung."
+    },
+    {
+     "q": "Kann ich zurückgeben?",
+     "a": "Ja, du hast 14 Tage gesetzliches Widerrufsrecht. Details in unserer Widerrufsbelehrung im Footer."
+    }
+   ],
+   "gpsr": {
+    "product": "<strong>Produkt &amp; Material</strong>Vakuum-/Kompressionsbeutel aus verschweißter PA/PE-Kunststofffolie, BPA-frei. Kein elektrisches Bauteil.",
+    "safety": "<strong>Sicherheitshinweise</strong>Kunststoffbeutel von Säuglingen und Kleinkindern fernhalten (Erstickungsgefahr). Nicht über den Kopf ziehen. Nicht als Aufbewahrung für Lebensmittel geeignet.",
+    "title": null,
+    "eyebrow": "Produktsicherheit (GPSR)"
+   },
+   "extraSections": [],
+   "cross": [
+    {
+     "slug": "packwuerfel",
+     "h3": "Kompressions-Packwürfel",
+     "sub": "Teilt ein, was der Beutel flach macht",
+     "price": "34,95 €",
+     "img": "img/packwuerfel.jpg",
+     "alt": "Ordvik Kompressions-Packwürfel-Set",
+     "soon": false
+    },
+    {
+     "slug": "kulturbeutel",
+     "h3": "Hängender Kulturbeutel",
+     "sub": "Fürs Bad, ohne Ablagefläche",
+     "price": "29,95 €",
+     "img": "img/kulturbeutel.jpg",
+     "alt": "Ordvik hängender Kulturbeutel",
+     "soon": false
+    },
+    {
+     "slug": "organizer-tasche",
+     "h3": "Organizer-Tasche",
+     "sub": "15 Fächer · 14″-Laptopfach",
+     "price": "54,95 €",
+     "img": "img/organizer-tasche.jpg",
+     "alt": "Ordvik Organizer-Tasche",
+     "soon": false
+    },
+    {
+     "slug": "faltbare-reisetasche",
+     "h3": "Faltbare Reisetasche",
+     "sub": "Für den vollen Rückweg",
+     "price": "27,95 €",
+     "img": null,
+     "alt": null,
+     "soon": false
+    }
+   ]
+  },
+  {
+   "slug": "faltbare-reisetasche",
+   "metaTitle": "Faltbare Reisetasche, faustgroß gefaltet | Ordvik",
+   "metaDescription": "Faltbare Reisetasche: gefaltet faustgroß, entfaltet ein vollwertiger Weekender. Bald bei Ordvik.",
+   "canonical": "https://ordvik.de/faltbare-reisetasche",
+   "eyebrow": "Zweitgepäck · in Vorbereitung",
+   "h1": "Faltbare Reisetasche",
+   "lead": "Gefaltet passt sie in die Handfläche, entfaltet schluckt sie erstaunlich viel. Du steckst sie flach in den Koffer und holst sie raus, wenn der Rückweg voller ist als der Hinweg – Souvenirs, Shopping, alles.",
+   "priceText": "27,95 € Endpreis · kostenloser Versand · ~35 L · mit Trolley-Gurt",
+   "priceSmall": "Endpreis · kostenloser Versand · ~35 L · mit Trolley-Gurt",
+   "variantId": null,
+   "colors": [],
+   "tiers": [],
+   "soon": true,
+   "soonLabel": "Bald verfügbar",
+   "colornote": "Dieses Produkt ist in Vorbereitung. Sobald Lieferant und eigene Fotos stehen, kannst du es bestellen.",
+   "trust": [
+    "Faltet sich handtellergroß in die eigene Tasche",
+    "ca. 35 L entfaltet · wasserabweisend",
+    "Trolley-Gurt für die zweite Etage auf dem Koffer",
+    "Kostenloser Versand · 14 Tage Widerruf"
+   ],
+   "pays": [
+    "PayPal",
+    "Klarna",
+    "Kreditkarte",
+    "Apple Pay"
+   ],
+   "gallery": [],
+   "galleryPlaceholder": true,
+   "features": [
+    {
+     "num": "01",
+     "h3": "Immer dabei, weil sie kaum Platz braucht",
+     "p": "Zusammengefaltet ist sie so klein, dass du sie einfach in jeden Koffer legst und vergisst – bis du sie brauchst. Dann entfaltet sie sich in Sekunden zur vollwertigen Reisetasche.",
+     "img": null,
+     "alt": null,
+     "cap": null,
+     "phLabel": "Klein bis groß"
+    },
+    {
+     "num": "02",
+     "h3": "Sitzt sicher auf dem Koffer",
+     "p": "Der rückseitige Gurt schiebt sie über den ausgezogenen Kofferauszug – so trägst du auf dem Rückweg zwei Gepäckstücke wie eins. Wasserabweisendes Material schützt deine Mitbringsel.",
+     "img": null,
+     "alt": null,
+     "cap": null,
+     "phLabel": "Trolley-Gurt"
+    }
+   ],
+   "specsTitle": "Auf einen Blick",
+   "specs": [
+    [
+     "Volumen",
+     "ca. 35 L (entfaltet)"
+    ],
+    [
+     "Gefaltet",
+     "handtellergroß, in eigener Innentasche"
+    ],
+    [
+     "Farben",
+     "Schwarz · Petrol · Sand"
+    ],
+    [
+     "Extra",
+     "Trolley-Gurt, Schultergurt"
+    ],
+    [
+     "Material",
+     "leichtes, wasserabweisendes Nylon"
+    ],
+    [
+     "Versand",
+     "kostenlos · 10–15 Werktage"
+    ]
+   ],
+   "faq": [
+    {
+     "q": "Hält sie auch schwerere Sachen aus?",
+     "a": "Für Kleidung, Souvenirs und Alltagsgepäck ist sie gut geeignet. Sie ist bewusst leicht gebaut – für sehr schwere oder scharfkantige Lasten ist ein fester Koffer die bessere Wahl."
+    },
+    {
+     "q": "Ist sie als Handgepäck nutzbar?",
+     "a": "Entfaltet liegt sie im typischen Handgepäckbereich, ist aber flexibel im Volumen. Prüfe die Maße deiner Airline – als Zweittasche oder Untersitz-Gepäck ist sie oft ideal."
+    },
+    {
+     "q": "Lieferzeit & Rückgabe?",
+     "a": "Kostenloser Versand, ca. 10–15 Werktage, mit Tracking. 14 Tage gesetzliches Widerrufsrecht."
+    }
+   ],
+   "gpsr": {
+    "product": "<strong>Produkt &amp; Material</strong>Faltbare Reisetasche aus leichtem, wasserabweisendem Nylon mit Kunststoffreißverschlüssen. Kein elektrisches Bauteil.",
+    "safety": "<strong>Sicherheitshinweise</strong>Nicht überladen. Nicht für den Transport von Personen/Kindern geeignet. Von offenem Feuer fernhalten.",
+    "title": null,
+    "eyebrow": "Produktsicherheit (GPSR)"
+   },
+   "extraSections": [],
+   "cross": [
+    {
+     "slug": "vakuum-reisebeutel",
+     "h3": "Vakuum-Reisebeutel-Set",
+     "sub": "Mehr rein, auch retour",
+     "price": "29,95 €",
+     "img": null,
+     "alt": null,
+     "soon": true
+    },
+    {
+     "slug": "bordtasche",
+     "h3": "Untersitz-Bordtasche",
+     "sub": "Das Gratis-Maß an Bord",
+     "price": "44,95 €",
+     "img": null,
+     "alt": null,
+     "soon": true
+    },
+    {
+     "slug": "packwuerfel",
+     "h3": "Kompressions-Packwürfel",
+     "sub": "Ordnung für den Rückweg",
+     "price": "34,95 €",
+     "img": "img/packwuerfel.jpg",
+     "alt": "Ordvik Kompressions-Packwürfel-Set",
+     "soon": false
+    },
+    {
+     "slug": "vakuum-koffer",
+     "h3": "Vakuum-Kompressions-Koffer",
+     "sub": "Der Hauptkoffer dazu",
+     "price": "119,95 €",
+     "img": null,
+     "alt": null,
+     "soon": true
+    }
+   ]
+  },
+  {
+   "slug": "bordtasche",
+   "metaTitle": "Untersitz-Bordtasche 40×20×25 cm | Ordvik",
+   "metaDescription": "Bordtasche im Untersitz-Format 40×20×25 cm — passt als Personal Item unter den Vordersitz. Bald bei Ordvik.",
+   "canonical": "https://ordvik.de/bordtasche",
+   "eyebrow": "Der Gebühren-Trick · in Vorbereitung",
+   "h1": "Untersitz-Bordtasche 40×20×25",
+   "lead": "Genau auf das kostenlose Gratis-Maß vieler Airlines zugeschnitten: 40×20×25 cm. Sie passt unter den Vordersitz – und erspart dir die 25–60 € Aufpreis fürs größere Handgepäck. Trotzdem geht überraschend viel rein.",
+   "priceText": "44,95 € Endpreis · kostenloser Versand · Laptopfach · Trolley-Gurt",
+   "priceSmall": "Endpreis · kostenloser Versand · Laptopfach · Trolley-Gurt",
+   "variantId": null,
+   "colors": [],
+   "tiers": [],
+   "soon": true,
+   "soonLabel": "Bald verfügbar",
+   "colornote": "Dieses Produkt ist in Vorbereitung. Sobald Lieferant und eigene Fotos stehen, kannst du es bestellen.",
+   "trust": [
+    "Maß 40×20×25 cm – gratis-tauglich bei vielen Airlines",
+    "Erstaunlich viel Stauraum · Laptopfach",
+    "Trolley-Gurt & Schultergurt · wasserabweisend",
+    "Kostenloser Versand · 14 Tage Widerruf"
+   ],
+   "pays": [
+    "PayPal",
+    "Klarna",
+    "Kreditkarte",
+    "Apple Pay"
+   ],
+   "gallery": [],
+   "galleryPlaceholder": true,
+   "features": [
+    {
+     "num": "01",
+     "h3": "Genau das Maß, das nichts kostet",
+     "p": "Ryanair, Wizz, easyJet &amp; Co. lassen ein kleines Teil unter dem Sitz gratis mit – alles darüber kostet extra. Diese Tasche ist exakt darauf ausgelegt: 40×20×25 cm. Einmal gekauft, spart sie sich auf der ersten Reise selbst.",
+     "img": null,
+     "alt": null,
+     "cap": null,
+     "phLabel": "Gratis-Maß"
+    },
+    {
+     "num": "02",
+     "h3": "Kompakt außen, durchdacht innen",
+     "p": "Gepolstertes Laptopfach, Organizer für Kabel und Dokumente, Schnellzugriff-Fronttasche. Mit unseren Vakuumbeuteln bekommst du hier ein erstaunliches Wochenend-Gepäck unter – im Gratis-Maß.",
+     "img": null,
+     "alt": null,
+     "cap": null,
+     "phLabel": "Clever gepackt"
+    }
+   ],
+   "specsTitle": "Auf einen Blick",
+   "specs": [
+    [
+     "Maße",
+     "40 × 20 × 25 cm (Gratis-Untersitzmaß vieler Airlines)"
+    ],
+    [
+     "Farben",
+     "Schwarz · Slate-Grau · Navy"
+    ],
+    [
+     "Fächer",
+     "Laptopfach, Organizer, Fronttasche"
+    ],
+    [
+     "Tragen",
+     "Schultergurt + Trolley-Gurt"
+    ],
+    [
+     "Material",
+     "wasserabweisendes Gewebe"
+    ],
+    [
+     "Versand",
+     "kostenlos · 10–15 Werktage"
+    ]
+   ],
+   "faq": [
+    {
+     "q": "Ist sie wirklich bei jeder Airline gratis?",
+     "a": "Das Maß 40×20×25 cm ist das gängige Gratis-Untersitzmaß bei Ryanair und vielen anderen. Airlines ändern ihre Vorgaben aber gelegentlich – prüfe vor jedem Flug die aktuellen Maße deiner konkreten Fluglinie. Wir werben bewusst ehrlich: die Tasche hält das Maß ein, die Regeln macht die Airline."
+    },
+    {
+     "q": "Wie viel passt rein?",
+     "a": "Für 1–3 Tage locker genug – mit Kompressionsbeuteln sogar mehr. Kein Ersatz für einen großen Koffer, aber der clevere Begleiter für Kurztrips und als Zweitgepäck."
+    },
+    {
+     "q": "Lieferzeit & Rückgabe?",
+     "a": "Kostenloser Versand, ca. 10–15 Werktage, mit Tracking. 14 Tage gesetzliches Widerrufsrecht."
+    }
+   ],
+   "gpsr": {
+    "product": "<strong>Produkt &amp; Material</strong>Reisetasche aus wasserabweisendem Polyestergewebe mit Kunststoffschnallen und Reißverschlüssen. Kein elektrisches Bauteil.",
+    "safety": "<strong>Sicherheitshinweise</strong>Nicht überladen. Nicht für den Transport von Personen/Kindern geeignet. Von offenem Feuer fernhalten.",
+    "title": null,
+    "eyebrow": "Produktsicherheit (GPSR)"
+   },
+   "extraSections": [],
+   "cross": [
+    {
+     "slug": "vakuum-reisebeutel",
+     "h3": "Vakuum-Reisebeutel-Set",
+     "sub": "Mehr rein ins Gratis-Maß",
+     "price": "29,95 €",
+     "img": null,
+     "alt": null,
+     "soon": true
+    },
+    {
+     "slug": "packwuerfel",
+     "h3": "Kompressions-Packwürfel",
+     "sub": "Holt mehr aus dem Gratis-Maß",
+     "price": "34,95 €",
+     "img": "img/packwuerfel.jpg",
+     "alt": "Ordvik Kompressions-Packwürfel-Set",
+     "soon": false
+    },
+    {
+     "slug": "faltbare-reisetasche",
+     "h3": "Faltbare Reisetasche",
+     "sub": "Fürs Extra-Gepäck retour",
+     "price": "27,95 €",
+     "img": null,
+     "alt": null,
+     "soon": true
+    },
+    {
+     "slug": "kabel-organizer",
+     "h3": "Kabel- & Tech-Organizer",
+     "sub": "Technik griffbereit am Sitzplatz",
+     "price": "29,95 €",
+     "img": "img/kabel-organizer.jpg",
+     "alt": "Ordvik Kabel- und Tech-Organizer",
+     "soon": false
+    }
+   ]
+  },
+  {
+   "slug": "vakuum-koffer",
+   "metaTitle": "Vakuum-Kompressions-Koffer | Ordvik",
+   "metaDescription": "Koffer mit integrierter Kompression — mehr Gepäck im selben Volumen. Ohne elektrische Bauteile. Bald bei Ordvik.",
+   "canonical": "https://ordvik.de/vakuum-koffer",
+   "eyebrow": "Kompression eingebaut · in Vorbereitung",
+   "h1": "Vakuum-Kompressions-Koffer",
+   "lead": "Ein Hartschalen-Trolley mit integrierter Kompressionsplatte im Deckel. Packen, Deckel schließen, die Platte drückt den Inhalt zusammen – bis zu 40 % mehr passt rein, ganz ohne separate Vakuumbeutel.",
+   "priceText": "ab 119,95 € Endpreis · kostenloser Versand · 4 Doppelrollen & TSA-Schloss",
+   "priceSmall": "Endpreis · kostenloser Versand · 4 Doppelrollen & TSA-Schloss",
+   "variantId": null,
+   "colors": [],
+   "tiers": [],
+   "soon": true,
+   "soonLabel": "Bald verfügbar",
+   "colornote": "Dieses Produkt ist in Vorbereitung. Sobald Lieferant und eigene Fotos stehen, kannst du es bestellen.",
+   "trust": [
+    "Bis zu 40 % mehr Packvolumen durch Kompression",
+    "Robuste Hartschale · 4 leise 360°-Doppelrollen",
+    "Integriertes TSA-Zahlenschloss",
+    "Kostenloser Versand · 14 Tage Widerruf"
+   ],
+   "pays": [
+    "PayPal",
+    "Klarna",
+    "Kreditkarte",
+    "Apple Pay"
+   ],
+   "gallery": [],
+   "galleryPlaceholder": true,
+   "features": [
+    {
+     "num": "01",
+     "h3": "Die Kompression steckt im Koffer",
+     "p": "Keine losen Beutel, kein Umpacken: Die Kompressionsplatte sitzt fest im Deckel. Du packst wie immer, schließt den Deckel und spannst die Platte herunter – der Inhalt wird flach gedrückt und bleibt so.",
+     "img": null,
+     "alt": null,
+     "cap": null,
+     "phLabel": "Deckel-Kompression"
+    },
+    {
+     "num": "02",
+     "h3": "Stabil unterwegs, leise auf jedem Boden",
+     "p": "Schlagfeste Hartschale schützt den Inhalt, vier gummierte 360°-Doppelrollen laufen leise und leichtgängig – auf Kopfsteinpflaster genauso wie am Flughafen. Teleskopgriff mehrfach arretierbar.",
+     "img": null,
+     "alt": null,
+     "cap": null,
+     "phLabel": "Hartschale + Rollen"
+    },
+    {
+     "num": "03",
+     "h3": "Sicher verschlossen, TSA-konform",
+     "p": "Integriertes Zahlenschloss nach TSA-Standard: Deine Sachen sind gesichert, und die Sicherheitskontrolle kann den Koffer bei Bedarf öffnen, ohne ihn aufzubrechen.",
+     "img": null,
+     "alt": null,
+     "cap": null,
+     "phLabel": "TSA-Schloss"
+    }
+   ],
+   "specsTitle": "Auf einen Blick",
+   "specs": [
+    [
+     "Größen",
+     "Kabine 55 cm · Mittel 65 cm · Groß 75 cm"
+    ],
+    [
+     "Mehrvolumen",
+     "bis zu ~40 % durch integrierte Kompression"
+    ],
+    [
+     "Schale",
+     "schlagfeste Hartschale (ABS/PC)"
+    ],
+    [
+     "Rollen",
+     "4× 360°-Doppelrollen, leise"
+    ],
+    [
+     "Schloss",
+     "integriertes TSA-Zahlenschloss"
+    ],
+    [
+     "Versand",
+     "kostenlos · 10–15 Werktage"
+    ]
+   ],
+   "faq": [
+    {
+     "q": "Ist die Kabinengröße handgepäcktauglich?",
+     "a": "Die Kabinen-Variante (55 cm) entspricht dem gängigen Handgepäckmaß vieler Airlines. Prüfe vor dem Flug immer die konkreten Maße deiner Fluglinie – gerade bei Billigfliegern variieren die Vorgaben."
+    },
+    {
+     "q": "Wie funktioniert die Kompression genau?",
+     "a": "Im Deckel sitzt eine gepolsterte Platte mit Spanngurten. Nach dem Packen ziehst du die Platte herunter und fixierst sie – sie presst den Inhalt zusammen und hält ihn an Ort und Stelle."
+    },
+    {
+     "q": "Bekomme ich das Vakuum auch wieder auf?",
+     "a": "Ja, die Spannung lässt sich mit einem Handgriff lösen. Es ist eine mechanische Kompression, kein luftdichtes Vakuum – also unkompliziert im Alltag."
+    },
+    {
+     "q": "Lieferzeit & Rückgabe?",
+     "a": "Kostenloser Versand, ca. 10–15 Werktage, mit Tracking. 14 Tage gesetzliches Widerrufsrecht."
+    }
+   ],
+   "gpsr": {
+    "product": "<strong>Produkt &amp; Material</strong>Hartschalen-Reisekoffer aus ABS/PC-Kunststoff mit textiler Innenausstattung, Kunststoffrollen und mechanischem Zahlenschloss. Kein elektrisches Bauteil.",
+    "safety": "<strong>Sicherheitshinweise</strong>Zulässiges Gepäckgewicht der Airline beachten. Nicht als Sitz-/Trittfläche verwenden. Zahlenschloss-Code sicher notieren. Von offenem Feuer fernhalten.",
+    "title": null,
+    "eyebrow": "Produktsicherheit (GPSR)"
+   },
+   "extraSections": [],
+   "cross": [
+    {
+     "slug": "vakuum-reisebeutel",
+     "h3": "Vakuum-Reisebeutel-Set",
+     "sub": "Noch mehr Platz im Koffer",
+     "price": "29,95 €",
+     "img": null,
+     "alt": null,
+     "soon": true
+    },
+    {
+     "slug": "packwuerfel",
+     "h3": "Kompressions-Packwürfel",
+     "sub": "Teilt den Koffer sauber ein",
+     "price": "34,95 €",
+     "img": "img/packwuerfel.jpg",
+     "alt": "Ordvik Kompressions-Packwürfel-Set",
+     "soon": false
+    },
+    {
+     "slug": "kulturbeutel",
+     "h3": "Hängender Kulturbeutel",
+     "sub": "Fürs Bad, ohne Ablagefläche",
+     "price": "29,95 €",
+     "img": "img/kulturbeutel.jpg",
+     "alt": "Ordvik hängender Kulturbeutel",
+     "soon": false
+    },
+    {
+     "slug": "bordtasche",
+     "h3": "Untersitz-Bordtasche",
+     "sub": "Die Gratis-Ergänzung an Bord",
+     "price": "44,95 €",
+     "img": null,
+     "alt": null,
+     "soon": true
+    }
+   ]
+  }
+ ],
+ "home": {
+  "heroEyebrow": "Ordvik · Reise-Organizer und Taschen",
+  "heroH1": "Damit im <span class=\"serif-i\">Gepäck</span> alles seinen Platz hat.",
+  "heroLead": "Packwürfel, Kulturbeutel, Kabel-Organizer und Taschen mit festen Fächern. Jedes Ding bekommt seinen Platz – und du greifst zu, statt zu wühlen.",
+  "heroCtas": [
+   {
+    "text": "Zum Shop",
+    "href": "#shop",
+    "cls": "btn light"
+   },
+   {
+    "text": "Reise-Spender ansehen",
+    "href": "reise-spender.html",
+    "cls": "btn ghost"
+   }
+  ],
+  "statementEyebrow": "Die Idee",
+  "statement": "Ein Koffer mit einem großen Fach ist ein Versteck. <em>Deshalb schauen wir zuerst auf die Einteilung</em> – feste Fächer, Gummizüge, Netztaschen. Beim Packen entscheidest du einmal, wo etwas hingehört. Danach greifst du nur noch zu.",
+  "statementKw": [
+   "Fest eingeteilt",
+   "Wieder auffindbar",
+   "Fürs Handgepäck"
+  ],
+  "quote": "Ein Griff. <em>Gefunden.</em><br/>Beim ersten Mal.",
+  "quoteCite": "So fühlt sich Ordnung an",
+  "spotlight": {
+   "eyebrow": "Neu im Sortiment",
+   "h2": "Der Reise-Spender",
+   "lead": "Shampoo, Duschgel, Conditioner und Lotion in einem auslaufsicheren Behälter – statt vier Einzelflaschen, die im Kulturbeutel Platz fressen. Befüllen, zuklappen, einpacken. Am Waschbecken drückst du auf die Kammer, die du brauchst.",
+   "price": "24,95 €",
+   "cta": "Zur Produktseite",
+   "href": "reise-spender.html",
+   "img": "img/reise-spender.jpg",
+   "alt": "Der Ordvik Reise-Spender in Grün mit den vier Nachfüllflaschen"
+  },
+  "values": [
+   {
+    "b": "Kostenloser Versand",
+    "s": "Innerhalb Deutschlands, ohne Mindestbestellwert.",
+    "svg": "<path d=\"M1 3h15v13H1zM16 8h4l3 3v5h-7\"></path><circle cx=\"5.5\" cy=\"18.5\" r=\"2.5\"></circle><circle cx=\"18.5\" cy=\"18.5\" r=\"2.5\"></circle>"
+   },
+   {
+    "b": "10–15 Werktage",
+    "s": "So lange dauert die Lieferung – wir sagen es vorher.",
+    "svg": "<circle cx=\"12\" cy=\"12\" r=\"9\"></circle><path d=\"M12 7v5l3.5 2\"></path>"
+   },
+   {
+    "b": "14 Tage Widerruf",
+    "s": "Nicht überzeugt? Zurück, Geld zurück.",
+    "svg": "<path d=\"M3 12a9 9 0 1 0 3-6.7L3 8\"></path><path d=\"M3 3v5h5\"></path>"
+   },
+   {
+    "b": "Sicher bezahlen",
+    "s": "PayPal · Klarna · Kreditkarte.",
+    "svg": "<rect height=\"11\" rx=\"2\" width=\"16\" x=\"4\" y=\"10\"></rect><path d=\"M8 10V7a4 4 0 0 1 8 0v3\"></path>"
+   }
+  ],
+  "storyEyebrow": "Über Ordvik",
+  "storyH2": "Wir fangen<br/>gerade erst an.",
+  "storyPs": [
+   "Ordvik entsteht aus einer einfachen Überzeugung: Gute Dinge brauchen einen festen Platz. Ich suche Taschen und Organizer aus, die das Reisen ruhiger machen – klar strukturiert, ohne unnötigen Schnickschnack.",
+   "Angefangen habe ich mit der Organizer-Tasche. Das Sortiment wächst Stück für Stück zu allem, was ein Koffer braucht – nicht schneller, als ich jedes Teil selbst prüfen kann."
+  ],
+  "storySig": {
+   "name": "Benjamin Zänker",
+   "rolle": "Gründer, Ordvik · Berlin",
+   "mail": "mailto:support@ordvik.de"
+  },
+  "storyImg": {
+   "src": "img/story.jpg",
+   "alt": "Aufgeräumter Arbeitsplatz – Ordnung als Prinzip",
+   "srcsetWebp": "img/story-m.webp 700w, img/story.webp 1200w",
+   "sizes": "(max-width:820px) 92vw, 560px"
+  },
+  "ctaH2": "Fang mit einem Stück an.",
+  "ctaP": "Fünf Stücke, die deinem Gepäck eine Einteilung geben – von der Tasche fürs Handgepäck bis zum Kulturbeutel fürs Hotelbad.",
+  "ctaBtn": "Zum Shop",
+  "ctaHref": "#shop",
+  "shopHeadAvailable": "Jetzt bestellbar",
+  "shopLeadAvailable": "Fünf Stücke, die dein Gepäck sortieren. <strong style=\"color:var(--camel-deep)\">Ab 2 Stück derselben Sorte: 20 % Rabatt.</strong>",
+  "shopHeadSoon": "Bald im Sortiment",
+  "shopLeadSoon": "Woran wir gerade arbeiten. Noch nicht bestellbar — wir zeigen es trotzdem, damit du weißt, wohin es geht.",
+  "cards": [
+   {
+    "slug": "reise-spender",
+    "h3": "Reise-Spender 4-in-1",
+    "sub": "Auslaufsicher · nachfüllbar · 2 Farben",
+    "price": "24,95 €",
+    "cta": "Ansehen",
+    "img": "img/reise-spender.jpg",
+    "alt": "Ordvik 4-in-1 Reise-Spender",
+    "tag": "Neu",
+    "soon": false
+   },
+   {
+    "slug": "packwuerfel",
+    "h3": "Kompressions-Packwürfel",
+    "sub": "4-teilig · Kompression · 2 Farben",
+    "price": "34,95 €",
+    "cta": "Ansehen",
+    "img": "img/packwuerfel.jpg",
+    "alt": "Ordvik Kompressions-Packwürfel-Set",
+    "tag": null,
+    "soon": false
+   },
+   {
+    "slug": "kabel-organizer",
+    "h3": "Kabel- & Tech-Organizer",
+    "sub": "Doppellagig · 3 Farben · kein Kabelsalat",
+    "price": "29,95 €",
+    "cta": "Ansehen",
+    "img": "img/kabel-organizer.jpg",
+    "alt": "Ordvik Kabel- & Tech-Organizer",
+    "tag": null,
+    "soon": false
+   },
+   {
+    "slug": "kulturbeutel",
+    "h3": "Hängender Kulturbeutel",
+    "sub": "Wasserabweisend · mit Haken · 3 Farben",
+    "price": "29,95 €",
+    "cta": "Ansehen",
+    "img": "img/kulturbeutel.jpg",
+    "alt": "Ordvik hängender Kulturbeutel",
+    "tag": null,
+    "soon": false
+   },
+   {
+    "slug": "organizer-tasche",
+    "h3": "Organizer-Tasche",
+    "sub": "15 Fächer · 14″-Laptopfach",
+    "price": "54,95 €",
+    "cta": "Ansehen",
+    "img": "img/organizer-tasche.jpg",
+    "alt": "Ordvik Organizer-Tasche",
+    "tag": null,
+    "soon": false
+   },
+   {
+    "slug": "vakuum-reisebeutel",
+    "h3": "Vakuum-Reisebeutel",
+    "sub": "Halbes Koffervolumen · ohne Pumpe",
+    "price": "29,95 €",
+    "cta": "Vorschau",
+    "img": null,
+    "alt": null,
+    "tag": "Bald",
+    "soon": true
+   },
+   {
+    "slug": "faltbare-reisetasche",
+    "h3": "Faltbare Reisetasche",
+    "sub": "Faustgroß gefaltet · Weekender",
+    "price": "27,95 €",
+    "cta": "Vorschau",
+    "img": null,
+    "alt": null,
+    "tag": "Bald",
+    "soon": true
+   },
+   {
+    "slug": "bordtasche",
+    "h3": "Untersitz-Bordtasche",
+    "sub": "40×20×25 cm · Personal Item",
+    "price": "44,95 €",
+    "cta": "Vorschau",
+    "img": null,
+    "alt": null,
+    "tag": "Bald",
+    "soon": true
+   },
+   {
+    "slug": "vakuum-koffer",
+    "h3": "Vakuum-Koffer",
+    "sub": "Integrierte Kompression",
+    "price": "119,95 €",
+    "cta": "Vorschau",
+    "img": null,
+    "alt": null,
+    "tag": "Bald",
+    "soon": true
+   }
+  ]
+ },
+ "legal": [
+  {
+   "slug": "impressum",
+   "metaTitle": "Impressum | Ordvik",
+   "metaDescription": "Anbieterkennzeichnung nach § 5 DDG für Ordvik – Benjamin Nino Zänker, Berlin.",
+   "html": "<div class=\"wrap\">\n<span class=\"eyebrow\">Rechtliches</span>\n<h1>Impressum</h1>\n<div class=\"legaltext\">\n<p>Angaben gemäß § 5 DDG:</p>\n<h2>Benjamin Nino Zänker</h2>\n<p>Ordvik (Einzelunternehmen)<br/>Hindenburgdamm 135<br/>12203 Berlin<br/>Deutschland</p>\n<p>Kontakt:<br/>E-Mail: support@ordvik.de<br/>Telefon: +49 1590 6809155</p>\n<p>Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV:<br/>Benjamin Nino Zänker, Anschrift wie oben</p>\n<p>Verbraucherstreitbeilegung:<br/>Wir sind nicht bereit und nicht verpflichtet, an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen.</p>\n</div>\n<p class=\"legalback\"><a href=\"/\"><span aria-hidden=\"true\" class=\"arw back\"></span> Zurück zum Shop</a></p>\n</div>"
+  },
+  {
+   "slug": "datenschutz",
+   "metaTitle": "Datenschutzerklärung | Ordvik",
+   "metaDescription": "Wie Ordvik personenbezogene Daten verarbeitet – Auskunft, Speicherung, Kontakt.",
+   "html": "<div class=\"wrap\">\n<span class=\"eyebrow\">Rechtliches</span>\n<h1>Datenschutzerklärung</h1>\n<div class=\"legaltext\">\n<h2>Verantwortlicher</h2>\n<p>Verantwortlich für die Datenverarbeitung auf dieser Website im Sinne von Art. 4 Nr. 7 DSGVO ist:</p>\n<p><strong>Benjamin Nino Zänker</strong><br/>\n      Ordvik (Einzelunternehmen)<br/>\n      Hindenburgdamm 135<br/>\n      12203 Berlin, Deutschland<br/>\n      Telefon: +49 1590 6809155<br/>\n      E-Mail: support@ordvik.de</p>\n<h2>Letzte Fassung: 24. Juli 2026</h2>\n<p>Ordvik betreibt diesen Shop und diese Website, einschließlich aller zugehörigen Informationen, Inhalte, Funktionen, Tools, Produkte und Services, um Ihnen als Kunde ein individuelles Einkaufserlebnis bereitzustellen (die „Services“). Ordvik basiert auf Shopify, wodurch wir in der Lage sind, Ihnen die Services bereitzustellen. In dieser Datenschutzerklärung wird beschrieben, wie wir personenbezogene Daten erfassen, verwenden oder weitergeben, wenn Sie die Website besuchen, nutzen oder einen Kauf oder eine andere Transaktion unter Verwendung der Services tätigen oder anderweitig mit uns kommunizieren. Wenn es einen Konflikt zwischen unseren allgemeinen Geschäftsbedingungen und dieser Datenschutzerklärung gibt, hat diese Datenschutzerklärung Vorrang in Bezug auf die Erfassung, Verarbeitung und Weitergabe Ihrer personenbezogenen Daten.<br/>Lesen Sie sich diese Datenschutzerklärung bitte sorgfältig durch. Indem Sie einen der Services nutzen und darauf zugreifen, bestätigen Sie, dass Sie diese Datenschutzerklärung gelesen haben und mit der Erfassung, Verwendung und Weitergabe Ihrer Daten, wie in dieser Datenschutzerklärung beschrieben, einverstanden sind.<br/>Welche personenbezogenen Daten erfassen oder verarbeiten wir?<br/>Wenn wir den Begriff „personenbezogene Daten“ verwenden, beziehen wir uns auf Informationen, die Sie oder eine andere Person identifizieren oder unmittelbar mit Ihnen in Verbindung gebracht werden können. Personenbezogene Daten umfassen keine Informationen, die anonym erfasst oder so anonymisiert wurden, dass eine Identifizierung oder eine Zuordnung zu Ihrer Person nicht möglich ist. Je nachdem, wie Sie mit den Services interagieren, wo Sie wohnen und wie es das geltende Recht erlaubt oder vorschreibt, können wir die folgenden Kategorien personenbezogener Daten erfassen oder verarbeiten, einschließlich der aus diesen personenbezogenen Daten gezogenen Rückschlüsse:<br/>Kontaktdaten einschließlich Name, Postanschrift, Rechnungsadresse, Lieferadresse, Telefonnummer und E-Mail-Adresse.<br/>Finanzdaten einschließlich Kredit-, Debitkarten- und Finanzkontonummern, Zahlungskarteninformationen, Finanzkontoinformationen, Transaktionsdetails, Zahlungsart, Zahlungsbestätigung und andere Zahlungsdetails.<br/>Kontoinformationen darunter Benutzername, Passwort, Sicherheitsfragen, Konfigurationen und Einstellungen.<br/>Transaktionsinformationen einschließlich der Artikel, die Sie sich ansehen, in den Warenkorb legen, auf die Wunschliste setzen oder kaufen, zurückgeben, umtauschen oder stornieren, sowie Ihre vergangenen Transaktionen.<br/>Kommunikation mit uns einschließlich der Informationen, die Sie bei der Kommunikation mit uns angeben, beispielsweise wenn Sie eine Anfrage an den Kundensupport senden.<br/>Geräteinformationen einschließlich Informationen über Gerät, Browser oder Netzwerkverbindung, IP-Adresse und andere eindeutige Identifikatoren.<br/>Nutzungsinformationen einschließlich Informationen über Ihre Interaktion mit den Services, auch darüber, wie und wann Sie mit den Services interagieren oder sie durchsuchen.<br/>Quellen von personenbezogenen Daten<br/>Wir können personenbezogene Daten über die folgenden Quellen erfassen:<br/>Direkt von Ihnen Wir erfassen die Daten unter anderem, wenn Sie ein Konto erstellen, die Services aufrufen oder nutzen, mit uns kommunizieren oder uns anderweitig Ihre personenbezogenen Daten zur Verfügung stellen.<br/>Automatisch über die Services Wir erfassen die Daten unter anderem von Ihrem Gerät oder wenn Sie unsere Produkte oder Services nutzen oder unsere Website besuchen sowie über die Verwendung von Cookies und ähnlichen Technologien.<br/>Von unseren Dienstanbietern Wir erfassen die Daten unter anderem, wenn wir die Dienstanbieter beauftragen, bestimmte Technologien zu aktivieren, und wenn sie Ihre personenbezogenen Daten in unserem Auftrag erfassen oder verarbeiten.<br/>Von unseren Partnern und anderen Drittanbietern<br/>Wie verwenden wir Ihre personenbezogene Daten?<br/>Je nachdem, wie Sie mit uns interagieren oder welche der Services Sie nutzen, können wir personenbezogene Daten für die folgenden Zwecke verwenden:<br/>Bereitstellung, Anpassung und Verbesserung der Services. Wir verwenden Ihre personenbezogenen Daten, um Ihnen die Services bereitzustellen. Das umfasst unter anderem die Erfüllung unseres Vertrags mit Ihnen, die Verarbeitung Ihrer Zahlungen, die Ausführung Ihrer Bestellungen, die Speicherung Ihrer Konfigurationen und der Artikel, für die Sie sich interessieren, die Versendung von Benachrichtigungen im Zusammenhang mit Ihrem Konto, die Erstellung, Pflege und sonstige Verwaltung Ihres Kontos, die Organisation des Versands, die Erleichterung von Rückgaben und Umtausch, die Möglichkeit, dass Sie Bewertungen abgeben, und die Schaffung eines individuellen Einkaufserlebnisses für Sie, indem wir Ihnen beispielsweise Produkte empfehlen, die sich an Ihren Käufen orientieren. Dazu kann auch die Verwendung Ihrer personenbezogenen Daten gehören, um die Services besser anzupassen und zu verbessern.<br/>Marketing und Werbung. Wir verwenden Ihre personenbezogenen Daten für Marketing- und Werbezwecke, um beispielsweise Marketing- und Werbemitteilungen per E-Mail, SMS oder Post zu versenden und Ihnen online Werbung für Produkte oder Leistungen für die Services oder andere Websites anzuzeigen, auch auf der Grundlage von Artikeln, die Sie zuvor gekauft oder in Ihren Warenkorb gelegt haben, sowie anderen Aktivitäten in Bezug auf die Services.<br/>Sicherheit und Betrugsprävention. Wir verwenden Ihre personenbezogenen Daten, um Ihr Konto zu authentifizieren, ein sicheres Zahlungs- und Einkaufserlebnis bereitzustellen, mögliche betrügerische, illegale, unsichere oder böswillige Aktivitäten aufzudecken, zu untersuchen oder Maßnahmen zu ergreifen, die öffentliche Sicherheit zu schützen und für die Sicherheit unserer Services zu sorgen. Wenn Sie sich entscheiden, die Services zu nutzen und ein Konto zu registrieren, sind Sie dafür verantwortlich, Ihre Kontoanmeldedaten zu schützen. Wir empfehlen dringend, dass Sie Ihren Benutzernamen, Ihr Passwort oder andere Zugangsdaten nicht an andere Personen weiterzugeben.<br/>Kommunikation mit Ihnen. Wir verwenden Ihre personenbezogenen Daten, um Ihnen Kundensupport und effektive Services bereitzustellen, zeitnah auf Ihre Anfragen zu reagieren und unsere Geschäftsbeziehung mit Ihnen aufrechtzuerhalten.<br/>Rechtliche Gründe. Wir verwenden Ihre personenbezogenen Daten, um geltendes Recht einzuhalten oder auf rechtmäßige Verfahrensschritte zu reagieren, einschließlich Anfragen von Strafverfolgungs- oder Aufsichtsbehörden, um zivilrechtliche Ermittlungen, potenzielle oder konkrete Rechtsstreitigkeiten oder andere kontradiktorische Verfahren zu untersuchen oder daran teilzunehmen und um potenzielle Verstöße gegen unsere Bedingungen oder Richtlinien zu untersuchen oder die Bedingungen und Richtlinien durchzusetzen.<br/>Wie geben wir personenbezogene Daten weiter?<br/>Unter bestimmten Umständen können wir Ihre personenbezogenen Daten für legitime Zwecke gemäß dieser Datenschutzerklärung an Dritte weitergeben. Solche Umstände können Folgendes umfassen:<br/>Bei Shopify sind dies Anbieter und andere Dritte, die in unserem Auftrag Services erbringen (z. B. IT-Management, Zahlungsabwicklung, Datenanalyse, Kundensupport, Cloud-Speicher, Fulfillment und Versand).<br/>Wir geben personenbezogene Daten an Geschäfts- und Marketingpartner weiter, die für Sie Marketingservices erbringen und Ihnen Werbung anzeigen.  Wir nutzen Shopify beispielsweise, um personalisierte Werbung mit Services von Drittanbietern zu unterstützen, die auf Ihren Online-Aktivitäten bei verschiedenen Händlern und Websites basieren.  Unsere Geschäfts- und Marketingpartner verwenden Ihre Daten gemäß ihren eigenen Datenschutzerklärungen. Je nach Ihrem Wohnort haben Sie möglicherweise das Recht, uns anzuweisen, keine Informationen über Sie weiterzugeben, um Ihnen gezielte Werbung und Marketing auf der Grundlage Ihrer Online-Aktivitäten bei verschiedenen Händlern und Websites anzuzeigen.<br/>Wenn Sie uns auffordern oder anderweitig Ihre Zustimmung geben, bestimmte Informationen an Dritte weiterzugeben, beispielsweise um Ihnen Produkte zu liefern, oder wenn Sie Social-Media-Widgets oder Login-Integrationen nutzen.<br/>Wir geben personenbezogene Daten an unsere Affiliates oder anderweitig innerhalb unserer Unternehmensgruppe weiter.<br/>Im Zusammenhang mit einer geschäftlichen Transaktion wie einer Fusion oder Insolvenz, zur Einhaltung geltender gesetzlicher Verpflichtungen (einschließlich der Reaktion auf Vorladungen, Durchsuchungsbeschlüsse und ähnliche Anfragen), zur Durchsetzung geltender Servicebedingungen oder Richtlinien und zum Schutz oder zur Verteidigung der Services, unserer Rechte und der Rechte unserer Nutzer oder anderer.<br/>Beziehung mit Shopify<br/>Die Services werden von Shopify gehostet, wobei Shopify personenbezogene Daten über Ihren Zugriff auf die Services und deren Nutzung erfasst und verarbeitet, um Ihnen die Services bereitzustellen und zu verbessern. Daten, die Sie an die Services übermitteln, werden an Shopify sowie an Dritte weitergegeben, die sich möglicherweise in anderen Ländern als dem Land Ihres Wohnsitzes befinden, um die Services für Sie bereitzustellen und zu verbessern. Um unser Geschäft zu schützen, zu erweitern und zu verbessern, verwenden wir außerdem bestimmte erweiterte Shopify-Funktionen, die Daten und Informationen aus Ihren Interaktionen mit unserem Shop, mit anderen Händlern und mit Shopify einbeziehen. Um diese erweiterten Funktionen bereitzustellen, kann Shopify personenbezogene Daten verwenden, die über Ihre Interaktionen mit unserem Shop, anderen Händlern und Shopify erfasst wurden. Unter diesen Umständen ist Shopify für die Verarbeitung Ihrer personenbezogenen Daten verantwortlich, einschließlich der Beantwortung Ihrer Anfragen zur Ausübung Ihrer Rechte bezüglich der Verwendung Ihrer personenbezogenen Daten für diese Zwecke. Weitere Informationen darüber, wie Shopify Ihre personenbezogenen Daten verwendet und welche Rechte Sie haben, finden Sie in der Shopify Datenschutzrichtlinie für Verbraucher . Abhängig davon, wo Sie Ihren Wohnsitz haben, können Sie hier bestimmte Rechte in Bezug auf Ihre hier aufgeführten personenbezogenen Daten ausüben Link zum Shopify-Datenschutzportal.<br/>Websites und Links von Drittanbietern<br/>Die Services können Links zu Websites oder anderen Online-Plattformen bereitstellen, die von Drittanbietern betrieben werden. Wenn Sie Links zu Websites folgen, die keine Affiliate-Websites sind oder nicht von uns kontrolliert werden, sollten Sie deren Datenschutz- und Sicherheitsrichtlinien sowie sonstige Geschäftsbedingungen überprüfen. Wir übernehmen keine Garantie und sind nicht verantwortlich für den Datenschutz oder die Sicherheit solcher Websites, einschließlich der Genauigkeit, Vollständigkeit oder Zuverlässigkeit der auf diesen Websites befindlichen Informationen. Informationen, die Sie an öffentlichen oder halböffentlichen Orten bereitstellen, einschließlich der Informationen, die Sie auf Social Networking-Plattformen von Drittanbietern weitergeben, können auch von anderen Nutzern der Services und/oder Nutzern dieser Drittanbieter-Plattformen eingesehen werden, ohne Einschränkungen in Bezug auf deren Nutzung durch uns oder durch einen Drittanbieter. Die Aufnahme solcher Links durch uns bedeutet nicht, dass wir die Inhalte dieser Plattformen oder deren Eigentümer oder Betreiber unterstützen, es sei denn, dies ist in den Services ausdrücklich erwähnt.<br/>Daten von Kindern<br/>Die Services sind nicht für die Nutzung durch Kinder gedacht, und wir erfassen wissentlich keine personenbezogenen Daten von Kindern, die in Ihrem Land noch nicht volljährig sind. Wenn Sie die Eltern oder der Vormund eines Kindes sind, das uns seine personenbezogenen Daten zur Verfügung gestellt hat, können Sie sich über die unten angegebenen Kontaktdaten mit uns in Verbindung setzen, um die Löschung dieser Daten zu verlangen. Zum Zeitpunkt des Inkrafttretens dieser Datenschutzerklärung haben wir keine Kenntnis davon, dass wir personenbezogene Daten von Personen unter 16 Jahren „weitergeben“ oder „verkaufen“ (gemäß der Definition dieser Begriffe im geltenden Recht).<br/>Sicherheit und Aufbewahrung Ihrer Daten<br/>Bitte beachten Sie, dass keine Sicherheitsmaßnahmen perfekt oder undurchdringlich sind, und wir daher keine „perfekte Sicherheit“ garantieren können. Zudem können auch Informationen, die Sie uns senden, während der Übertragung Risiken ausgesetzt sein. Wir empfehlen Ihnen, bei der Übermittlung sensibler oder vertraulicher Informationen an uns keine unsicheren Kanäle zu verwenden.<br/>Wie lange wir Ihre personenbezogenen Daten aufbewahren, hängt von verschiedenen Faktoren ab. Dazu gehören beispielsweise die Frage, ob wir die Daten benötigen, um Ihr Konto zu verwalten, Ihnen Services zur Verfügung zu stellen, rechtlichen Verpflichtungen nachzukommen, Streitigkeiten beizulegen oder andere geltende Verträge und Richtlinien durchzusetzen.<br/>Ihre Rechte und Möglichkeiten<br/>Je nachdem, wo sich Ihr Wohnsitz befindet, haben Sie möglicherweise einige oder alle der unten aufgeführten Rechte in Bezug auf Ihre personenbezogene Daten. Diese Rechte sind jedoch nicht absolut, gelten möglicherweise nur unter bestimmten Umständen, und in bestimmten Fällen können wir Ihre Anfrage im gesetzlich zulässigen Rahmen ablehnen.<br/>Recht auf Zugang/Auskunft. Sie haben möglicherweise das Recht, Einsicht in die personenbezogenen Daten zu verlangen, die wir über Sie gespeichert haben.<br/>Recht auf Löschung. Sie haben möglicherweise das Recht, von uns die Löschung der über Sie gespeicherten personenbezogenen Daten zu verlangen.<br/>Recht auf Berichtigung. Sie haben möglicherweise das Recht, von uns die Berichtigung fehlerhafter personenbezogenen Daten zu verlangen, die wir über Sie gespeichert haben.<br/>Recht auf Datenübertragbarkeit. Sie haben möglicherweise das Recht, eine Kopie der personenbezogenen Daten, die wir über Sie gespeichert haben, zu erhalten und zu verlangen, dass wir sie unter bestimmten Umständen und mit bestimmten Ausnahmen an einen Dritten weitergeben.<br/>Verwaltung von Kommunikationseinstellungen. Wir können Ihnen Werbe-E-Mails zusenden. Sie können dem Erhalt dieser E-Mails jederzeit widersprechen, indem Sie die Option zum Abbestellen nutzen, die in unseren E-Mails an Sie enthalten ist. Wenn Sie sich dagegen entscheiden, können wir Ihnen weiterhin nicht werbliche E-Mails schicken, z. B. über Ihr Konto oder über Bestellungen, die Sie getätigt haben.<br/>Wenn Sie sich Ihr Wohnsitz im Vereinigten Königreich oder im Europäischen Wirtschaftsraum befindet, können Sie vorbehaltlich der Ausnahmen und Beschränkungen durch das lokale Recht zusätzlich zu den oben genannten Rechten die folgenden Rechte ausüben:<br/>Recht auf Widerspruch und Recht auf Einschränkung der Verarbeitung. Sie haben möglicherweise das Recht, von uns zu verlangen, dass wir die Verarbeitung personenbezogener Daten für bestimmte Zwecke einstellen oder einschränken.<br/>Widerruf der Einwilligung. Sofern wir uns auf eine Einwilligung zur Verarbeitung Ihrer personenbezogenen Daten stützen, haben Sie das Recht, diese Einwilligung zu widerrufen. Wenn Sie Ihre Einwilligung widerrufen, hat dies keinen Einfluss auf die Rechtmäßigkeit der Verarbeitung, die auf Ihrer Einwilligung vor dem Widerruf beruht.<br/>Sie können diese Rechte ausüben, wenn dies in den Services entsprechend angegeben ist, oder indem Sie sich über die unten angegebenen Kontaktdaten mit uns in Verbindung setzen. Mehr Informationen darüber, wie Shopify Ihre personenbezogenen Daten verwendet und welche Rechte Sie haben, einschließlich der Rechte in Bezug auf die von Shopify verarbeiteten Daten, finden Sie unter https://privacy.shopify.com/en.<br/>Durch die Ausübung dieser Rechte entstehen Ihnen keinerlei Nachteile. Sofern dies nach geltendem Recht zulässig oder erforderlich ist, müssen wir möglicherweise Ihre Identität überprüfen, bevor wir Ihre Anfragen verarbeiten können. In Übereinstimmung mit geltenden Gesetzen können Sie einen Bevollmächtigten benennen, der in Ihrem Namen Anfragen zur Ausübung Ihrer Rechte stellt. Bevor wir eine solche Anfrage von einem Vertreter annehmen, verlangen wir von diesem den Nachweis, dass Sie ihn bevollmächtigt haben, in Ihrem Namen zu handeln. Dabei kann es erforderlich sein, dass Sie Ihre Identität direkt uns gegenüber bestätigen müssen. Wir werden Ihre Anfrage im Rahmen des geltenden Rechts zügig beantworten.<br/>Beschwerden<br/>Wenn Sie Beschwerden darüber haben, wie wir Ihre personenbezogenen Daten verarbeiten, wenden Sie sich bitte über die unten angegebenen Kontaktdaten an uns. Je nachdem, wo sich Ihr Wohnsitz befindet, haben Sie das Recht, gegen unsere Entscheidung Einspruch zu erheben, indem Sie sich unter den unten angegebenen Kontaktdaten an uns wenden oder Ihre Beschwerde bei der zuständigen Datenschutzbehörde einreichen. Für den Europäischen Wirtschaftsraum gibt es eine Liste der zuständigen Datenschutzaufsichtsbehörden. Wenn Sie sich abrufen möchten, haben Sie hier die Möglichkeit dazu.<br/>Internationale Übertragungen<br/>Beachten Sie, dass wir Ihre personenbezogenen Daten möglicherweise außerhalb des Landes, in dem sich Ihr Wohnsitz befindet, übertragen, speichern und verarbeiten.<br/>Wenn wir Ihre personenbezogenen Daten außerhalb des Europäischen Wirtschaftsraums oder des Vereinigten Königreichs übermitteln, stützen wir uns auf anerkannte Übermittlungsmechanismen wie die Standardvertragsklauseln der Europäischen Kommission oder gleichwertige Verträge, die von der jeweils zuständigen Behörde des Vereinigten Königreichs herausgegeben werden, es sei denn, die Datenübermittlung erfolgt in ein Land, das nachweislich ein angemessenes Schutzniveau bietet.<br/>Änderungen an dieser Datenschutzerklärung<br/>Wir können diese Datenschutzerklärung von Zeit zu Zeit aktualisieren, um beispielsweise Änderungen unserer Verfahrensweisen zu berücksichtigen, oder aus anderen betrieblichen, rechtlichen oder regulatorischen Gründen. Wir veröffentlichen die überarbeitete Datenschutzerklärung auf dieser Website, passen das Datum der „Letzten Fassung“ entsprechend an und machen die nach geltendem Recht erforderliche Mitteilung.<br/>Kontakt<br/>Sollten Sie Fragen zu unseren Datenschutzverfahren oder dieser Datenschutzerklärung haben, oder wenn Sie eines der Ihnen zustehenden Rechte ausüben möchten, wenden Sie sich bitte telefonisch unter +49 1590 6809155, per E-Mail unter support@ordvik.de oder per Post an Hindenburgdamm 135, 12203 Berlin, Deutschland an uns. Im Sinne der geltenden Datenschutzgesetze sind wir der Datenverantwortliche für Ihre personenbezogenen Daten.</p>\n</div>\n<h2>Reichweitenmessung mit Cloudflare Web Analytics</h2>\n<p>Wir nutzen Cloudflare Web Analytics, um zu sehen, wie oft unsere Seiten aufgerufen werden. Dieser Dienst arbeitet <strong>ohne Cookies</strong> und ohne Wiedererkennung einzelner Personen: Es werden keine Kennungen gespeichert, kein geräteübergreifendes Profil gebildet und keine Daten an Dritte verkauft. Erfasst werden ausschließlich zusammengefasste Werte wie Seitenaufrufe, Herkunftsland und Gerätetyp. Anbieter ist Cloudflare, Inc., 101 Townsend St., San Francisco, CA 94107, USA. Rechtsgrundlage ist unser berechtigtes Interesse an einer statistischen Auswertung der Seitennutzung (Art. 6 Abs. 1 lit. f DSGVO).</p>\n<h2>Newsletter-Versand mit Klaviyo</h2>\n<p>Für den Versand unseres Newsletters nutzen wir Klaviyo, einen Dienst der Klaviyo, Inc., 125 Summer Street, Boston, MA 02110, USA. Wenn Sie sich über das Formular auf dieser Website anmelden, wird Ihre E-Mail-Adresse an Klaviyo übermittelt und dort gespeichert.</p>\n<p>Die Anmeldung erfolgt im <strong>Double-Opt-In-Verfahren</strong>: Nach Ihrer Eintragung erhalten Sie eine E-Mail mit einem Bestätigungslink. Erst wenn Sie diesen anklicken, nehmen wir Sie in den Verteiler auf. Bleibt die Bestätigung aus, wird der Eintrag nicht aktiv. Wir protokollieren Anmeldung und Bestätigung, um die Einwilligung im Streitfall nachweisen zu können.</p>\n<!-- ⚠️ Nummer am 30.07.2026 korrigiert: Nr. 3 → Nr. 2. Werbung mittels\n           elektronischer Post ohne vorherige ausdrückliche Einwilligung steht seit\n           dem Gesetz vom 10.08.2021 (BGBl. I S. 3433, in Kraft 01.12.2021) in\n           § 7 Abs. 2 NR. 2 UWG. Die alte Nr. 1 (hartnäckiges Ansprechen) wurde\n           gestrichen, alles danach ist eine Nummer nach vorn gerutscht. Die alte\n           Nummerierung im Text war also über vier Jahre veraltet — genau die Sorte\n           Detail, an der man eine übernommene Datenschutzerklärung erkennt. -->\n<p>Rechtsgrundlage ist Ihre Einwilligung (Art. 6 Abs. 1 lit. a DSGVO in Verbindung mit § 7 Abs. 2 Nr. 2 UWG). Sie können diese <strong>jederzeit widerrufen</strong> — über den Abmeldelink am Ende jeder Newsletter-Mail oder formlos an support@ordvik.de. Nach dem Widerruf löschen wir Ihre Adresse aus dem Verteiler; die Rechtmäßigkeit der bis dahin erfolgten Verarbeitung bleibt unberührt.</p>\n<p>Klaviyo verarbeitet Daten auch in den USA. Die Übermittlung stützt sich auf die Standardvertragsklauseln der Europäischen Kommission. Ein Auftragsverarbeitungsvertrag nach Art. 28 DSGVO liegt vor. <strong>Wichtig:</strong> Solange Sie das Anmeldeformular nicht absenden, findet keinerlei Verbindung zu Klaviyo statt — wir binden bewusst kein Klaviyo-Skript in unsere Seiten ein. Wer nur liest, wird von Klaviyo nicht erfasst.</p>\n<h2>Meta-Pixel (Facebook &amp; Instagram)</h2>\n<p>Wir setzen den „Meta-Pixel“ der Meta Platforms Ireland Ltd., Merrion Road, Dublin 4, Irland ein, um die Wirksamkeit unserer Werbeanzeigen zu messen und Ihnen passendere Anzeigen auszuspielen. Der Pixel erfasst dabei unter anderem Ihre IP-Adresse, Angaben zu Ihrem Gerät und Browser sowie die von Ihnen aufgerufenen Seiten und ausgelösten Aktionen (etwa das Starten eines Kaufvorgangs).</p>\n<p>Der Pixel wird <strong>ausschließlich nach Ihrer ausdrücklichen Einwilligung geladen</strong>, die Sie über unseren Cookie-Hinweis erteilen. Klicken Sie dort auf „Ablehnen“, wird kein Skript von Meta geladen und es werden keine Daten übertragen. Rechtsgrundlage ist Ihre Einwilligung (Art. 6 Abs. 1 lit. a DSGVO, § 25 Abs. 1 TDDDG), die Sie jederzeit für die Zukunft widerrufen können, indem Sie die Cookies dieser Website in Ihrem Browser löschen und beim nächsten Hinweis „Ablehnen“ wählen.</p>\n<p>Meta verarbeitet die Daten auch in den USA und ist für Teile der Verarbeitung gemeinsam mit uns verantwortlich (Art. 26 DSGVO). Einzelheiten zur Verarbeitung durch Meta finden Sie in der <a href=\"https://www.facebook.com/privacy/policy\" rel=\"noopener\">Datenschutzrichtlinie von Meta</a>.</p>\n<h2>Cookie-Hinweis und Einwilligung</h2>\n<p>Beim ersten Besuch blenden wir einen Hinweis ein, mit dem Sie über den Einsatz einwilligungspflichtiger Dienste entscheiden. Ihre Entscheidung speichern wir lokal in Ihrem Browser, damit der Hinweis nicht bei jedem Aufruf erneut erscheint — diese Speicherung ist technisch erforderlich, um Ihre Wahl umzusetzen (§ 25 Abs. 2 Nr. 2 TDDDG). Sie können Ihre Entscheidung jederzeit ändern, indem Sie die Websitedaten in Ihrem Browser löschen.</p>\n<p>Ohne Ihre Einwilligung laden wir <strong>keine</strong> Werbe- oder Analysedienste, die Sie wiedererkennen könnten. Schriften und Bilder unserer Seiten liegen auf unserem eigenen Server; es findet insbesondere kein Abruf von Google Fonts oder vergleichbaren Schriften-Netzwerken statt.</p>\n<p>Eine Ausnahme nennen wir ausdrücklich: Das oben beschriebene <strong>Cloudflare Web Analytics</strong> wird als kleines Skript von <code>static.cloudflareinsights.com</code> geladen. Dabei wird technisch bedingt Ihre IP-Adresse an Cloudflare übertragen. Der Dienst setzt keine Cookies, speichert keine Kennung und erkennt Sie nicht wieder; Rechtsgrundlage ist unser berechtigtes Interesse an einer reinen Reichweitenmessung (Art. 6 Abs. 1 lit. f DSGVO).</p>\n<p class=\"legalback\"><a href=\"/\"><span aria-hidden=\"true\" class=\"arw back\"></span> Zurück zum Shop</a></p>\n</div>"
+  },
+  {
+   "slug": "agb",
+   "metaTitle": "AGB | Ordvik",
+   "metaDescription": "Allgemeine Geschäftsbedingungen von Ordvik.",
+   "html": "<div class=\"wrap\">\n<span class=\"eyebrow\">Rechtliches</span>\n<h1>AGB</h1>\n<div class=\"legaltext\">\n<p>Allgemeine Geschäftsbedingungen (AGB)</p>\n<h2>§ 1 Geltungsbereich</h2>\n<p>(1) Diese AGB gelten für alle Bestellungen, die Verbraucher über unseren Onlineshop bzw. unsere Bestellseiten abgeben.<br/>(2) Verbraucher ist jede natürliche Person, die ein Rechtsgeschäft zu Zwecken abschließt, die überwiegend weder ihrer gewerblichen noch ihrer selbständigen beruflichen Tätigkeit zugerechnet werden können (§ 13 BGB).</p>\n<h2>§ 2 Vertragspartner, Vertragsschluss</h2>\n<p>(1) Der Kaufvertrag kommt zustande mit:<br/>Benjamin Nino Zänker, Hindenburgdamm 135, 12203 Berlin, Deutschland.<br/>(2) Die Darstellung der Produkte im Onlineshop stellt kein rechtlich bindendes Angebot, sondern eine Aufforderung zur Bestellung dar. Mit dem Anklicken des Kauf-Buttons gibst du eine verbindliche Bestellung der im Warenkorb enthaltenen Waren ab. Die Bestätigung des Eingangs der Bestellung erfolgt per E-Mail unmittelbar nach dem Absenden der Bestellung; mit dieser Bestellbestätigung kommt der Kaufvertrag zustande.</p>\n<h2>§ 2a Vertragsschluss im Einzelnen, Eingabefehler, Vertragstext, Sprache</h2>\n<p>(1) <strong>Ablauf der Bestellung:</strong> Du legst die gewünschten Artikel in den Warenkorb, rufst den Warenkorb auf und gelangst über „Zur Kasse“ in den Bestellvorgang. Dort gibst du deine Liefer- und Zahlungsdaten ein. Auf der abschließenden Übersichtsseite siehst du noch einmal alle Angaben und den Gesamtpreis, bevor du die Bestellung mit dem Kauf-Button verbindlich absendest.</p>\n<p>(2) <strong>Erkennen und Berichtigen von Eingabefehlern:</strong> Bis zum Absenden der Bestellung kannst du deine Eingaben jederzeit korrigieren. Im Warenkorb änderst du Mengen oder entfernst Artikel; im Bestellvorgang gelangst du über die Zurück-Funktion deines Browsers oder die Schaltflächen des Bestellformulars zu den vorherigen Schritten. Die Übersichtsseite vor dem Absenden dient ausdrücklich der letzten Prüfung.</p>\n<p>(3) <strong>Speicherung des Vertragstextes:</strong> Wir speichern den Vertragstext (Bestelldaten und AGB) und senden dir die Bestelldaten sowie diese AGB per E-Mail zu. Nach Absenden der Bestellung ist der Vertragstext über unsere Website nicht mehr frei zugänglich — bewahre die Bestätigungsmail daher auf. Auf Anfrage senden wir dir den Vertragstext erneut zu.</p>\n<p>(4) <strong>Vertragssprache</strong> ist ausschließlich Deutsch.</p>\n<h2>§ 3 Preise und Versandkosten</h2>\n<p>(1) Alle angegebenen Preise verstehen sich in Euro. Gemäß § 19 UStG wird keine Umsatzsteuer erhoben und ausgewiesen.<br/>(2) Der Versand innerhalb Deutschlands ist kostenlos, sofern nicht am Produkt etwas anderes angegeben ist.</p>\n<h2>§ 4 Zahlung</h2>\n<p>Die Zahlung erfolgt über die im Checkout angebotenen Zahlungsarten (z. B. Kreditkarte, PayPal, Klarna, Apple Pay). Der Kaufpreis ist mit Vertragsschluss fällig.</p>\n<h2>§ 5 Lieferung</h2>\n<p>(1) Die Lieferzeit beträgt, sofern am Produkt nicht anders angegeben, 10–15 Werktage nach Zahlungseingang. Einzelheiten enthalten die Versandbedingungen.<br/>(2) Bei Bestellung mehrerer Artikel kann die Lieferung in Teilsendungen erfolgen; zusätzliche Versandkosten entstehen dir dadurch nicht.<br/>(3) Ist ein bestellter Artikel nicht verfügbar, informieren wir dich unverzüglich und erstatten bereits geleistete Zahlungen umgehend.</p>\n<h2>§ 6 Eigentumsvorbehalt</h2>\n<p>Die Ware bleibt bis zur vollständigen Bezahlung unser Eigentum.</p>\n<h2>§ 7 Widerrufsrecht</h2>\n<p>Verbrauchern steht das gesetzliche Widerrufsrecht zu. Einzelheiten ergeben sich aus der Widerrufsbelehrung.</p>\n<h2>§ 8 Gewährleistung</h2>\n<p>Es gelten die gesetzlichen Mängelhaftungsrechte. Die Verjährungsfrist für gesetzliche Mängelansprüche beträgt zwei Jahre und beginnt mit der Ablieferung der Ware.</p>\n<h2>§ 9 Streitbeilegung</h2>\n<p>Wir sind nicht bereit und nicht verpflichtet, an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen.</p>\n<h2>§ 10 Schlussbestimmungen</h2>\n<p>(1) Es gilt deutsches Recht unter Ausschluss des UN-Kaufrechts. Gegenüber Verbrauchern gilt diese Rechtswahl nur, soweit hierdurch der durch zwingende Bestimmungen des Rechts des Staates des gewöhnlichen Aufenthalts des Verbrauchers gewährte Schutz nicht entzogen wird.<br/>(2) Sollten einzelne Bestimmungen dieser AGB unwirksam sein, bleibt der Vertrag im Übrigen wirksam.</p>\n<h2>Stand: Juli 2026</h2>\n</div>\n<p class=\"legalback\"><a href=\"/\"><span aria-hidden=\"true\" class=\"arw back\"></span> Zurück zum Shop</a></p>\n</div>"
+  },
+  {
+   "slug": "widerruf",
+   "metaTitle": "Widerruf & Rückgabe | Ordvik",
+   "metaDescription": "Widerrufsbelehrung und Muster-Widerrufsformular für Bestellungen bei Ordvik.",
+   "html": "<div class=\"wrap\">\n<span class=\"eyebrow\">Rechtliches</span>\n<h1>Widerruf &amp; Rückgabe</h1>\n<div class=\"legaltext\">\n<!-- Vorspann ergänzt 25.07. Darunter steht der amtliche Mustertext, und der\n           MUSS wortgleich bleiben (Anlage 1 zu Art. 246a EGBGB) — abweichen heißt,\n           die Belehrung ist formal fehlerhaft und die Frist verlängert sich.\n           Deshalb wird er nicht angetastet, sondern eine Zusammenfassung\n           davorgestellt. Wer Angst vor der Rückgabe hat, liest sonst zwölf Absätze\n           Juristendeutsch und bricht ab. Alle Angaben hier deckungsgleich mit dem\n           Mustertext darunter — nichts hinzuerfunden, nichts weggelassen. -->\n<div class=\"rueckgabe-klar\">\n<p class=\"rk-lead\">Kurz gesagt: <strong>Du hast 14 Tage Zeit und brauchst keinen Grund.</strong></p>\n<ul>\n<li><strong>Frist:</strong> 14 Tage ab dem Tag, an dem du die Ware bekommst.</li>\n<li><strong>So geht's:</strong> Eine E-Mail an\n          <a href=\"mailto:support@ordvik.de\">support@ordvik.de</a> genügt. Ein\n          Formular ist nicht nötig — wenn du eins willst, findest du das Muster unten.</li>\n<li><strong>Geld zurück:</strong> Wir erstatten den Kaufpreis inklusive der Lieferkosten,\n          spätestens 14 Tage nachdem deine Mitteilung bei uns ist, auf demselben Weg, auf dem du\n          bezahlt hast.</li>\n<li><strong>Rücksendung:</strong> Die Kosten der Rücksendung trägst du. Melde dich\n          vorher — dann klären wir gemeinsam, wohin und wie, das ist meist billiger.</li>\n<li><strong>Ware beschädigt oder falsch geliefert?</strong> Dann ist das kein Widerruf,\n          sondern unser Fehler. Schreib uns mit Foto, das regeln wir ohne Rücksendekosten für dich.</li>\n</ul>\n<p class=\"rk-fuss\">Der rechtlich verbindliche Wortlaut folgt darunter — er gilt, falls sich\n        diese Zusammenfassung und der Gesetzestext je widersprechen.</p>\n</div>\n<h2>Widerrufsbelehrung</h2>\n<h2>Widerrufsrecht</h2>\n<p>Du hast das Recht, binnen vierzehn Tagen ohne Angabe von Gründen diesen Vertrag zu widerrufen. Die Widerrufsfrist beträgt vierzehn Tage ab dem Tag, an dem du oder ein von dir benannter Dritter, der nicht der Beförderer ist, die Waren in Besitz genommen hast bzw. hat.</p>\n<p>Im Falle eines Vertrags über mehrere Waren, die du im Rahmen einer einheitlichen Bestellung bestellt hast und die getrennt geliefert werden, beträgt die Widerrufsfrist vierzehn Tage ab dem Tag, an dem du oder ein von dir benannter Dritter, der nicht der Beförderer ist, die letzte Ware in Besitz genommen hast bzw. hat.</p>\n<p>Im Falle eines Vertrags über die Lieferung einer Ware in mehreren Teilsendungen oder Stücken beträgt die Widerrufsfrist vierzehn Tage ab dem Tag, an dem du oder ein von dir benannter Dritter, der nicht der Beförderer ist, die letzte Teilsendung oder das letzte Stück in Besitz genommen hast bzw. hat.</p>\n<h2>Um dein Widerrufsrecht auszuüben, musst du uns</h2>\n<h2>Benjamin Nino Zänker</h2>\n<p>Hindenburgdamm 135<br/>12203 Berlin<br/>Telefon: +49 1590 6809155<br/>E-Mail: support@ordvik.de</p>\n<p>mittels einer eindeutigen Erklärung (z. B. ein mit der Post versandter Brief oder eine E-Mail) über deinen Entschluss, diesen Vertrag zu widerrufen, informieren. Du kannst dafür das beigefügte Muster-Widerrufsformular verwenden, das jedoch nicht vorgeschrieben ist.</p>\n<p>Zur Wahrung der Widerrufsfrist reicht es aus, dass du die Mitteilung über die Ausübung des Widerrufsrechts vor Ablauf der Widerrufsfrist absendest.</p>\n<h2>Folgen des Widerrufs</h2>\n<p>Wenn du diesen Vertrag widerrufst, haben wir dir alle Zahlungen, die wir von dir erhalten haben, einschließlich der Lieferkosten (mit Ausnahme der zusätzlichen Kosten, die sich daraus ergeben, dass du eine andere Art der Lieferung als die von uns angebotene, günstigste Standardlieferung gewählt hast), unverzüglich und spätestens binnen vierzehn Tagen ab dem Tag zurückzuzahlen, an dem die Mitteilung über deinen Widerruf dieses Vertrags bei uns eingegangen ist. Für diese Rückzahlung verwenden wir dasselbe Zahlungsmittel, das du bei der ursprünglichen Transaktion eingesetzt hast, es sei denn, mit dir wurde ausdrücklich etwas anderes vereinbart; in keinem Fall werden dir wegen dieser Rückzahlung Entgelte berechnet.</p>\n<p>Wir können die Rückzahlung verweigern, bis wir die Waren wieder zurückerhalten haben oder bis du den Nachweis erbracht hast, dass du die Waren zurückgesandt hast, je nachdem, welches der frühere Zeitpunkt ist.</p>\n<p>Du hast die Waren unverzüglich und in jedem Fall spätestens binnen vierzehn Tagen ab dem Tag, an dem du uns über den Widerruf dieses Vertrags unterrichtest, an uns zurückzusenden oder zu übergeben. Die Frist ist gewahrt, wenn du die Waren vor Ablauf der Frist von vierzehn Tagen absendest.</p>\n<p>Du trägst die unmittelbaren Kosten der Rücksendung der Waren.</p>\n<p>Du musst für einen etwaigen Wertverlust der Waren nur aufkommen, wenn dieser Wertverlust auf einen zur Prüfung der Beschaffenheit, Eigenschaften und Funktionsweise der Waren nicht notwendigen Umgang mit ihnen zurückzuführen ist.</p>\n<h2>Muster-Widerrufsformular</h2>\n<p>(Wenn du den Vertrag widerrufen willst, dann fülle bitte dieses Formular aus und sende es zurück.)</p>\n<p>An: Benjamin Nino Zänker, Hindenburgdamm 135, 12203 Berlin, Telefon: +49 1590 6809155, E-Mail: support@ordvik.de</p>\n<p>– Hiermit widerrufe(n) ich/wir (*) den von mir/uns (*) abgeschlossenen Vertrag über den Kauf der folgenden Waren (*)/die Erbringung der folgenden Dienstleistung (*)<br/>– Bestellt am (*)/erhalten am (*)<br/>– Name des/der Verbraucher(s)<br/>– Anschrift des/der Verbraucher(s)<br/>– Unterschrift des/der Verbraucher(s) (nur bei Mitteilung auf Papier)<br/>– Datum</p>\n<p>(*) Unzutreffendes streichen.</p>\n</div>\n<p class=\"legalback\"><a href=\"/\"><span aria-hidden=\"true\" class=\"arw back\"></span> Zurück zum Shop</a></p>\n</div>"
+  },
+  {
+   "slug": "versand",
+   "metaTitle": "Versand | Ordvik",
+   "metaDescription": "Versandkosten, Lieferzeit und Liefergebiet bei Ordvik.",
+   "html": "<div class=\"wrap\">\n<span class=\"eyebrow\">Rechtliches</span>\n<h1>Versand</h1>\n<div class=\"legaltext\">\n<h2>Versandkosten</h2>\n<p>Wir liefern innerhalb Deutschlands versandkostenfrei.</p>\n<h2>Lieferzeit</h2>\n<p>Die Lieferzeit beträgt in der Regel 10–15 Werktage nach Zahlungseingang. Sobald deine Bestellung versendet wurde, erhältst du eine E-Mail mit deiner Sendungsverfolgungsnummer, mit der du dein Paket jederzeit verfolgen kannst.</p>\n<!-- Der große Abschnitt „Mehrere Artikel kommen getrennt an\" wurde am 23.07.\n           entfernt: Beschaffung läuft künftig über EINEN Supplier, der gemeinsam\n           verschickt. Der eine Satz unten bleibt als ehrliche Absicherung für die\n           Übergangszeit — bis dahin wird noch über AliExpress (mehrere Verkäufer)\n           gefulfillt. -->\n<p>Bestellst du mehrere Artikel, kann der Versand im Einzelfall in mehreren Paketen erfolgen – jeweils mit eigener Sendungsnummer und ohne Aufpreis.</p>\n<p>Ist nach 20 Werktagen noch etwas offen, schreib uns – dann klären wir das.</p>\n<h2>Liefergebiet</h2>\n<p>Wir liefern derzeit nach Deutschland.</p>\n<p>Probleme mit der Lieferung?<br/>Wenn dein Paket nicht ankommt oder beschädigt ist, melde dich unter support@ordvik.de – wir kümmern uns umgehend um Ersatz oder Erstattung.</p>\n</div>\n<p class=\"legalback\"><a href=\"/\"><span aria-hidden=\"true\" class=\"arw back\"></span> Zurück zum Shop</a></p>\n</div>"
+  },
+  {
+   "slug": "kontakt",
+   "metaTitle": "Kontakt | Ordvik",
+   "metaDescription": "So erreichst du Ordvik: E-Mail, Telefon und Antwortzeiten.",
+   "html": "<div class=\"wrap\">\n<span class=\"eyebrow\">Kontakt</span>\n<h1>Schreib uns einfach.</h1>\n<div class=\"legaltext\">\n<p class=\"kontakt-lead\">Hinter Ordvik steht eine Person, kein Callcenter. Das heißt: Du bekommst\n      eine echte Antwort — meistens innerhalb von <strong>24 bis 48 Stunden</strong> (Mo–Fr). Und wenn\n      etwas mit deiner Bestellung nicht stimmt, schreib es ruhig direkt, wir finden eine Lösung.</p>\n<!-- Klickbare Kontakte. Vorher stand hier nur Text: Auf dem Handy musste man\n           die Adresse abschreiben, um zu schreiben. Genau auf der Seite, die man\n           aufruft, wenn man ein Problem hat. -->\n<div class=\"kontaktkarten\">\n<a class=\"kkarte\" href=\"mailto:support@ordvik.de\">\n<span class=\"kk-label\">E-Mail — am schnellsten</span>\n<span class=\"kk-wert\">support@ordvik.de</span>\n<span class=\"kk-hint\">Antwort in 24–48 Stunden</span>\n</a>\n<a class=\"kkarte\" href=\"tel:+4915906809155\">\n<span class=\"kk-label\">Telefon</span>\n<span class=\"kk-wert\">+49 1590 6809155</span>\n<span class=\"kk-hint\">Mo–Fr · falls es dringend ist</span>\n</a>\n</div>\n<h2>Womit wir am häufigsten helfen</h2>\n<ul>\n<li><strong>Wo ist meine Bestellung?</strong> Schreib uns die Bestellnummer, dann sehen wir\n        nach. Der Versand dauert <strong>10–15 Werktage</strong> — steht auch auf der\n        <a href=\"/versand\">Versandseite</a>.</li>\n<li><strong>Ich möchte etwas zurückgeben.</strong> Du hast 14 Tage Widerrufsrecht, ohne\n        Begründung. Wie es geht, steht in der <a href=\"/widerruf\">Widerrufsbelehrung</a> —\n        eine kurze Mail reicht.</li>\n<li><strong>Etwas ist beschädigt oder fehlt.</strong> Schick uns ein Foto dazu. Das\n        beschleunigt es, und du musst nichts vorstrecken.</li>\n<li><strong>Frage vor dem Kauf</strong> — zu Maßen, Material oder ob etwas in dein Gepäck\n        passt. Lieber vorher fragen als zurückschicken.</li>\n</ul>\n<h2>Anbieter</h2>\n<p>Ordvik — Inhaber Benjamin Nino Zänker<br/>\n      Hindenburgdamm 135<br/>12203 Berlin<br/>Deutschland</p>\n<p style=\"opacity:.75\">Vollständige Angaben im <a href=\"/impressum\">Impressum</a>.</p>\n</div>\n<p class=\"legalback\"><a href=\"/\"><span aria-hidden=\"true\" class=\"arw back\"></span> Zurück zum Shop</a></p>\n</div>"
+  }
+ ]
+}
