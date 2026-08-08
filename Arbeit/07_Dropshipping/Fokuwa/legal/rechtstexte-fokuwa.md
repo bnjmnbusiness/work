@@ -7,7 +7,7 @@
 ## ⚠️ 3 Punkte, die du kurz bestätigen/klären musst
 1. **Name im Impressum:** Ich nutze **„Benjamin Nino Zänker"** (voller Name wie in deinem Ordvik-Impressum). Das Fokuwa-BRIEFING schreibt an anderer Stelle „Benjamin Zänker". Der Impressum-Name muss **exakt** der Gewerbeanmeldung entsprechen — bitte bestätigen, welcher stimmt.
 2. **Telefonnummer:** ⚠️ **korrigiert 20.07.** — im *Impressum* optional (§ 5 DDG, EuGH C-298/07), aber bei *Fernabsatzverträgen* mit Verbrauchern nach Art. 246a § 1 EGBGB **Pflichtangabe**: der Zusatz „soweit verfügbar" fiel mit der Omnibus-Richtlinie am 28.05.2022 weg. Für einen Onlineshop ist sie damit erforderlich, nicht freiwillig. Aktuell noch **weggelassen**, wartet auf Freigabe des Users.
-3. **Datenschutz:** bleibt vorerst auf Shopify-„Automatisiert". **Das reicht NICHT, sobald Meta-Pixel/GA4/Klaviyo + Consent-Banner live sind** (kommt bei Fokuwa alle). Vor dem ersten Ad brauchen wir eine Datenschutzerklärung, die diese Tools namentlich nennt (generiere ich dann oder IT-Recht Kanzlei).
+3. **Datenschutz:** Shopify-„Automatisiert" reicht **NICHT**, sobald Meta-Pixel/GA4 + Consent-Banner live sind (kommt bei Fokuwa alles). Die eigene Erklärung steht in `legal/datenschutzerklaerung-fokuwa.md`. 🔴 **Am 07.08.2026 geändert — Klaviyo ist gestrichen, weil das Konto gekündigt und gelöscht ist. Die Fassung in Shopify ist damit veraltet und muss ersetzt werden.**
 
 ---
 
@@ -235,7 +235,7 @@ support@fokuwa.de – wir kümmern uns umgehend um Ersatz oder Erstattung.
 ---
 
 ## 6. Datenschutzerklärung
-→ vorerst Shopify-„Automatisiert" (deutsch prüfen). **Upgrade Pflicht vor Ads**, sobald Meta-Pixel/GA4/Klaviyo + Consent live sind (nennt die Tools namentlich). Siehe Flag 3 oben.
+→ eigene Fassung in `legal/datenschutzerklaerung-fokuwa.md`, nennt Meta-Pixel, TikTok-Pixel, GA4 und Consent Mode v2 namentlich. 🔴 **Stand 07.08.2026 geändert (Klaviyo raus) — in Shopify noch nicht nachgezogen.** Siehe Flag 3 oben.
 
 ---
 

@@ -11,7 +11,7 @@ Solange in Gate 1–3 ein Haken fehlt, wird **nicht** live geschaltet und **kein
 
 ### GATE 1 — Recht
 - [ ] G1.1 Gewerbe angemeldet · steuerliche Erfassung eingereicht · Steuernummer da → **[USER]**
-- [ ] G1.2 Rechtstexte aus Master ausgerollt (Shopify-Richtlinien **und** `website/recht/`)
+- [ ] G1.2 Rechtstexte aus Master ausgerollt (Shopify-Richtlinien + im Footer-Menü verlinkt)
 - [ ] G1.3 Rechtstexte vom Nutzer gelesen und freigegeben → **[USER]**
 - [ ] G1.4 LUCID: Markenname eingetragen · duales System: Mengen gemeldet → **[USER]**
 - [ ] G1.5 GPSR-Block auf jeder Produktseite · Unterlagen beim Lieferanten angefragt
@@ -23,17 +23,20 @@ Solange in Gate 1–3 ein Haken fehlt, wird **nicht** live geschaltet und **kein
 - [ ] G2.2 Plan gewählt · Kosten + Kündigungsfrist im Kontenregister eingetragen
 - [ ] G2.3 Passwortschutz aus · Versandzone Deutschland · Steuerflag „Nein"
 - [ ] G2.4 Rechnungsvorlage mit §19-Hinweis, **ohne** Umsatzsteuerausweis
-- [ ] G2.5 Jeder Cart-Link einmal angeklickt: richtiger Artikel, richtiger Preis, richtige Variante
+- [ ] G2.5 Jedes Produkt einmal gekauft-simuliert: richtiger Artikel, Preis, Variante, Rabatt
 
-### GATE 3 — Web
-- [ ] G3.1 `deploy.ps1` gibt Freigabe (Exit 0)
-- [ ] G3.2 Null Platzhalter im Deploy-Ordner (`VARIANTE`, `META_PIXEL_ID`, `{{ }}`)
-- [ ] G3.3 Alle Bilder lokal — keine alicdn-Hotlinks
-- [ ] G3.4 Domain verbunden, HTTPS aktiv → **[USER]**
+### GATE 3 — Storefront
+*(Hieß bis 07.08.2026 „Web" und prüfte den Netlify-Deploy. Netlify ist gekündigt und das
+Konto gelöscht, `deploy.ps1` ist gelöscht — **Shopify ist das Frontend.**)*
+- [ ] G3.1 Theme eingerichtet, Startseite und Sammlungen gefüllt
+- [ ] G3.2 Keine Platzhalter in Produkttexten, keine erfundenen Zahlen oder Bewertungen
+- [ ] G3.3 Alle Bilder in Shopify hochgeladen — keine alicdn-Hotlinks
+- [ ] G3.4 Domain in Shopify verbunden, HTTPS aktiv, Passwortschutz aus → **[USER]**
+- [ ] G3.5 Keine internen Daten öffentlich (EK-Preise, Item-IDs, Admin-Links) — von Hand prüfen
 
 ### GATE 4 — Messbar
 - [ ] G4.1 Pixel feuert live (im Events-Manager sichtbar)
-- [ ] G4.2 Consent-Banner blockiert das Laden **vor** der Zustimmung
+- [ ] G4.2 Consent greift: Tracking lädt erst nach Zustimmung
 - [ ] G4.3 Checkout-Conversion wird getrackt (Shopify↔Meta verbunden) → **[USER]** (OAuth)
 
 ### GATE 5 — Betriebsbereit

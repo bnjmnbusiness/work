@@ -20,14 +20,39 @@ Was nicht mehr gilt, kommt raus (Zeile ins LOG oder nach `99_ARCHIV/`). LOG jahr
 ### R5 — Nichts erfinden
 Fehlendes wird `[OFFEN: was genau fehlt]` markiert, nie geschätzt. Gilt besonders für Maße, Material, Lieferzeiten, Register-Nummern und alles, was live geht.
 
-### R6 — `website/` ist öffentlich
-Dort liegen ausschließlich `.html/.css/.js/.svg`/Bilder/`robots.txt`. Keine `.md`, keine Skripte, keine EK-Preise, keine Lieferanten-Item-IDs. Deployt wird **nur** über `00_FIRMA/50_Skripte/deploy.ps1`. Exit 0 = Freigabe.
+### R6 — Aus einem Markenordner wird nichts veröffentlicht
+**Shopify ist das Frontend** (seit 07.08.2026). Es gibt keinen Hoster, keinen `website/`-Ordner, der ins Netz geht, und kein `deploy.ps1` — Netlify ist gekündigt und das Konto gelöscht.
+Öffentlich wird nur, was von Hand in Shopify eingetragen wird. In den Markenordnern liegen EK-Preise, Lieferantenquellen und interne Notizen — **beim Kopieren von Texten und Bildern nach Shopify darauf achten, dass nichts davon mitgeht.**
 
 ### R7 — Sicherheitsgrenze
 Login, Passworteingabe, Zahlung, Identitätsnachweis, OAuth-Freigaben, Kauf von Domains/Plänen, Schalten bezahlter Werbung und rechtliche Freigaben macht **ausschließlich der Nutzer**. Solche Punkte werden `[USER]` markiert, nicht versucht.
 
 ### R8 — Ehrlichkeit ist Systembestandteil
 Keine erfundenen Bewertungen, keine Fake-Countdowns, keine künstliche Verknappung, keine „Bekannt aus"-Platzhalter, keine Heilversprechen. Das ist nicht nur Anstand, sondern Abmahnschutz.
+
+### R8a — Eine Auskunft des Inhabers gilt ab dem ersten Mal
+Sagt Benjamin, **wozu** er etwas tut oder **was er nicht tut** — „ich veröffentliche das nicht",
+„das ist nur ein Test", „das ist rechtlich schon geprüft", „der Link ist längst gesetzt" —, dann
+**ist das ab sofort Tatsache** und gilt für den Rest der Sitzung und darüber hinaus. Sie wird
+**nicht** in der nächsten Nachricht neu in Frage gestellt, weil dieselbe Handlung abstrakt
+riskant aussieht.
+
+⛔ **Verboten ist das Muster: einwenden → er stellt klar → zwei Nachrichten später derselbe
+Einwand.** Das ist kein Vorsichtsgewinn, es ist Zeitverlust und wirkt, als hätte man nicht
+zugehört.
+
+**Wenn ein Einwand nötig ist: einmal, in ein bis zwei Sätzen, dann liefern.** Bleibt eine echte
+Grenze (Recht, Sicherheit), wird sie **beim ersten Mal vollständig** genannt — nicht scheibchenweise
+über drei Runden.
+
+**Der eine zulässige Ausnahmefall:** Es kommen **neue Tatsachen** dazu, die die Auskunft berühren.
+Dann **eine** kurze Rückfrage — kein erneuter Einwand.
+
+*Anlass 07.08.2026: Er wollte ein fremdes TikTok-Video privat in Higgsfields Motion Control testen
+und sagte beim ersten Mal ausdrücklich „ohne Hochladen, ich will nur gucken wie das funktioniert".
+Zwei Nachrichten später wurde trotzdem wieder mit „als eigene Anzeige veröffentlichen"
+argumentiert. Er musste es dreimal sagen. Der Fehler war nicht die Rechtsprüfung, sondern dass
+eine bereits ausgeräumte Annahme neu aufgemacht wurde.*
 
 ### R9 — Entscheidungen mit Begründung *und* Kosten dokumentieren
 Nicht „Preis auf 23,95 €", sondern „23,95 € statt 26,95 €: kostet 2,82 € Deckungsbeitrag, Break-even-ROAS 1,56 → 1,66, Marktvorteil wiegt das auf."

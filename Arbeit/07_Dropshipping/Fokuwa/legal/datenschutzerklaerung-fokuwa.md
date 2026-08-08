@@ -1,8 +1,19 @@
 # Fokuwa — Datenschutzerklärung (mit Tracking-Tools)
 
-*Stand: 19.07.2026 · **✅ IN SHOPIFY EINGEFÜGT UND VERIFIZIERT** (Store `w1yc0q-6q`, 7.925 Zeichen). Ersetzt Shopifys „Automatisiert"-Erklärung — die war zusätzlich auf **Englisch** und deckte Meta-/TikTok-Pixel, GA4 und Klaviyo nicht ab. Automatik-Schalter ist jetzt AUS.*
+*Stand: 07.08.2026 · zuletzt in Shopify eingefügt am 19.07.2026 (Store `w1yc0q-6q`).
+Ersetzt Shopifys „Automatisiert"-Erklärung — die war zusätzlich auf **Englisch** und deckte
+Meta-/TikTok-Pixel und GA4 nicht ab. Automatik-Schalter ist AUS.*
 
-**Verifiziert enthalten:** Meta-Pixel ✓ · TikTok-Pixel ✓ · Google Analytics 4 ✓ · Klaviyo ✓ · Consent Mode v2 ✓ · Drittlandtransfer China/DSers ✓ · support@fokuwa.de ✓ · vollständig bis „Stand: Juli 2026" ✓
+🔴 **[USER] Der Text unten ist am 07.08.2026 geändert worden — die Fassung in Shopify ist damit
+veraltet.** Der Abschnitt zu Klaviyo ist gestrichen, weil das Klaviyo-Konto gekündigt und gelöscht
+ist. Eine Datenschutzerklärung, die einen Empfänger nennt, an den keine Daten mehr gehen, ist
+unrichtig. **Den Text unten komplett neu in Shopify einsetzen** (Einstellungen → Richtlinien →
+Datenschutzerklärung) und danach zurücklesen.
+
+**Verifiziert enthalten:** Meta-Pixel ✓ · TikTok-Pixel ✓ · Google Analytics 4 ✓ · Consent Mode v2 ✓ · Drittlandtransfer China/DSers ✓ · support@fokuwa.de ✓
+⛔ **Klaviyo ist raus** (Konto gelöscht 07.08.2026). `[OFFEN: ob Fokuwa überhaupt einen Newsletter
+bekommt. Shopify bringt eine eigene E-Mail-Funktion mit — ob sie eingerichtet wird, ist NICHT
+entschieden. Erst wenn sie läuft, kommt ein Abschnitt dazu in die Erklärung, nicht vorher.]`
 
 > **Selbst erstellt, keine Rechtsberatung, ohne Gewähr** — gleiche Grundlage wie deine übrigen Rechtstexte. Kostenloser Gegen-Check möglich: der Datenschutz-Generator von eRecht24 ist gratis; wenn du magst, gleichen wir später ab.
 
@@ -17,7 +28,7 @@ Die Erklärung beschreibt den **geplanten Launch-Zustand**. Vor dem ersten Ad du
 | Meta-Pixel + Conversions API | ⬜ geplant (P6) | |
 | TikTok-Pixel | ⬜ geplant (P6) | |
 | Google Analytics 4 | ⬜ geplant (P6) | |
-| Klaviyo (E-Mail) | ⬜ geplant (P7) | |
+| Newsletter / E-Mail-Marketing | ⛔ **entfällt** | Klaviyo gekündigt und gelöscht 07.08.2026. `[OFFEN: Shopify-eigene E-Mail-Funktion — nicht entschieden]` |
 | Bewertungs-App | ❌ Anbieter noch offen | Judge.me ODER Loox — **erst nach Entscheidung ergänzen, nicht raten** |
 
 ---
@@ -138,22 +149,7 @@ Art. 6 Abs. 1 lit. b DSGVO bei Anfragen zu einem Vertrag, sonst
 Art. 6 Abs. 1 lit. f DSGVO. Wir löschen die Daten, sobald sie nicht mehr
 erforderlich sind und keine Aufbewahrungspflichten entgegenstehen.
 
-9. E-Mail-Marketing (Klaviyo)
-
-Für unseren Newsletter und automatisierte Bestell- und Service-E-Mails nutzen
-wir Klaviyo (Klaviyo Inc., 125 Summer Street, Boston, MA 02110, USA).
-Für den Newsletter verwenden wir das Double-Opt-in-Verfahren: Du erhältst nach
-der Anmeldung eine Bestätigungs-E-Mail und wirst erst nach deiner Bestätigung
-eingetragen. Wir speichern deine E-Mail-Adresse, den Zeitpunkt der Anmeldung
-sowie Öffnungs- und Klickraten, um unsere E-Mails zu verbessern.
-
-Du kannst dich jederzeit über den Abmeldelink in jeder E-Mail oder per
-Nachricht an support@fokuwa.de abmelden.
-Rechtsgrundlage: Art. 6 Abs. 1 lit. a DSGVO. Für die Übermittlung in die USA
-stützen wir uns auf Standardvertragsklauseln bzw. das EU-US Data Privacy
-Framework.
-
-10. Reichweitenmessung und Marketing
+9. Reichweitenmessung und Marketing
 
 Die folgenden Dienste werden ausschließlich nach deiner ausdrücklichen
 Einwilligung im Cookie-Banner geladen (Art. 6 Abs. 1 lit. a DSGVO,
@@ -194,18 +190,17 @@ Du kannst deine Einwilligung jederzeit über die Cookie-Einstellungen
 widerrufen. Zusätzlich kannst du der Nutzung in den Einstellungen deines
 Meta-, TikTok- bzw. Google-Kontos widersprechen.
 
-11. Speicherdauer
+10. Speicherdauer
 
 Wir speichern personenbezogene Daten nur so lange, wie es für die genannten
 Zwecke erforderlich ist. Bestell- und Rechnungsdaten unterliegen den
 gesetzlichen Aufbewahrungsfristen (in der Regel sechs bzw. zehn Jahre nach
-HGB und AO). Einwilligungsbasierte Daten löschen wir nach deinem Widerruf,
-Newsletter-Daten nach deiner Abmeldung.
+HGB und AO). Einwilligungsbasierte Daten löschen wir nach deinem Widerruf.
 
-12. Änderungen dieser Datenschutzerklärung
+11. Änderungen dieser Datenschutzerklärung
 
 Wir passen diese Datenschutzerklärung an, wenn sich unsere Website, die
 eingesetzten Dienste oder die Rechtslage ändern.
 
-Stand: Juli 2026
+Stand: August 2026
 ```

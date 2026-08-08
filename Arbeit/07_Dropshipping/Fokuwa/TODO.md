@@ -1,6 +1,13 @@
 # TODO — Fokuwa
 
-*Stand: 19.07.2026, Session 1 (Phase 0). Diese Datei ist die operative Wahrheit — Session-Start immer hier.*
+*Stand: 19.07.2026, Session 1 (Phase 0).*
+
+⛔ **HISTORIE — nicht mehr die operative Wahrheit.** Diese Liste gehört zum eingestellten
+Fokus- und Elektro-Sortiment. Die gültige Liste ist **`01_TODO.md`**.
+
+⛔ **Klaviyo und Netlify sind gekündigt und beide Konten gelöscht (07.08.2026).** Punkte
+unten, die einen Klaviyo-Flow, einen Newsletter über Klaviyo oder ein Netlify-Deploy
+verlangen, sind gegenstandslos. **Shopify ist das Frontend.**
 
 ## 🎯 DEINE NÄCHSTEN 5 SCHRITTE (alles andere ist erledigt oder wartet darauf)
 

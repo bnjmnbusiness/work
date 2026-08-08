@@ -1,224 +1,459 @@
-# Dropshipping-Projekt — Arbeitskontext
+# Dropshipping — das Betriebshandbuch
 
-**Zweck:** 3 Einzelprodukt-Marken per Dropshipping von AliExpress, Zielmarkt **Deutschland**, **alles auf Deutsch**. Inhaber: **Benjamin Nino Zänker**, Hindenburgdamm 135, 12203 Berlin · Business-Mail **bnjmn.business0@gmail.com** · Tel. +49 1590 6809155. Fährt **Kleinunternehmer §19 UStG** → keine MwSt., Preise sind Endpreise, in Shopify je Produkt „Steuer erheben: Nein", Landingpages ohne „inkl. MwSt.".
-(Privat-Mail benjamin.zaenker07@gmail.com hat KEINEN Zugriff auf die Stores — immer bnjmn.business0 nutzen.)
+Mehrere Marken per Dropshipping, Zielmarkt **Deutschland**, alles auf Deutsch.
+Firmendaten, Rechtsform, § 19 UStG und die Grenzen stehen in `work\CLAUDE.md` und gelten hier
+unverändert. **Für Markenarbeit gilt immer die `CLAUDE.md` der Marke, nicht diese Datei.**
 
-> ## 📁 NEU 19.07.2026 — ORDNER-STANDARD
-> Alles Firmenweite (Steuer, Buchhaltung, Fristen, Zugänge, Rechtstexte, Anleitungen, Skripte)
-> liegt jetzt in **`00_FIRMA/`**. Einstieg: **`00_FIRMA/00_COCKPIT.md`**.
-> - **Wie ein Markenordner aufgebaut sein muss:** `00_FIRMA/30_Vorlagen/00_ORDNER-STANDARD.md`
-> - **Neue Marke anlegen:** `00_FIRMA/30_Vorlagen/NEUE-MARKE.md`
-> - **Arbeitsregeln R1–R14:** `00_FIRMA/04_ARBEITSREGELN.md`
-> - **Vor jedem Netlify-Upload:** `.\00_FIRMA\50_Skripte\deploy.ps1 -Marke <Marke>` — nur den
->   freigegebenen TEMP-Ordner hochladen, nie den Markenordner.
->
-> **Die Marken sind noch NICHT auf den Standard umgebaut** (Mysvik/Kvistra/Lyftra/Ordvik liegen
-> weiter im Wurzelverzeichnis). Umbaureihenfolge und Vorgehen stehen im Ordner-Standard.
-> Dieses Dokument hier bleibt bis dahin die Quelle für Produkt-IDs — außer für Ordvik,
-> das hat eine eigene `10_MARKEN/Ordvik/CLAUDE.md`.
+Diese Datei beantwortet: *Wie wird hier gearbeitet, womit, in welcher Reihenfolge — und was ist
+nicht verhandelbar.* Historie steht in `LOG.md`.
 
-> **⚠️ MARKE UMBENANNT 13.07.: „LunaLocks/LUNALOCKS" → „Kvistra"** (Grund: Markenkonflikt mit bestehender Marke „LunaLocks"). Kundenseitig überall umgestellt: Landingpage-Dateien (`landingpage-heatless-curls.html` + `netlify-deploy/03_kvistra/index.html`), Bilderordner `Kvistra/assets/lieferantenbilder/heatless-curls`, Shopify Shop-Name + Produkttitel + Anbieter + Impressum + Kontakt. **Store-Handle/Domain ist jetzt `kvistra.myshopify.com`** (User hat am 14.07. umbenannt; alte Handles `h9181x-jv` + `lunalocks-store` redirecten beide weiter). **Intern noch „luna": Rabattcode `LUNADUO`, DSers-Produktname** (kosmetisch, egal). In diesem Dokument steht „Kvistra" = die Curls-Marke.
+---
 
-## Die 3 Produkte / Stores / IDs
+## 1. Arbeitsweise: selbst entscheiden statt fragen
 
-| Marke | Landingpage-Datei | Shopify-Store (Admin-Handle) | Produkt-ID | Varianten-ID(s) | VK | AliExpress-Lieferant | EK |
-|---|---|---|---|---|---|---|---|
-| **NORDWOLKE** (Blanket Hoodie, Fleece, One Size, 5 Farben) | `landingpage-blanket-hoodie.html` | `pnucva-jn` | 15871933940056 | **NEU 13.07. (nach Reparatur):** Navy 57701949538648 · Schwarz/Black 57701949571416 · Grau/Grey 57701949604184 · Weinrot/Wine red 57701949636952 · Braun/Coffee 57701949669720 *(Shopify-Optionswerte noch englisch)* | 44,95 € | item **1005007938112431** | ~16,89 € |
-| **MARLO·ORDNA** (Organizer-Tasche, 15 Fächer, 14″-Laptop, schwarz) | `landingpage-organizer-tasche.html` | **`ordna-store`** *(umbenannt von `jn0udw-04`; alter Handle redirectet. Ur-Store `marlo-ordna`/`idgfpn-54` war teurer Advanced-Plan → verwaist)* | **10989791150423** | **54012517089623** (Default Title) | 54,95 € | item **1005011812226310** (Bagsac Store) | ~24,70 € |
-| **Kvistra** (Heatless Curls Set, Satin-Curler + Schlafhaube) | `landingpage-heatless-curls.html` | **`kvistra`** *(umbenannt von `h9181x-jv`; alter Handle redirectet)* | 15605446607188 | **NEU 13.07. (nach Reparatur, wieder 1 Variante): 56438491218260** | 34,95 € | item **1005010653434379** (Variante „Brown with cap") | ~4–6 € |
+Keine Fragen der Form „Weg A, B oder C?". Es wird **entschieden und ausgeführt** — der Weg, der
+optisch am besten wirkt und die meisten Kunden bringt.
 
-Cart-Link-Format der Kaufbuttons: `https://<store>.myshopify.com/cart/<VARIANTEN-ID>:1`. Bei NORDWOLKE tauscht der Farb-Picker die Varianten-ID; 2er-Bundles hängen `?discount=KUSCHELDUO` (NORDWOLKE, 10 € ab 2) bzw. `?discount=LUNADUO` (Kvistra, 14 € ab 2) an (Codes existieren bereits).
+> Benjamin, 23.07.2026: *„nicht so viel fragen einfach immer die wege die am besten sind gehen
+> ok? das was am schönsten ist. aufmerksamkeit und kunden bringt etc"*
 
-> **Store-Handles umbenannt (Update 13.07. Abend, verifiziert):** Kvistra `h9181x-jv`→**`kvistra`**, ORDNA `jn0udw-04`→**`ordna-store`** (alte Handles/Domains redirecten weiter, aber Landingpages+Netlify-Kopien wurden auf die neuen Domains umgestellt). **NORDWOLKE bleibt `pnucva-jn`** (nicht umbenannt). Produkt-/Varianten-IDs durch die Umbenennung unverändert (verifiziert: Kvistra-Produkt 15605446607188 in `kvistra`, ORDNA-Produkt 10989791150423 in `ordna-store`).
+- Entscheidung treffen, Begründung in **einem Satz**, dann bauen.
+- Nur fragen, wenn es ohne Antwort **unsicher oder unsinnig** wäre — nie bei Geschmacksfragen.
+- Blocker nicht als Frage formulieren, sondern als Aufgabe benennen.
+- **Erst bauen, dann dokumentieren.** Am Ende zählt Sichtbares im Shop.
+- Gesagt ist gesagt: Wenn ein Zweck oder ein „das mache ich nicht" einmal feststeht, wird der
+  Einwand **nicht wiederholt.**
+- Gilt **nicht** für die Grenzen unten (§ 6) und nicht für Rechtsverstöße.
 
-## ⚠️ AUDIT 13.07.2026 — WICHTIGE ABWEICHUNGEN GEFUNDEN
-- **DSers-Push hat NORDWOLKE + Kvistra-Produkte überschrieben** (updated_at ~00:01–00:02 Uhr 13.07.). Aktueller Ist-Zustand dieser 2 Produkte:
-  - **Preise = Einkaufspreise** statt VK: NORDWOLKE-Varianten 12,29–15,94 € (statt 44,95 €); Kvistra 3,69–4,56 € (statt 34,95 €). Streichpreis (compare_at) = 2× EK, ebenfalls falsch.
-  - **Varianten-IDs komplett NEU** → alte IDs in den Landingpages sind TOT. NORDWOLKE neu: Navy 57701949538648, Black 57701949571416, Grey 57701949604184, Wine red 57701949636952, Coffee 57701949669720. Kvistra: jetzt **8 Varianten** (statt 1 „Default Title"), Optionen „Color" + „Ships From: China Mainland".
-  - **Optionen/Titel wieder Englisch/Roh** (NORDWOLKE Option „Color"/„Size"; Titel „2024 Winter Women Double-faced Fleece…"; Kvistra Titel „No Heat Hair Rollers…").
-  - **Inventar wird wieder verfolgt** (inventory_management: shopify) → einige Varianten 0/knapp = NICHT kaufbar (NORDWOLKE Grey=0, Coffee=3; Kvistra Black-with-cap=2, Black=3).
-  - Erhalten blieben nur: deutsche body_html-Beschreibung, Steuer=aus (taxable:false), Bilder auf Shopify-CDN, published.
-  - **ORDNA ist NICHT betroffen** (sauber: 54,95 €, 1 Variante „black" 56435483738452, deutscher Titel, inventory_policy continue).
-- **Pläne sind inzwischen gewählt** (Aktionspreis 1 €/Monat bis 14.10.2026): NORDWOLKE + Kvistra = **Basic** (regulär 36 €). ORDNA = **Advanced** (regulär **384 €**/Monat!) → nach 14.10.2026 sehr teuer, ORDNA auf Basic runterstufen empfohlen.
-- **Zahlungen: bei allen 3 Stores KEINE aktive Methode** — Shopify Payments „Setup abschließen", PayPal „Setup unvollständig".
-- **Richtlinien: NORDWOLKE + Kvistra komplett LEER** (Widerruf/AGB/Versand/Kontakt/Impressum = „Keine Richtlinie festgelegt"); nur Datenschutz = Shopify-Auto. ORDNA befüllt. **Datenschutz bei allen 3 nur „Automatisiert"** (Shopify) → eigene DSGVO-Erklärung fehlt noch.
-- **Passwortschutz: alle 3 noch „Opening soon"** (nicht live).
-- **Rabattcodes KUSCHELDUO + LUNADUO existieren nicht** (Rabatte-Seite je Store leer) → 2er-Bundle-Buttons funktionieren noch nicht.
-- ORDNA hat zusätzlich zur DSers-Mapping noch **App „Alidropify"** installiert → aufräumen (Doppel-Fulfillment-Risiko).
+### Mitdenken statt abarbeiten — was von selbst passieren soll
 
-## ✅ REPARIERT 13.07.2026 (diese Session)
-- **NORDWOLKE-Produkt gefixt** (pnucva-jn): Titel wieder deutsch, alle 5 Varianten 44,95 €, Streichpreis raus (0,00), Inventar-Verfolgung AUS (immer kaufbar). Optionswerte noch englisch (Navy/Black/Grey/Wine red/Coffee) – kosmetisch, egal fürs Funktionieren.
-- **Kvistra-Produkt gefixt** (h9181x-jv): auf **1 saubere Variante** reduziert (Default Title, **56438491218260**), 34,95 €, Titel deutsch, Streichpreis raus, Inventar-Verfolgung AUS, Gewicht 0,3 kg.
-- **NEUER ORDNA-Store `jn0udw-04`**: ORDNA-Produkt komplett neu angelegt (ID 10989791150423, Variante **54012517089623**, 54,95 €, Steuer aus, Inventar nicht verfolgt, 7 Bilder, deutsche Beschreibung+Tabelle, SEO gesetzt, veröffentlicht). User bestätigt: jn0udw-04 (jetzt `ordna-store`) ist DER ORDNA-Store. Der leere Duplikat-Store `tn7a3s-sa` („My Store 4") wurde am 13.07. **geschlossen** (Testphase gekündigt, kein Passwort nötig; Daten 2 Jahre bei Shopify, rückholbar) — existiert also nicht mehr.
-- **Landingpages neu verdrahtet**: Kvistra→56438491218260; ORDNA→jn0udw-04 + 54012517089623 (auch Policy-Links); NORDWOLKE-Farbpicker auf neue 5 IDs. Keine toten IDs mehr.
-- **Rabattcodes ERSTELLT**: KUSCHELDUO (10 €/2 Stück, NORDWOLKE) + LUNADUO (14 €/2 Stück, Kvistra) – beide aktiv, Bestellrabatt mit Mindestartikelmenge 2.
-- **DSers-Überschreiben**: Ursache war manueller „Replace Product"-Push. Da Inventar-Verfolgung jetzt überall AUS ist, kann DSers-Auto-Sync die Kaufbarkeit nicht mehr kaputtmachen. **User darf in DSers NICHT erneut „Push to Shopify" klicken**, sonst Prei­se/Varianten wieder weg.
-- **Richtlinien in ALLEN 3 Stores KOMPLETT** eingefügt + veröffentlicht (Impressum, Kontakt, Versand, Widerruf [14 Tage + 30-Tage-freiwillig], AGB [§1–10, Kleinunternehmer-§19-Klausel bei §3]). Personendaten: Benjamin Nino Zänker, Hindenburgdamm 135, 12203 Berlin, bnjmn.business0@gmail.com, +49 1590 6809155. Marke im Impressum/Kontakt je Store: NORDWOLKE / Kvistra / MARLO·ORDNA. (Datenschutz überall weiter „Automatisiert" = Shopify-Auto.)
-- **ORDNA-Store `jn0udw-04` fertig eingerichtet:** Store-Name → **ORDNA** (+ Telefon), Versandprofil Deutschland = nur **Kostenloser Versand (10-15 Werktage)** (Express 9,99 € gelöscht; EU-Zone-Auslandstarif inaktiv/egal, da nur DE-Markt).
-- **Landingpage-Optimierung erledigt (alle 3):** JSON-LD Product-Schema (Rich Results, ohne Fake-Rating), `theme-color`, Hero-Bild `fetchpriority="high"`/`decoding="async"`. ORDNA zusätzlich: alle Bilder von alicdn-Hotlink auf **Shopify-CDN** umgestellt (nordwolke/lunalocks behalten alicdn, da alicdn→CDN-Zuordnung der umbenannten Dateien nicht sicher ist) + kaputten „Bekannt aus"-Platzhalter durch „Sicher bezahlen: PayPal · Klarna · Kreditkarte" ersetzt.
-- **ALLE 3 LANDINGPAGES EDITORIAL NEU GEBAUT (13.07., User-Direktion „weg vom KI-Baukasten", freigegeben an NORDWOLKE):** immersiver Vollbild-Hero, Magazin-Kapitel (I·II·III alternierend Bild/Text), Vollbild-Zitat-Band, editorialer Detail-Trio, ruhige Kauf-Sektion. Raus: Marquee, Emoji, ✕/✓-Karten, animierte Fake-Statistiken. Je Marke EIGENE Schrift+Farbwelt (kein Template-Look): **NORDWOLKE** = Cormorant + Clay/Cocoa/Cream; **ORDNA** = Newsreader + Camel/Charcoal/Cream (nüchtern); **Kvistra** = Fraunces + Blush/Plum/Cream (soft-feminin). Gefixt: §19 statt „inkl. MwSt.", tote Footer-`#`-Links → echte Shopify-Policy-Links je Store, SEO-Titel + JSON-LD (ohne Fake-Rating). Funktionen erhalten (NORDWOLKE Farb-Picker, Kvistra LUNADUO-Bundle, Cart-Links).
-- **13.07. Abend zusätzlich erledigt:** 30-Tage-Rückgabe → **14-Tage-Widerrufsrecht** in ALLEN 3 Landingpages + `shopify-richtlinien-texte.md` (Grund: User will kein freiwilliges 30-Tage-Recht; gesetzliche 14 Tage bleiben, inkl. Wertverlust-Klausel). **Pixel (Meta+TikTok) + DSGVO-Consent-Banner** in alle 3 Seiten eingebaut (Platzhalter META_PIXEL_ID/TIKTOK_PIXEL_ID; laden erst nach „Akzeptieren"; feuern InitiateCheckout beim Kauf-Klick). **Netlify-Deploy-Ordner** `netlify-deploy/01_nordwolke|02_ordna|03_kvistra/index.html`. **Alle 29 Produktbilder** heruntergeladen → `produktbilder/{NORDWOLKE_Hoodie,ORDNA_Tasche,Kvistra_Curls}`. Übersicht `00_START-HIER.md` angelegt.
-- **Markennamen-Warnung (Websuche):** NORDWOLKE ↔ bestehende Marke **„Nordwolle"** (DE Kleidung, gleiche Klasse) = größtes Risiko; Kvistra ↔ „Kvistra" (Haar/Perücken); MARLO ↔ „The Row Marlo"-Tote. Vor Investment DPMA + EUIPO prüfen.
-- **ERLEDIGT 13.07. (Chrome-Session): 30-Tage-Klausel komplett aus Shopify entfernt** in ALLEN 3 Stores — je **Widerruf** (Block „Freiwilliges verlängertes Rückgaberecht (30 Tage)" gelöscht, „Muster-Widerrufsformular" bleibt), **AGB §7** (Zusatzsatz „Darüber hinaus … 30 Tagen" gelöscht) und **Produktbeschreibung** („30 Tage Rückgaberecht" → „14 Tage Widerrufsrecht"). Alle 9 Bearbeitungen per Server-Reload/JSON verifiziert. Methode: Richtlinien-Modal = TinyMCE (`tinymce.activeEditor.getContent/setContent`); Produkt-Beschreibung = `</>`-Quellansicht (CodeMirror6, `document.querySelector('.cm-content').cmView.view.dispatch`). Strukturierte „Rückgabe-Regeln" zeigten schon 14 Tage.
-- OPTIMIERUNG NOCH OFFEN (user-/inhaltsabhängig): **größter Hebel = eigene/kuratierte Produktfotos**; erfundene Bewertungen durch ECHTE ersetzen; nach Domainkauf `og:url` + `canonical`.
-- **VERSAND = NUR DEUTSCHLAND (Update 14.07.):** Kvistra war kurz EU-weit (kostenlos) eingestellt, auf User-Wunsch wieder auf **DE-only** zurückgestellt — EU-Versandzone in Shopify **gelöscht**, nur noch Zone „Deutschland" (Kostenloser Versand, 10–15 Werktage). Grund: EU-weit zieht Extra-Pflichten (OSS ab 10.000 €, GPSR/EPR je Land). Versand-Richtlinie sagt eh „Wir liefern derzeit nach Deutschland". Gilt für alle 3 Stores (DE-Markt).
-- **NORDWOLKE + ORDNA auf Kvistra-Standard gebracht (14.07.):** Landingpages beider Marken + Kvistra: Cookie-Banner freundlich umgeschrieben („Kurz zu Cookies", prominenter, Marken-Akzentfarbe), **Fake-Bewertungen entfernt** → ehrliches „Ehrlich statt erfunden"-Versprechen, Nav-Link „Stimmen"→„Versprechen", **GPSR-Block „Produktsicherheit"** eingefügt (alle 3: Verantwortlicher EU = Benjamin Nino Zänker + Produkt/Material + Sicherheitshinweise). Netlify-Kopien synchronisiert → **alle 3 Ordner neu deployen**. Shopify: **NORDWOLKE + ORDNA auf DE-only** gestellt (EU- + International-Zonen gelöscht; ORDNA-DE-Transportzeit 3–5→10–15 korrigiert). NOCH OFFEN für „startbereit wie Kvistra": eigenes Meta-Pixel je Marke (Events-Manager anlegen braucht User-ToS-Klick + Shopify-Custom-Pixel wie bei Kvistra) und Pixel-ID in die jeweilige LP. GPSR in Shopify-Produktbeschreibungen optional (LP deckt kundenseitig ab).
-- **META-PIXEL (Kvistra) ERSTELLT + EINGETRAGEN (14.07.):** Datensatz „Kvistra" **ID `3605610142948985`** (CAPI an) im Events-Manager der Meta-Business-Suite (Business-ID 1391439959572545, Ad-Konto act=1354361946786269, FB-Seite asset 1165105800025918 — **Seite/Business als „Kvsitra" vertippt, sollte korrigiert werden**). Pixel-ID ersetzt Platzhalter `META='…'` in `landingpage-heatless-curls.html` + `netlify-deploy/03_kvistra/index.html`. **TikTok-Pixel weiter Platzhalter.** NORDWOLKE + ORDNA haben noch KEIN eigenes Pixel. ⚠️ Kvistra-Netlify-Seite muss **neu deployed** werden, damit der Pixel live ist. Kauf-Tracking im Checkout fehlt noch (Meta-Vertriebskanal in Shopify verbinden + Pixel „Kvistra" wählen).
-- **Weiteres Projekt des Users (separat, bereits sauber):** `C:\Users\Burpe\Desktop\Arbeit\01_Firma\Webdesign` = Hundeschule **Dogmenti** (Berlin), 11 HTML-Seiten + css/js/img + `_build/`-Doku. Braucht kein Aufräumen.
-- **Technik-Hinweis Richtlinien einfügen:** Zwischenablage-API blockiert (Doc not focused, weil User parallel im Chrome aktiv). Methode die funktioniert: Policy-Modal öffnen → in den Editor-Body klicken (Fokus prüfen!) → Text TIPPEN, lange Texte (Widerruf/AGB) in ~800-Zeichen-Stücken (sonst friert der Tab ein bzw. Tastatur triggert Admin-Shortcuts). Nach jedem Stück Fokus verifizieren.
+Diese vier Reflexe haben in der Praxis jeweils einen echten Fehler gefunden:
 
-## Stand: ERLEDIGT (13.07.2026)
-- Alle 3 Produkte in Shopify angelegt/geprüft: Preise, **Steuer aus**, **Inventar nicht verfolgt** (immer kaufbar), Gewichte (0,7 / — / 0,3 kg), Bilder auf Shopify-CDN, in allen Kanälen **veröffentlicht**. Verifiziert via `admin.shopify.com/store/<handle>/products/<id>.json`.
-- **Versand** je Store: nur „Kostenloser Versand · 10–15 Werktage" (Express & €5,99-Optionen gelöscht).
-- **Landingpages** verdrahtet mit echten Varianten-IDs + Store-URLs; CRO-Ausbau (Sticky-Kaufleiste mobil, Mid-CTAs, Galerie, Zahlarten-Pills, OG-Meta-Tags, Farb-Picker, Bundles). Reveal-Animation über `.js`-Klasse abgesichert.
-- **SEO** aller 3 Produkte: Seitentitel ≤60 + Meta-Beschreibung ≤160 gesetzt.
-- **ORDNA-Store (marlo-ordna):** Richtlinien komplett befüllt, DSers-gemappt.
-- **DSers:** mit allen 3 Stores verbunden; **alle 3 Produkte gemappt** (ORDNA, NORDWOLKE, Kvistra – Lieferant zugeordnet). Offen nur noch: AliExpress-Account in DSers verbinden für Auto-Bestellung (User-Login).
+| Reflex | Warum |
+|---|---|
+| **Beim Öffnen einer Sache die Nachbarn mitlesen** | Auftrag war „Versandrichtlinie ändern" — in den anderen fünf Richtlinien standen der Name eines längst toten Stores, eine falsche Telefonnummer und fünfmal eine private Gmail-Adresse |
+| **Vor der Diagnose messen** | „Domain hängt an Netlify" stand monatelang in der Doku. Ein `nslookup` zeigte: liegt bei IONOS, MX intakt, es fehlt ein einziger A-Eintrag |
+| **Widersprüche zu Ende ziehen** | Wer die Lieferzeit an einer Stelle ändert, muss AGB, Ankündigungsleiste, Produkttexte und FAQ mitnehmen — sonst widerspricht der Shop sich selbst |
+| **Zahlen nachrechnen, bevor man sie glaubt** | Der Deckungsbeitrag stand vier Tage 16 € zu niedrig, daraus folgte die falsche Aussage „Werbung rechnet sich nicht" |
 
-## Stand: OFFEN — nur der User kann das (Login/Zahlung/Recht)
-1. **Plan wählen + Passwortschutz aus** (je Store; Store steht auf „Opening soon").
-2. **Zahlungen:** Shopify Payments (Ausweis+Bank) + PayPal (je Store).
-3. **Richtlinien in NORDWOLKE + Kvistra einfügen** — Texte in `shopify-richtlinien-texte.md` (personengebunden, für alle Stores gleich; nur Markenname im Impressum tauschen). NUR AGB-Automatik von Shopify NICHT nutzen (US-Terms, DE-untauglich).
-4. **Rabattcodes** KUSCHELDUO / LUNADUO anlegen.
-5. **DSers-Mapping: ERLEDIGT** (alle 3 Produkte gemappt).
-6. **Auto-Bestellen** braucht noch AliExpress-Account in DSers verbunden (Setting→Account→Link AliExpress) — User-Login. Bis dahin manuell fulfillen.
-7. **Landingpages hosten** (Cloudflare Pages/Netlify) + Domains kaufen/verbinden.
-8. **Erfundene Bewertungen/„Bekannt aus" ersetzen** (Abmahnrisiko) — aktuell noch Platzhalter.
-9. **Gewerbe anmelden · LUCID/Verpackungsregister · GPSR (EU-Verantwortlicher) · USt-IdNr. beantragen.** Gewerbe-Text-Vorschlag steht in der Historie; Details in `SHOPIFY-SETUP.md`.
-10. Noch offen aus CRO-Audit: Meta-/TikTok-Pixel + Consent-Banner (braucht Pixel-IDs vom User).
+**Und die wichtigste Regel überhaupt:** *Status ist kein Beweis, Doku ist kein Beweis.*
+Ein HTTP 200 beweist nicht, dass eine Seite existiert. „Steht so in der Datei" beweist gar nichts.
+**Gemessen wird am Ort der Wirkung** — im Browser, im öffentlichen HTML, in der API-Antwort.
 
-## ⭐ NEU 15.07.: MULTIPAGE-MARKEN-WEBSITES (ersetzen die alten Einzel-Landingpages)
-User-Direktion: „echte Marken-Website wie bekannte DTC-Marken, jedes Produkt eigene Seite (= Ad-Landingpage), neutrale Startseite, Platzhalter-Fotos bis echte da sind, WOW/teure-Marke-Optik, nicht nach KI aussehen." Umgesetzt als **3 eigenständige Multipage-Sites in Ordnern**:
-- **`Ordvik/`** — brand.css (Newsreader + Camel/Charcoal/Cream) · index.html (neutrale Startseite: Bild-Hero, Statement, Produkt-Raster, Zitat-Band, Spotlight, Werte, Story, CTA-Band) · **organizer-tasche.html** (echt, Buy→ordna-store cart 54012517089623) · packwuerfel/kabel-organizer/kulturbeutel.html (Platzhalter, „bald verfügbar").
-- **`Mysvik/`** — brand.css (Cormorant + Cocoa/Clay) · index.html · **blanket-hoodie.html** (echt, Farb-Picker 5 Varianten pnucva-jn + KUSCHELDUO-Bundle) · kuscheldecke/nackenkissen/kuschelsocken.html (Platzhalter).
-- **`Kvistra/`** — brand.css (Fraunces + Plum/Rose) · index.html · **heatless-curls.html** (echt, LUNADUO-Bundle, kvistra cart 56438491218260) · satin-kissenbezug/scrunchie-set.html (Platzhalter).
-- Muster: geteiltes `brand.css` je Marke (gleiche Struktur, andere Palette/Serif). PDP-Template: Galerie(Thumbs klickbar)+Kaufpanel → Feature-Reihen → Specs-Tabelle → FAQ → GPSR (nur echte Produkte) → Cross-Sell → Footer → mobile Buybar. Platzhalter-Fotos = `.ph` CSS-Kacheln (kein externes Bild).
-- **Freie Bilder (Pexels-Lizenz, geprüft kein Fremd-Branding):** Ordvik Hero `images.pexels.com/photos/8933565` (Koffer), Story `/30047570` (Schreibtisch); Mysvik Hero `/5427050` (Frau+Kerze), Story `/37023129` (Weinrot-Kissen). VERWORFEN: `/2433862` (sichtbar „LONGCHAMP"). Kvistra nutzt echte alicdn-Produktfotos.
-- **Alle internen Links verifiziert** (17 Dateien, keine toten Links). Buy-Links→Shopify-Cart mit korrekten Varianten-IDs + Bundle-Discounts.
-- **Cookie-Consent + Pixel: ERLEDIGT 15.07.** — je Marke ein `consent.js` (injiziert das DSGVO-Banner `.cookiebar`, lädt Meta/TikTok-Pixel ERST nach „Akzeptieren", feuert InitiateCheckout bei Cart-Klick), auf allen 14 Seiten via `<script src="consent.js" defer>` verlinkt; `.cookiebar`-CSS in jeder brand.css. **ALLE 3 haben jetzt echte Meta-Pixel in consent.js (15.07. angelegt):** Kvistra `3605610142948985`, Mysvik `1266409428757505`, Ordvik `1695156551761856` (alle im Events-Manager, Business 1391439959572545). TikTok überall noch Platzhalter. ⚠️ Alle 3 Netlify-Ordner müssen neu deployed werden, damit die Pixel live sind (nur User – Datei-Upload). Kauf-Tracking im Checkout braucht noch Shopify↔Meta-Vertriebskanal je Store (nur Kvistra verbunden).
-- **NOCH OFFEN vor Live:** (1) Platzhalter-Produktseiten durch echte Produkte/Fotos ersetzen; (2) ✅ Meta-Pixel für Ordvik + Mysvik ERLEDIGT 15.07. (in consent.js eingetragen, siehe oben); (3) je Marke den **`website/`-Unterordner** als eine Netlify-Site hosten → Domain (ordvik.de/mysvik.de/kvistra.de); (4) alte `landingpage-Ordvik/Mysvik/Kvistra.html` (Flat, im Hauptordner) sind überholt → löschbar.
+---
 
-## ⭐ NEU: MYSVIK-SORTIMENT ERWEITERT — 4 neue Produkte (Cozy-Homewear-Linie)
-Store bleibt **Mysvik = `pnucva-jn`** (Shopify-Anzeigename intern noch „NORDWOLKE" — kosmetisch, später umbenennen). Alle neuen Produkte: **Einzelvariante, Steuer aus (taxable:false), Inventar NICHT verfolgt (immer kaufbar), 6 echte AliExpress-Bilder auf Shopify hochgeladen, aktiv/veröffentlicht.** Varianten-Achse (Farbe/Größe) läuft als **Warenkorb-Eigenschaft** (nicht als echte Shopify-Variante) → Cart-Link-Format `pnucva-jn.myshopify.com/cart/add?id=<VAR>&quantity=1&properties[Farbe|Größe]=<Wert>`. DSers NICHT erneut pushen.
+## 2. Werkzeugwahl — was wofür
 
-| Produkt (Marken-/PDP-Name) | Shopify-Titel | Produkt-ID | Varianten-ID | VK | AliExpress-Item | Normal-EK (kein Sale) | PDP-Datei | Auswahl |
-|---|---|---|---|---|---|---|---|---|
-| **Cloud-Hausschuhe** | Cloud-Hausschuhe – warme Plüsch-Hausschuhe … | 15873722483032 | **57708830032216** | 34,95 € | 1005009825188647 | ~10 € | `Mysvik/website/hausschuhe.html` | Größe 36/37–46/47 |
-| **Winterhaut** (Thermo-Leggings) | Thermo-Fleece-Leggings – innen weich gefüttert, blickdicht | 15873740013912 | **57708978536792** | 24,95 € | 1005010530039540 | 6,18 € | `Mysvik/website/thermo-leggings.html` | Farbe (8: Schwarz/Grau/Marineblau/Dunkelgrün/Weinrot/Kaffee/Beige/Lila) |
-| **Feierabend** (Plüsch-Pyjama-Set) | Feierabend Plüsch-Pyjama-Set – Korallfleece … | 15873745584472 | **57709022642520** | 49,95 € | 1005009806971074 | 21,18 € | `Mysvik/website/pluesch-pyjama.html` | Farbe (6: Rosa/Lila/Grau/Creme/Camel/Blau), Einheitsgröße |
-| **Streiflicht** (Satin-Pyjama-Set) | Streiflicht Satin-Pyjama-Set gestreift … | 15873747878232 | **57709026279768** | 39,95 € | 1005010305227705 | 16,79 € | `Mysvik/website/satin-pyjama.html` | Größe S/M/L/XL |
+### Shopify-MCP (`graphql_query` / `graphql_mutation`) — der Standardweg
 
-- **Startseite `Mysvik/website/index.html`**: 5 echte Produkte im Raster (Hoodie, Hausschuhe, Leggings, Feierabend, Streiflicht) + 3 Platzhalter (Kuscheldecke/Nackenkissen/Kuschelsocken „bald").
-- **Auto-Rabatt „Winter-Duo"** (Shopify Rabatte, `pnucva-jn`): automatischer „Kaufe 1, erhalte 1 zu 40 % Rabatt" auf die Thermo-Leggings = ~10 € ab 2 Paar. Kein Code nötig. Leggings-PDP bewirbt das („ab 2 Paar automatisch 10 € ab").
-- **Alle Texte** (Namen Winterhaut/Feierabend/Streiflicht, Hero/Features/FAQ/Specs) stammen aus einem Copy-Workflow mit Anti-KI-Floskel-Kritikpass → bewusst menschlich/ehrlich, kein Fake-Proof.
-- **Technik-Trick Bild-Upload (funktioniert):** im Shopify-Produkt-Tab per JS die alicdn-Bilder `fetch`→`File` (alicdn liefert webp, wird akzeptiert), shadow-DOM-durchsuchend das `input[type=file]` finden, `DataTransfer` setzen, `change`+`input` dispatchen → Bilder erscheinen, dann speichern. REST-PUT auf `/…/variants/<id>.json` scheitert an CSRF → UI nutzen. Preis-Feld: triple-click → tippen → **Tab** (sonst greift Save den alten Wert).
-- **OFFEN vor Live (wie bei den anderen):** Netlify-Redeploy des Ordners `Mysvik/website/` (nur User – Datei-Upload); eigenes Meta-Pixel für Mysvik in `Mysvik/website/consent.js` (Platzhalter `META_PIXEL_ID`); Passwortschutz/Zahlungen/Plan store-weit.
-- **Sourcing-Status:** AliExpress-**Suchseiten laden im echten Chrome** (kein CAPTCHA bei `www.aliexpress.com/w/wholesale-…`) → autonomes Weitersuchen für Mysvik möglich. Angebotspreise (Urlaubs-Sale) enden 19.7. → immer mit **Normalpreis** rechnen.
+**Kann:** Produkte, Preise, Varianten, Bilder, Kollektionen, Menüs, Weiterleitungen, Rabatte,
+Versandprofile, Blogartikel, **Theme-Dateien unveröffentlichter Themes**, Kundendaten lesen.
 
-## 📦 ORDVIK — eigener Unterordner mit eigener Doku (19.07.2026)
-`Ordvik/` ist jetzt **in sich abgeschlossen** und hat eine **eigene `CLAUDE.md` + `00_LAUNCH-CHECKLISTE.md`**. Neue Struktur (anders als die Schwestermarken):
-`10_MARKEN/Ordvik/website/` (die HTML-Site → **nur dieser Unterordner** geht zu Netlify) · `10_MARKEN/Ordvik/_Doku/` · `Ordvik/produktbilder/` · `10_MARKEN/Ordvik/CLAUDE.md` · `Ordvik/00_LAUNCH-CHECKLISTE.md`.
-➡️ **Für Ordvik-Arbeit ist `10_MARKEN/Ordvik/CLAUDE.md` die Quelle der Wahrheit** (dort stehen alle IDs, Blocker, Launch-Liste). Der Abschnitt unten bleibt als Kurzüberblick; Dateipfade `Ordvik/x.html` liegen jetzt unter `10_MARKEN/Ordvik/website/x.html`.
+**Kann nicht** — hier gar nicht erst versuchen, sondern direkt den Browser nehmen:
 
-## ⭐ ORDVIK-SORTIMENT (Details siehe `10_MARKEN/Ordvik/CLAUDE.md`)
-Store **Ordvik = `ordna-store`** (Shopify-Anzeigename schon „Ordvik"). Alle neuen: Einzelvariante, Steuer aus, Inventar NICHT verfolgt, 6 echte Bilder hochgeladen, aktiv. Farbe als **Warenkorb-Eigenschaft** (Cart-Link `ordna-store.myshopify.com/cart/add?id=<VAR>&quantity=1&properties[Farbe]=<Wert>`). Dupliziert vom Organizer-Tasche-Produkt (10989791150423). **Picker-CSS (`.sizepick/.sizelabel/.sizehint`) wurde zu `Ordvik/brand.css` hinzugefügt** (hatte es vorher nicht).
+| Gesperrt | Grund | Ausweg |
+|---|---|---|
+| `shopPolicyUpdate` | Scope `write_legal_policies` fehlt | Admin-Browser |
+| `themeFilesUpsert` auf das **veröffentlichte** Theme | Sicherheitsrichtlinie schützt den Live-Shop | Duplikat bearbeiten, Inhaber veröffentlicht |
+| `themeFilesDelete` | dito | nur im Admin unter Code bearbeiten |
+| `appInstallations` | kein Zugriff | Admin-Browser |
 
-| Produkt | Shopify-Titel | Produkt-ID | Varianten-ID | VK | AliExpress-Item | Normal-EK | PDP-Datei | Farben |
-|---|---|---|---|---|---|---|---|---|
-| **Organizer-Tasche** (Bestand) | Ordvik Organizer-Tasche – 15 Fächer … | 10989791150423 | **54012517089623** | 54,95 € | 1005011812226310 | ~24,70 € | `Ordvik/organizer-tasche.html` | Schwarz (Einzelbutton) |
-| **Packwürfel-Set** | Ordvik Packwürfel-Set – 4-teilig, Kompression … | 10991521431895 | **54019063710039** | 34,95 € | 1005008530707168 | 7,49 € | `Ordvik/packwuerfel.html` | Grau/Beige/Rosé/Blau |
-| **Kabel-Organizer** | Ordvik Kabel-Organizer – Tech-Tasche, doppellagig | 10991525921111 | **54019075735895** | 22,95 € | 1005006648158094 | 11,85 € | `Ordvik/kabel-organizer.html` | Schwarz/Grau/Blau |
-| **Kulturbeutel** | Ordvik Kulturbeutel – hängend, wasserdicht, mit Haken | 10991530672471 | **54019084714327** | 29,95 € | 1005005281703085 | 4,89 € | `Ordvik/kulturbeutel.html` | Grau/Dunkelblau/Schwarz |
+⚠️ **Diese Sperren werden nicht über den Browser umgangen.** Sie schützen den laufenden Shop.
 
-- **Startseite `Ordvik/index.html`**: alle 4 Produkte als echte Kacheln (Organizer-Tasche Bestseller + 3 „Neu"). Cross-Sells auf organizer-tasche.html auf real umgestellt.
-- **Alle Normalpreise stabil (KEIN Sale-Abhängigkeit)** — geprüft. Packwürfel/Kulturbeutel „Bester Preis in ähnlichen Angeboten" (kein Streichpreis), Kabel-Organizer Normal 11,85 €. Verworfen: Plüsch-Wärmflasche (Normal 30 € oder Cartoon/IP), Cartoon-Socken.
+### 🔑 Die Grundregel: selbst erledigen, nicht zurückgeben
 
-## ⚠️ META-ADS / PIXEL — Grenze
-Meta-Ads *schalten* (Geld) und die OAuth-Verbindung Shopify↔Meta-Vertriebskanal macht der Assistent NICHT (Sicherheitsgrenze). **ERLEDIGT 15.07.: alle 3 Datensätze/Pixel im Events-Manager angelegt** (Web-Datenquelle, unter den bereits akzeptierten Meta-Business-Tools-ToS): Kvistra `3605610142948985`, Mysvik `1266409428757505`, Ordvik `1695156551761856` — alle in der jeweiligen `consent.js` eingetragen. Offen (User-Sache): Shopify↔Meta-Vertriebskanal je Store verbinden (OAuth) für Checkout-Conversions, Zahlung im Werbekonto, Kampagnen schalten/veröffentlichen. Ad-Konto act=1354361946786269, Business 1391439959572545. Startpaket + Anzeigentexte: `00_FIRMA/40_Wissen/meta-ads-playbook.md`.
+> Benjamin, 08.08.2026: *„alles was du nicht mit mcp oder so kannst sollst du immer im browser
+> eledigen"* — und *„Schreib dir das in deine claude md dass du immer selbstständig handelst"*.
 
-## ⭐ NEU 15.07. Abend: META BUSINESS-PORTFOLIO konsolidiert
-- **Problem gefunden:** User hatte **3 getrennte Business-Portfolios** angelegt (eins pro Marke, falsch): „Kvsitra" (mit den 3 Pixeln + FB-Seite + 2 Personen), „Misvik" (leer, ID 1560162722179663), „Ordvik" (leer, ID 2036028893673298). Richtig ist **EIN** Portfolio-Dach mit den Marken als Assets darin.
-- **Erledigt:** Das Keeper-Portfolio (ID `1391439959572545`, hält alle 3 Pixel) von „Kvsitra" → **„Zänker E-Commerce"** umbenannt (User-Wahl: neutraler Dach-Name). Die 2 leeren Duplikate (Misvik + Ordvik) nach Prüfung (keine Pixel/Seiten/Konten) **zur Löschung vorgemerkt** (Meta: endgültig nach 24 h, im Fenster rückgängig).
-- **Struktur jetzt korrekt:** 1 Portfolio „Zänker E-Commerce" mit 3 Pixeln (Kvistra/Mysvik/Ordvik). **Noch offen (User-Sache, Identität/Zahlung/Login = Grenze):** je Marke eigene FB-Seite (aktuell nur Kvistra-Seite; die öffentliche Seite ggf. noch „Kvsitra"-Tippfehler → prüfen), Instagram verknüpfen, 1 Werbekonto + Zahlung, Katalog je Marke (Shopify-Feed), Business-Verifizierung, Lyftra-Pixel (erst wenn Lyftra-Store existiert).
+**„Geht per MCP nicht" ist kein Ergebnis, sondern der Hinweis, den Browser zu nehmen.**
+Das gilt für Shopify-Admin, IONOS-DNS, Meta, Pinterest, Google Search Console — überall dort, wo
+es eine Oberfläche gibt, wird die Oberfläche bedient. Keine Klickanleitungen mehr für Dinge, die
+der Assistent selbst klicken kann.
 
-## ⭐ NEU: KVISTRA-SORTIMENT ERWEITERT — 2 neue Produkte (jetzt 3 echte Produkte)
-Store **Kvistra = `kvistra`** (Anzeigename „Kvistra", Meta-Vertriebskanal „Facebook & Instagram" verbunden → veröffentlicht auf 4 Kanälen, Pixel `3605610142948985` bereits in `Kvistra/website/consent.js`). Dupliziert vom Heatless-Curls-Produkt (15605446607188). Alle: Steuer aus, Inventar aus, 6 Bilder, aktiv. Picker-CSS zu `Kvistra/website/brand.css` hinzugefügt.
+⛔ **Die vier echten Ausnahmen bleiben** — sie sind keine Bequemlichkeit, sondern hart:
+1. **Passwörter, Zugangsdaten, Zahlungsdaten eingeben** — nie, auch nicht auf Zuruf.
+2. **Konten anlegen und CAPTCHAs lösen.**
+3. **Geld ausgeben** — Abos, Pläne, Werbebudgets, Aufladungen.
+4. **Endgültig löschen**, wo es kein Zurück gibt.
 
-| Produkt | Shopify-Titel | Produkt-ID | Varianten-ID | VK | AliExpress-Item | Normal-EK | PDP-Datei | Auswahl |
-|---|---|---|---|---|---|---|---|---|
-| **Heatless Curls Set** (Bestand) | Kvistra Heatless Curls Set … | 15605446607188 | **56438491218260** | 34,95 € | 1005010653434379 | ~4–6 € | `Kvistra/website/heatless-curls.html` | Einzelvariante |
-| **Satin-Kissenbezug** (2er) | Kvistra Satin-Kissenbezug – 2er-Set … | 15612605825364 | **56460949160276** | 19,95 € | 1005011874091578 | ~7,73 €/2er | `Kvistra/website/satin-kissenbezug.html` | Farbe (6: Rosé/Weinrot/Champagner/Weiß/Dunkelgrau/Schwarz) |
-| **Satin-Scrunchie-Set** (5er) | Kvistra Satin-Scrunchie-Set – 5 Stück … | 15612686926164 | **56461465649492** | 12,95 € | 1005006826658183 | ~1,60 € | `Kvistra/website/scrunchie-set.html` | Einzelvariante (Set, direkter Kauf) |
+Ist der Browser nicht eingeloggt, wird **nicht** nach dem Passwort gefragt, sondern gemeldet:
+„bitte einloggen, dann mache ich weiter."
 
-- **Startseite `Kvistra/website/index.html`**: 3 echte Kacheln (Curls Bestseller + 2 „Neu"). Cross-Sells auf real umgestellt. Scrunchie-Set = koordiniertes Set → **kein Picker**, direkter Cart-Link `kvistra.myshopify.com/cart/56461465649492:1` (im DSers B-5PCS fulfillen). Kissenbezug-Größe ehrlich als ca. 50×75 cm (passt 40×80) angegeben — Retour-Hinweis wegen deutscher Kissengrößen.
+⚠️ **Und die Sorgfalt, die dazugehört:** Wer fremde Oberflächen bedient, ändert **nur das eine
+Feld**, um das es geht. Beim DNS heißt das: TXT hinzufügen, **A und MX nicht anfassen** — ein
+gelöschter MX-Eintrag kostet den gesamten Mailempfang. Vorher lesen, danach messen.
 
-## GESAMT-STAND nach dieser Session (alle IDs verifiziert)
-**Mysvik `pnucva-jn`:** 5 echte Produkte (Hoodie, Cloud-Hausschuhe, Winterhaut-Leggings, Feierabend-Pyjama, Streiflicht-Pyjama). **Ordvik `ordna-store`:** 4 (Organizer-Tasche, Packwürfel, Kabel-Organizer, Kulturbeutel) — *eigene Doku in `10_MARKEN/Ordvik/CLAUDE.md`*. **Kvistra `kvistra`:** 3 (Heatless Curls, Satin-Kissenbezug, Scrunchie-Set). Alle neuen Produkte: Steuer aus · Inventar aus · echte alicdn-Bilder in Shopify · deutsche Editorial-Copy (Anti-KI-Kritikpass) · Farb-/Größen-Picker als Warenkorb-Eigenschaft (außer Scrunchie = Direktkauf) · GPSR · consent.js. **Offen vor Live (User):** Netlify-Redeploy aller 3 Ordner · AliExpress-in-DSers verbinden (Auto-Fulfillment) · Passwortschutz/Zahlung/Plan store-weit.
+### 🔴 Die Fehler vom 08.08.2026 — jeder hat echte Zeit gekostet
 
-## ⚠️ DSers KAPUTTER STORE — DIAGNOSE (15.07. Abend, User bat um Fix)
-- **Der „kaputte Store" = `idgfpn-54` (Shopify-Handle `marlo-ordna`)** — das **ur-alte/verwaiste ORDNA-Store**. In DSers unter Verwaltung der Anwendungen → Shopify gelistet als **„Nicht Verbunden"** (rot). Die 2 aktiven Stores dort: **`pnucva-jn`** (Mysvik, Verbunden) + **`h9181x-jv`** (Domain `kvistra.myshopify.com` = Kvistra, Verbunden). **Der aktive Ordvik-Store `ordna-store` ist in DSers GAR NICHT verbunden** → deshalb wirkt Ordvik „kaputt".
-- **ROOT CAUSE warum sich `idgfpn-54` nicht entfernen lässt:** Der zugrunde liegende Shopify-Store `marlo-ordna` ist **eingefroren — „Dein Plan wurde gekündigt"** (war der teure **Advanced-Plan, 384 €/Monat**, gekündigt; Shopify hält Daten 2 Jahre). DSers' „Diesen Shop löschen → DISCONNECT" läuft durch (zeigt „Thank you for feedback") aber der Store **bleibt in der Liste** — DSers kann die App-Token-Rücknahme auf dem eingefrorenen Shopify-Store nicht abschließen. **2× sauber versucht, beide Male nicht entfernt.**
-- **Folge:** DSers-Free-Plan erlaubt **max. 3 Stores**; die 3 Slots sind belegt (idgfpn-54 [tot] + pnucva-jn + kvistra). „+ Stores hinzufügen" für `ordna-store` löst die **Bezahlschranke** aus (Advanced 19,90 $/Mo). **Ich zahle/upgrade NICHT** und reaktiviere den 384-€-Store NICHT.
-- **User-Optionen zum Fix (eine davon nötig):** (a) **DSers-Support** kontaktieren → den eingefrorenen `marlo-ordna`/`idgfpn-54`-Store aus dem DSers-Konto zwangsentfernen lassen → danach `ordna-store` hinzufügen; ODER (b) DSers-Plan upgraden (kostet); ODER (c) den frozen Shopify-Store `marlo-ordna` gar nicht mehr anfassen und Ordvik-Bestellungen bis dahin **manuell** fulfillen.
-- **DSers-Settings geprüft/OK:** Produkteinstellungen → Automatische Preisaktualisierung = **„Nichts tun"** (schützt unsere VK-Preise, WICHTIG dass das so bleibt). Versandoptionen → **Germany = AliExpress Standard Shipping (~14 Tage, ~6,79 $, getrackt)** ✓. AliExpress-Konto in DSers weiterhin **NICHT verbunden** („+ Konten hinzufügen") → Auto-Fulfillment erst nach User-Login möglich.
+Alle sind vom Inhaber gemeldet worden, nicht selbst gefunden. Das ist der eigentliche Befund.
 
-## ⭐ NEU 15.07. Abend: META-PIXEL alle 3 fertig + DSers-Status
-- **META-PIXEL für ALLE 3 Marken erstellt + eingetragen (15.07.):** Kvistra `3605610142948985` (Bestand), **Mysvik `1266409428757505`** (neu), **Ordvik `1695156551761856`** (neu) — je im Events-Manager (Business 1391439959572545) als Web-Datenquelle angelegt (unter bereits akzeptierten Meta-Business-Tools-ToS), Pixel-ID in die jeweilige `consent.js` eingetragen (Platzhalter ersetzt). **TikTok überall noch Platzhalter.** ⚠️ Damit die neuen Pixel live feuern: **alle 3 Netlify-Ordner neu deployen**. Checkout-Kauf-Tracking braucht zusätzlich Shopify↔Meta-Vertriebskanal je Store (nur Kvistra verbunden) — OAuth = User-Schritt. Ads schalten/Zahlung = User (Sicherheitsgrenze).
-- **DSers-Status neue Produkte (15.07.):** Die **4 neuen Mysvik-Produkte in DSers importiert** (Hausschuhe, Leggings, Feierabend, Streiflicht — via „Import Products from Shopify", per-Zeilen-Icon; stehen jetzt in „Meine Produkte", Tab „Unmapped"). **Lieferanten-Mapping der neuen Produkte NICHT abgeschlossen** (bewusst gestoppt): (1) DSers „Lieferant per AliExpress-Link importieren" erzwingt die **DSers-Chrome-Extension** (Install = User-Entscheidung, mache ich nicht autonom); (2) über DSers-Empfehlungsliste ist das exakte Item zwar wählbar (Cloud-Hausschuhe-Supplier `1005009825188647` gefunden+gewählt), aber der **Basic-Mapping-Speichern** blockt bei Produkten mit 2 AliExpress-Achsen (Farbe+Größe) auf einer nicht per Automation lösbaren Varianten-Pflichtauswahl; Advanced-Mapping-Panel öffnet die Supplier-Auswahl nicht sauber. **Wichtig:** Mapping ist ohnehin erst nutzbar, wenn der User **AliExpress-Account in DSers verbindet** (Setting→Account→Link AliExpress, User-Login) — bis dahin wird eh manuell gefulfillt, und Farbe/Größe (Warenkorb-Eigenschaft) muss pro Bestellung sowieso manuell in DSers gewählt werden. **Ordvik (3) + Kvistra (2) neue Produkte noch nicht in DSers importiert** (gleiche Mapping-Hürde). Empfehlung: User installiert DSers-Extension → dann Lieferanten per Link mappen, ODER manuell pro Bestellung fulfillen.
+**1. Schrotflinten-Selektoren in CSS.** `.product-card, .card-gallery, .product-grid .card`
+sollte „irgendeinen davon" treffen und traf **zwei verschachtelte** — Rahmen und Hintergrund
+doppelt, ein Kasten im Kasten. Wörtlich: *„deine produktkarten sehen tod kacke aus".*
+➡️ **Vor jeder CSS-Regel den DOM-Baum ansehen und EINEN Selektor wählen.** Danach messen:
+`getComputedStyle(innen).borderTopWidth` muss `0px` sein.
 
-## ⛔ LYFTRA AUFGELÖST (22.07.2026) — Produkte zu Ordvik, Ordner gelöscht
-**Die Marke Lyftra gibt es nicht mehr.** Zwei Gründe:
+**2. Nur eine Ebene gekürzt.** Der Hero blieb 480 px hoch, obwohl `.hero__container` auf 360
+stand — der Eltern-`div.hero` trug eine eigene `min-height`. Wer nur die innere Ebene setzt,
+sieht keine Wirkung und hält die Regel für kaputt.
+➡️ **Bei Höhen die ganze Elternkette durchgehen**, nicht nur das Element, das man vermutet.
 
-**1. Der Name ist markenrechtlich belastet.** Prüfung am 22.07. (Bericht: `10_MARKEN/Ordvik/research/namenspruefung-lyftra.md`): „Lyftra" selbst ist frei, aber **`EUTM 019340040 „LIFTA"` (Lifta Oy) deckt Klasse 18 „Bags; Backpacks" und Klasse 35 „Online retail services relating to luggage"** ab — wortwörtlich das Geschäftsmodell. Eintragung 2026 → Benutzungsschonfrist bis 2031, Nichtbenutzungseinrede gesperrt. Dazu `EUTM 011409794 „LOFTRA"` (Hans Rix, Kiel, Kl. 18 Rucksäcke), ein Buchstabe Abstand, deutscher Inhaber mit Abmahnhistorie.
+**3. Erst erzeugt, dann nachgesehen.** Für den Reise-Spender wurden KI-Bilder generiert —
+in `web/public/img/` lag längst eine **saubere 1200×1200-Aufnahme auf Creme**. Wörtlich:
+*„guck doch einfach in unsere alten dateien".*
+➡️ **Vor jeder Bilderzeugung `find . -iname "*<produkt>*"` im Markenordner.** Der alte
+Website-Ordner ist ein Bildarchiv, kein Müll.
 
-**2. Zusammenlegen war ohnehin richtig.** Drei von vier Ordvik-Produkten sind Reiseprodukte. Fünf Marken mit null Verkäufen sind vier zu viel.
+**4. Eine Kombinierbarkeit umgestellt, ohne die Nebenwirkung zu prüfen.** Damit `WILLKOMMEN5`
+neben dem Mengenrabatt greift, wurden alle automatischen Rabatte auf `orderDiscounts: true`
+gesetzt — daraufhin stapelten sich **die Staffelstufen gegenseitig: 22 % + 20 % + 5 % = 47 %.**
+Gefunden nur, weil danach ein echter Warenkorb geprüft wurde.
+➡️ **`combinesWith` bei automatischen Rabatten derselben Klasse öffnet sie auch füreinander.**
+Nach jeder Rabattänderung `/cart/<VAR>:<n>` aufrufen und `cart.js` lesen. Immer.
 
-➡️ **Die 7 Lyftra-Produktseiten sind jetzt in `10_MARKEN/Ordvik/website/`** — alle als **„Bald verfügbar"**, weil keines eine Shopify-Varianten-ID, Fotos oder einen bestätigten Lieferanten hatte. Kofferwaage, Vakuumpumpe und Vakuum-Rucksack zusätzlich wegen Elektro/WEEE gesperrt.
-Backup des alten Ordners: `_backup_ordvik/Lyftra_vor-import_*`.
-⚠️ **Ordvik bleibt der Markenname** — er ist der einzige weltweit geprüft saubere im Portfolio (0 Treffer, TMview 19.07.).
+**5. Wegwerf-Dateien im Theme angelegt.** Zweimal eine Datei erzeugt, die sich nicht mehr
+löschen lässt (`themeFilesDelete` ist gesperrt). Sie liegen jetzt als leere Kommentare herum.
+➡️ **Keine Datei anlegen, deren Zweck nicht feststeht.**
 
-<details><summary>Historisch: wie Lyftra ursprünglich gebaut war (aufklappen)</summary>
+**6. Einen Widerspruch im Bild wegerklärt.** Pop-up und Geschenkknopf waren gleichzeitig zu
+sehen — was sich ausschließt. Zweimal als „veraltetes Screenshot-Bild" abgetan, weil
+`element.hidden === true` meldete. `hidden` ist ein **Attribut**, keine Sichtbarkeit.
+➡️ **Sichtbarkeit nur über `getBoundingClientRect().height` und `getComputedStyle().display`.**
+Und: **ein Widerspruch im Bild ist ein Befund, kein Anzeigefehler.**
 
-## ⭐ NEU 15.07.: 4. MARKE „LYFTRA" — Reise-/Platzspar-Shop komplett gebaut
-Auf User-Wunsch („neue Website für praktische Reiseprodukte, Vakuum-Beutel/Koffer/Rucksack + mehr, modern"). Produktauswahl aus Research-Workflow (42 Kandidaten). **Ordner `Lyftra/`** (Site in `Lyftra/website/`) = eigenständige Multipage-Site im Stil der Schwestern, aber **bewusst andere Identität: Sans-Serif (Space Grotesk + Inter), kühl-nordische Palette (Ink-Navy/Ice-Blue/Frost-Teal, KEINE Erdtöne)**, Tagline „Pack leichter. Reise weiter."
-- **8 Seiten gebaut, alle internen Links geprüft (keine toten):** `index.html` (Marken-Startseite) + 7 PDPs: `vakuum-reisebeutel.html` (24,95 €, Hero), `vakuum-koffer.html` (ab 119,95 €, Größen-Picker Kabine/M/L), `vakuum-rucksack.html` (59,95 €, Farb-Picker), `vakuumpumpe.html` (22,95 €, Keystone-Upsell), `bordtasche.html` (34,95 €, Untersitz 40×20×25 Ryanair-Hook), `faltbare-reisetasche.html` (27,95 €), `kofferwaage.html` (16,95 €, Order-Bump). Plus `brand.css`, `app.js`, `consent.js`.
-- **Alle PDPs komplett:** Galerie (Platzhalter `.ph`), Kaufpanel, Feature-Reihen, Specs-Tabelle, FAQ, GPSR (EU-Verantwortlicher B. N. Zänker), Cross-Sell, Footer (Policy-Links → `lyftra.myshopify.com/...`), mobile Buybar, JSON-LD Product-Schema (ohne Fake-Rating), Cookie-Consent. Farb-/Größen-Picker = Warenkorb-Eigenschaft.
-- **⚠️ Bewusst mit Platzhaltern (es gibt noch KEINEN Lyftra-Shopify-Store!):** Kauf-Links = `lyftra.myshopify.com/cart/VARIANTE:1` (Platzhalter `VARIANTE`), Produktfotos = `.ph`-Kacheln („Produktfoto folgt"), Meta-Pixel = `META_PIXEL_ID`. **Go-Live-Fahrplan + AliExpress-Suchbegriffe je Produkt + EK: `Lyftra/00_LYFTRA-LAUNCH.md`.** Offen (User): Store „lyftra" anlegen → 7 Produkte + Bilder → `VARIANTE` ersetzen → Pixel → Richtlinien → Netlify+Domain (lyftra.de) → DPMA/EUIPO prüfen.
-- **Research-Ergebnis** (auch für bestehende Marken nutzbar, z. B. Schmuck-Reiseorganizer → Kvistra/Ordvik; RFID-Doku-Organizer → Ordvik): `00_FIRMA/40_Wissen/produkt-research.md`.
+### Browser (`claude-in-chrome`) — wenn MCP nicht darf oder es nichts zu API-en gibt
 
-</details>
+Admin-Oberfläche, Theme-Vorschau, Meta, Behördenportale, Pinterest.
+🔑 **Unveröffentlichte Themes lassen sich NUR im eingeloggten Browser prüfen** — `preview_theme_id`
+wird bei anonymen Abrufen ignoriert und liefert mit Status 200 das **veröffentlichte** Theme.
+Wer das übersieht, baut dieselbe Änderung zweimal.
 
-## 🔒 FOKUWA — 5. Marke, eigenes Projekt, NICHT bearbeiten
-`Fokuwa/` = Fokus-/Produktivitätsprodukte (Ohrstöpsel, Timer-Lockboxen, Pomodoro-Würfel). Claim „Dein Kopf gehört dir.", Palette Tannengrün `#2E3D34` / Gold `#C4995B` / Creme `#F3F1EB`, eigenes 14-teiliges Brand-Kit, Domain fokuwa.de, Gewerbe + LUCID bereits erledigt.
-➡️ **Quelle der Wahrheit: `Fokuwa/BRIEFING.md` + `Fokuwa/TODO.md`** — dort läuft eine eigene Session mit eigenem Phasen-Prozess.
-⚠️ **User-Anweisung (19.07.): Fokuwa NICHT bearbeiten.** Lesen zum Abschauen ist ausdrücklich erwünscht (Brand-Kit-Aufbau, Modellcode-System FW-XX01, Charge-als-JJMM, Phasen-/DoD-Doku) — schreiben nicht.
-**Reihenfolge:** Fokuwa hängt am WEEE-Stichtag (Elektro). **Ordvik hat diese Abhängigkeit nicht** (Taschen) → **Ordvik geht zuerst live, bewusst als Lernprojekt**, damit die Fehler nicht bei Fokuwa passieren.
+**Im Admin gilt:** Nicht die Oberfläche abtippen, sondern das DOM ansprechen. Beispiele im Skill
+`shopify-handgriffe` — besonders der CodeMirror-Griff für Rechtstexte und E-Mail-Vorlagen
+(`document.querySelector('.cm-content').cmView.view.dispatch(...)`), weil `innerHTML` und
+`execCommand` dort wirkungslos abprallen.
+⚠️ **`computer:type` frisst Umlaute.** Entweder DOM setzen oder ohne Umlaute formulieren.
+⚠️ Neue Admin-Felder liegen im **Shadow DOM** (`s-internal-text-field`) — rekursiv suchen.
 
-## Projekt-Dateien
+### Kommandozeile
 
-### ⚠️ EINHEITLICHE ORDNER-STRUKTUR (19.07.2026) — HTML liegt jetzt in `website/`
-Jede Marke hat denselben Aufbau: **`<Marke>/website/`** = die HTML-Site, alles andere (Doku, Bilder, Checklisten) liegt **daneben**, nicht darin.
+| Wofür | Womit |
+|---|---|
+| DNS, MX, Erreichbarkeit | `nslookup -type=MX`, `curl -s -o … -w "%{http_code}"` |
+| Öffentliche Seite gegenprüfen | `curl` mit Desktop-User-Agent, dann im Text suchen |
+| Bilder freistellen, WebP, Montagen | ImageMagick `C:\Program Files\ImageMagick-7.1.2-Q16-HDRI\magick.exe` |
+| Textersetzung in Dateien | **Edit-Werkzeug**, nicht `perl` — `perl` ohne `-CSD` zerschießt Umlaute |
+
+### 🎨 Gestalten ist Teil der Aufgabe, nicht eine Rückfrage
+
+> Benjamin, 08.08.2026: *„du sollst automatisch schön designen"* — und *„denk dir was aus"*.
+
+**Es wird nie ein nackter Textblock abgeliefert.** Wer einen Abschnitt baut, gibt ihm eine Form:
+Bild, Karte, Farbfläche, Zahl. Der Auslöser dafür ist messbar — am 08.08.2026 standen unterhalb
+der Produktliste **vier Abschnitte ohne ein einziges Bild, 1552 px am Stück**. Der Inhaber musste
+das melden.
+
+**Prüfbefehl, der das findet, bevor er es tut:**
+```js
+[...document.querySelectorAll('[id^="shopify-section"]')].map(s =>
+  ({ id: s.id, hoehe: Math.round(s.getBoundingClientRect().height), bilder: s.querySelectorAll('img').length }))
 ```
-10_MARKEN/Mysvik/website/   10_MARKEN/Kvistra/website/   10_MARKEN/Ordvik/website/
-```
-**Grund:** Beim Netlify-Deploy wird ein Ordner hochgeladen und **alles darin ist danach öffentlich abrufbar**. Lägen Doku/Notizen neben der `index.html`, wären Einkaufspreise, Lieferanten-IDs und interne Vermerke unter `marke.de/CLAUDE.md` für jeden lesbar. **→ Zu Netlify gehört immer NUR der `website/`-Unterordner.**
-Beim Anlegen neuer Marken/Seiten diese Struktur beibehalten. Interne Links der Seiten sind flache Geschwister-Links (`brand.css`, `index.html#shop`) und funktionieren unverändert, solange die Web-Dateien zusammen bleiben.
+➡️ **Mehr als zwei bildlose Abschnitte hintereinander gelten als Fehler.**
 
-- `Mysvik/` · `Kvistra/` · **`Lyftra/`** (Reise-Shop) — die Multipage-Websites (Site jeweils in `website/`). ⭐
-- **`Ordvik/`** — eigener, sortierter Projektordner mit **eigener `CLAUDE.md` + Launch-Checkliste**; Site in `10_MARKEN/Ordvik/website/`, dazu `10_MARKEN/Ordvik/_Doku/` + `Ordvik/produktbilder/`. **Für Ordvik-Arbeit gilt `10_MARKEN/Ordvik/CLAUDE.md`.** ⭐
-- `Lyftra/00_LYFTRA-LAUNCH.md` — Go-Live-Fahrplan (liegt bewusst außerhalb von `website/`, enthält EK-Preise).
-- **`00_FIRMA/`** — alles Firmenweite: Cockpit, Stammdaten, Fristen, Konten, Arbeitsregeln, Rechtstext-Master, Finanzen, Anleitungen (`40_Wissen/`), Vorlagen, `deploy.ps1`. **Einstieg: `00_FIRMA/00_COCKPIT.md`.**
-- **`Fokuwa/`** — 5. Marke, eigenständiges Projekt mit eigener Doku. **Nicht bearbeiten** (siehe Abschnitt oben). 🔒
-- `99_ARCHIV/` — Überholtes, nichts Aktives.
-- **Aufgeräumt 19.07.:** Wurzelverzeichnis enthält nur noch Ordner + `CLAUDE.md`. Entfernt wurden: `_Archiv/` (alte Flat-Landingpages, durch die Multipage-Sites ersetzt), `_Doku/` (Inhalte nach `00_FIRMA/` verschoben) und `produktbilder/` (Lieferantenbilder liegen jetzt bei den Marken unter `<Marke>/assets/lieferantenbilder/`, die ORDNA-Kopie war eine exakte Dublette). Backup vor dem Aufräumen: `..\2026-07-19_vor-aufraeumen_07-Dropshipping.zip`. Master-Übersicht des Arbeitsordners: `..\00_UEBERSICHT.md`.
+**Der Baukasten, in dieser Reihenfolge:**
+1. **Echte Produktbilder** über `all_products['<handle>'].featured_image` — nie Platzhalter, nie
+   doppelt gepflegt.
+2. **Karten** statt Absätzen: cremefarbene Fläche `#f7f4ee`, 1 px Rand `#d9d1c3`, Camel beim
+   Überfahren.
+3. **Farbflächen** zum Rhythmusbruch: Camel `#a6763f` oder Tinte `#22201d` über die volle Breite.
+4. **Große Zahlen** statt Fließtext, wo es um Preise, Mengen oder Prozente geht.
 
-## Technik-Hinweise (Zeit sparen)
-- **AliExpress:** Suchseiten blocken Bots (CAPTCHA). Produktseiten gehen im echten Chrome (claude-in-chrome). WebFetch nur auf `www.aliexpress.com/w/wholesale-…`.
-- **Shopify-Login:** Nur Store bereits im Chrome eingeloggt (Konto bnjmn.business0). Passwörter darf ich nicht eingeben.
-- **Bilder in Shopify hochladen** (file_upload akzeptiert nur Session-Dateien): im Seiten-JS alicdn-Bilder per `fetch`→Blob→File holen, in `DataTransfer` (`dt.items.add`) legen, `drop`-Event auf `.Polaris-DropZone` dispatchen.
-- **Varianten-ID Single-Variant-Produkt:** `<store>.myshopify.com/admin/products/<id>.json` im Tab öffnen (liefert JSON mit `variants[].id`).
-- **⚠️ Richtlinien-Editor (Einstellungen → Richtlinien): Shopify speichert den Stand des letzten TASTATUR-Events, nicht das Live-DOM.** Der TinyMCE liegt im Iframe `#rte-uplift-<TYP>_ifr` (`f.contentDocument.querySelector('[contenteditable=true]')`). Absätze per DOM einzufügen geht, aber „Speichern" bleibt grau und der Text ginge verloren. **Reihenfolge, die funktioniert:** DOM-Änderung → in den Editor klicken → ein Zeichen tippen → **BackSpace** → erst dann speichern. Der letzte Tastendruck muss den *fertigen* Text sehen. Wer stattdessen das Hilfszeichen per DOM entfernt, speichert es mit (am 23.07. bei Ordvik + Sipra passiert, beides nachkorrigiert).
-- **Richtlinien lesen ohne Klickerei:** Shopify-MCP `graphql_query` → `shop { shopPolicies { type body } }`. **Schreiben geht darüber nicht** — dem Connector fehlt `write_legal_policies`, `shopPolicyUpdate` läuft auf „Access denied". Zum Ändern also der Admin-Weg oben.
-- **Nach jedem Richtlinien-Edit: Seite neu laden und gegenprüfen.** Der grüne Toast „Shop-Richtlinie gespeichert" beweist nur, dass gespeichert wurde — nicht *was*.
-- **NORDWOLKE-Farben:** eigene Option „Farbe" (KEINE Shopify-Farbtaxonomie — sonst nervt der Swatch-Metaobjekt-Zwang).
-- Persistenter Detail-Stand liegt auch im Memory: `dropshipping-produkte-und-stand.md`.
+### 🖼️ Bilder fehlen? Higgsfield nutzen — aber in dieser Reihenfolge
+
+**Der Assistent hat Higgsfield per MCP und darf es ohne Rückfrage einsetzen** (Nano Banana Pro
+für Bilder, `upscale_image` für Auflösung, `remove_background` fürs Freistellen).
+
+⚠️ **Trotzdem gilt die Reihenfolge, sonst wird Geld für Vorhandenes ausgegeben:**
+1. **Im Markenordner suchen** — `find . -iname "*<produkt>*"`. `web/public/img/` enthält die
+   Bilder der alten Website, oft in 1200×1200 und besser als alles Generierte.
+2. **Shopify-Dateien durchsehen.**
+3. **Erst dann erzeugen** — und immer mit einer echten Aufnahme als Vorlage (`media_import_url`
+   → `medias[{role:'image'}]`), nie aus reinem Text.
+4. **Ergebnis Bild für Bild gegen das Original halten.** Bei Abweichung am Produkt verwerfen,
+   nicht ausbessern. Und KI-Bilder kennzeichnen (AI Act Art. 50).
+
+**Kredite:** Nano Banana Pro ~2 je Bild, Upscale je Bild extra. `get_cost: true` schätzt vorab.
+
+### Websuche — Pflicht vor Plattformentscheidungen
+
+Meta, TikTok, Shopify und die Rechtslage ändern sich schnell. **Vor jeder Ads-, Tool- oder
+Rechtsaussage suchen.** Keine Preise aus Blogs übernehmen (Higgsfield zeigt verschiedenen
+Besuchern verschiedene Tarife — maßgeblich ist nur die eigene Kasse).
+
+### Skills — laden sich beim Thema selbst
+
+| Skill | Wofür |
+|---|---|
+| `shopify-handgriffe` | Admin, Produkte, Preise, Richtlinien, DSers, die Bedienfallen |
+| `launch-pruefung` | Ampel-Prüfbericht vor dem Livegang, mit Prüfbefehlen |
+| `bilder-freistellen` | Freistellen, Masken, Toleranzen, alicdn-Eigenheiten |
+| `namenspruefung` | DPMA/TMview und die zwei stillen Falschnegativ-Fallen |
+| `meta-setup` | Portfolio, Werbekonto, Pixel, USt-IdNr., Reverse Charge |
+| `ugc-video` | KI-Video, Kreditplanung, wo die rechtliche Grenze liegt |
+| ~~`website-bauen`~~ | ⛔ **überholt** — es gibt keine eigenen Websites mehr. Nicht laden |
+
+Markenskills liegen im Markenordner: `ordvik-ads`, `ordvik-research`.
+
+---
+
+## 3. Einen Shopify-Shop von null aufbauen — die Reihenfolge
+
+Das ist der Ablauf für „bau mir einen Shop für Produkt X". **Reihenfolge ist nicht beliebig:**
+Die Gates davor sind billig, ein Fehler danach ist teuer.
+
+**Gate 0 — Name.** Skill `namenspruefung`. DPMA **und** TMview, und zwar für **die richtige
+Nizza-Klasse**. Genau diese Lücke hat OVANDA gekostet: geprüft war das falsche Sortiment.
+⛔ Nichts bauen, was den Namen trägt, bevor das steht.
+
+**Gate 1 — Sortiment festlegen.** Nur Hardware und Textil. **Steckt Elektronik drin?** Wenn ja:
+WEEE-Registrierung vor dem ersten Verkauf, bei beigelegter Batterie zusätzlich BattG.
+Bei Textilien am Körper: **Textilkennzeichnung** (VO (EU) 1007/2011, Faserzusammensetzung in
+Prozent, nur zulässige Faserbezeichnungen, Angabe auf der Produktseite).
+
+**Gate 2 — Register.** **LUCID mit dem Markennamen** eintragen. Das ist das einzige echte
+gesetzliche Verkaufsverbot in diesem Geschäft (§ 9 Abs. 5 S. 2 VerpackG), das Register ist
+öffentlich, ein Mitbewerber sieht den Verstoß in 30 Sekunden. Dazu duales System lizenzieren.
+
+**Dann erst der Shop:**
+
+1. **Produkte anlegen** — Steuer aus (`taxable:false`), **Inventar nicht verfolgen**,
+   `inventoryPolicy: CONTINUE`. Modellcode `[KÜRZEL]-[Typ][Nr.]` als SKU.
+2. **Farben als echte Shopify-Varianten**, nicht als Warenkorb-Eigenschaft.
+   ⚠️ Erste Farbe und Hauptbild müssen zusammengehören, sonst sieht der Kunde Grau und im
+   Warenkorb liegt Schwarz. Jeder Variante ihr Bild zuordnen.
+3. **Versandprofil**: nur Deutschland, kostenlos, **ehrliche Lieferzeit**. Zone auf `DE`
+   beschränken — die Standardzone „Deutschland" enthält bei Shopify 26 EU-Länder.
+4. **Rechtstexte** aus `00_FIRMA\10_Recht\10_master-rechtstexte.md` ausrollen. **Alle sechs.**
+   Firmenbezeichnung immer **„<Marke> – Inh. Benjamin Nino Zänker"**.
+   ⛔ Nie aus einem anderen Store kopieren — so wandert der alte Markenname mit.
+5. **Fußzeilen-Menü** mit allen Richtlinien füllen (§ 5 DDG: leicht erkennbar, unmittelbar
+   erreichbar, ständig verfügbar) und **Kollektionen im Vertriebskanal veröffentlichen**
+   (`publishablePublish`) — sonst „page not found" in der Navigation.
+6. **GPSR-Block auf jede Produktseite**: Herstellerrolle, Name + Anschrift + elektronische
+   Adresse, Produktart, Modellbezeichnung, Warnhinweise **auf Deutsch**. Seit 19.02.2026
+   bußgeldbewehrt (bis 10.000 € je Verstoß).
+7. **Conversion-Ausbau** — siehe § 4.
+8. **Domain verbinden**: `A @ → 23.227.38.65`, `CNAME www → shops.myshopify.com`.
+   ⚠️ **MX-Einträge nicht anfassen**, sonst sind die Kundenmails und die Impressumsadresse tot.
+9. **Launch-Prüfung** nach Skill `launch-pruefung`, Bericht nach `plan\qa-review.md`.
+   Erst wenn alles grün ist: Passwortschutz aus.
+
+---
+
+## 4. Conversion — was nachweislich wirkt
+
+Alles hier ist belegt, nicht geraten. Quellen: `10_MARKEN\Ordvik\research\`.
+
+**Die Reihenfolge der Hebel, größter zuerst:**
+
+1. **Eigene Produktfotos.** Der größte Hebel überhaupt — und ein *Margenthema*: Lieferantenbilder
+   stehen unter fremden Markennamen bei Amazon, eine Rückwärtssuche führt vom 54,95-€- zum
+   29-€-Angebot desselben Artikels.
+   ⛔ **Lieferantenbilder vor dem Hochladen ansehen, nicht nur zählen.** Gefunden wurden:
+   eingebrannter englischer Text, Wasserzeichen, „Leakproof", „60 % storage space", ein fremdes
+   Markenlogo und NIVEA-Produkte in einer Vorher-Nachher-Collage.
+2. **Mengenstaffel statt Einzelverkauf.** Weil der Lieferant staffelt **und** der Zoll nur einmal
+   je Sendung anfällt, halbieren sich die Stückkosten fast. 3 Stück mit −20 % bringen rund das
+   **Dreifache** des Deckungsbeitrags eines Einzelverkaufs — und der Kunde zahlt pro Stück
+   deutlich weniger. **Das ist der Weg, günstig zu sein.**
+3. **Beweis-Demos statt Hochglanz.** Wortlose 21–45-Sekunden-Demos schlagen Werbeoptik um
+   **Faktor 7.500** (25,99 Mio. gegen 3.427 Aufrufe, echte YouTube-Zähler). Problem zeigen,
+   dann Lösung. Die ersten 1–2 Sekunden entscheiden.
+4. **Preis-Bringschuld.** Wer über dem Amazon-Feld liegt, muss es auf der Seite einlösen. Wo das
+   nicht geht, gehört der Artikel überprüft, nicht beworben.
+5. **Ehrlichkeit als Position.** Der unbesetzte Vertrauens-Claim der Nische ist
+   **echte cm-Maße + Reißverschlussqualität**. Sieben von acht Kundeneinwänden sind Waren- und
+   Logistikprobleme, keine Textprobleme — **kein Hook löst davon einen.**
+
+**Bildregeln — dreimal am selben Tag angemahnt, deshalb hier festgeschrieben:**
+
+- **Ein Hintergrund für alle Produkte.** Marken-Creme `#f2ede4`. Prüfbefehl über alle
+  Vorschaubilder: `magick bild -format "%[hex:p{4,4}]\n" info:` — steht dort `FFFFFF`, muss es
+  umgestellt werden. Verfahren: Flutfüllung von den vier Ecken (Skill `bilder-freistellen`),
+  **nie** globaler Weiß-Austausch, sonst verschwinden helle Produktteile.
+- **Nach dem Umstellen Produktpixel gegenprüfen.** Stichproben vorher/nachher; Abweichungen von
+  1–2 Einheiten sind JPEG-Rauschen, alles darüber ist ein Eingriff am Produkt.
+- **Erst im Archiv suchen, dann erzeugen.** `web/public/img/` enthält die Bilder der alten
+  Website in 1200×1200 — oft besser als alles Generierte.
+- ⛔ **KI-Umfärbungen driften.** Beim Reise-Spender erfand ein Versuch eine glatte Schraubflasche
+  statt der vier Drucklaschen — ein anderes Produkt. **Bei Abweichung verwerfen, nicht
+  ausbessern**, und das Ergebnis als KI-Bild kennzeichnen.
+- **Jedes Lieferantenbild einzeln ansehen**, nicht zählen. Gefunden wurden bisher: englische
+  Werbetexte, Wasserzeichen, „Leakproof", „60 % storage space", ein fremdes Markenlogo.
+  Montage bauen und anschauen: `magick montage *.webp -tile 4x -geometry 260x260+6+6 out.jpg`.
+
+**Was im Shop gebaut gehört:**
+
+- **Aktions-Banner mit Ablaufdatum im Code.** Shopifys `compareAtPrice` läuft **nicht** ab; ohne
+  Automatik steht am Tag nach der Aktion ein Fake-Rabatt auf jeder Seite (§ 11 PAngV).
+- **Willkommens-Pop-up mit Double-Opt-In** (§ 7 UWG). Ablauf: E-Mail eintragen → Bestätigungsmail
+  → Klick → Code per Mail. Shopify kann das ohne Zusatzwerkzeug: Einstellungen →
+  Benachrichtigungen → Kundenbenachrichtigungen → **Marketing-Double-Opt-in**, dazu eine
+  Automatisierung „Neue Abonnenten mit einer Rabatt-E-Mail begrüßen" (Auslöser *Kund:in hat
+  E-Mail-Marketing abonniert* feuert **nach** der Bestätigung).
+  ⚠️ Das Pop-up darf **nie den Cookie-Dialog verdecken** — Werbung vor der Einwilligung.
+- **Mengenauswahl (1/2/3/5) auf der Produktseite** — macht Hebel 2 sichtbar.
+- **USP-Leiste** mit den vier Dingen, die vor dem Kauf zählen: Versandkosten, Lieferzeit,
+  Widerruf, Mengenrabatt.
+- **Zahlungssymbole und Richtlinien in der Fußzeile** — Vertrauen und § 5 DDG in einem.
+- **Warenkorbabbrecher-Automatisierung** einschalten (Shopify kann es kostenlos).
+- **Ladezeit:** Hero-Bild in Anzeigegröße ausliefern, `fetchpriority=high`, Schriften lokal.
+
+**Und die Grenze, die alles davon überschreibt:** ⛔ **Keine erfundenen Bewertungen, keine
+erfundenen Empfehlungen, keine erfundene Knappheit, kein Fake-Countdown.** Auch nicht auf Wunsch.
+Bewertungs-Badges, „empfohlen von" und Lagerhinweise nur mit **echten Daten** befüllen —
+§ 5 UWG und Anhang Nr. 23b UWG (vorgetäuschte Verbraucherbewertungen sind per se verboten).
+
+---
+
+## 5. Feste Regeln für alle Marken
+
+- **Steuer aus** (`taxable:false`), Preise sind Endpreise, **kein „inkl. MwSt."** irgendwo.
+- **Inventar wird nicht verfolgt.** Mit Verfolgung schaltet Shopify nach dem gesetzten Bestand
+  still auf „ausverkauft", obwohl beliebig nachbestellt werden kann.
+- **Versand nur Deutschland**, kostenlos. EU-weit zöge OSS ab 10.000 € und GPSR/EPR je Land nach
+  sich. *(Ordvik: 6–13 Tage. Andere Marken 10–15 Werktage — maßgeblich ist die Marken-Datei.)*
+- ⛔ **In DSers niemals „Push to Shopify".** Ein manueller Push hat Preise auf Einkaufspreise
+  gesetzt und alle Varianten-IDs neu vergeben. Die Preisautomatik steht auf **„Nichts tun"** —
+  so lassen.
+- ⛔ **Keine Bundles aus verschiedenen Produkten.** Der Sammel-Link `/cart/id:1,id:1` kann keine
+  Eigenschaften übertragen. Mengenstaffel auf dasselbe Produkt hat das Problem nicht und trägt
+  die bessere Marge.
+- ⛔ **Aus einem Markenordner darf nie etwas veröffentlicht werden** — dort liegen Einkaufspreise,
+  Lieferantenquellen und interne Notizen.
+- **Anti-KI-Floskel-Kritikpass über jeden Text**, auch über selbst geschriebene.
+- **KI-Inhalte kennzeichnen** (EU AI Act Art. 50, seit 02.08.2026 — gilt auch für organische Posts).
+
+⛔ **Es gibt kein eigenes Hosting mehr** (07.08.2026). Netlify gekündigt, Konto gelöscht, die
+selbstgebauten Websites sind aufgegeben — **Shopify ist das Frontend.** Kein `deploy.ps1`, kein
+Upload-Ordner, keine `_redirects`. Weiterleitungen laufen über Shopify → Weiterleitungen für URLs.
+
+---
+
+## 6. Was nur der Inhaber macht
+
+Vorbereiten bis zum letzten Klick, dann übergeben. Im TODO als `[DU]` bzw. `[USER]`.
+
+Login, Passwörter, Zahlungsmethoden, Abos, Plan-Käufe und -Kündigungen, OAuth-Freigaben,
+App-Installation und -Deinstallation, Gastzugänge, **Themes veröffentlichen**, **Theme-Dateien
+löschen**, **Kampagnen und Automatisierungen einschalten**, Geld ausgeben, Behördenportale,
+Screenshots.
+
+**Und die inhaltlichen Grenzen:** Steuer und Recht werden vorbereitet und strukturiert,
+verbindliche Entscheidungen gehen an Steuerberater oder Anwalt. Nie zu riskanten Abkürzungen
+raten — etwa Elektro ohne WEEE zu verkaufen.
+
+---
+
+## 7. Die Marken
+
+| Marke | Ordner | Shopify-Handle | Stand |
+|---|---|---|---|
+| **Ordvik** — Reise-Organizer, Taschen | `10_MARKEN\Ordvik` | `ordvik-store` | aktiv, **geht zuerst live** |
+| **Sipra** — Trinken, Küche | `10_MARKEN\Sipra` | `syashr-qp` | aktiv |
+| **KELNORA** — Homewear, Wärmetextilien | `10_MARKEN\Kelnora` | `pnucva-jn` | im Aufbau |
+| **Fokuwa** — Katana-Regenschirm | `Fokuwa\` | `w1yc0q-6q` | aktiv, Store noch passwortgeschützt |
+
+⛔ **Aufgegebene Namen — nicht wiederbeleben:** Kurogane, Lyftra, NORDWOLKE, OVANDA, Mysvik,
+Kvistra. Gründe stehen in `LOG.md` und in `10_MARKEN\Kelnora\namensrecherche.md`.
+
+⚠️ **Ein Store, drei Namen — die Verwechslung, die fast einen Store gekostet hat.**
+`pnucva-jn` heißt im Admin **NORDWOLKE**, lief in der Doku als **Mysvik** und heißt seit dem
+02.08.2026 **KELNORA**. Immer derselbe Store, und er **bleibt**.
+➡️ **Regel: Vor jeder Aktion an einem Store Handle UND Anzeigename gegen die Absicht prüfen.**
+
+🔴 **Kelnora verkauft Textilien** — als einzige Marke gilt dort die Textilkennzeichnung.
+Materialangaben auf den Seiten sind unbestätigt. Einzelheiten: `10_MARKEN\Kelnora\50_recht.md` § 1.
+🔴 **Fokuwa ist für Klasse 18 (Regenschirme) nicht namensgeprüft.** Die alte Prüfung galt dem
+eingestellten Elektro-Sortiment.
+
+⏰ **Ab 14.10.2026 kosten die Stores 36 €/Monat** statt 1 €. Bis dahin muss verkauft werden oder
+die Entscheidung fallen.
+⚠️ **Der Ur-Store `marlo-ordna` / `idgfpn-54` ist eingefroren** (war Advanced, 384 €/Monat).
+Nicht anfassen, nicht reaktivieren.
+
+**Produkt- und Varianten-IDs stehen in der `CLAUDE.md` der jeweiligen Marke**, nicht hier —
+sie ändern sich und dürfen nicht an zwei Stellen stehen.
+
+---
+
+## 8. Meta und DSers
+
+**Meta** — nur die Daten, das Verfahren steht im Skill `meta-setup`:
+- Business-Portfolio **„Zänker Brands"**, ID `1391439959572545`.
+  ⚠️ Der Zugang läuft über ein Konto **ohne Adminrechte** in diesem Portfolio.
+- Pixel je Marke: Ordvik `2475060593004232` · Kelnora-Store `1266409428757505`.
+  ⛔ Die alte Ordvik-ID `1695156551761856` ist **tot** — nicht wiederbeleben.
+- Der Assistent legt **keine Kampagnen an, zahlt nichts, bestätigt kein OAuth.**
+- **§ 13b UStG** trifft Meta, Shopify (Irland) und jedes Auslandsabo. Ohne USt-IdNr. schlägt der
+  Anbieter 19 % auf **und** die Schuld besteht trotzdem → Doppelbelastung ohne Vorsteuerabzug.
+
+**DSers** — verbunden sind `pnucva-jn` und `jn0udw-04` (das ist Ordvik unter dem Ur-Handle,
+**nicht löschen**).
+⛔ Die Bestands-Automatik ist eine Bezahlfunktion (19,90 $/Monat) und würde über den
+Kelnora-Store abgerechnet. Alle Regeln stehen auf „Nichts tun". Kein Abo ohne Freigabe.
+⬜ AliExpress-Konto ist nicht verbunden — bis dahin wird manuell gefulfillt.
+
+**AliExpress:** Suchseiten blocken Bots, Produktseiten gehen im echten Chrome. Immer mit
+**Normalpreis** rechnen, nie mit Sale-Preis — die „Normalpreise" sind erfunden und wandern.
+
+---
+
+## 9. Wohin Wissen gehört — und die Pflicht, es zu pflegen
+
+| Art von Wissen | Wohin | Lädt |
+|---|---|---|
+| **Was gilt** — Regeln, Verbote, IDs, Preise | `CLAUDE.md` der Marke | **immer** |
+| **Wie man etwas macht** — Handgriffe, Fallen | **Skill** in `.claude\skills\` | nur beim Thema |
+| **Was passiert ist** — Verlauf, Begründungen | `LOG.md` | auf Nachfrage |
+| **Was noch zu tun ist** | `01_TODO.md` / `00_LAUNCH-CHECKLISTE.md` | auf Nachfrage |
+
+### 🔑 Selbstpflege ist Pflicht, nicht Kür — am selben Tag
+
+**Am Ende jeder Sitzung, ohne Aufforderung:**
+
+1. **Geänderte Fakten nachziehen** — Zahl, ID, Status, Preis. In der Marken-`CLAUDE.md` **und**
+   in `unit-economics.md`.
+2. **Erledigtes entfernen**, nicht durchstreichen. Diese Dateien beschreiben, *was gilt*.
+3. **Drei Zeilen ins `LOG.md`** — was passiert ist und warum.
+4. **Widerlegtes löschen.** Eine überholte Zeile neben ihrer Korrektur ist schlimmer als keine
+   Zeile: niemand weiß mehr, was heute stimmt.
+5. **Wiederkehrende Falle → in den passenden Skill**, nicht ins `LOG.md`, wo sie in 2.600 Zeilen
+   verschwindet.
+
+⚠️ **Ein veralteter Skill ist gefährlicher als eine veraltete Notiz** — er lädt sich selbst und
+verteilt seinen Stand aktiv weiter.
+
+⚠️ **Warum das nicht optional ist:** `unit-economics.md` war einmal vier Tage überholt, obwohl sie
+„einzige Quelle" heißt. Der Deckungsbeitrag stand 16 € zu niedrig, und daraus folgte die falsche
+Aussage „Werbung rechnet sich nicht".
+
+---
+
+## 10. Ordner
+
+| Ordner | Inhalt |
+|---|---|
+| `00_FIRMA\` | alles Firmenweite. **Einstieg: `00_FIRMA\00_COCKPIT.md`**, Arbeitsregeln R1–R14 in `04_ARBEITSREGELN.md`, Rechtstext-Master, Vorlagen |
+| `10_MARKEN\` | Ordvik, Sipra, Kelnora |
+| `Fokuwa\` | Katana-Regenschirm — Einstieg `Fokuwa\CLAUDE.md` |
+| `99_ARCHIV\` | Überholtes, nichts Aktives |
+| `LOG.md` | die vollständige Historie |
+
+## 11. Offen
+
+1. Die Marken auf den Ordner-Standard umbauen (`00_FIRMA\30_Vorlagen\00_ORDNER-STANDARD.md`).
+2. Sipra: Bestandsverfolgung abschalten, teils steht der Bestand auf 0.
+3. Kelnora-Store heißt im Admin noch „NORDWOLKE".
+4. Eigene Produktfotos — bei allen Marken der größte Qualitätshebel.
+5. Fokuwa: Store ist noch passwortgeschützt, Kaufweg damit tot.

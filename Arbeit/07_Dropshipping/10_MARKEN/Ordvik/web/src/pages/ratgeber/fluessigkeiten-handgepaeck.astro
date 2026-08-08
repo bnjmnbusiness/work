@@ -1,0 +1,187 @@
+---
+/* ═══════════════════════════════════════════════════════════════════════════
+   RATGEBER-ARTIKEL 2 — Flüssigkeiten im Handgepäck
+   ═══════════════════════════════════════════════════════════════════════════
+
+   WARUM DIESER ARTIKEL: Reine, ganzjährige Suchnachfrage („100 ml regel",
+   „flüssigkeiten handgepäck") — und das Thema ist 2026 im Umbruch, weil
+   CT-Scanner die Grenze an einzelnen Flughäfen aufheben. Genau daraus entsteht
+   Verunsicherung, und wer sie ehrlich auflöst, wird gefunden.
+
+   ⚠️ STAND-ABHÄNGIGER INHALT — der einzige Artikel mit Verfallsdatum.
+   Die Flughafenliste ändert sich mit jeder Umrüstung. Deshalb:
+   - Jede Zahl mit Quelle und Datum, nichts als „gilt immer" behaupten.
+   - Der Rat lautet ausdrücklich: vor dem Flug beim Flughafen prüfen.
+   - Bei der nächsten Bearbeitung Datum unten UND dateModified aktualisieren.
+   ═══════════════════════════════════════════════════════════════════════════ */
+import Basis from '../../layouts/Basis.astro';
+import { nachSlug } from '../../data/produkte';
+
+const p = nachSlug('reise-spender')!;
+const eur = (n: number) => n.toFixed(2).replace('.', ',') + ' €';
+
+const ld = JSON.stringify({
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: 'Flüssigkeiten im Handgepäck: die 100-ml-Regel 2026 einfach erklärt',
+  description:
+    'Wie viel Flüssigkeit darf ins Handgepäck? Die 100-ml-Regel gilt weiter — an Flughäfen mit CT-Scannern aber nicht überall. Was das praktisch bedeutet.',
+  datePublished: '2026-08-06',
+  dateModified: '2026-08-06',
+  author: { '@type': 'Organization', name: 'Ordvik' },
+  publisher: { '@type': 'Organization', name: 'Ordvik' },
+  mainEntityOfPage: 'https://ordvik.de/ratgeber/fluessigkeiten-handgepaeck',
+});
+---
+
+<Basis
+  titel="Flüssigkeiten im Handgepäck: die 100-ml-Regel 2026 erklärt | Ordvik"
+  beschreibung="Die 100-ml-Regel gilt weiter — an Flughäfen mit neuen CT-Scannern sind bis zu 2 Liter erlaubt. Warum du trotzdem bei 100 ml packen solltest."
+  pfad="ratgeber/fluessigkeiten-handgepaeck"
+  bild="reise-spender-bad.webp"
+  strukturdaten={ld}
+>
+
+<article class="artikel">
+  <div class="wrap">
+    <p class="art-back"><a href="/ratgeber"><span class="arw back" aria-hidden="true"></span> Ratgeber</a></p>
+    <span class="eyebrow">Ratgeber · Handgepäck</span>
+    <h1>Flüssigkeiten im Handgepäck: die 100-ml-Regel 2026 erklärt</h1>
+
+    <p class="art-lede">
+      Die Regel ist gerade im Umbruch: An einzelnen Flughäfen sind seit 2026
+      bis zu zwei Liter erlaubt, an den meisten weiterhin nur 100 Milliliter.
+      Wir haben zusammengetragen, was gilt — und warum du trotzdem so packen
+      solltest, als gäbe es die Ausnahme nicht.
+    </p>
+
+    <div class="art-text">
+      <h2>Die Regel, die fast überall gilt</h2>
+      <p>
+        In der EU darf jeder Behälter im Handgepäck höchstens
+        <strong>100 Milliliter</strong> fassen. Alle Behälter zusammen kommen in
+        <strong>einen durchsichtigen, wiederverschließbaren Beutel mit einem
+        Liter</strong> Fassungsvermögen — ein Beutel pro Person, und der muss an
+        der Kontrolle separat aufs Band.
+      </p>
+      <p>
+        Entscheidend ist die <strong>Größe des Behälters, nicht die Füllmenge.</strong>
+        Eine halb leere 200-ml-Flasche ist nicht erlaubt, eine randvolle
+        100-ml-Flasche schon. Das ist der Punkt, an dem die meisten an der
+        Kontrolle hängen bleiben.
+      </p>
+
+      <h2>Was 2026 neu ist: die CT-Scanner</h2>
+      <p>
+        Die EU hat 2025 eine neue Generation von Gepäckscannern zugelassen
+        (Computertomografie, kurz CT). Sie durchleuchten das Handgepäck
+        dreidimensional, wodurch Flüssigkeiten nicht mehr einzeln geprüft werden
+        müssen. <strong>An Kontrollspuren mit CT-Scanner sind Behälter bis zu
+        zwei Litern erlaubt</strong> — und der Beutel entfällt.
+      </p>
+      <p>
+        Umgerüstet wird aber Flughafen für Flughafen und teilweise Terminal für
+        Terminal. Beispiele mit Stand August 2026: In <strong>Berlin (BER)</strong>
+        gilt die 2-Liter-Regel im Terminal 2 und in den Pavillons von Terminal 1,
+        im restlichen Terminal 1 weiterhin 100 ml. <strong>Nürnberg</strong> hat
+        im Mai 2026 umgestellt, <strong>Wien</strong> im Juli 2026
+        (Quellen:
+        <a href="https://hauptstadtkoffer.de/de/news/post/handgepaeck-2026-fluessigkeiten-100-ml-regel-2-liter" rel="nofollow noopener" target="_blank">Hauptstadtkoffer</a>,
+        <a href="https://www.fliegen.de/reisetipps/fluessigkeiten-im-handgepaeck-2026-neue-ct-scanner-regeln-100ml-limit" rel="nofollow noopener" target="_blank">fliegen.de</a>).
+      </p>
+
+      <h2>Warum du trotzdem bei 100 ml packen solltest</h2>
+      <p>
+        <strong>Weil du dir die Kontrollspur nicht aussuchen kannst.</strong> Auch
+        an umgerüsteten Flughäfen laufen oft noch alte Spuren parallel, und in
+        welche du geschickt wirst, entscheidet nicht du. Die Flughäfen selbst
+        empfehlen deshalb weiterhin, sich an die 100 ml zu halten.
+      </p>
+      <p>
+        Dazu zwei praktische Gründe: Du fliegst meist auch <strong>zurück</strong>,
+        und der Rückflughafen kann eine andere Ausstattung haben. Und außerhalb der
+        EU gilt die CT-Ausnahme ohnehin nicht überall.
+      </p>
+      <p>
+        <strong>Unser Rat, so einfach wie möglich:</strong> Pack so, dass du an
+        jeder Kontrolle durchkommst — dann brauchst du dich nie zu informieren.
+        Wenn du am Gate feststellst, dass mehr erlaubt gewesen wäre, hast du
+        nichts verloren.
+      </p>
+
+      <h2>Was zählt als Flüssigkeit — und was überrascht</h2>
+      <ul>
+        <li><strong>Cremes, Gele, Pasten:</strong> Zahnpasta, Handcreme, Haargel, Sonnencreme — alles Flüssigkeit im Sinne der Regel.</li>
+        <li><strong>Mascara, flüssiger Lidstrich, Nagellack:</strong> ja, auch wenn die Menge winzig ist.</li>
+        <li><strong>Deo:</strong> Spray und Roll-on ja, ein Deostick nein.</li>
+        <li><strong>Joghurt, Frischkäse, Honig:</strong> zählen ebenfalls dazu.</li>
+        <li><strong>Nicht betroffen:</strong> feste Seife, Shampoo-Bar, Zahnputztabletten, Parfum-Stift, Puder-Kosmetik. Wer auf feste Varianten umsteigt, spart Platz im Beutel.</li>
+      </ul>
+      <p>
+        <strong>Ausnahmen, die vom Beutel befreit sind:</strong> Medikamente in
+        benötigter Menge und Babynahrung. Beides muss man an der Kontrolle
+        allerdings vorzeigen und begründen können — Medikamente am besten mit
+        Rezept oder Beipackzettel.
+      </p>
+
+      <h2>Der praktische Teil: 100 ml sind kein Problem, wenn du umfüllst</h2>
+      <p>
+        Reisegrößen im Drogeriemarkt sind teuer und nach zwei Tagen leer. Wer
+        stattdessen die eigene Pflege in nachfüllbare Behälter umfüllt, hat drei
+        Dinge gelöst: Er bleibt unter der Grenze, nimmt die Produkte mit, die er
+        wirklich benutzt, und zahlt nicht den Reisegrößen-Aufschlag.
+      </p>
+      <p>
+        Zwei Tipps aus der Praxis: <strong>Behälter mit Skala</strong> nehmen —
+        dann siehst du, ob du unter 100 ml bist, ohne zu schätzen. Und
+        <strong>vor dem Einpacken einmal kopfüber halten</strong>: Was auf dem
+        Waschbecken tropft, tropft auch im Koffer.
+      </p>
+    </div>
+
+    <aside class="art-box">
+      <p class="art-box-mark">Das Produkt zu diesem Artikel</p>
+      <h2><a href="/reise-spender">{p.name}</a></h2>
+      <p>
+        Vier nachfüllbare Druckflaschen mit ml-Skala in einem Gehäuse, jede mit
+        eigener Drucklasche — statt vier loser Fläschchen im Beutel. {eur(p.preis)},
+        Versand innerhalb Deutschlands kostenlos.
+      </p>
+      <p><a class="art-cta" href="/reise-spender">Zum Reise-Spender <span class="arw" aria-hidden="true"></span></a></p>
+    </aside>
+
+    <div class="art-text">
+      <h2>Häufige Fragen</h2>
+      <h3>Wie viele 100-ml-Behälter darf ich mitnehmen?</h3>
+      <p>
+        So viele, wie in einen Ein-Liter-Beutel passen — in der Praxis etwa acht
+        bis zehn. Der Beutel muss sich schließen lassen, ohne zu spannen.
+      </p>
+      <h3>Zählt eine halb leere 200-ml-Flasche?</h3>
+      <p>
+        Ja, und sie ist nicht erlaubt. Es geht um das Fassungsvermögen des
+        Behälters, nicht um den Inhalt.
+      </p>
+      <h3>Was passiert, wenn ich zu viel dabeihabe?</h3>
+      <p>
+        Du musst es an der Kontrolle abgeben. Das ist ärgerlich, aber kein
+        Beinbruch — plane nur Zeit ein, wenn du unsicher bist.
+      </p>
+      <h3>Gilt die 2-Liter-Regel auch für den Rückflug?</h3>
+      <p>
+        Nur, wenn der Rückflughafen ebenfalls CT-Scanner hat. Genau deshalb ist
+        die 100-ml-Packung der ruhigere Weg.
+      </p>
+    </div>
+
+    <p class="art-fuss">
+      Stand: 6. August 2026. Die Ausstattung der Flughäfen ändert sich laufend —
+      <strong>prüfe vor dem Flug die Seite deines Abflug- und Rückflughafens.</strong>
+      Verlinkte Quellen sind fremde Veröffentlichungen; wir geben sie als Quelle
+      an und nicht als eigene Prüfung aus. Dieser Artikel ist keine
+      Rechtsauskunft.
+    </p>
+  </div>
+</article>
+
+</Basis>

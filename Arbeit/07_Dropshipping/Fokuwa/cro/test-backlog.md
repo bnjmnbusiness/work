@@ -13,7 +13,7 @@
 | 5 | Die vier konkreten Zeiten des Würfels zu nennen, hebt die Conversion — aktuell fehlt die Kernfunktion auf der Seite | 8 | 8 | 8 | **8,0** | ⏸ braucht Verkäufer-Antwort |
 | 6 | Ein deutscher Ratgeber „Handy-Box mit Timer: worauf du achten solltest" bringt organischen Traffic — im DE-Markt existiert kein Äquivalent | 8 | 8 | 6 | **7,3** | ⬜ offen |
 | 7 | Ein Video, das die Kipp-Geste zeigt, schlägt jedes Standbild, weil die Bedienung der eigentliche Kaufgrund ist | 8 | 7 | 5 | **6,7** | ⏸ braucht Muster |
-| 8 | Die Post-Purchase-Mail mit Lieferzeit-Erwartung senkt WISMO-Anfragen und Stornos um ~80 % | 7 | 8 | 7 | **7,3** | ⬜ braucht Klaviyo |
+| 8 | Die Post-Purchase-Mail mit Lieferzeit-Erwartung senkt WISMO-Anfragen und Stornos um ~80 % | 7 | 8 | 7 | **7,3** | ⏸ **kein Werkzeug** — Klaviyo gelöscht 07.08.2026, `[OFFEN: Shopify-E-Mail nicht entschieden]` |
 | 9 | Die 7-Tage-Challenge ohne E-Mail-Zwang bringt mehr Wiederbesucher als ein Download-Formular | 5 | 6 | 9 | **6,7** | ✅ umgesetzt 19.07. |
 | 10 | Ein Bundle „Würfel + Ohrstöpsel" hebt den Warenkorbwert — beide adressieren dieselbe Situation | 6 | 6 | 7 | **6,3** | ⬜ offen |
 | 11 | Die selbstkritische FAQ („Warum 26,95 €, wenn es das billiger gibt?") hebt statt senkt die Conversion, weil sie den lautesten inneren Einwand entkräftet | 7 | 6 | 9 | **7,3** | ✅ umgesetzt, messen |

@@ -1,0 +1,72 @@
+---
+/* ═══════════════════════════════════════════════════════════════════════════
+   FESTE KAUFLEISTE — Preis und Kaufknopf am Handy immer sichtbar
+   ═══════════════════════════════════════════════════════════════════════════
+
+   🔴 WARUM DAS DER TEUERSTE FEHLER WAR, DEN DER UMBAU HATTE:
+   Gemessen am 05.08.2026 bei 375 px Breite lag der Kaufknopf der Produktseite
+   bei y=1505 und der Preis bei y=843 — vier Bildschirme tief. Wer am Handy
+   auf die Seite kommt, sieht also weder Preis noch Kaufmöglichkeit, bevor er
+   sehr lange gescrollt hat. Die alte Seite hatte diese Leiste; beim Umbau auf
+   Astro war sie nicht mitgekommen, und in `brand.css` lag das fertige CSS
+   ungenutzt herum.
+
+   ⚠️ ES GIBT JETZT ZWEI KAUFKNÖPFE AUF DER SEITE. cart.js arbeitet mit
+   Delegation auf [data-cart-add], beide lösen also aus. Aber `Kaufweg.astro`
+   muss Farbe und Menge auf BEIDE schreiben — mit querySelector (Einzahl) würde
+   nur der erste gepflegt, und der Kunde kauft über die Leiste ohne Farbe oder
+   in Menge 1, obwohl er 3 gewählt hat. Genau die Sorte Fehler, die niemand
+   bemerkt, bis eine Bestellung falsch ankommt.
+   ═══════════════════════════════════════════════════════════════════════════ */
+import Preis from './Preis.astro';
+import type { Produkt } from '../data/produkte';
+
+interface Props { produkt: Produkt }
+const { produkt } = Astro.props;
+---
+
+{produkt.bestellbar && (
+  <div class="buybar" role="region" aria-label="Preis und Kauf">
+    <span class="p">
+      <Preis
+        preis={produkt.preis}
+        bezugspreis={produkt.bezugspreis}
+        form="leiste"
+        hinweis="aus"
+      />
+      <small>Endpreis · Versand kostenlos</small>
+    </span>
+
+    <button
+      type="button"
+      class="btn kaufen"
+      data-cart-add={produkt.variantenId}
+      data-cart-menge="1"
+    >
+      <span data-kaufen-text>In den Warenkorb</span>
+    </button>
+  </div>
+)}
+
+<style>
+  /* brand.css bringt die Leiste selbst mit (fixiert unten, dunkel, Blur,
+     safe-area-inset für iPhones). Hier nur zwei Ergänzungen:
+
+     1. Die Preiskomponente ist auf hellem Grund gedacht — in der dunklen
+        Leiste müssen Zahl, Streichpreis und Hinweis aufhellen. */
+  .buybar :global(.preis-zahl) { color: var(--paper) }
+  .buybar :global(.preis-war) { color: rgba(242, 237, 228, .62) }
+  /* #b5b0a8 = 7,34:1 auf der Leiste (#25221f), GERECHNET — rgba .7 kam nur
+     auf 4,31:1 und fiel im Lighthouse-Audit durch. Der Fix muss HIER stehen:
+     Astros Scoping gewinnt gegen die Überschreibung in register.css. */
+  /* opacity:1 zusätzlich: brand.css legt auf .buybar .p small ein opacity:.7,
+     das die Farbe wieder auf 4,3:1 plattrechnet (#b5b0a8 × 0,7 = #8a857f —
+     exakt der gemessene Wert). Dieselbe Falle wie bei .fk-hint im Fuß. */
+  .buybar :global(.p) small { color: #b5b0a8; opacity: 1 }
+
+  /* 2. Platz am Seitenende, damit die Leiste nicht die letzten Zeilen der
+        Fußzeile verdeckt. Ohne das steht der § 19-Hinweis dahinter. */
+  @media (max-width: 720px) {
+    :global(footer.site) { padding-bottom: 92px }
+  }
+</style>

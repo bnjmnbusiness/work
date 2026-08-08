@@ -2,6 +2,12 @@
 
 Stand: 12.07.2026 · Gilt für alle 3 Landingpages (NORDWOLKE, MARLO·ORDNA, LUNALOCKS)
 
+> ⛔ **Überholt — historisches Dokument aus der Startphase (12.07.2026).** Es beschreibt den
+> alten Aufbau mit extern gehosteten Landingpages und Cart-Permalinks. **Seit dem 07.08.2026
+> ist Shopify das Frontend; es gibt kein externes Hosting mehr** (Netlify gekündigt, Konto
+> gelöscht) **und keinen Klaviyo-Newsletter mehr** (ebenfalls gekündigt und gelöscht).
+> Was heute gilt, steht in `..\CLAUDE.md`. Nicht nach diesem Fahrplan arbeiten.
+
 ## Wie alles zusammenhängt
 
 ```
@@ -80,7 +86,7 @@ So füllst du sie:
 
 **Empfehlung: extern hosten** (die Seiten sind bewusst als eigenständige HTML-Dateien gebaut – maximale Ladegeschwindigkeit und Gestaltungsfreiheit für Ads):
 
-1. Kostenloses Hosting: **Cloudflare Pages** oder **Netlify** – HTML-Dateien einfach per Drag & Drop hochladen, SSL kommt automatisch.
+1. ~~Kostenloses Hosting: Cloudflare Pages oder Netlify~~ *(⛔ überholt — externes Hosting gibt es seit dem 07.08.2026 nicht mehr, Shopify liefert die Seiten aus)*
 2. Eigene Domain (z. B. `nordwolke.de`) beim Registrar deiner Wahl kaufen und mit dem Hosting verbinden. Pro Marke eine Domain oder eine gemeinsame Domain mit Unterseiten – für Ads wirkt eine eigene Domain pro Marke vertrauenswürdiger.
 3. Jede Datei am besten als `index.html` in einen eigenen Ordner/Subdomain legen.
 4. **Wichtig:** Die Footer-Links (Impressum, Datenschutz, AGB, Widerruf) auf die entsprechenden Shopify-Seiten verlinken (siehe Schritt 6) – Pflicht auch auf der Landingpage!
@@ -119,7 +125,7 @@ Ohne diese Punkte riskierst du Abmahnungen – das ist der Teil, den die meisten
 - **Reihenfolge-Empfehlung**: Mit **LUNALOCKS** starten – beste Marge (~29 € bei nur ~5 € EK), niedrigster Testpreis, und Vorher/Nachher-Locken sind perfekter TikTok-Content. Hoodie ist saisonal (ab September pushen), die Tasche läuft ganzjährig.
 - **TikTok**: 3–5 organische Videos pro Woche (UGC-Stil, Vorher/Nachher, „POV"-Format), die besten als Spark Ads boosten.
 - **Meta Ads**: 1 Kampagne, 3 Ad-Sets à 10–20 €/Tag, breites Targeting, Creative entscheidet.
-- **E-Mail**: Shopify Email oder Klaviyo, mindestens ein Warenkorbabbrecher-Flow.
+- **E-Mail**: ~~Shopify Email oder Klaviyo~~ *(⛔ Klaviyo ist seit dem 07.08.2026 gekündigt und gelöscht; der Shopify-Warenkorbabbrecher-Flow läuft bereits — `[OFFEN: ob Shopify E-Mail als Newsletter-Ersatz eingerichtet wird — nicht entschieden]`)*
 - Preistest: 34,95 € vs. 39,95 € beim Curler-Set – bei der Marge lohnt jeder Euro.
 
 ## Checkliste vor Livegang

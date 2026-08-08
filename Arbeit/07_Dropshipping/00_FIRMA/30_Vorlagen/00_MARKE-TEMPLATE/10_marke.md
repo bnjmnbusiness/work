@@ -23,7 +23,7 @@
 | Hintergrund | `#______` |
 | Akzent/CTA | `#______` |
 
-Die Farben stehen als CSS-Variablen in `website/brand.css` — **dort** werden sie geändert, hier nur dokumentiert.
+Die Farben werden im **Shopify-Theme** gesetzt (Theme-Editor → Farben) — **dort** werden sie geändert, hier nur dokumentiert. Ein eigenes `brand.css` gibt es nicht mehr.
 
 ## Tonfall
 - **So klingt die Marke:** <3–4 Stichworte, z. B. ruhig, sachlich, erwachsen>

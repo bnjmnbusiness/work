@@ -1,6 +1,12 @@
 # ORDNER-STANDARD — verbindliches Muster für alle Marken
 
-*Stand: 2026-07-19 · Diese Datei ist die Bauanleitung. Wer eine Marke umbaut oder neu anlegt, arbeitet danach.*
+*Stand: 2026-08-07 · Diese Datei ist die Bauanleitung. Wer eine Marke umbaut oder neu anlegt, arbeitet danach.*
+
+> 🔴 **Geändert am 07.08.2026: Marken bekommen keine eigene Website mehr.**
+> Netlify ist gekündigt und das Konto gelöscht, die selbstgebauten Seiten sind aufgegeben —
+> **Shopify ist das Frontend.** Es gibt keinen `website/`-Ordner, keinen Deploy und kein
+> `deploy.ps1` mehr. Wer das hier überliest, baut für die nächste Marke wieder ein Frontend,
+> das nirgendwo hin kann.
 
 **An eine neue Claude-Code-Sitzung übergeben:** „Lies `00_FIRMA/30_Vorlagen/00_ORDNER-STANDARD.md` und bau Marke X danach um." Mehr Erklärung ist nicht nötig.
 
@@ -11,7 +17,7 @@
 1. **Ein Gewerbe, viele Marken.** Alles, was an der *Person* hängt (Steuer, Register, Konten, Fristen, Belege), liegt in `00_FIRMA/`. Alles, was an der *Marke* hängt, in `10_MARKEN/<Marke>/`.
 2. **Ein Fakt, eine Datei.** Jede ID, jeder Preis steht in genau einer `.md`. HTML und Shopify sind *Ausfertigungen* — Kopien sind dort unvermeidbar, deshalb werden sie in `00_FAKTEN.md` mit Fundstelle gelistet.
 3. **Vier Zeitformen:** `00_FAKTEN.md` = jetzt · `01_TODO.md` = später · `02_LOG.md` = früher · `CLAUDE.md` = zeitlos.
-4. **Nur `website/` geht ins Netz** — und nie per Drag-and-Drop des Markenordners, sondern über `deploy.ps1`.
+4. **Nichts aus dem Markenordner geht ins Netz.** Öffentlich wird nur, was von Hand in Shopify eingetragen wird. Der Markenordner enthält EK-Preise, Lieferantenquellen und Belege — er wird nie irgendwo hochgeladen.
 5. **Ordner entstehen beim ersten Inhalt.** Keine Vorratsordner, keine leeren READMEs.
 6. **Gepflegt wird am Ende jeder Sitzung** in drei Handgriffen, nie in einer Aufräum-Session.
 
@@ -62,8 +68,8 @@ Rechtstexte (Master zentral → Ausfertigung je Marke) · GPSR (Verantwortlicher
 │   ├── 10_Recht/                 Master-Rechtstexte + Ausrollstand
 │   ├── 20_Finanzen/              Belege, Jahresübersicht, Verfahrensdoku
 │   ├── 30_Vorlagen/              diese Datei + Marken-Template
-│   ├── 40_Wissen/                Handgriffe (Shopify, DSers, Deploy, Copy-Regeln)
-│   └── 50_Skripte/               deploy.ps1
+│   ├── 40_Wissen/                Handgriffe (Shopify, DSers, Copy-Regeln)
+│   └── 50_Skripte/               derzeit leer — deploy.ps1 gelöscht 07.08.2026
 │
 ├── 10_MARKEN/
 │   ├── Kvistra/  Lyftra/  Mysvik/  Ordvik/
@@ -90,20 +96,20 @@ Rechtstexte (Master zentral → Ausfertigung je Marke) · GPSR (Verantwortlicher
 ├── 50_recht.md          ← nur markenspezifisch (GPSR, Claim-Verbote)
 ├── namensrecherche.md   ← DPMA/EUIPO-Prüfstand
 │
-├── assets/              ← Rohmaterial, geht NIE ins Netz
-│   ├── 00_BILDQUELLEN.md    Datei | Quelle | Lizenz | kommerziell ok?
-│   ├── lieferantenbilder/
-│   ├── produktfotos/
-│   └── creatives/
-│
-└── website/             ← ⚠️ NUR DIESER ORDNER GEHT ONLINE
-    ├── index.html · <produkt>.html · brand.css · consent.js
-    ├── img/             nur lokale, web-optimierte Bilder
-    └── recht/           impressum/agb/widerruf/datenschutz/versand .html
+└── assets/              ← Rohmaterial und web-fertige Bilder für Shopify
+    ├── 00_BILDQUELLEN.md    Datei | Quelle | Lizenz | kommerziell ok?
+    ├── lieferantenbilder/
+    ├── produktfotos/
+    └── creatives/
 ```
 
+⛔ **Kein `website/`-Ordner mehr.** Bis zum 07.08.2026 stand hier ein `website/`-Unterordner,
+der als einziger online ging. Der ist ersatzlos weg: **Shopify ist das Frontend**, Bilder und
+Texte werden im Admin eingepflegt. Bilder bleiben in `assets/` liegen — sie sind Quelle, nicht
+Auslieferung.
+
 **Reifegrade — nicht alles sofort anlegen:**
-- **Stufe 1 (Aufbau):** `CLAUDE.md`, `00_FAKTEN.md`, `01_TODO.md`, `website/`
+- **Stufe 1 (Aufbau):** `CLAUDE.md`, `00_FAKTEN.md`, `01_TODO.md`
 - **Stufe 2 (vor Launch):** + `10_marke.md`, `20_produkte.md`, `30_shop.md`, `50_recht.md`, `namensrecherche.md`, `assets/`
 - **Stufe 3 (live):** + `02_LOG.md`, `31_bestellungen.md`, `40_marketing.md`
 
@@ -113,11 +119,11 @@ Rechtstexte (Master zentral → Ausfertigung je Marke) · GPSR (Verantwortlicher
 
 Eine **frische** Claude-Sitzung liest nur `CLAUDE.md` + `00_FAKTEN.md` und muss diese fünf Fragen beantworten können. Wenn nicht, ist der Umbau nicht fertig:
 
-1. Nenne den vollständigen Cart-Link für Produkt X in Farbe/Größe Y.
+1. Nenne Produkt-ID und Varianten-ID für Produkt X in Farbe/Größe Y.
 2. Was kostet der Shopify-Plan dieser Marke ab dem 15.10.2026?
-3. Welche Pixel-ID gehört in `consent.js`?
+3. Welche Meta-Pixel-ID gehört zu dieser Marke?
 4. Welcher Rechtstext-Stand ist ausgerollt?
-5. Welcher Ordner geht zu Netlify?
+5. Über welchen Store-Handle und welche Domain läuft der Verkauf?
 
 ---
 
@@ -138,7 +144,7 @@ Eine **frische** Claude-Sitzung liest nur `CLAUDE.md` + `00_FAKTEN.md` und muss 
 **Ablage:**
 1. Am Tag des Eingangs ablegen. „Später" heißt nie.
 2. Belege **zentral**, nicht bei der Marke. Marke steht im Dateinamen.
-3. Rohmaterial → `assets/`, web-fertig → `website/img/`. Nie umgekehrt.
+3. Rohmaterial → `assets/lieferantenbilder/`, fertig bearbeitet → `assets/produktfotos/`. Von dort wird in Shopify hochgeladen. Nie umgekehrt.
 4. `README.md` nur, wenn der Zweck nicht aus dem Ordnernamen folgt. Keine leeren Ordner.
 5. Kopfzeile in jeder `.md`: `*Stand: JJJJ-MM-TT*`
 6. Alle `.md` in **UTF-8 ohne BOM** schreiben. In PowerShell zerschießt `Set-Content` sonst die Umlaute — lieber die normalen Datei-Werkzeuge nutzen.
@@ -157,19 +163,19 @@ Eine **frische** Claude-Sitzung liest nur `CLAUDE.md` + `00_FAKTEN.md` und muss 
 | 1 | Template nach `10_MARKEN/<Marke>/` kopieren | Ordner existiert |
 | 2 | `00_FAKTEN.md` befüllen | alle Abschnitte, keine leere Zelle |
 | 3 | **Fakten am Live-System prüfen** (Rangfolge unten) | jede ID einmal am Original gesehen |
-| 4 | `website/`-Dateien **kopieren** (nicht verschieben) | vollständig |
-| 5 | `deploy.ps1` laufen lassen, Blocker beheben | Exit 0 |
-| 6 | Rechtstexte aus Master ausrollen (Shopify + `website/recht/`) | beide gleich datiert |
+| 4 | Bilder nach `assets/` sortieren (nicht verschieben, kopieren) | vollständig |
+| 5 | Kaufweg im Shop durchklicken: Variante, Preis, Rabatt, Checkout | jedes Produkt einmal |
+| 6 | Rechtstexte aus Master ausrollen (Shopify-Richtlinien + Footer-Menü) | datiert im Ausrollstand |
 | 7 | `20_produkte.md` befüllen (EK, Quelle, Specs) | ein Abschnitt je Produkt |
 | 8 | `01_TODO.md`: Gates ehrlich setzen, `[CLAUDE]`/`[USER]` trennen | kein Punkt doppelt |
 | 9 | `02_LOG.md`: Historie aus Altdateien komprimiert übernehmen | Historie gerettet |
-| 10 | Assets sortieren, danach Linkcheck über alle HTML | 0 tote Links |
+| 10 | Assets sortieren, danach Menü- und Richtlinien-Links im Shop prüfen | 0 tote Links |
 | 11 | `CLAUDE.md` fertigstellen | ≤80 Zeilen, keine IDs |
 | 12 | **Abnahmetest** (Abschnitt 3) | 5/5 |
 | 13 | Alt-Ordner nach `99_ARCHIV/2026-07_vor-umbau/<Marke>/` | nichts gelöscht |
 
 **Quellenrangfolge bei Widersprüchen** — nie „die ausführlichere Fassung gewinnt", sondern:
-**1.** Live-System (`<store>.myshopify.com/admin/products/<id>.json`, Events-Manager, Netlify) → **2.** markeneigene Doku → **3.** Root-`CLAUDE.md` → **4.** Memory.
+**1.** Live-System (`<store>.myshopify.com/admin/products/<id>.json`, Storefront, Events-Manager) → **2.** markeneigene Doku → **3.** Root-`CLAUDE.md` → **4.** Memory.
 Nicht prüfbar? → `[OFFEN: …]` schreiben und einen `[USER]`-Punkt ins TODO.
 
 ---
@@ -189,4 +195,4 @@ Damit spätere Sitzungen es nicht „verbessern":
 - **Keine Versionsnummern für Rechtstexte.** Nur „Master geändert am / ausgerollt am". Master jünger = Handlungsbedarf.
 - **Kein `.gitkeep`, keine leeren READMEs.**
 - **Git ist optional, ZIP ist Pflicht.** Der Ordner enthält Bankdaten, EK-Preise und Belege — er kommt nie in ein Repository mit Remote.
-- **`website/` heißt weiter `website/`.** Der Name schützt nicht, das Skript schützt.
+- **Keine eigene Website je Marke.** Das war bis zum 07.08.2026 der Standard und ist bewusst beendet: Netlify gekündigt, Konto gelöscht, Shopify ist das Frontend. Eine spätere Sitzung soll das nicht „wieder ordentlich machen" — es war eine Entscheidung, kein Versäumnis.

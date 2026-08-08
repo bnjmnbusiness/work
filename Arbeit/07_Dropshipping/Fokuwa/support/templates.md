@@ -130,7 +130,7 @@ Nicht ausweichen. Die ehrliche Antwort verkauft besser als eine Ausrede.
 80 % dieser Mails entstehen, weil jemand nach fünf Tagen nervös wird. Die Gegenmittel sind **keine** Vorlagen, sondern:
 
 1. **8–14 Werktage stehen auf der Produktseite, im Checkout und in der Bestellbestätigung** — dreimal, damit es niemand überliest. *(Erledigt.)*
-2. **Post-Purchase-Mail an Tag 2:** „Deine Bestellung ist unterwegs, das dauert 8–14 Werktage, hier ist warum." Nimmt die Nervosität, bevor sie entsteht. *(Kommt mit Klaviyo, Phase 7.)*
+2. **Post-Purchase-Mail an Tag 2:** „Deine Bestellung ist unterwegs, das dauert 8–14 Werktage, hier ist warum." Nimmt die Nervosität, bevor sie entsteht. *(⛔ Klaviyo ist am 07.08.2026 gekündigt und gelöscht — die Mail hat derzeit kein Werkzeug. `[OFFEN: Shopify hat eine eigene E-Mail-Funktion; ob sie eingerichtet wird, ist nicht entschieden]` Bis dahin von Hand verschicken.)*
 3. **Tracking-Mail, sobald die Sendungsnummer da ist.**
 
 *Wenn diese drei stehen, brauchst du Vorlage 1 nur noch selten.*

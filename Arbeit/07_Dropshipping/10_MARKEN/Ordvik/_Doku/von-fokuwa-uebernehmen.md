@@ -42,11 +42,13 @@ Auf unsere Einkaufspreise übertragen:
 
 ---
 
-## 3. Fertige deutsche Klaviyo-Flow-Texte
+## 3. Fertige deutsche E-Mail-Flow-Texte
 
 **Fokuwa:** `Fokuwa/automation/klaviyo/flow-texte.md` — fünf Flows, einfügefertig, du-Form, kein Marketing-Geschrei.
 
-Für uns besonders interessant, weil unser Klaviyo seit 20.07. steht und der Willkommens-Flow noch fehlt.
+⛔ *Der ursprüngliche Anlass ist weg: Klaviyo wurde am 07.08.2026 gekündigt, das Konto ist
+gelöscht — es gibt keinen Newsletter mehr. Die Texte selbst bleiben brauchbar, falls je ein
+Mailversand dazukommt. `[OFFEN: ob Shopify E-Mail als Ersatz eingerichtet wird — nicht entschieden]`*
 
 **Der Grundsatz, der sich durch alle Fokuwa-Mails zieht, ist der wertvollste Teil:**
 > Die Lieferzeit wird **aktiv angesprochen, bevor der Kunde nervös wird** — nicht versteckt. Das ist der wirksamste Hebel gegen Support-Aufwand und Stornos.

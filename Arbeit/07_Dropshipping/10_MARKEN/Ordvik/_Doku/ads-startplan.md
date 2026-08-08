@@ -10,8 +10,8 @@ Alles unten ist gegen den echten Kontostand geprüft, nicht aus der Doku überno
 | | |
 |---|---|
 | **Domain `ordvik.de` verifiziert** | ✅ Meta-Asset-ID `1576021010798101`, Status **Verified** |
-| Verifizierungsweg | DNS-TXT `facebook-domain-verification=wctyvzyp4x6449adkyql2959r6w1qd` in der Netlify-Zone — löst auf 8.8.8.8 auf |
-| Zweitabsicherung | dasselbe Token zusätzlich als `<meta name="facebook-domain-verification">` in `website/index.html` (greift beim nächsten Deploy) |
+| Verifizierungsweg | DNS-TXT `facebook-domain-verification=wctyvzyp4x6449adkyql2959r6w1qd` |
+| 🔴 **Achtung seit 07.08.2026** | Dieser TXT-Eintrag lag in der **Netlify-DNS-Zone**, und die Zweitabsicherung als `<meta>`-Tag lag in der eigenen Website. **Beides ist mit der Kündigung weg.** Nach dem Domainumzug auf Shopify muss der TXT-Eintrag in der neuen Zone stehen, sonst fällt die Verifizierung — und damit *Aggregated Event Measurement* — aus. |
 | Facebook-Seite „Ordvik" | gefunden: ID `1154690714401976`, `facebook.com/61591976737285` — Zuordnung ins Portfolio bis zum letzten Klick vorbereitet |
 
 **Warum die Domain-Verifizierung kein Formalkram ist:** Ohne sie lässt sich unter
@@ -144,18 +144,15 @@ Unterschied entscheidet zwischen „läuft knapp" und „verliert Geld".
 
 ---
 
-## 7. Die teuerste Lücke, die noch offen ist
+## 7. Warenkorbabbrecher — ✅ erledigt
 
-**Warenkorbabbrecher: nichts aktiv.** Weder Shopify-Automation noch Klaviyo-Flow.
+**Die Shopify-Automatisierung „Recover abandoned checkout" steht auf aktiv** (gesehen am
+01.08.2026). Der Punkt war am 30.07. als „teuerste offene Lücke" notiert und ist geschlossen.
 
-Sobald Ads Traffic bringen, ist das die Stelle, an der am meisten Geld liegen bleibt — jemand
-hat im Checkout schon die E-Mail eingetippt und bricht dann ab. Diese Leute sind bereits bezahlt.
+ℹ️ *Die frühere Sperre („keinen Klaviyo-Flow dazuschalten, sonst zwei Mails an denselben Kunden")
+ist am 07.08.2026 gegenstandslos — Klaviyo ist gekündigt und das Konto gelöscht.* **Die Regel
+dahinter bleibt gültig:** Kommt je ein zweiter Mailversand dazu, vorher die Shopify-Automatisierung
+abschalten — nicht danach.
 
-**Genau EINEN der beiden Wege wählen** — beide gleichzeitig heißt zwei Mails an denselben
-Kunden:
-- **Shopify → Marketing → Automations → Vorlage aktivieren** (ein Klick, kostenlos, Absender
-  bleibt `shopifyemail.com`)
-- **Klaviyo-Flow „Abandoned Checkout"** (mehr Arbeit, besser gestaltbar)
-
-**Empfehlung: Shopify, jetzt.** Der schlechtere Absender ist billiger als die ausbleibende Mail.
-Auf Klaviyo umstellen, wenn die eigene Sendedomain steht.
+⚠️ **Was daran noch nicht gut ist:** Der Absender bleibt `store+…@shopifyemail.com`. Sobald die
+eigene Sendedomain authentifiziert ist, ist das der Umstellungsgrund — nicht die Gestaltung.

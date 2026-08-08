@@ -1,0 +1,668 @@
+/* ══════════════════════════════════════════════════════════════════════════════
+   REGISTER — die Ergänzungsschicht zur neuen Gestaltung
+   ══════════════════════════════════════════════════════════════════════════════
+   Lädt NACH brand.css. Bewusst eine eigene Datei:
+   brand.css hat 65 KB, ist erprobt und trägt Kopf, Fuß, Rechtstexte und die
+   alten Produktseiten-Klassen. Sie anzufassen wäre unnötiges Risiko.
+
+   Hier steht nur, was NEU ist: fünf fehlende Tokens und die Layout-Klassen der
+   Register-Gestaltung.
+
+   BEWUSST NICHT ENTHALTEN (das „macht jede KI so"-Vokabular):
+   backdrop-filter · abgerundete Karten im Dreierraster · radiale Farbschleier ·
+   Pillen-Knöpfe · Glasflächen · Bento-Raster.
+   ══════════════════════════════════════════════════════════════════════════════ */
+
+:root{
+  /* Die fünf, die brand.css nicht hat. An die vorhandene Palette angelehnt,
+     nicht neu erfunden — sonst hätte die Seite zwei Grautöne für dasselbe. */
+  --ink-2:#4e483f;                    /* Fließtext gedämpft, 7,4:1 auf --paper */
+  --ink-3:#6f685c;                 /* Beschriftungen, GEMESSEN 4,73:1 auf #f1ede7 und #f2ede4.
+                                     ⚠️ Vorher #7d7669 mit nur 3,85:1 — der Kommentar behauptete
+                                     fälschlich 4,6:1. Lighthouse hat es am 06.08.2026 an 12 Stellen
+                                     beanstandet; dieser eine Token-Wert behebt alle. */
+  --hair:rgba(34,32,29,.16);          /* EINE Linienstärke für das ganze Raster */
+  --hair-dark:rgba(242,237,228,.20);  /* dieselbe Linie auf dunklem Grund */
+
+  /* 🔴 VON 7,5rem AUF 4,4rem GESENKT (05.08.2026). Gemessen: die Abstände
+     ergaben 109 px Leerraum über „Das Register" und einen 896 px hohen
+     Aufmacher, in dem eine Überschrift und drei Zeilen standen. Weißraum
+     wirkt nur dann teuer, wenn dahinter Inhalt kommt — sonst wirkt die Seite
+     leer, und genau so wurde sie gemeldet. */
+  --sect:clamp(2.6rem,1.6rem + 3vw,4.4rem);
+  /* Von 6,8rem auf 4,8rem. 6,8rem ergaben zwei Zeilen à ~100 px und schoben
+     die erste Produktkachel unter die Falz — bei einem Shop mit fünf Produkten
+     ist Ware wichtiger als Schriftgröße. 4,8rem ist immer noch redaktionell
+     groß, spart aber rund 40 px Höhe. */
+  --t-mega:clamp(2.4rem,1rem + 4.6vw,4.8rem);
+  --t-h2:clamp(1.6rem,1.1rem + 1.9vw,2.6rem);
+  --t-mini:.7rem;
+
+  /* ────────────────────────────────────────────────────────────────────────
+     FARBOPTIMIERUNG 05.08.2026 — zwei Töne ergänzt, keiner ersetzt.
+     ────────────────────────────────────────────────────────────────────────
+     Das Marken-Papier --paper (#f2ede4) hat einen deutlichen Gelbanteil. Über
+     einen ganzen Bildschirm gezogen färbt es die Produktfotos mit: die beigen
+     Packwürfel verschwinden fast im Hintergrund, und Weiß im Foto wirkt
+     schmutzig. Deshalb ein zweiter, neutralerer Ton NUR für Produktflächen —
+     das warme Papier bleibt für Statement, Über-uns und Fuß und trennt die
+     Abschnitte damit von selbst.
+
+     --camel-hell ist der gesättigtere Akzent. ⚠️ NUR auf dunklem Grund und für
+     nicht-Text-Elemente: auf Papier erreicht er nur 3,3:1 und wäre für kleine
+     Schrift zu schwach. Für Text auf Papier bleibt --camel-deep (4,8:1). */
+  /* 🔴 GEMESSENER WERT, NICHT GEWÄHLT. #f1ede7 ist exakt die Hintergrundfarbe
+     der Produktfotos (Pixel oben links: 241,237,231 bei allen fünf Aufnahmen).
+
+     Der Fehler davor: Ich hatte hier #f8f6f1 — also HELLER als die Bilder.
+     Folge: Jedes Produktbild las sich als etwas dunkleres Kästchen auf
+     hellerem Grund, und die Kachelfläche darunter war mit --paper-2 (#e8e1d4)
+     noch dunkler. Fünf Kacheln mit sichtbarem Rahmen nebeneinander sehen nach
+     zusammengesuchten Lieferantenbildern aus.
+
+     Stimmt die Fläche exakt, verschwindet der Rahmen und nur das Produkt
+     steht da — genau der Effekt, den Bellroy und Muji nutzen.
+     ⚠️ Wird ein Produktbild getauscht, diesen Wert gegen das neue Bild prüfen. */
+  --paper-foto:#f1ede7;
+  --camel-hell:#b8813c;
+}
+
+/* Produktflächen exakt auf dem Bildhintergrund — kein sichtbarer Kachelrand. */
+.reg,.weitere{background:var(--paper-foto)}
+
+/* ══════════════════════════════════════════════════════════════════════════════
+   🔴 DIE REGEL, DIE DAS ERSTE LAYOUT ZERSTÖRT HAT — nicht entfernen.
+   ══════════════════════════════════════════════════════════════════════════════
+   Ein <img> mit width- und height-ATTRIBUT ignoriert `aspect-ratio`, solange
+   `height:auto` fehlt: die Attribute gewinnen, das Bild rendert in seiner
+   Originalhöhe. Gemessen am 05.08.2026 am laufenden Server:
+     Hero-Bild   soll 474×592  →  war 474×1500
+     Bildplatte  soll 190×190  →  war 190×600
+   Ergebnis: ein 1.636 px hoher Aufmacher mit einem Loch über der Überschrift
+   und Produktzeilen von 655 px, in denen fast nichts stand.
+
+   Die width/height-Attribute müssen bleiben (sonst springt das Layout beim
+   Nachladen, CLS). Also braucht JEDES Bild `height:auto`. */
+img{height:auto}
+
+/* ══════════════════════════════════════════════════════════════════════════════
+   🔴 KOPFZEILE UNTER DAS AKTIONSBAND SCHIEBEN
+   ══════════════════════════════════════════════════════════════════════════════
+   brand.css setzt `header.site` auf position:fixed, top:0, z-index:60 mit
+   transparentem Hintergrund — gedacht als über dem Hero schwebende Leiste.
+   Mit dem Aktionsband bei top:0 kollidierte das: das Logo ragte ins Band, und
+   durch die transparente Kopfzeile scrollten die Produktkacheln sichtbar durch.
+
+   --bandH wird von Aktionsband.astro per Skript auf die echte Bandhöhe gesetzt.
+   Der Rückfallwert 39px gilt, solange das Skript nicht gelaufen ist oder wenn
+   das Band ausgeblendet ist (Aktion beendet) — dann steht die Kopfzeile 39px
+   zu tief, was niemandem auffällt. Ohne Rückfall wäre `top:` ungültig und die
+   Kopfzeile sprang auf 0.
+   ══════════════════════════════════════════════════════════════════════════════ */
+/* ══════════════════════════════════════════════════════════════════════════════
+   OBEN — Aktionsband und Kopfzeile als ein klebender Block
+   ══════════════════════════════════════════════════════════════════════════════
+   Ersetzt die frühere Konstruktion (Band sticky + Kopfzeile fixed + JS-Variable
+   --bandH). Die Variable stand am 06.08.2026 auf 196 px, obwohl das Band 62 px
+   hoch war — der ResizeObserver hatte einen Übergangszustand erwischt. Ohne
+   Messung kann das nicht mehr passieren.
+
+   Der Block liegt im normalen Fluss und schiebt den Inhalt nach unten; deshalb
+   braucht der Aufmacher KEINEN Ausgleichsabstand mehr. */
+.oben{position:sticky;top:0;z-index:80}
+.oben .band{position:static;z-index:auto}
+
+/* ⚠️ Die Kopfzeile wird aus fixed auf static geholt. In brand.css steht
+   position:fixed mit inset:0 0 auto — beides muss zurückgenommen werden,
+   sonst reißt sie aus dem Wrapper aus und die Konstruktion ist wieder kaputt. */
+header.site{position:static;inset:auto;top:auto}
+
+/* Hintergrund der deckenden Kopfzeile hier als LANGFORM wiederholt.
+   brand.css setzt ihn per `background:`-Kurzform; die Langform ist eindeutig
+   und macht die Regel unabhängig davon, ob die Kurzform irgendwo überschrieben
+   wird. Deckend statt 90 % Deckkraft — bei durchscheinendem Papier über einem
+   Produktfoto bleibt die Navigation grenzwertig lesbar, und der Blur ist
+   Beiwerk, keine Kontrastgarantie. */
+header.site.solid,
+header.site.on-light{
+  background-color:var(--paper-rein,#f8f6f1);
+  box-shadow:0 1px 0 var(--line);
+}
+header.site.solid .brand,
+header.site.solid nav a,
+header.site.on-light .brand,
+header.site.on-light nav a{color:var(--ink)}
+header.site.solid nav .navcta,
+header.site.on-light nav .navcta{border-color:var(--line)}
+
+/* Sprungmarken (#register, #offen) dürfen nicht unter dem klebenden Block
+   landen. Ohne das klickt man „Produkte" und die Überschrift steckt dahinter.
+   Fester Wert statt Rechnung: der Block ist je Breite 100–130 px hoch, 8rem
+   deckt beides ab. Ein zu großer Wert schadet nicht, ein zu kleiner verdeckt. */
+html{scroll-padding-top:8rem}
+
+/* Ziffern tabellarisch. In einer Preisspalte müssen die Zahlen untereinander
+   stehen wie in einer Rechnung — proportionale Ziffern lassen sie tanzen. */
+.tn{font-variant-numeric:tabular-nums;font-feature-settings:"tnum" 1}
+
+/* ══════════════════════════════════════════════════════════════════════════════
+   BERÜHRFLÄCHEN — mindestens 44 px am Handy
+   ══════════════════════════════════════════════════════════════════════════════
+   Gemessen am 05.08.2026 bei 375 px: 27 Bedienelemente lagen darunter,
+   Fußzeilen-Links bei 18 px. Am kritischsten waren `.cc-yes` und `.cc-no` —
+   die Cookie-Knöpfe sind das Erste, was ein Besucher antippt, und ein
+   Fehlgriff dort ist eine Einwilligung, die er nicht geben wollte.
+
+   ⚠️ BEWUSST NICHT `a{min-height:44px}` global. Das würde Links im Fließtext
+   (Datenschutzerklärung, AGB) auf 44 px aufblähen und den Textfluss zerreißen.
+   Getroffen werden nur eigenständige Bedienelemente.
+
+   min-height plus inline-flex statt padding: padding würde die Abstände im
+   Raster verschieben, min-height wächst nur nach unten in den vorhandenen Platz.
+   ══════════════════════════════════════════════════════════════════════════════ */
+@media(max-width:720px){
+  header.site nav a,
+  footer.site .cols nav a,
+  .fkontakt a,
+  .cookiebar button,
+  .cartbtn,
+  .cartx,
+  .ci-weg,
+  .brand,
+  .nlpop-x,
+  .nlpop-nein,
+  .legalback a{
+    min-height:44px;
+    display:inline-flex;
+    align-items:center;
+  }
+  /* Fußzeilen-Spalten: die Links stehen untereinander, deshalb Blockbreite
+     behalten, damit die ganze Zeile antippbar ist und nicht nur der Text. */
+  footer.site .cols nav a{display:flex;width:100%}
+
+  /* Der Kaufknopf der festen Leiste hatte 36 px — ausgerechnet das wichtigste
+     Bedienelement der Seite. Die +/−-Knöpfe im Warenkorb lagen bei 40. */
+  .buybar .btn{min-height:44px}
+  .ci-qty button{min-width:44px;min-height:44px}
+
+  /* ⚠️ BEWUSST NICHT vergrößert: Links im Fließtext („Datenschutzerklärung"
+     im Einwilligungssatz, Mail-Adresse im GPSR-Block). Inline-Links im Satz
+     sind die anerkannte Ausnahme der 44-px-Regel (WCAG 2.5.8) — sie auf
+     Blockhöhe zu zwingen zerreißt den Satz. */
+}
+
+/* Marginalie statt zentrierter „Eyebrow" */
+.mark{display:block;font-size:var(--t-mini);letter-spacing:.22em;
+  text-transform:uppercase;font-weight:600;color:var(--camel-deep)}
+
+.skip{position:absolute;left:-9999px}
+.skip:focus{left:1rem;top:1rem;z-index:200;background:var(--paper);
+  padding:.75rem 1.1rem;border:1px solid var(--ink)}
+
+/* ─────────────────────────────────────────────────────────────────────────
+   DAS LEITMOTIV: Text, der weich auftaucht
+   Der Blur ist der Grund, warum es „weich" wirkt und nicht nur eingeblendet.
+   ───────────────────────────────────────────────────────────────────────── */
+.rv{opacity:0;transform:translateY(18px);filter:blur(10px);
+  transition:opacity 1.1s var(--ease),transform 1.1s var(--ease),filter 1.1s var(--ease)}
+.rv.in{opacity:1;transform:none;filter:blur(0)}
+
+/* Ohne JavaScript bleibt nichts unsichtbar. Die Klasse js wird im <head>
+   gesetzt — fehlt sie, ist alles von Anfang an da. */
+html:not(.js) .rv{opacity:1;transform:none;filter:none}
+
+@media(prefers-reduced-motion:reduce){
+  .rv{opacity:1!important;transform:none!important;filter:none!important;
+      transition:none!important}
+}
+
+/* ─────────────────────────────────────────────────────────────────────────
+   AUFMACHER — randabfallend, Text darüber.
+   ═════════════════════════════════════════════════════════════════════════
+   NEU GEBAUT am 05.08.2026. Der erste Versuch war ein zweispaltiger Split
+   mit negativen Rändern (margin-left:-8%, margin-bottom:-2.5rem). Solche
+   Konstruktionen brechen, sobald eine Bildhöhe nicht stimmt — es entstand
+   ein 500-px-Loch über der Überschrift.
+
+   ➡️ Diese Fassung KANN kein Loch erzeugen: Das Bild liegt absolut im
+   Abschnitt, die Höhe kommt allein aus min-height. Fällt das Bild aus,
+   bleibt ein farbiger Block mit lesbarem Text.
+   ───────────────────────────────────────────────────────────────────────── */
+/* ⛔ HIER STAND EIN FOTO-HERO. Entfernt am 05.08.2026 — nicht wegen des
+   Ausschnitts, sondern inhaltlich: hero.webp zeigt einen vollgepackten,
+   unübersichtlichen Koffer. Ein Aufmacher, der Unordnung zeigt, widerlegt die
+   Kernaussage der Marke. Eigene Hero-Fotos gibt es nicht; vorhanden sind nur
+   Lieferantenaufnahmen auf Creme. Also lieber keins als ein schlechtes.
+   Jetzt: Typografie führt, die Ware kommt als Streifen darunter. */
+.opener{
+  position:relative;
+  /* Kein Ausgleichsabstand mehr nötig: Band und Kopfzeile liegen im Fluss
+     (.oben ist sticky, nicht fixed) und schieben den Inhalt selbst nach unten.
+     Vorher standen hier 155–312 px Blindabstand — je nachdem, was die
+     JS-Variable gerade behauptete. */
+  padding-top:clamp(1.4rem,3vw,2.6rem);
+  overflow:hidden;
+}
+/* ⚠️ KEIN max-width in `ch` auf diesem Container. `ch` rechnet mit der
+   Schriftgröße DIESES Elements (~17 px) — die h1 darin steht aber bei bis zu
+   109 px. Gemessen: max-width:22ch ergab 226 px Breite, die Überschrift brach
+   nach jedem Wort um und wurde 512 px hoch. Die Zeilenlänge gehört ans
+   Element, das sie betrifft. */
+/* Einstieg als ZEILE, nicht als Block: Überschrift links, Einordnung rechts.
+   Gemessen: als gestapelter Block brauchte der Einstieg 494 px und schob den
+   ersten Preis auf y=1188 — außerhalb des ersten Bildschirms. Nebeneinander
+   sind es rund 150 px, und der Preis rückt in Sichtweite. */
+.otext{
+  display:grid;gap:.6rem 2.4rem;align-items:baseline;
+  grid-template-columns:1fr;
+}
+@media(min-width:900px){
+  .otext{grid-template-columns:minmax(0,auto) minmax(0,1fr)}
+}
+
+/* Zusagen als eine Zeile direkt am Einstieg. Kein Kasten, keine Häkchen-Icons
+   — drei Angaben, durch Haarlinien getrennt. Sie stehen hier, weil sie die
+   drei Fragen beantworten, die vor jedem Kauf kommen. */
+.ozusagen{
+  list-style:none;margin:1rem 0 0;padding:0;
+  display:flex;flex-wrap:wrap;gap:.4rem 1.4rem;
+  font-size:.84rem;color:var(--ink-2);
+}
+.ozusagen li{position:relative}
+.ozusagen li+li{padding-left:1.4rem}
+.ozusagen li+li::before{
+  content:"";position:absolute;left:0;top:.25em;bottom:.25em;
+  width:1px;background:var(--hair);
+}
+@media(max-width:560px){
+  .ozusagen{gap:.3rem}
+  .ozusagen li+li{padding-left:0}
+  .ozusagen li+li::before{display:none}
+}
+.otext h1{font-family:'Newsreader',Georgia,serif;font-weight:400;
+  font-size:clamp(1.9rem,1.2rem + 1.8vw,2.9rem);line-height:1.06;
+  letter-spacing:-.022em;margin:0;max-width:22ch;text-wrap:balance}
+.otext h1 i{font-style:italic;color:var(--camel-deep)}
+.otext .lede{max-width:46ch;color:var(--ink-2);margin:0;font-size:.95rem;
+  text-wrap:pretty}
+
+.obtn{display:inline-flex;align-items:center;gap:.5rem;margin-top:1.6rem;
+  text-decoration:none;color:var(--ink);font-weight:600;font-size:.92rem;
+  border-bottom:1px solid var(--ink);padding-bottom:.3rem;
+  min-height:44px;transition:gap .4s var(--ease)}
+.obtn:hover{gap:.9rem}
+
+/* ⛔ Der Produktstreifen im Aufmacher ist entfernt (siehe Kommentar in
+   index.astro). Er verdoppelte das Register und schob die erste Produktkachel
+   auf y=1111 — man musste scrollen, um Ware mit Preis zu sehen.
+
+   Stattdessen: Der Aufmacher ist knapp, das Register folgt direkt. Bei fünf
+   Produkten ist die Ware selbst der beste Aufmacher — aber nur einmal. */
+.opener{padding-bottom:clamp(1.4rem,3vw,2.6rem)}
+
+/* ─────────────────────────────────────────────────────────────────────────
+   KENNZEILE — die vier Fakten als Register mit Haarlinien.
+   Zweck: Der Preis steht am Handy nach einem halben Scroll da, VOR dem
+   ersten Produktbild.
+   ───────────────────────────────────────────────────────────────────────── */
+.facts{border-block:1px solid var(--hair);margin-top:var(--sect)}
+.facts dl{display:grid;margin:0;grid-template-columns:1fr 1fr}
+@media(min-width:820px){.facts dl{grid-template-columns:repeat(4,1fr)}}
+.facts dl>div{padding:1.1rem 1.2rem 1.1rem 0;border-right:1px solid var(--hair)}
+.facts dl>div:last-child{border-right:0}
+@media(max-width:819px){
+  .facts dl>div:nth-child(2n){border-right:0;padding-left:1.2rem}
+  .facts dl>div:nth-child(n+3){border-top:1px solid var(--hair)}
+}
+.facts dt{font-size:var(--t-mini);letter-spacing:.2em;text-transform:uppercase;
+  color:var(--ink-3);font-weight:600;margin-bottom:.3rem}
+.facts dd{margin:0;font-family:'Newsreader',serif;font-size:1.1rem}
+
+/* ─────────────────────────────────────────────────────────────────────────
+   DAS REGISTER
+   ───────────────────────────────────────────────────────────────────────── */
+.reg{padding-block:var(--sect)}
+.reg-head{display:flex;justify-content:space-between;align-items:baseline;
+  gap:1.5rem;flex-wrap:wrap;padding-bottom:1.6rem;border-bottom:1px solid var(--ink)}
+.reg-head h2{font-family:'Newsreader',serif;font-weight:400;font-size:var(--t-h2);
+  letter-spacing:-.02em;margin:0}
+.reg-head p{color:var(--ink-2);font-size:.92rem;max-width:34ch;margin:0}
+.reg-fuss{margin-top:1.6rem;font-size:.86rem;color:var(--ink-3);max-width:60ch}
+
+/* ── Checkliste zum Abhaken ──
+   Die Kästchen sind DEKORATION (aria-hidden), kein Formular: Eine Checkliste,
+   die auf Papier abgehakt wird, braucht keine Eingabefelder — und echte
+   Checkboxen ohne gespeicherten Zustand wären ein leeres Versprechen. */
+.checkliste section{margin-bottom:1.8rem;break-inside:avoid}
+.ck-hinweis{font-size:.86rem;color:var(--ink-3);margin:0 0 .6rem!important;
+  max-width:56ch}
+.ck-liste{list-style:none;margin:0;padding:0;
+  columns:2;column-gap:2rem}
+@media(max-width:620px){.ck-liste{columns:1}}
+.ck-liste li{display:flex;align-items:flex-start;gap:.6rem;
+  margin-bottom:.5rem;line-height:1.5;break-inside:avoid}
+.ck-box{flex:0 0 auto;width:13px;height:13px;margin-top:.32em;
+  border:1px solid var(--ink-3);border-radius:2px}
+
+/* 🖨️ DRUCKANSICHT — nur für die Checkliste gedacht, gilt aber harmlos für
+   jede Seite. Wer eine Checkliste ausdruckt und Werbung mitgeliefert bekommt,
+   ruft sie nicht wieder auf. */
+@media print{
+  .oben,footer.site,.nlpop,.nlgift,.cookiebar,.cartwrap,.buybar,
+  .no-print,.art-box{display:none!important}
+  body{background:#fff;color:#000}
+  .artikel{padding-block:0}
+  .artikel h1{font-size:20pt;margin:0 0 .3em}
+  .art-lede{font-size:10pt;color:#333;margin-bottom:1em}
+  .art-text h2{font-size:12pt;margin:1em 0 .3em}
+  .ck-liste{columns:2}
+  .ck-liste li{font-size:10pt}
+  .ck-box{border-color:#000}
+  a{color:#000;text-decoration:none}
+  .eyebrow{font-size:8pt;color:#666}
+}
+
+/* „Auf Pinterest merken" und Ratgeber-Verweis auf der Produktseite.
+   Bewusst zurückhaltend: Sie stehen UNTER dem Kaufknopf und den Zusagen und
+   dürfen dem Kaufweg nicht Aufmerksamkeit wegnehmen. 44 px Tippfläche. */
+.pdp-pin{margin:1.1rem 0 0}
+.pdp-pin a{display:inline-flex;align-items:center;gap:.45rem;min-height:44px;
+  font-size:.84rem;color:var(--ink-3);text-decoration:none}
+.pdp-pin a:hover{color:#bd081c}      /* Pinterest-Rot erst beim Überfahren */
+.pdp-pin svg{flex:0 0 auto}
+.pdp-lesen{margin:.2rem 0 0;font-size:.84rem;color:var(--ink-3);max-width:52ch;
+  line-height:1.55}
+.pdp-lesen a{color:var(--camel-deep);margin-left:.3em}
+
+/* ─────────────────────────────────────────────────────────────────────────
+   RATGEBER (06.08.2026) — die einzige Seitenart, bei der LESEN der Zweck ist.
+   Deshalb eigene Maße: 68 Zeichen Zeilenlänge, größere Grundschrift, mehr
+   Luft zwischen den Absätzen. Die Rechtstext-Klassen wären zu eng.
+   ───────────────────────────────────────────────────────────────────────── */
+.artikel{padding-block:clamp(2rem,5vw,3.6rem)}
+.artikel h1{font-family:'Newsreader',Georgia,serif;font-weight:400;
+  font-size:clamp(1.8rem,1.2rem + 1.9vw,2.7rem);line-height:1.1;
+  letter-spacing:-.02em;margin:.4em 0 .5em;max-width:26ch;text-wrap:balance}
+.art-lede{font-size:1.05rem;color:var(--ink-2);max-width:62ch;margin:0 0 2rem;
+  text-wrap:pretty}
+.art-text{max-width:68ch}
+.art-text h2{font-family:'Newsreader',serif;font-weight:400;font-size:1.45rem;
+  letter-spacing:-.015em;margin:2.2rem 0 .6rem}
+.art-text h3{font-size:1.02rem;font-weight:600;margin:1.5rem 0 .35rem}
+.art-text p{margin:0 0 1rem;line-height:1.65;text-wrap:pretty}
+.art-text ul{margin:0 0 1.2rem;padding-left:1.1rem}
+.art-text li{margin-bottom:.7rem;line-height:1.6}
+.art-text a{color:var(--camel-deep);text-underline-offset:.18em}
+.art-back{font-size:.86rem;margin:0 0 1.2rem}
+.art-back a{color:var(--ink-3);text-decoration:none}
+.art-back a:hover{color:var(--ink)}
+.art-fuss{margin-top:2.4rem;padding-top:1rem;border-top:1px solid var(--hair);
+  font-size:.8rem;color:var(--ink-3);max-width:68ch}
+
+/* Produktkasten im Artikel: klar als Angebot erkennbar, damit niemand den
+   redaktionellen Teil mit Werbung verwechselt. */
+.art-box{max-width:68ch;margin:2.4rem 0;padding:1.4rem 1.5rem;
+  background:var(--paper-2);border:1px solid var(--hair)}
+.art-box-mark{font-size:var(--t-mini);letter-spacing:.16em;text-transform:uppercase;
+  color:var(--ink-3);margin:0 0 .3rem}
+.art-box h2{font-family:'Newsreader',serif;font-weight:400;font-size:1.3rem;margin:0 0 .5rem}
+.art-box h2 a{color:inherit;text-decoration:none}
+.art-box h2 a:hover{text-decoration:underline}
+.art-box p{margin:0 0 .7rem;color:var(--ink-2);font-size:.92rem;line-height:1.6}
+.art-cta{display:inline-flex;align-items:center;gap:.4rem;min-height:44px;
+  color:var(--ink);font-weight:600;font-size:.92rem;text-decoration:none;
+  border-bottom:1px solid var(--ink);padding-bottom:.2rem}
+
+/* Übersichtsliste */
+.art-liste{list-style:none;margin:0;padding:0;display:grid;gap:1.4rem;max-width:68ch}
+.art-liste a{display:grid;grid-template-columns:96px 1fr;gap:1.1rem;
+  align-items:center;text-decoration:none;color:inherit}
+.art-liste img{width:100%;height:auto;aspect-ratio:1;object-fit:cover;
+  background:var(--paper-foto);border:1px solid var(--hair)}
+.art-liste strong{display:block;font-family:'Newsreader',serif;font-weight:400;
+  font-size:1.15rem;line-height:1.25;margin-bottom:.25rem}
+.art-liste em{display:block;font-style:normal;font-size:.88rem;color:var(--ink-3);
+  line-height:1.5}
+.art-liste a:hover strong{text-decoration:underline}
+
+/* ─────────────────────────────────────────────────────────────────────────
+   NEWSLETTER-POPUP ZWEISPALTIG + GESCHENK-KNOPF (06.08.2026)
+   Vorbild Bagsmart, Wunsch des Inhabers. Liegt HIER und nicht in brand.css,
+   weil brand.css die erprobte Popup-Mechanik trägt und unangetastet bleibt.
+   ───────────────────────────────────────────────────────────────────────── */
+.nlpop-zwei{
+  /* Breiter als das einspaltige Fenster (430 px), sonst wird die Textspalte
+     zu schmal. Padding wandert nach innen an die Textspalte. */
+  width:min(760px,94vw);padding:0;overflow:hidden;
+  display:grid;grid-template-columns:1fr;
+}
+@media(min-width:700px){
+  .nlpop-zwei{grid-template-columns:minmax(0,1fr) minmax(0,.78fr)}
+}
+.nlpop-text{padding:34px 32px 26px}
+.nlpop-bild{position:relative;display:none;background:var(--paper-foto)}
+@media(min-width:700px){.nlpop-bild{display:block}}
+.nlpop-bild img{
+  width:100%;height:100%;object-fit:cover;display:block;
+}
+/* Bildunterschrift auf dem Foto: der Slogan, nicht die Wiederholung des
+   Angebots. Dunkler Verlauf, damit die Schrift auf jedem Motiv trägt. */
+.nlpop-bildtext{
+  position:absolute;left:0;right:0;bottom:0;padding:14px 16px;
+  font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:#f6f2ea;
+  background:linear-gradient(to top,rgba(20,19,16,.62),rgba(20,19,16,0));
+}
+/* Das Schließkreuz liegt jetzt über dem Bild — heller, damit es sichtbar
+   bleibt. Unter 700 px ist das Bild aus, dort gilt die brand.css-Farbe. */
+@media(min-width:700px){
+  .nlpop-zwei .nlpop-x{color:#f6f2ea;text-shadow:0 1px 3px rgba(20,19,16,.5)}
+  .nlpop-zwei .nlpop-x:hover{color:#fff}
+}
+
+/* ── Geschenk-Knopf: die zweite Chance nach dem Wegklicken ──
+   Unten LINKS, weil unten rechts am Handy die feste Kaufleiste sitzt. */
+.nlgift{
+  position:fixed;left:16px;bottom:16px;z-index:130;
+  display:inline-flex;align-items:center;gap:.5rem;
+  min-height:44px;padding:10px 16px 10px 13px;
+  background:var(--char,#25221f);color:#f6f2ea;
+  border:0;border-radius:100px;cursor:pointer;
+  font:inherit;font-size:.86rem;font-weight:600;
+  box-shadow:0 8px 24px rgba(20,19,16,.28);
+  opacity:0;transform:translateY(12px);
+  transition:opacity .35s var(--ease),transform .35s var(--ease),background .25s;
+}
+.nlgift.an{opacity:1;transform:translateY(0)}
+.nlgift:hover{background:var(--camel-deep,#8a5f31)}
+.nlgift svg{width:20px;height:20px;flex:0 0 auto}
+/* Am Handy nur das Symbol — die Kaufleiste braucht die Breite.
+   44 px bleiben als Tippfläche erhalten. */
+@media(max-width:560px){
+  .nlgift{padding:12px;bottom:calc(72px + env(safe-area-inset-bottom,0px))}
+  .nlgift-text{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+}
+@media(prefers-reduced-motion:reduce){
+  .nlgift{transition:none}
+}
+
+/* ─────────────────────────────────────────────────────────────────────────
+   ORDNUNGS-BAND — das 16:9-Kofferbild nach dem Register.
+   Bewusst NACH der Ware (Falz-Regel, gemessen 05.08.) und auf 1600 px
+   gedeckelt: Breiter würde die 1600er-Datei sichtbar hochskaliert.
+   ───────────────────────────────────────────────────────────────────────── */
+.ordnung-band{margin-top:clamp(2rem,5vw,3.6rem)}
+.ordnung-band figure{margin:0;max-width:1600px;margin-inline:auto}
+/* Haarlinien oben/unten: gleiche absichtliche Trennung wie an den Kacheln —
+   das Foto hat Holzboden-Töne, die sonst unvermittelt am Creme enden. */
+.ordnung-band img{width:100%;height:auto;display:block;background:var(--paper-foto);
+  border-block:1px solid var(--hair)}
+.ordnung-band figcaption{
+  /* gleiche Spaltenbreite wie .wrap (brand.css), damit die Zeile bündig
+     mit dem Register beginnt */
+  width:min(1180px,90%);margin:.7rem auto 0;
+  font-size:.84rem;color:var(--ink-3);
+}
+
+/* ─────────────────────────────────────────────────────────────────────────
+   BEWEISABSCHNITT — Bild links, Aussage rechts.
+   Das Bild trägt hier die Arbeit: Es zeigt die Kompression in drei Schritten
+   und macht aus einer Behauptung einen Beleg. Auf Papierton, damit es sich vom
+   Produktraster (Bildhintergrund) und vom dunklen Fuß absetzt.
+   ───────────────────────────────────────────────────────────────────────── */
+.beweis{padding-block:var(--sect);background:var(--paper)}
+.bgrid{display:grid;gap:clamp(1.6rem,1rem + 2.5vw,3.4rem);align-items:center;
+  grid-template-columns:1fr}
+@media(min-width:820px){.bgrid{grid-template-columns:minmax(0,6fr) minmax(0,5fr)}}
+.bgrid figure{margin:0}
+.bgrid figure img{width:100%;height:auto;display:block;background:var(--paper-foto);
+  border:1px solid var(--hair)}
+.beweis h2{font-family:'Newsreader',serif;font-weight:400;font-size:var(--t-h2);
+  letter-spacing:-.02em;max-width:22ch;margin:.8rem 0 1rem;text-wrap:balance}
+.beweis h2 i{font-style:italic;color:var(--camel-deep)}
+.beweis p{color:var(--ink-2);max-width:42ch;margin:0;text-wrap:pretty}
+.bsig{margin-top:1.6rem!important;padding-top:1rem;border-top:1px solid var(--hair);
+  font-size:var(--t-mini);letter-spacing:.2em;text-transform:uppercase;
+  color:var(--ink-3)!important}
+
+/* Belegbild im Über-uns-Abschnitt */
+.hon-bild{margin:1.8rem 0 0}
+.hon-bild img{width:100%;height:auto;display:block;background:var(--paper-foto);
+  max-width:520px;border:1px solid var(--hair)}
+.hon-bild figcaption{font-size:.78rem;color:var(--ink-3);padding-top:.5rem}
+
+/* ─────────────────────────────────────────────────────────────────────────
+   STATEMENT — flach. Kein Verlauf, kein Schleier: nur Tinte und ein Satz.
+   (bleibt für andere Seiten verfügbar)
+   ───────────────────────────────────────────────────────────────────────── */
+.say{background:var(--char);color:var(--paper);padding-block:var(--sect)}
+.say .mark{color:#c99c61}
+.say h2{font-family:'Newsreader',serif;font-weight:400;font-size:var(--t-h2);
+  letter-spacing:-.02em;max-width:26ch;margin:1rem 0 1.2rem;text-wrap:balance}
+.say h2 i{font-style:italic;color:#e0b988}
+.say p{color:rgba(242,237,228,.72);max-width:44ch;margin:0;text-wrap:pretty}
+.say .sig{margin-top:2rem;padding-top:1.2rem;border-top:1px solid var(--hair-dark);
+  font-size:var(--t-mini);letter-spacing:.2em;text-transform:uppercase;
+  color:rgba(242,237,228,.45)}
+
+/* ─────────────────────────────────────────────────────────────────────────
+   EHRLICHKEIT — Tabelle, keine Kacheln.
+   Der stärkste Text des Projekts: Er macht aus dem Mangel die Position.
+   ───────────────────────────────────────────────────────────────────────── */
+.hon{padding-block:var(--sect)}
+.hon h2{font-family:'Newsreader',serif;font-weight:400;font-size:var(--t-h2);
+  letter-spacing:-.02em;max-width:24ch;margin:.9rem 0 1.1rem;text-wrap:balance}
+.hon>p{color:var(--ink-2);max-width:56ch;margin:0;text-wrap:pretty}
+
+/* Zwei Spalten: links wer wir sind, rechts warum man hier kauft.
+   Der zweite Teil fehlte ganz — es stand nur, was wir NICHT machen. */
+.hon-grid{display:grid;gap:clamp(1.8rem,1rem + 3vw,3.6rem);margin-top:1.8rem;
+  grid-template-columns:1fr}
+@media(min-width:820px){.hon-grid{grid-template-columns:minmax(0,5fr) minmax(0,6fr)}}
+.hon-grid p{color:var(--ink-2);margin:0;max-width:46ch;text-wrap:pretty}
+.hon-grid p+p{margin-top:.9rem}
+
+.hon-warum{font-size:var(--t-mini)!important;letter-spacing:.2em;
+  text-transform:uppercase;color:var(--camel-deep)!important;font-weight:600;
+  margin:0 0 1rem!important}
+.hon-liste{list-style:none;margin:0;padding:0;display:grid;gap:1px;
+  background:var(--hair);border:1px solid var(--hair)}
+.hon-liste li{background:var(--paper);padding:1rem 1.1rem;font-size:.92rem;
+  color:var(--ink-2);text-wrap:pretty}
+.hon-liste b{display:block;color:var(--ink);font-weight:600;margin-bottom:.15rem}
+
+.hon-neu{margin-top:2rem!important;padding-top:1.4rem;
+  border-top:1px solid var(--hair);font-size:.92rem;color:var(--ink-3)!important;
+  max-width:70ch!important}
+.hon-neu strong{color:var(--ink)}
+
+.pledge{width:100%;border-collapse:collapse;margin-top:2.2rem;text-align:left}
+.pledge caption{text-align:left;font-size:var(--t-mini);letter-spacing:.2em;
+  text-transform:uppercase;color:var(--ink-3);padding-bottom:.7rem;font-weight:600}
+.pledge th,.pledge td{border-top:1px solid var(--hair);
+  padding:.95rem .8rem .95rem 0;vertical-align:top;font-weight:400}
+.pledge th{font-family:'Newsreader',serif;font-size:1.02rem;width:34%}
+.pledge td{color:var(--ink-2);font-size:.92rem}
+@media(max-width:620px){
+  .pledge th,.pledge td{display:block;width:auto;padding-bottom:.15rem}
+  .pledge td{border-top:0;padding-bottom:.95rem}
+}
+
+/* ─────────────────────────────────────────────────────────────────────────
+   PRODUKTSEITE — nur die Klassen, die brand.css nicht kennt
+   ───────────────────────────────────────────────────────────────────────── */
+/* Die Problemzeile: kursive Serife, benennt den Einwand VOR dem Lob.
+   Bestes Textwerkzeug der Seite — trifft die Einwände aus der Recherche. */
+.pdp-problem{font-family:'Newsreader',serif;font-style:italic;
+  font-size:1.14rem;color:var(--ink-2);margin:.7rem 0 0}
+.pdp-lede{margin:.9rem 0 0;color:var(--ink-2);max-width:46ch}
+.pdp-merkmale{list-style:none;margin:1.1rem 0 0;padding:0;display:flex;
+  flex-wrap:wrap;gap:.4rem .9rem;font-size:.86rem;color:var(--ink-3)}
+.pdp-merkmale li+li::before{content:"·";margin-right:.9rem;color:var(--hair)}
+.pdp-hinweis{margin:1.4rem 0 0;padding:1.1rem 1.2rem;border:1px solid var(--hair);
+  color:var(--ink-2);font-size:.92rem;max-width:46ch}
+
+.pdp-trust{list-style:none;margin:1.6rem 0 0;padding:0;display:flex;
+  flex-direction:column;gap:.5rem;font-size:.9rem;color:var(--ink-2)}
+.pdp-trust li{padding-left:1.1rem;position:relative}
+.pdp-trust li::before{content:"";position:absolute;left:0;top:.62em;
+  width:5px;height:5px;background:var(--camel);border-radius:50%}
+
+.gpsr,.daten,.weitere{padding-block:var(--sect)}
+.gpsr{border-top:1px solid var(--hair)}
+.gpsr h2,.daten h2,.weitere h2{font-family:'Newsreader',serif;font-weight:400;
+  font-size:var(--t-h2);letter-spacing:-.02em;margin:0 0 1.4rem}
+.gpsr h3{font-family:'Figtree',sans-serif;font-size:1rem;font-weight:600;
+  margin:2rem 0 .8rem}
+.gpsr dl{display:grid;gap:1px;margin:0;background:var(--hair);
+  border:1px solid var(--hair);grid-template-columns:1fr}
+@media(min-width:640px){.gpsr dl{grid-template-columns:auto 1fr}}
+.gpsr dt{background:var(--paper);padding:.8rem 1rem;font-size:.7rem;
+  letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3);font-weight:600}
+.gpsr dd{background:var(--paper);padding:.8rem 1rem;margin:0;font-size:.93rem}
+.gpsr ul{margin:0;padding-left:1.2rem;color:var(--ink-2);font-size:.92rem;
+  max-width:66ch}
+.gpsr li+li{margin-top:.5rem}
+.gpsr-note{margin-top:1.4rem;font-size:.85rem;color:var(--ink-3);max-width:60ch}
+
+/* Mengenstaffel — Ergänzungen zu den .qt-Klassen aus brand.css */
+.qt{border:0;padding:0;margin:1.6rem 0 0}
+.qt-legend{font-size:var(--t-mini);letter-spacing:.2em;text-transform:uppercase;
+  color:var(--ink-3);font-weight:600;padding:0;margin-bottom:.7rem}
+.qt-fuss{margin:.9rem 0 0;font-size:.8rem;color:var(--ink-3);max-width:48ch}
+
+/* Galerie */
+.galerie{position:sticky;top:1.5rem}
+@media(max-width:860px){.galerie{position:static}}
+
+.pdp .grid{display:grid;gap:2.4rem;grid-template-columns:1fr}
+@media(min-width:860px){
+  .pdp .grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:3.4rem;
+    padding-top:var(--sect)}
+}
+
+/* Nur für Screenreader sichtbar — für Zwischenüberschriften, die visuell
+   stören würden, aber die Überschriften-Hierarchie tragen (h1→h3-Sprung war
+   Lighthouse-Befund heading-order am 06.08.2026). NICHT display:none — das
+   nähme sie auch dem Screenreader. */
+.sr-nur{position:absolute;width:1px;height:1px;overflow:hidden;
+  clip-path:inset(50%);white-space:nowrap}
+
+/* ══════════════════════════════════════════════════════════════════════════════
+   KONTRAST-KORREKTUREN AUF DUNKLEN FLÄCHEN (Phase 4, 06.08.2026)
+   ══════════════════════════════════════════════════════════════════════════════
+   Lighthouse-Befunde, alle GEMESSEN und mit gerechneten Ersatzwerten behoben —
+   als Überschreibung hier statt in brand.css (die bleibt unangetastet):
+
+   .fk-hint     war 3,15:1 auf dem Fuß (#2a2723) → #a8a29a = 5,87:1
+   p.legal      war 3,63:1 ebenda               → #a8a29a = 5,87:1
+   .cc-txt a    war 4,36:1 (Camel auf Cookie-Leiste #1c1a17) → #c99c61 = 6,95:1
+   .buybar small war 4,31:1 auf der Kaufleiste (#25221f)     → #b5b0a8 = 7,34:1
+
+   ⚠️ Der § 19-Satz (p.legal) ist eine PFLICHTANGABE — ausgerechnet er war am
+   schwersten lesbar. Kleingedrucktes darf klein sein, aber nicht unleserlich. */
+/* opacity:1 hebt die Dimmung aus brand.css auf (.62 bzw. .7) — sie hat die
+   Farbkorrektur wieder unter 4,5:1 gedrückt. Die gedämpfte Optik kommt jetzt
+   aus der FARBE selbst, nicht aus Transparenz. */
+footer.site .fk-hint{color:#a8a29a;opacity:1}
+footer.site p.legal{color:#a8a29a;opacity:1}
+.cookiebar .cc-txt a{color:#c99c61}

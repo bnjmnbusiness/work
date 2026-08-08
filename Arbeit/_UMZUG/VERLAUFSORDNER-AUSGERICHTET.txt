@@ -1,0 +1,34 @@
+﻿Verlaufsordner ausgerichtet am 01.08.2026 00:45:43
+
+ALT  ->  NEU   (Zielpfad)
+----------------------------------------------------------------------------------------------------
+C--Users-benin-Desktop-Arbeit-07-Dropshipping
+  -> C--Users-benin-Desktop-work-Arbeit-07-Dropshipping
+     C:\Users\benin\Desktop\work\Arbeit\07_Dropshipping
+C--Users-benin-Desktop-Arbeit-07-Dropshipping-10-MARKEN-Ordvik--Doku
+  -> C--Users-benin-Desktop-work-Arbeit-07-Dropshipping-10-MARKEN-Ordvik--Doku
+     C:\Users\benin\Desktop\work\Arbeit\07_Dropshipping\10_MARKEN\Ordvik\_Doku
+C--Users-benin-Desktop-Arbeit-07-Dropshipping-10-MARKEN-Ordvik-website
+  -> C--Users-benin-Desktop-work-Arbeit-07-Dropshipping-10-MARKEN-Ordvik-website   [zusammengefuehrt, 1 -> 2 Dateien]
+     C:\Users\benin\Desktop\work\Arbeit\07_Dropshipping\10_MARKEN\Ordvik\website
+C--Users-benin-Desktop-Arbeit-07-Dropshipping-10-MARKEN-Sipra
+  -> C--Users-benin-Desktop-work-Arbeit-07-Dropshipping-10-MARKEN-Sipra
+     C:\Users\benin\Desktop\work\Arbeit\07_Dropshipping\10_MARKEN\Sipra
+C--Users-benin-Desktop-Arbeit-07-Dropshipping-10-MARKEN-Sipra-website
+  -> C--Users-benin-Desktop-work-Arbeit-07-Dropshipping-10-MARKEN-Sipra-website
+     C:\Users\benin\Desktop\work\Arbeit\07_Dropshipping\10_MARKEN\Sipra\website
+C--Users-benin-Desktop-Arbeit-07-Dropshipping-Fokuwa
+  -> C--Users-benin-Desktop-work-Arbeit-07-Dropshipping-Fokuwa
+     C:\Users\benin\Desktop\work\Arbeit\07_Dropshipping\Fokuwa
+C--Users-benin-Desktop-Arbeit-07-Dropshipping-Fokuwa-web
+  -> C--Users-benin-Desktop-work-Arbeit-07-Dropshipping-Fokuwa-web
+     C:\Users\benin\Desktop\work\Arbeit\07_Dropshipping\Fokuwa\web
+C--Users-benin-Desktop-Arbeit-07-Dropshipping-Ordvik
+  -> C--Users-benin-Desktop-work-Arbeit-07-Dropshipping-Ordvik
+     C:\Users\benin\Desktop\work\Arbeit\07_Dropshipping\Ordvik
+
+NICHT angefasst (zugehoerige Projektordner wurden am 31.07.2026 bewusst nicht mitgenommen):
+  C--Users-benin-Desktop-Arbeit-01-Firma-Webdesign
+  C--Users-benin-Desktop-Arbeit-03-Roblox-03-Scripts
+  C--Users-benin-Desktop-Dogmenti-Hundeschule
+Diese Verlaeufe bleiben erhalten und sind ueber die Gesamtuebersicht aller Projekte erreichbar.

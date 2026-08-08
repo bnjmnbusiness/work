@@ -1,0 +1,67 @@
+---
+/* ═══════════════════════════════════════════════════════════════════════════
+   MARKENZEICHEN — nachgezeichnet aus der Vorlage vom 05.08.2026
+   ═══════════════════════════════════════════════════════════════════════════
+   Motiv: ein offenes O, darin ein Würfel (der Packwürfel), umschlossen von
+   einem Ring (die Reise). Passt inhaltlich besser als das alte Koffer-Symbol —
+   der Würfel ist das Produkt, der Ring das Unterwegs.
+
+   ⚠️ WARUM NACHGEZEICHNET UND NICHT DIE DATEI BENUTZT:
+   Die Vorlage ist ein PNG mit schwarzem Hintergrund und dem eingebrannten
+   Wasserzeichen „AI生成" (chinesisch für „KI-generiert"). Beides macht sie als
+   Markenzeichen unbrauchbar:
+     · Das Wasserzeichen wäre auf jeder Seite und in jedem Favicon sichtbar.
+     · Ein Rasterbild skaliert nicht und braucht drei Größen; ein Zeichen als
+       SVG ist bei 16 px und bei 400 px scharf und kostet ~1 KB.
+     · Es färbt sich nicht mit: dieses SVG nimmt currentColor an und
+       funktioniert damit auf Papier UND auf dunklem Grund.
+
+   ⛔ RECHTLICHER HINWEIS, bevor das Zeichen live geht: Ein KI-generiertes Logo
+   ist markenrechtlich riskant, weil unklar ist, welchen Vorlagen es ähnelt.
+   Vor der Anmeldung als Marke — und vor dem Druck auf Verpackungen — gehört es
+   durch eine Bildähnlichkeitsprüfung (DPMA/EUIPO Bildrecherche). Als reines
+   Website-Zeichen ohne Markenanmeldung ist das Risiko gering, aber vorhanden.
+   ═══════════════════════════════════════════════════════════════════════════ */
+interface Props {
+  /** Kantenlänge in px. 16–32 für Favicon-Kontext, 40–64 in der Kopfzeile. */
+  groesse?: number;
+  class?: string;
+}
+const { groesse = 30, class: klasse } = Astro.props;
+---
+
+<svg
+  class={klasse}
+  width={groesse}
+  height={groesse}
+  viewBox="0 0 64 64"
+  fill="none"
+  aria-hidden="true"
+>
+  {/* Das offene O — oben und unten geschlossen, an den Seiten vom Ring
+      unterbrochen. Zwei Bögen statt eines Kreises, damit der Ring wirklich
+      davor und dahinter liegt. */}
+  <path
+    d="M32 6C19.8 6 11 17.2 11 32c0 3.5.5 6.8 1.4 9.7"
+    stroke="currentColor" stroke-width="5" stroke-linecap="round"
+  />
+  <path
+    d="M51.6 22.3c.9 2.9 1.4 6.2 1.4 9.7 0 14.8-8.8 26-21 26-5.3 0-9.9-2.1-13.4-5.7"
+    stroke="currentColor" stroke-width="5" stroke-linecap="round"
+  />
+
+  {/* Der Würfel in der Mitte: isometrisch, drei sichtbare Flächen als Kanten.
+      Bewusst nur Linien — eine gefüllte Fläche würde bei 16 px zulaufen. */}
+  <path
+    d="M32 20.5 44 27v13l-12 6.5L20 40V27l12-6.5Z"
+    stroke="currentColor" stroke-width="3" stroke-linejoin="round"
+  />
+  <path d="M32 20.5V33m0 0 12-6m-12 6-12-6" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" />
+
+  {/* Der Ring, leicht gekippt — liegt VOR dem O und dem Würfel. */}
+  <ellipse
+    cx="32" cy="34" rx="26" ry="8.5"
+    transform="rotate(-13 32 34)"
+    stroke="currentColor" stroke-width="4.6"
+  />
+</svg>

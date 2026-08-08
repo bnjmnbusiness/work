@@ -1,0 +1,23 @@
+{
+  "useMarkdownLinks": false,
+  "newLinkFormat": "absolute",
+  "alwaysUpdateLinks": true,
+  "showUnsupportedFiles": false,
+  "promptDelete": true,
+  "trashOption": "system",
+  "showLineNumber": true,
+  "readableLineLength": true,
+  "strictLineBreaks": false,
+  "attachmentFolderPath": "./",
+  "userIgnoreFilters": [
+    "/(^|\\/)website\\//",
+    "/(^|\\/)_backup/",
+    "/(^|\\/)99_ARCHIV\\//",
+    "/(^|\\/)_UMZUG\\//",
+    "/(^|\\/)produktbilder\\//",
+    "/(^|\\/)_original-medien\\//",
+    "/(^|\\/)_neue-bilder\\//",
+    "/(^|\\/)assets\\//",
+    "/(^|\\/)_spaeter-nach-WEEE\\//"
+  ]
+}

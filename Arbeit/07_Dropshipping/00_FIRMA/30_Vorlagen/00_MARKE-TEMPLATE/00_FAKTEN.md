@@ -23,27 +23,24 @@
 
 ## 2. Produkte
 
-| Produkt | PDP-Datei | Produkt-ID | Varianten-ID | VK | Lieferanten-Item | Auswahl |
+| Produkt | Shopify-Handle | Produkt-ID | Varianten-ID | VK | Lieferanten-Item | Auswahl |
 |---|---|---|---|---|---|---|
-| <Name> | `website/<slug>.html` | <id> | **<varid>** | <dd,dd> € | <item> | Farbe/Größe/keine |
+| <Name> | `<slug>` | <id> | **<varid>** | <dd,dd> € | <item> | Farbe/Größe/keine |
 
 > Einkaufspreis und Kalkulation stehen **nicht hier** → `20_produkte.md`
 
-## 3. Cart-Links + wo die IDs im Code stehen
+## 3. Produkt- und Varianten-IDs
 
-Die drei Muster, jeweils mit echtem Beispiel dieser Marke:
+Der Verkauf läuft über die Shopify-Storefront, es gibt keine eigene Website mehr — Kauf-Links
+müssen also nirgends von Hand gepflegt werden. Die IDs bleiben trotzdem wichtig für
+API-Abfragen, Rabatt-Prüfungen und Fulfillment-Listen.
 
-```
-Einzelvariante:   https://<handle>.myshopify.com/cart/<VARID>:1
-Mit Auswahl:      https://<handle>.myshopify.com/cart/add?id=<VARID>&quantity=1&properties[Farbe]=Rosé
-Mit Bundle-Code:  https://<handle>.myshopify.com/cart/<VARID>:1?discount=<CODE>
-```
+| Produkt | Produkt-ID | Varianten-ID(s) |
+|---|---|---|
+| <name> | <prodid> | <varid> |
 
-**Fundstellen** — bei jeder ID-Änderung ist das die Abarbeitungsliste:
-
-| ID | steht in |
-|---|---|
-| <varid> | `website/<slug>.html` (Kaufbutton + mobile Kaufleiste) |
+*Ein direkter Cart-Link wird nur noch für manuell verschickte Links gebraucht:*
+`https://<handle>.myshopify.com/cart/<VARID>:1?discount=<CODE>`
 
 ## 4. Rabatte
 
@@ -58,16 +55,15 @@ Mit Bundle-Code:  https://<handle>.myshopify.com/cart/<VARID>:1?discount=<CODE>
 | Meta-Pixel-ID | <id> |
 | TikTok-Pixel-ID | `[OFFEN: noch nicht angelegt]` |
 | CAPI aktiv | ja / nein |
-| Consent-Lösung | `website/consent.js` — Pixel lädt erst nach Zustimmung |
+| Consent-Lösung | Shopify-Cookie-Banner / Kundendatenschutz-Einstellung |
 | Shopify↔Meta-Vertriebskanal | verbunden / nicht verbunden |
 
 ## 6. Web
 
 | Feld | Wert |
 |---|---|
-| Domain | <marke.de> oder `[OFFEN: noch nicht gekauft]` |
-| Netlify-Site | <name> |
-| **Deploy-Ordner** | `website/` — **nur dieser** |
+| Frontend | **Shopify-Storefront** — keine eigene Website, kein Hoster, kein Deploy |
+| Domain | <marke.de> oder `[OFFEN: noch nicht gekauft]`, verbunden in Shopify → Domains |
 | Support-Mailadresse | <mail> |
 
 ## 7. Versand & Steuer
@@ -82,6 +78,6 @@ Mit Bundle-Code:  https://<handle>.myshopify.com/cart/<VARID>:1?discount=<CODE>
 
 ## 8. Rechtstexte
 
-Master-Stand JJJJ-MM-TT · ausgerollt in Shopify-Richtlinien am JJJJ-MM-TT · ausgerollt in `website/recht/` am JJJJ-MM-TT · vom Nutzer freigegeben am `[OFFEN]`
+Master-Stand JJJJ-MM-TT · ausgerollt in Shopify-Richtlinien am JJJJ-MM-TT · im Footer-Menü verlinkt am JJJJ-MM-TT · vom Nutzer freigegeben am `[OFFEN]`
 
 > Master liegt in `..\..\00_FIRMA\10_Recht\`. Ist der Master jünger als das Ausrolldatum → Handlungsbedarf.

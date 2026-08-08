@@ -1,0 +1,154 @@
+# ══════════════════════════════════════════════════════════════════════════════
+# Netlify — Ordvik
+# ══════════════════════════════════════════════════════════════════════════════
+# ⚠️ NUR dieser Ordner (web/) gehört zu Netlify, NIE der Markenordner. Daneben
+# liegen Einkaufspreise, Lieferantenquellen und interne Notizen — unter
+# ordvik.de/CLAUDE.md wären sie öffentlich.
+#
+# Der Build läuft jetzt bei Netlify, nicht mehr lokal: `npm run build` erzeugt
+# dist/, und nur das wird ausgeliefert.
+
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+# ══════════════════════════════════════════════════════════════════════════════
+# WEITERLEITUNGEN VON DEN ALTEN .html-URLs
+# ══════════════════════════════════════════════════════════════════════════════
+# 🔴 DER WICHTIGSTE ABSCHNITT DIESER DATEI.
+# Die alte Seite lief mit /kulturbeutel.html. Diese URLs stehen in
+# Google-Treffern, in verschickten Links, in der Search Console und im
+# Shopify-Konto. Ohne 301 laufen sie ins Leere — und der aufgebaute
+# Suchmaschinen-Rang wandert nicht mit, sondern verfällt.
+#
+# 301 (permanent), NICHT 302: nur bei 301 überträgt Google die Bewertung.
+
+[[redirects]]
+  from = "/index.html"
+  to = "/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/organizer-tasche.html"
+  to = "/organizer-tasche"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/packwuerfel.html"
+  to = "/packwuerfel"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/kulturbeutel.html"
+  to = "/kulturbeutel"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/kabel-organizer.html"
+  to = "/kabel-organizer"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/reise-spender.html"
+  to = "/reise-spender"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/vakuum-reisebeutel.html"
+  to = "/vakuum-reisebeutel"
+  status = 301
+  force = true
+
+# Rechts- und Serviceseiten
+[[redirects]]
+  from = "/impressum.html"
+  to = "/impressum"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/agb.html"
+  to = "/agb"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/datenschutz.html"
+  to = "/datenschutz"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/widerruf.html"
+  to = "/widerruf"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/versand.html"
+  to = "/versand"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/kontakt.html"
+  to = "/kontakt"
+  status = 301
+  force = true
+
+# Produkte, die es nicht mehr gibt bzw. noch nicht wieder: auf die Startseite,
+# nicht auf 404. Ein 301 auf eine sinnvolle Seite ist besser als ein toter Link.
+[[redirects]]
+  from = "/faltbare-reisetasche.html"
+  to = "/"
+  status = 301
+
+[[redirects]]
+  from = "/bordtasche.html"
+  to = "/"
+  status = 301
+
+[[redirects]]
+  from = "/vakuum-koffer.html"
+  to = "/"
+  status = 301
+
+# ══════════════════════════════════════════════════════════════════════════════
+# Sicherheits- und Cache-Kopfzeilen
+# ══════════════════════════════════════════════════════════════════════════════
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    X-Frame-Options = "SAMEORIGIN"
+    # Kein Zugriff auf Kamera, Mikrofon, Standort — die Seite braucht nichts davon.
+    Permissions-Policy = "camera=(), microphone=(), geolocation=(), payment=()"
+
+# Schriften und Bilder ändern sich nicht mehr — lange cachen.
+[[headers]]
+  for = "/fonts/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/img/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+# ⚠️ Die Skripte NICHT unbegrenzt cachen: cart.js, mess.js und consent.js
+# werden geändert, und ein Kunde mit alter cart.js im Cache kauft mit alten
+# Preisen. Eine Stunde ist der Kompromiss.
+[[headers]]
+  for = "/*.js"
+  [headers.values]
+    Cache-Control = "public, max-age=3600, must-revalidate"

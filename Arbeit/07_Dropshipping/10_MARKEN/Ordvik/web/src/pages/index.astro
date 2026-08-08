@@ -1,0 +1,302 @@
+---
+/* ═══════════════════════════════════════════════════════════════════════════
+   STARTSEITE — „Register"
+   ═══════════════════════════════════════════════════════════════════════════
+   Gestaltungsidee: Die Marke handelt von Fächern. Also ist die Seite ein
+   Register — sichtbares Raster, Haarlinien statt Kästen, Preise rechtsbündig
+   in tabellarischen Ziffern wie in einer Rechnung.
+
+   BEWUSST NICHT VERWENDET (das „macht jede KI so"-Vokabular): Sticky-Kopfzeile
+   mit backdrop-filter · abgerundete Karten im Dreierraster · Deko-Nummern auf
+   Kacheln · radiale Farbschleier · Pillen-Knöpfe · Icons · Bento-Raster ·
+   Glasflächen · Hero-Zoom · zentrierte Überschrift mit Unterzeile · Akkordeon.
+
+   BEIBEHALTEN, weil ausdrücklich gewünscht: Text, der weich auftaucht ·
+   Bildplatten, die sich beim Überfahren anheben.
+
+   ⚠️ Kein Produkt ist hervorgehoben. Alle Registerzeilen sind gleich gebaut.
+   ═══════════════════════════════════════════════════════════════════════════ */
+import Basis from '../layouts/Basis.astro';
+import Register from '../components/Register.astro';
+import { AKTIV, spanne, saleLaeuft } from '../data/produkte';
+
+const s = spanne();
+const eur = (n: number) => n.toFixed(2).replace('.', ',') + ' €';
+const laeuft = saleLaeuft();
+
+const ld = JSON.stringify({
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  name: 'Ordvik',
+  url: 'https://ordvik.de',
+  email: 'support@ordvik.de',
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: 'Hindenburgdamm 135',
+    postalCode: '12203',
+    addressLocality: 'Berlin',
+    addressCountry: 'DE',
+  },
+});
+---
+
+<Basis
+  titel="Ordvik – Reise-Organizer & Taschen | Ordnung reist mit"
+  beschreibung="Reise-Organizer, die das Packen leichter machen: Packwürfel, Kulturbeutel, Kabel-Organizer und Taschen mit festen Fächern. Versand innerhalb Deutschlands kostenlos, 14 Tage Widerruf."
+  {/* kopfHell=true → Klasse .on-light, also dunkle Schrift auf deckendem
+      Papier. Vorher stand hier false, weil ein dunkles Heldenbild dahinterlag.
+      Ohne Bild wäre weiße Schrift auf Papier unsichtbar. */}
+  kopfHell={true}
+  strukturdaten={ld}
+>
+
+  {/* ═══════════════════════════════════════════════════════════════════════
+      AUFMACHER — Typografie führt, die Ware ist das Bild.
+      ═══════════════════════════════════════════════════════════════════════
+      ⛔ HIER STAND BIS ZUM 05.08.2026 EIN FOTO-HERO (hero.webp) — entfernt,
+      und zwar aus einem inhaltlichen Grund, nicht wegen des Ausschnitts:
+      Das Bild zeigte einen vollgepackten, unübersichtlichen Koffer. Ein
+      Aufmacher, der Unordnung zeigt, widerlegt die Kernaussage der Marke.
+
+      Es gibt derzeit KEIN eigenes Hero-Foto — vorhanden sind nur
+      Lieferanten-Produktaufnahmen auf Creme und eine gebaute Grafik. Statt
+      eines schlechten Fotos also keins: große Typografie, darunter die fünf
+      Produkte als Reihe. Weil alle fünf Aufnahmen denselben Cremeton haben,
+      reihen sie sich nahtlos — und man sieht das ganze Sortiment sofort.
+
+      ➡️ Sobald eigene Fotos da sind, kann hier wieder ein Bild stehen. Dann
+      aber eines, das ORDNUNG zeigt. */}
+  {/* ═══════════════════════════════════════════════════════════════════════
+      KNAPPER EINSTIEG — die Ware kommt direkt danach.
+      ═══════════════════════════════════════════════════════════════════════
+      🔴 DRITTE FASSUNG, und die Begründung ist eine Messung:
+      Fassung 1 (Foto-Hero, 1636 px hoch) und Fassung 2 (Typo-Hero, 877 px)
+      schoben die erste Produktkachel auf y=1111 bzw. y=844 — bei 720 px
+      Fensterhöhe sah der Kunde also KEIN Produkt und keinen Preis, ohne zu
+      scrollen. Für einen Laden mit fünf Artikeln ist das der teuerste
+      denkbare Fehler.
+
+      Jetzt: zwei Zeilen Einordnung, eine Zeile Zusagen, dann Produkte.
+      Der Markentext steht vollständig weiter unten — er überzeugt besser,
+      wenn man die Ware schon gesehen hat. */}
+  <section class="opener">
+    <div class="wrap">
+      <div class="otext">
+        <h1 class="rv">Jedes Ding hat ein <i>Fach</i>.</h1>
+        {/* Neuausrichtung 06.08. (Inhaber): Ordvik = Reise-Tools, die das
+            Reisen leichter machen. Der Stress-Nutzen steht jetzt im Lede,
+            nicht nur die Produktkategorie. */}
+        <p class="lede rv">
+          Packwürfel, Kulturbeutel und Organizer mit festen Einteilungen —
+          fünf Teile, die das Packen leichter machen und das Reisen ruhiger.
+        </p>
+      </div>
+
+      {/* Zusagen direkt am Einstieg statt tief im Fuß. Alle drei sind belegt
+          und stehen genauso in den Versandangaben. */}
+      <ul class="ozusagen rv">
+        <li>Versand kostenlos innerhalb Deutschlands</li>
+        <li>Lieferung in 10–15 Werktagen</li>
+        <li>14 Tage Widerruf</li>
+      </ul>
+    </div>
+
+    {/* ⛔ HIER STAND EIN PRODUKTSTREIFEN — entfernt am 05.08.2026.
+        Zwei Gründe, beide gemessen:
+        1. DOPPELUNG. Er zeigte dieselben fünf Produkte, die 200 px weiter
+           unten im Register nochmal stehen — nur kleiner und ohne Preis.
+        2. ER SCHOB DIE WARE NACH UNTEN. Mit Streifen begann die erste
+           Produktkachel bei y=1111; man musste scrollen, um überhaupt ein
+           Produkt mit Preis zu sehen.
+        Ohne ihn folgt das Register direkt auf die Überschrift. */}
+  </section>
+
+  {/* Die Kennzeile (Sortiment · Preise · Versand · Rückgabe) stand hier bis
+      zum 05.08.2026 und ist auf Wunsch des Inhabers entfernt — sie sah wie
+      eine Tabellenzeile aus und unterbrach den Weg vom Aufmacher zu den
+      Produkten. Die Angaben stehen weiterhin im Fuß (.ftrust) und auf jeder
+      Produktseite. */}
+
+  {/* ───────── Die Ware. Ohne Zwischenüberschrift, ohne Vorrede. ───────── */}
+  <section class="reg wrap" id="register">
+    <h2 class="sr-nur">Unsere Produkte</h2>
+    <Register produkte={AKTIV} />
+
+    {/* Text-Audit 06.08.: Der Hinweis war an {laeuft} (Sale-Ende 31.08.)
+        gekoppelt, der Mengenrabatt BUNDLE20 läuft aber unabhängig vom Sale
+        weiter — nach dem 31.08. hätte die Startseite verschwiegen, was
+        Staffel und Warenkorb weiter versprechen. Jetzt dauerhaft sichtbar. */}
+    <p class="reg-fuss rv">
+      <strong>Ab 2 Stück desselben Produkts automatisch 20 % günstiger</strong> —
+      der Rabatt wird an der Kasse abgezogen, du brauchst keinen Code.
+    </p>
+  </section>
+
+  {/* ═══════════════════════════════════════════════════════════════════════
+      ORDNUNGS-BAND — das eine Bild, das der Seite fehlte (ASSETS.md Punkt 1).
+      ═══════════════════════════════════════════════════════════════════════
+      Zeigt ORDNUNG: der offene Koffer, exakt gefüllt mit dem 4-teiligen
+      Packwürfel-Set. Das alte hero.webp flog raus, weil es Chaos zeigte —
+      dieses Bild sagt das Gegenteil, und zwar NACH dem Register: Die
+      gemessene Falz-Regel (erste Produktkachel ohne Scrollen sichtbar)
+      bleibt unangetastet, ein Bild-Aufmacher davor hätte sie gebrochen.
+      KI-Szene im Referenzbild-Verfahren, Herkunft in ASSETS.md. */}
+  <section class="ordnung-band" aria-label="Gepackter Koffer mit Packwürfeln">
+    <figure class="rv">
+      <img
+        src="/img/hero-ordnung.webp"
+        srcset="/img/hero-ordnung-800.webp 800w, /img/hero-ordnung.webp 1600w"
+        sizes="100vw"
+        alt="Aufsicht in einen offenen Koffer auf Holzboden: drei Packwürfel und der Schuhbeutel füllen ihn lückenlos"
+        width="1600" height="893" loading="lazy" decoding="async"
+      />
+      <figcaption>So sieht der Koffer mit System aus: vier Teile, jede Zone hat ihren Platz.</figcaption>
+    </figure>
+  </section>
+
+  {/* ⛔ Die technische Zeichnung („Fünfzehn Fächer, gezählt") ist am
+      05.08.2026 auf Wunsch des Inhabers ENTFERNT. Begründung: Sie zeigte eine
+      Anordnung, die niemand nachgeprüft hat — die Angaben stammen aus dem
+      Lieferanten-Listing. Eine Zeichnung, die etwas Unbelegtes „beweist", ist
+      schlimmer als keine, und optisch trug sie die Seite nicht.
+      Die Komponente liegt weiter unter components/Zeichnung.astro; sie taugt
+      erst, wenn beim Wareneingang selbst nachgemessen wurde. Nicht ohne
+      geprüfte Maße wieder einbauen. */}
+
+  {/* ═══════════════════════════════════════════════════════════════════════
+      BEWEISABSCHNITT — Bild links, Aussage rechts.
+      ═══════════════════════════════════════════════════════════════════════
+      Nutzt packwuerfel-vorher-nachher.webp, das bisher nirgends verwendet
+      wurde. Das Bild zeigt in drei Schritten „Kleidung rein → flach drücken →
+      halb so dick" und BEWEIST damit die Kompression, statt sie zu behaupten.
+      Genau das brauchte die Seite: einen Grund, nicht nur eine Behauptung. */}
+  <section class="beweis">
+    <div class="wrap bgrid">
+      <figure class="rv">
+        <img
+          src="/img/packwuerfel-vorher-nachher.webp"
+          alt="Drei Schritte: Kleidung in den Packwürfel legen, flach drücken, fertig — halb so dick"
+          width="1200" height="1200" loading="lazy" decoding="async"
+        />
+      </figure>
+      <div class="rv">
+        <span class="mark">Der Gedanke dahinter</span>
+        <h2>Ordnung ist kein Stauraum. Sie macht <i>den Kopf frei</i>.</h2>
+        <p>
+          Wer weiß, wo alles liegt, packt schneller, sucht nicht am Gate und
+          kommt ruhiger an. Deshalb hat bei uns jedes Teil ein Fach — und jedes
+          Fach eine Aufgabe.
+        </p>
+        <p class="bsig">Ordnung reist mit</p>
+      </div>
+    </div>
+  </section>
+
+  {/* ───────── Ehrlichkeit ─────────
+      Der stärkste Text des Projekts: Er macht aus dem Mangel die Position.
+      Vier unabhängige Prüfer nannten ihn unabhängig voneinander so. */}
+  <section class="hon wrap" id="offen">
+    <span class="mark rv">Über Ordvik</span>
+    {/* Neuausrichtung 06.08.: weg von der „Wir verkaufen kein Produkt,
+        sondern…"-Schablone, hin zum Kern — Reisen ohne Suchstress. */}
+    <h2 class="rv">Reisen ist schöner, wenn du nichts suchen musst.</h2>
+
+    {/* Belegbild für die Fächer-These. organizer-tasche-faecher-gefuellt.webp
+        lag ungenutzt herum und zeigt genau das, wovon der Text spricht. */}
+    <figure class="hon-bild rv">
+      <img
+        src="/img/organizer-tasche-faecher-gefuellt.webp"
+        alt="Die Organizer-Tasche mit gefüllten Außenfächern: Sonnenbrille und Telefon stecken griffbereit"
+        width="1200" height="1200" loading="lazy" decoding="async"
+      />
+      <figcaption>Jedes Teil an seinem Platz — nicht in einer großen Höhle.</figcaption>
+    </figure>
+
+    <div class="hon-grid">
+      <div class="rv">
+        <p>
+          Ordvik ist ein Einzelunternehmen aus Berlin, gestartet 2026. Kein
+          Konzern, kein Lager voller Restposten — eine Person, die genau fünf
+          Dinge ausgesucht hat, die das Reisen leichter machen.
+        </p>
+        <p>
+          Der Anlass war banal: ein Koffer, in dem nichts wiederzufinden war,
+          und ein Ladekabel-Knäuel am Gate. Beides sind keine Materialprobleme,
+          sondern <strong>Einteilungsprobleme</strong>. Deshalb hat bei uns
+          jedes Teil feste Einteilungen — und auf jeder Produktseite steht,
+          wie es eingeteilt ist.
+        </p>
+      </div>
+
+      <div class="rv">
+        <p class="hon-warum">Warum bei uns und nicht beim Großen Marktplatz</p>
+        <ul class="hon-liste">
+          <li>
+            <b>Fünf Teile statt fünfhundert.</b> Kein Sortiment auf Verdacht.
+            Was hier steht, löst ein Problem, das beim Packen wirklich auftritt.
+          </li>
+          <li>
+            <b>Du erreichst einen Menschen.</b> Deine Mail landet bei der
+            Person, der der Laden gehört — nicht in einem Ticketsystem.
+            Antwort in 24–48 Stunden, Mo–Fr.
+          </li>
+          <li>
+            <b>Wir schreiben hin, was wir nicht wissen.</b> Unbestätigte Maße
+            sind als „Lieferantenangabe" gekennzeichnet, bis wir selbst
+            nachgemessen haben.
+          </li>
+          <li>
+            <b>Preise ohne Spielchen.</b> Keine Fantasie-Streichpreise, keine
+            Rabatte, die jede Woche neu erfunden werden.
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <p class="hon-neu rv">
+      <strong>Und das Offensichtliche:</strong> Wir sind neu, deshalb stehen hier
+      keine Bewertungen. Wir könnten Sterne kaufen — machen wir nicht.
+      Nachprüfbar ist, was hier steht: Anschrift, Lieferzeit, Rückgaberecht.
+      Wenn dein erstes Paket ankommt und etwas nicht stimmt, schreib uns.
+    </p>
+
+    <table class="pledge rv">
+      <caption>Was wir uns selbst verbieten</caption>
+      <tbody>
+        <tr>
+          <th scope="row">Keine erfundenen Bewertungen</th>
+          <td>Lieber gar keine als gekaufte.</td>
+        </tr>
+        <tr>
+          <th scope="row">Keine erfundene Knappheit</th>
+          <td>
+            Kein „nur noch 3 auf Lager". Wir führen keinen Bestand — wir wüssten
+            die Zahl gar nicht, also behaupten wir sie nicht.
+          </td>
+        </tr>
+        <tr>
+          <th scope="row">Keine Fantasie-Streichpreise</th>
+          <td>
+            Der durchgestrichene Preis ist der, den wir vorher wirklich verlangt
+            haben. Die Aktion hat ein Enddatum, und daran halten wir uns.
+          </td>
+        </tr>
+        <tr>
+          <th scope="row">Ehrliche Lieferzeit</th>
+          <td>
+            10–15 Werktage stehen oben, nicht im Kleingedruckten. Die Ware kommt
+            aus Asien, und das schreiben wir hin.
+          </td>
+        </tr>
+        <tr>
+          <th scope="row">Nur belegte Angaben</th>
+          <td>
+            „wasserabweisend", nicht „wasserdicht". Maße erst, wenn wir sie
+            selbst gemessen haben — bis dahin steht „Lieferantenangabe" daneben.
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+</Basis>

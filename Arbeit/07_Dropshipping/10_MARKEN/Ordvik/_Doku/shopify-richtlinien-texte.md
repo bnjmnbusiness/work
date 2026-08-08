@@ -264,10 +264,15 @@ Erklärung automatisch und deckt die Shopify-eigene Datenverarbeitung ab.
 Zwei Dinge beachten:
 1. Öffne die automatisierte Erklärung einmal und prüfe, dass sie auf **Deutsch**
    angezeigt wird (sonst Store-Sprache auf Deutsch stellen).
-2. **Spätestens wenn Meta-/TikTok-Pixel, Klaviyo o. ä. dazukommen**, reicht die
+2. **Spätestens wenn Meta-/TikTok-Pixel oder ein E-Mail-Dienst dazukommen**, reicht die
    automatische Erklärung nicht mehr: dann auf eine generierte Erklärung
    (IT-Recht Kanzlei / eRecht24) umstellen, die diese Tools namentlich nennt –
    zusammen mit dem Cookie-Consent-Banner.
+   🔴 **Und der Umkehrschluss, der genauso wichtig ist:** Ein Dienst, der **nicht mehr**
+   eingesetzt wird, darf dort auch nicht mehr stehen. Eine Datenschutzerklärung, die
+   nicht existierende Empfänger nennt, ist unrichtig. **Klaviyo und Netlify sind am
+   07.08.2026 gekündigt und die Konten gelöscht** — beide dürfen in keinem Rechtstext
+   mehr als Empfänger oder Auftragsverarbeiter auftauchen.
 
 ---
 

@@ -1,0 +1,114 @@
+---
+/* ═══════════════════════════════════════════════════════════════════════════
+   PREIS — die einzige Stelle, an der ein Preis auf der Seite entsteht.
+   ═══════════════════════════════════════════════════════════════════════════
+
+   WARUM ES DIESE KOMPONENTE GIBT:
+   § 6 PAngV verlangt den Hinweis auf Endpreis und Versandkosten UNMITTELBAR
+   am Preis — nicht irgendwo weiter unten. In einem Entwurf vom 03.08.2026
+   standen 17 Preisangaben auf einer Seite und bei keiner einzigen der Hinweis.
+   Solange jede Preisangabe von Hand geschrieben wird, passiert das wieder.
+
+   ➡️ Hier ist der Hinweis Teil des Preises. Er lässt sich nicht vergessen.
+
+   Und § 11 PAngV (Omnibus): Ein Streichpreis ist nur zulässig, wenn der
+   genannte Bezugspreis der NIEDRIGSTE Preis der letzten 30 Tage war. Diese
+   Komponente zeigt ihn nur, solange der Aktionszeitraum läuft — danach fällt
+   er von selbst weg. Ein Fake-Rabatt durch Vergessen ist damit unmöglich.
+   ═══════════════════════════════════════════════════════════════════════════ */
+import { saleLaeuft, SALE_BIS } from '../data/produkte';
+
+interface Props {
+  preis: number;
+  bezugspreis?: number;
+  /** 'gross' = Produktseite · 'kachel' = Raster · 'zeile' = Liste · 'leiste' = Kaufleiste */
+  form?: 'gross' | 'kachel' | 'zeile' | 'leiste';
+  /** Bei 'zeile' reicht der kurze Hinweis; die Langform würde das Raster sprengen. */
+  hinweis?: 'lang' | 'kurz' | 'aus';
+}
+
+const { preis, bezugspreis, form = 'zeile', hinweis = 'kurz' } = Astro.props;
+
+const eur = (n: number) =>
+  n.toFixed(2).replace('.', ',') + ' €';
+
+/* Streichpreis nur, wenn es einen Bezugspreis gibt UND die Aktion läuft UND
+   er wirklich höher ist. Alle drei Bedingungen sind nötig: ein Bezugspreis
+   gleich dem Preis wäre irreführend, ein abgelaufener wäre unzulässig. */
+const zeigeStreich = Boolean(bezugspreis && bezugspreis > preis && saleLaeuft());
+
+const saleDatum = new Date(SALE_BIS).toLocaleDateString('de-DE', {
+  day: '2-digit', month: '2-digit', year: 'numeric',
+});
+
+const langtext = [
+  'Endpreis',
+  'kostenloser Versand',
+  'Lieferung in 10–15 Werktagen',
+  '14 Tage Widerruf',
+  ...(zeigeStreich
+    ? [`Aktionspreis bis ${saleDatum} · Streichpreis: niedrigster Gesamtpreis der letzten 30 Tage`]
+    : []),
+].join(' · ');
+---
+
+<span class:list={['preis', `preis--${form}`]}>
+  <span class="preis-zahl">{eur(preis)}</span>
+
+  {zeigeStreich && (
+    <span class="preis-war">
+      statt <s>{eur(bezugspreis!)}</s>
+    </span>
+  )}
+
+  {hinweis === 'lang' && <small class="preis-note">{langtext}</small>}
+  {hinweis === 'kurz' && (
+    <small class="preis-note">Endpreis · Versand kostenlos</small>
+  )}
+</span>
+
+<style>
+  .preis { display: inline-block }
+  .preis-zahl {
+    font-family: 'Newsreader', Georgia, serif;
+    letter-spacing: -.01em;
+    font-variant-numeric: tabular-nums;
+  }
+  .preis-war {
+    font-family: 'Figtree', sans-serif;
+    color: var(--ink-3);
+    font-variant-numeric: tabular-nums;
+  }
+  .preis-war s { text-decoration: line-through }
+  .preis-note {
+    display: block;
+    font-family: 'Figtree', sans-serif;
+    color: var(--ink-3);
+    font-weight: 400;
+    line-height: 1.4;
+  }
+
+  /* Produktseite: groß, Streichpreis daneben */
+  .preis--gross .preis-zahl { font-size: 2rem; font-weight: 600 }
+  .preis--gross .preis-war { font-size: .95rem; margin-left: .6rem }
+  .preis--gross .preis-note { font-size: .8rem; margin-top: .35rem }
+
+  /* Rasterkachel: Preis und Streichpreis nebeneinander in einer Zeile mit dem
+     Produktnamen. Der Hinweis steht dort separat unter der Kachel, damit die
+     Zeile nicht bricht — § 6 PAngV ist trotzdem erfüllt, weil er unmittelbar
+     beim Preis in derselben Kachel steht. */
+  .preis--kachel { display: inline-flex; align-items: baseline; gap: .4rem;
+    white-space: nowrap }
+  .preis--kachel .preis-zahl { font-size: 1.06rem; font-weight: 600 }
+  .preis--kachel .preis-war { font-size: .78rem }
+
+  /* Registerzeile: Streichpreis darunter, damit die Spalte schmal bleibt */
+  .preis--zeile .preis-zahl { font-size: 1.32rem; display: block }
+  .preis--zeile .preis-war { font-size: .78rem; display: block; margin-top: .05rem }
+  .preis--zeile .preis-note { font-size: .7rem; margin-top: .1rem }
+
+  /* Feste Kaufleiste am Handy: kein Platz für den Langtext */
+  .preis--leiste .preis-zahl { font-size: 1.14rem; font-weight: 600 }
+  .preis--leiste .preis-war { font-size: .74rem; margin-left: .4rem }
+  .preis--leiste .preis-note { font-size: .66rem }
+</style>

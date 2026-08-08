@@ -458,6 +458,8 @@ Nicht verifizieren konnte ich: (1) Die exakten Feld- und Kategoriebezeichnungen 
 
 **Fehler:** UNVOLLSTÄNDIGE PROBLEMSTELLUNG: Die Anleitung behandelt nur Meta. Fokuwa bezieht laut Projektkontext bereits jetzt Leistungen von Shopify (Abrechnung über Shopify International Ltd., Irland) und potenziell TikTok Ads (ebenfalls Irland) sowie US-Dienste wie Netlify. Für all diese greift dieselbe Reverse-Charge-Pflicht (EU: § 13b Abs. 1, Drittland: § 13b Abs. 2 Nr. 1). Die Pflicht besteht also womöglich SCHON JETZT rückwirkend ab dem ersten Shopify-Abo, nicht erst ab der ersten Meta-Rechnung. Das gehört zwingend in die Frage ans Finanzamt.
 
+*(Nachtrag 07.08.2026: Netlify ist gekündigt und das Konto gelöscht — künftig fällt dafür nichts mehr an. Für den Zeitraum, in dem das Abo lief, gilt der Reverse-Charge-Hinweis aber weiter.)*
+
 **Fehler:** ZAHLENFEHLER IM DENKEN, NICHT IN DER RECHNUNG: 150 € × 19 % = 28,50 € stimmt — aber nur, wenn 150 € der Netto-Rechnungsbetrag ist. Rechnet Meta nach Eintragen der USt-IdNr. netto ab, ist das Ads-Budget der Netto-Betrag, richtig. Vor Eintragen der Nummer ist das Budget brutto, dann ist die Bemessungsgrundlage kleiner. Diese Unterscheidung fehlt.
 
 **Lücke:** ELSTER-Zugang wird vorausgesetzt, aber Fokuwa ist neu gegründet: Wenn Benjamin noch KEIN ELSTER-Zertifikat hat, kann er Teil C, E und F gar nicht ausführen. Die Registrierung auf elster.de dauert real 1–2 Wochen, weil Aktivierungs-ID per E-Mail UND Aktivierungscode per Brief kommen. Dieser Schritt fehlt komplett — der Laie klickt auf 'Login' und steht vor einer Wand.

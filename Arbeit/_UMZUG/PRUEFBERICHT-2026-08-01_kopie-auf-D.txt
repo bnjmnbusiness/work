@@ -1,0 +1,20 @@
+﻿PRUEFBERICHT - Umzugs-Backup
+Geprueft am : 01.08.2026 00:55:07
+Ordner      : D:\_SICHERUNG_UMZUG_2026-07-31
+Dauer       : 1,1 Minuten
+
+Manifest-Eintraege : 3477
+Hash identisch     : 3476
+Fehlende Dateien   : 0
+Falsche Groesse    : 0
+Hash-Abweichung    : 1
+Nicht lesbar       : 0
+Zusatzdateien      : 0
+
+ABWEICHUNGEN GESAMT: 1
+----------------------------------------------------------------------
+
+HASH-ABWEICHUNG (1):
+  - 01_GESCHAEFT\work\.git\index
+      soll 34C1BE38ABC4260DDE81A3EC167252C3BB4095562492A67AB2D21301929212C3
+      ist  700770FCEC37AD8E52D55BAFBAA63462C800EB4AE623E8FCDFFF875359300CEB

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Kelnora">
+  <!-- Kelnora-Favicon. Bewusst ein Monogramm und keine Bildmarke:
+       Bei 16 px bleibt von einer Decken- oder Wellenform nichts Erkennbares
+       uebrig, ein kraeftiger Buchstabe schon. Farben aus brand.css:
+       Camel #a9694a als Flaeche, Paper #f4efe6 als Zeichen. -->
+  <rect width="64" height="64" rx="14" fill="#a9694a"/>
+  <path d="M22 16v32M22 32l16-16M22 32l17 16"
+        fill="none" stroke="#f4efe6" stroke-width="6"
+        stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

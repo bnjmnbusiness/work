@@ -67,9 +67,22 @@ PayPal Business: 🔴 „Setup unvollständig" bei allen.
 
 | Element | Status |
 |---|---|
-| Netlify | Site „ordvik" existiert · übrige `[OFFEN]` |
+| ~~Netlify~~ | 🔴 **beendet 07.08.2026** — gekündigt, Konto gelöscht. Kein Hosting-Vertrag mehr, **Shopify ist das Frontend** |
 | ordvik.de / mysvik.de / kvistra.de / lyftra.de | 🔴 nicht gekauft |
 | fokuwa.de + .com | 🟢 bei IONOS (gehört zu Fokuwa) |
+
+`[OFFEN: wohin ordvik.de jetzt zeigt — DNS auf den Shopify-Store umstellen]`
+
+## Beendete Konten
+
+| Dienst | Wofür | Beendet |
+|---|---|---|
+| **Netlify** | Hosting der selbstgebauten Websites | **07.08.2026** gekündigt, Konto gelöscht |
+| **Klaviyo** | E-Mail-Marketing / Newsletter | **07.08.2026** gekündigt, Konto gelöscht |
+
+⛔ Beide Dienste **existieren nicht mehr**. Nicht als „später vielleicht" führen, nicht in
+Rechtstexten als Empfänger nennen, nicht neu anlegen.
+`[OFFEN: ob und womit ein Newsletter ersetzt wird — Shopify Email wäre möglich, ist aber nicht entschieden]`
 
 ## Zugänge
 **Passwort-Manager:** `[OFFEN: Bitwarden einrichten]` — danach hier je Zeile den Eintragsnamen ergänzen.

@@ -1,0 +1,40 @@
+---
+/* 404 — Netlify liefert bei Drag&Drop-Deploys automatisch die 404.html aus
+   der Upload-Wurzel aus. Die alte Seite hatte eine; beim Astro-Umbau war sie
+   weggefallen (Phase-0-Befund 🟡). Ohne sie zeigt Netlify seine generische
+   Fehlerseite — ohne Navigation, ohne Weg zurück in den Shop. */
+import Basis from '../layouts/Basis.astro';
+import Register from '../components/Register.astro';
+import { AKTIV } from '../data/produkte';
+---
+
+<Basis
+  titel="Seite nicht gefunden – Ordvik"
+  beschreibung="Diese Seite gibt es nicht oder nicht mehr. Hier geht es zurück zu den Produkten."
+  pfad="404"
+>
+  <section class="wrap fehlt">
+    <h1>Diese Seite gibt es nicht.</h1>
+    <p>
+      Vielleicht ist der Link alt, vielleicht war es ein Tippfehler — jedenfalls
+      liegt hier nichts. Das Wichtigste ist ohnehin das hier:
+    </p>
+  </section>
+
+  <section class="wrap reg">
+    <h2 class="sr-nur">Unsere Produkte</h2>
+    <Register produkte={AKTIV} />
+  </section>
+</Basis>
+
+<style>
+  .fehlt { padding-top: clamp(1.6rem, 3vw, 3rem) }
+  .fehlt h1 {
+    font-family: 'Newsreader', Georgia, serif;
+    font-weight: 400;
+    font-size: clamp(1.9rem, 1.2rem + 2vw, 3rem);
+    letter-spacing: -.02em;
+    margin: 0 0 .8rem;
+  }
+  .fehlt p { color: var(--ink-2); max-width: 52ch; margin: 0 }
+</style>

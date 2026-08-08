@@ -1,0 +1,101 @@
+---
+/* ═══════════════════════════════════════════════════════════════════════════
+   FARBWAHL
+   ═══════════════════════════════════════════════════════════════════════════
+
+   ⚠️ Die Farbe ist KEINE Shopify-Variante, sondern eine
+   WARENKORB-EIGENSCHAFT:
+     /cart/add?id=<VAR>&quantity=1&properties[Farbe]=<Wert>
+   Der Feldname steht in produkte.ts (`eigenschaft`), weil er sich zwischen
+   Marken unterscheidet — bei Schwestermarken heißt er teils „Größe". Fest in
+   cart.js verdrahtet ginge die Auswahl beim Portieren still verloren.
+
+   ⛔ Der kurze Sammel-Link /cart/id:1,id:1 kann `properties` NICHT übertragen.
+   Deshalb gibt es keine Bündel aus verschiedenen Produkten — die Farbwahl ging
+   dabei verloren. Mengenstaffel auf DASSELBE Produkt hat das Problem nicht.
+
+   Das Bild wechselt über hauptbildSetzen() aus cart.js. Wichtig dort:
+   Bei <picture> muss BEIDES gesetzt werden, source und img — die source hat
+   Vorrang, ein alleiniges img.src bleibt wirkungslos.
+   ═══════════════════════════════════════════════════════════════════════════ */
+import type { Produkt } from '../data/produkte';
+
+interface Props { produkt: Produkt }
+const { produkt } = Astro.props;
+
+const feld = produkt.eigenschaft ?? 'Farbe';
+const farben = produkt.farben ?? [];
+---
+
+{farben.length > 0 && (
+  <fieldset class="farbwahl" data-feld={feld}>
+    <legend>{feld} wählen</legend>
+
+    <div class="fw-reihe">
+      {farben.map((f, i) => (
+        <button
+          type="button"
+          class="fw-feld"
+          data-wert={f.name}
+          data-img={`/img/${f.bild}`}
+          aria-pressed={i === 0 ? 'true' : 'false'}
+          title={f.name}
+        >
+          <span class="fw-punkt" style={`background:${f.hex}`} aria-hidden="true"></span>
+          <span class="fw-name">{f.name}</span>
+        </button>
+      ))}
+    </div>
+
+    {/* Für Screenreader und als Rückfall ohne JavaScript: die Auswahl steht
+        auch als Text da, nicht nur als Farbpunkt. */}
+    <p class="fw-aktuell" aria-live="polite">
+      Gewählt: <strong data-fw-aktuell>{farben[0].name}</strong>
+    </p>
+  </fieldset>
+)}
+
+<style>
+  .farbwahl { border: 0; padding: 0; margin: 1.4rem 0 0 }
+  .farbwahl legend {
+    font-size: .7rem;
+    letter-spacing: .2em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+    font-weight: 600;
+    padding: 0;
+    margin-bottom: .7rem;
+  }
+  .fw-reihe { display: flex; flex-wrap: wrap; gap: .55rem }
+
+  /* Eckig, nicht rund — Rundungen und Häkchen-Overlays sind das
+     Baukasten-Vokabular, das hier vermieden wird. */
+  .fw-feld {
+    display: inline-flex;
+    align-items: center;
+    gap: .45rem;
+    background: none;
+    border: 1px solid var(--line-ui, rgba(26,24,21,.3));
+    border-radius: 2px;
+    padding: .5rem .7rem;
+    min-height: 44px;           /* Berührfläche am Handy */
+    cursor: pointer;
+    font: inherit;
+    font-size: .85rem;
+    color: var(--ink-2);
+    transition: border-color .25s, color .25s;
+  }
+  .fw-feld:hover { border-color: var(--ink); color: var(--ink) }
+  .fw-feld[aria-pressed='true'] {
+    border-color: var(--ink);
+    color: var(--ink);
+    box-shadow: inset 0 0 0 1px var(--ink);
+  }
+  .fw-punkt {
+    width: 15px;
+    height: 15px;
+    border-radius: 50%;
+    box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .18);
+  }
+  .fw-aktuell { margin: .6rem 0 0; font-size: .82rem; color: var(--ink-3) }
+</style>

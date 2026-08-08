@@ -1,0 +1,217 @@
+{
+  "main": {
+    "id": "bfef420d0b786618",
+    "type": "split",
+    "children": [
+      {
+        "id": "47420a8c31bc5307",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "89f20ce7fc2d38c7",
+            "type": "leaf",
+            "state": {
+              "type": "empty",
+              "state": {},
+              "icon": "lucide-file",
+              "title": "Neuer Tab"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "vertical"
+  },
+  "left": {
+    "id": "fdf8a9c6f7d4c7e6",
+    "type": "split",
+    "children": [
+      {
+        "id": "4e4b72670445efba",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "2fa8db7737610a79",
+            "type": "leaf",
+            "state": {
+              "type": "file-explorer",
+              "state": {
+                "sortOrder": "alphabetical",
+                "autoReveal": false,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-folder-closed",
+              "title": "Dateiexplorer"
+            }
+          },
+          {
+            "id": "7c5527b9c89a32f2",
+            "type": "leaf",
+            "state": {
+              "type": "search",
+              "state": {
+                "query": "ordvik-neu.html",
+                "matchingCase": false,
+                "explainSearch": false,
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical"
+              },
+              "icon": "lucide-search",
+              "title": "Suchen"
+            }
+          },
+          {
+            "id": "d9b3140ff73c8f47",
+            "type": "leaf",
+            "state": {
+              "type": "bookmarks",
+              "state": {
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-bookmark",
+              "title": "Lesezeichen"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "horizontal",
+    "width": 300
+  },
+  "right": {
+    "id": "57c0e37eda62439b",
+    "type": "split",
+    "children": [
+      {
+        "id": "fb765cded2506d85",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "ed8e6bd6b8c1c14d",
+            "type": "leaf",
+            "state": {
+              "type": "backlink",
+              "state": {
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical",
+                "showSearch": false,
+                "searchQuery": "",
+                "backlinkCollapsed": false,
+                "unlinkedCollapsed": true
+              },
+              "icon": "links-coming-in",
+              "title": "Rückverweise"
+            }
+          },
+          {
+            "id": "e6dc25bae5fe9e11",
+            "type": "leaf",
+            "state": {
+              "type": "outgoing-link",
+              "state": {
+                "linksCollapsed": false,
+                "unlinkedCollapsed": true
+              },
+              "icon": "links-going-out",
+              "title": "Ausgehende Links"
+            }
+          },
+          {
+            "id": "f7a89ff117b6089c",
+            "type": "leaf",
+            "state": {
+              "type": "tag",
+              "state": {
+                "sortOrder": "frequency",
+                "useHierarchy": true,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-tags",
+              "title": "Tags"
+            }
+          },
+          {
+            "id": "40c582cc03ae3dfb",
+            "type": "leaf",
+            "state": {
+              "type": "outline",
+              "state": {
+                "followCursor": false,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-list",
+              "title": "Gliederung"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "horizontal",
+    "width": 300,
+    "collapsed": true
+  },
+  "left-ribbon": {
+    "hiddenItems": {
+      "switcher:Schnellauswahl öffnen": false,
+      "graph:Graph-Ansicht öffnen": false,
+      "canvas:Neuen Canvas erstellen": false,
+      "command-palette:Befehlspalette öffnen": false,
+      "bases:Neue Base erstellen": false
+    }
+  },
+  "active": "2fa8db7737610a79",
+  "lastOpenFiles": [
+    "Arbeit/07_Dropshipping/10_MARKEN/Ordvik/assets/ads/hero-startseite-koffer.jpg",
+    "Arbeit/07_Dropshipping/10_MARKEN/Ordvik/shopify-migration/blog/kofferpacken-checkliste.html",
+    "Arbeit/07_Dropshipping/10_MARKEN/Ordvik/shopify-migration/blog/packwuerfel-was-sie-koennen.html",
+    "Arbeit/07_Dropshipping/10_MARKEN/Ordvik/shopify-migration/blog/packwuerfel-was-sie-koennen.html.tmp.9372.44323c026805",
+    "Arbeit/07_Dropshipping/10_MARKEN/Ordvik/shopify-migration/blog/fluessigkeiten-handgepaeck.html",
+    "Arbeit/07_Dropshipping/10_MARKEN/Ordvik/shopify-migration/blog/fluessigkeiten-handgepaeck.html.tmp.9372.d67236bfc06a",
+    "Arbeit/07_Dropshipping/10_MARKEN/Ordvik/shopify-migration/blog",
+    "Arbeit/07_Dropshipping/10_MARKEN/Ordvik/LOG.md.tmp.9372.abf60c566d48",
+    "Arbeit/07_Dropshipping/10_MARKEN/Ordvik/LOG.md.tmp.9372.23512caaaf2f",
+    "Arbeit/07_Dropshipping/10_MARKEN/Ordvik/CLAUDE.md.tmp.9372.f62e75fc4dd4",
+    "Arbeit/07_Dropshipping/KIMI-UEBERGABE.md.tmp.5040.6c1de7a7a519",
+    "Arbeit/07_Dropshipping/KIMI-UEBERGABE.md",
+    "Arbeit/07_Dropshipping/99_ARCHIV/2026-08-03_aufraeumen/eingestellte-marken/Sipra/website/img/story.webp",
+    "Arbeit/07_Dropshipping/99_ARCHIV/2026-08-03_aufraeumen/eingestellte-marken/Sipra/website/img/story.jpg",
+    "Arbeit/07_Dropshipping/99_ARCHIV/2026-08-03_aufraeumen/eingestellte-marken/Sipra/website/img/story-m.webp",
+    "Arbeit/07_Dropshipping/99_ARCHIV/2026-08-03_aufraeumen/eingestellte-marken/Sipra/website/img/story-m.jpg",
+    "Arbeit/07_Dropshipping/99_ARCHIV/2026-08-03_aufraeumen/eingestellte-marken/Sipra/website/img/riffelglas.webp",
+    "Arbeit/07_Dropshipping/99_ARCHIV/2026-08-03_aufraeumen/eingestellte-marken/Sipra/website/img/riffelglas.jpg",
+    "Arbeit/07_Dropshipping/99_ARCHIV/2026-08-03_aufraeumen/eingestellte-marken/Sipra/website/img/riffelglas-gewellt.webp",
+    "Arbeit/07_Dropshipping/99_ARCHIV/2026-08-03_aufraeumen/eingestellte-marken/Sipra/website/img/riffelglas-gewellt.jpg",
+    "Arbeit/07_Dropshipping/99_ARCHIV/2026-08-03_aufraeumen/eingestellte-marken/Sipra/website/img/riffelglas-geriffelt.webp",
+    "Arbeit/07_Dropshipping/99_ARCHIV/2026-08-03_aufraeumen/eingestellte-marken/Sipra/website/img/riffelglas-geriffelt.jpg",
+    "Arbeit/07_Dropshipping/99_ARCHIV/2026-08-03_aufraeumen/eingestellte-marken/Sipra/namensrecherche.md",
+    "Arbeit/07_Dropshipping/99_ARCHIV/2026-08-03_aufraeumen/eingestellte-marken/Sipra/CLAUDE.md",
+    "Arbeit/07_Dropshipping/99_ARCHIV/2026-08-03_aufraeumen/eingestellte-marken/Sipra/51_shopify-texte.md",
+    "Arbeit/07_Dropshipping/99_ARCHIV/2026-08-03_aufraeumen/eingestellte-marken/Sipra/50_recht.md",
+    "Arbeit/07_Dropshipping/99_ARCHIV/2026-08-03_aufraeumen/eingestellte-marken/Sipra/49_conversion-spec.md",
+    "Arbeit/07_Dropshipping/99_ARCHIV/2026-08-03_aufraeumen/eingestellte-marken/Sipra/48_erste-tiktok-ad.md",
+    "Arbeit/07_Dropshipping/99_ARCHIV/2026-08-03_aufraeumen/eingestellte-marken/Sipra/47_bildsprache-ki-prompts.md",
+    "Arbeit/07_Dropshipping/99_ARCHIV/2026-08-03_aufraeumen/eingestellte-marken/Sipra/46_bewertungen-newsletter.md",
+    "Arbeit/07_Dropshipping/99_ARCHIV/2026-08-03_aufraeumen/eingestellte-marken/Sipra/45_ki-videotools.md",
+    "Arbeit/07_Dropshipping/99_ARCHIV/2026-08-03_aufraeumen/eingestellte-marken/Sipra/44_domain-handles.md",
+    "Arbeit/07_Dropshipping/99_ARCHIV/2026-08-03_aufraeumen/eingestellte-marken/Sipra/43_influencer-vertrag.md",
+    "Arbeit/07_Dropshipping/99_ARCHIV/2026-08-03_aufraeumen/eingestellte-marken/Sipra/42_outreach-nachrichten.md",
+    "Arbeit/07_Dropshipping/99_ARCHIV/2026-08-03_aufraeumen/eingestellte-marken/Sipra/41_influencer.md",
+    "Arbeit/07_Dropshipping/99_ARCHIV/2026-08-03_aufraeumen/eingestellte-marken/Sipra/40_marketing.md",
+    "Arbeit/07_Dropshipping/99_ARCHIV/2026-08-03_aufraeumen/eingestellte-marken/Sipra/22_supplier-vergleich-halme.md",
+    "Arbeit/07_Dropshipping/99_ARCHIV/2026-08-03_aufraeumen/eingestellte-marken/Sipra/20_produkte.md",
+    "Arbeit/07_Dropshipping/99_ARCHIV/2026-08-03_aufraeumen/eingestellte-marken/Sipra/02_LOG.md",
+    "Arbeit/07_Dropshipping/99_ARCHIV/2026-08-03_aufraeumen/eingestellte-marken/Sipra/10_marke.md",
+    "Arbeit/07_Dropshipping/99_ARCHIV/2026-08-03_aufraeumen/eingestellte-marken/Sipra/01_TODO.md",
+    "Arbeit/07_Dropshipping/99_ARCHIV/2026-08-03_aufraeumen/eingestellte-marken/Sipra/00_FAKTEN.md",
+    "Arbeit/07_Dropshipping/99_ARCHIV/2026-08-03_aufraeumen/eingestellte-marken/Kvistra/CLAUDE.md",
+    "Arbeit/07_Dropshipping/99_ARCHIV/2026-08-03_aufraeumen/eingestellte-marken/Kvistra/50_recht.md",
+    "Arbeit/07_Dropshipping/99_ARCHIV/2026-08-03_aufraeumen/eingestellte-marken/Kvistra/30_shop.md",
+    "Arbeit/07_Dropshipping/99_ARCHIV/2026-08-03_aufraeumen/eingestellte-marken/Kvistra/02_LOG.md"
+  ]
+}

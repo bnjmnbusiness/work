@@ -1,0 +1,46 @@
+---
+import Basis from '../layouts/Basis.astro';
+import { FIRMA, LIEFERZEIT } from '../data/produkte';
+/* Ausgerollt aus dem Master, Abschnitt 2. Die Lieferzeit ist NICHT der
+   Master-Wert (10–15 Werktage), sondern LIEFERZEIT aus produkte.ts — sie muss
+   an allen fünf Stellen gleich lauten. */
+---
+
+<Basis titel="Kontakt — Fokuwa" beschreibung="So erreichst du uns. Antwort in der Regel innerhalb von 24 bis 48 Stunden, Montag bis Freitag." pfad="kontakt">
+  <div class="wrap eng rechtstext">
+    <h1>So erreichst du uns</h1>
+
+    <p>
+      {FIRMA.marke}<br />
+      Inhaber: {FIRMA.inhaber}<br />
+      {FIRMA.strasse}<br />
+      {FIRMA.ort}<br />
+      {FIRMA.land}
+    </p>
+
+    <p>E-Mail: <a href={`mailto:${FIRMA.mail}`}>{FIRMA.mail}</a></p>
+
+    <p>
+      Wir antworten in der Regel innerhalb von 24 bis 48 Stunden (Mo–Fr).
+      Bitte gib bei Fragen zu einer Bestellung deine Bestellnummer an — dann
+      können wir dir am schnellsten helfen.
+    </p>
+
+    <h2>Häufige Fragen</h2>
+
+    <h3>Wie lange dauert die Lieferung?</h3>
+    <p>
+      {LIEFERZEIT} ab Zahlungseingang. Der Schirm wird aus China versendet; ein
+      Lager in der EU gibt es für dieses Modell nicht.
+    </p>
+
+    <h3>Was kostet der Versand?</h3>
+    <p>Innerhalb Deutschlands nichts. Wir liefern derzeit nur nach Deutschland.</p>
+
+    <h3>Kann ich zurückgeben?</h3>
+    <p>
+      Ja, 14 Tage Widerrufsrecht ohne Angabe von Gründen. Einzelheiten stehen in
+      der <a href="/widerruf">Widerrufsbelehrung</a>.
+    </p>
+  </div>
+</Basis>

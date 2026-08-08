@@ -1,2224 +1,484 @@
-# ORDVIK — Projekt-Kontext (eigenständiges Projekt)
+# ORDVIK — was gilt
 
-## 📍 UMGEZOGEN + LYFTRA EINGEGLIEDERT (22.07.2026)
-**Neuer Ort: `07_Dropshipping/10_MARKEN/Ordvik/`** — steht jetzt bei den Schwestermarken (Kvistra, Mysvik, Sipra).
-⚠️ Im Wurzelverzeichnis kann eine **leere Hülle `Ordvik/`** mit der Datei `BITTE-LOESCHEN.txt` stehen. Der Inhalt ist vollständig umgezogen (161 Dateien, Datei für Datei mit Größe verglichen). Die Hülle ließ sich nicht entfernen, weil ein laufender Prozess sie als Arbeitsverzeichnis hielt — einfach löschen.
+Reise-Organizer und Taschen, Zielmarkt Deutschland, alles auf Deutsch.
+Slogan **„Ordnung reist mit."** · Ziel: **Launch**, Arbeitsliste in `00_LAUNCH-CHECKLISTE.md`.
 
-### ⛔ NAME BLEIBT ORDVIK — Umbenennung zu „Lyftra" geprüft und verworfen
-Der User wollte umbenennen. **Prüfung ergab ROT** (29 Agenten + eigene TMview-Kontrolle, Bericht: `research/namenspruefung-lyftra.md`):
-- „Lyftra" selbst ist frei — 0 Treffer bei DPMA und TMview weltweit.
-- **Aber: `EUTM 019340040 „LIFTA"`, Lifta Oy, Klassen 18/25/28/35, eingetragen.** Verzeichnis wörtlich: *„Bags; Backpacks"* (Kl. 18) und *„Online retail services relating to luggage; Retail services in relation to bags"* (Kl. 35). Das ist unser Geschäftsmodell im Registerwortlaut. **Selbst in TMview nachgeprüft.**
-- Verschärfend: Eintragung erst 2026 → **Benutzungsschonfrist bis 2031**, die Nichtbenutzungseinrede ist gesperrt.
-- Dazu `EUTM 011409794 „LOFTRA"`, Hans Rix Handelsgesellschaft mbH Kiel, Kl. 18 (Rucksäcke) — ein Buchstabe Abstand, deutscher Inhaber mit dokumentierter Abmahnhistorie.
-- ✅ **Meine LYFT-Sorge war falsch:** Lyft, Inc. hält in Klasse 18 nichts mit DE/EU-Wirkung. Das war ein Fehlalarm, den die Gegenprobe aufgedeckt hat.
-➡️ **Ordvik ist der einzige geprüft saubere Name im Portfolio (0 Treffer weltweit, 19.07.). Nicht leichtfertig aufgeben.**
+Firmenrahmen und Arbeitsregeln stehen in `work\CLAUDE.md`. Warum etwas so ist, steht in
+**`LOG.md`** — dort nachsehen, wenn ein „warum" fehlt.
 
-### 📦 Lyftra-Produkte eingegliedert, Ordner gelöscht
-Die 7 Lyftra-Produktseiten sind nach `website/` übernommen (Ordvik-Gestaltung, Kopf/Fuß frisch aus der Vorlage, damit sie alle Ordvik-Korrekturen erben). `10_MARKEN/Lyftra/` ist gelöscht, Backup in `_backup_ordvik/Lyftra_vor-import_*`.
+## Marke und Recht
 
-**Alle 7 stehen auf „Bald verfügbar" — und das ist keine Vorsicht, sondern Notwendigkeit:** keines hat eine Shopify-Varianten-ID (überall stand `VARIANTE` als Platzhalter), keines hat Fotos (42 Platzhalter-Kacheln, 0 echte Bilder), keines hat einen bestätigten Lieferanten — im Launch-Dokument standen nur Suchbegriffe.
+- **Name Ordvik ist geprüft sauber** — 0 Treffer DPMA und TMview weltweit (19.07.2026). Eine
+  Umbenennung zu „Lyftra" wurde geprüft und **verworfen** (`EUTM 019340040 „LIFTA"` deckt „Bags;
+  Backpacks"). **Ordvik ist der einzige geprüft saubere Name im Portfolio — nicht leichtfertig
+  aufgeben.**
+- **GPSR: Ordvik ist Hersteller** (Inhaber-Entscheidung 20.07.). Auf allen PDPs steht der
+  Herstellerblock — seit dem 08.08.2026 in einem **`<details>`-Aufklapper „Hersteller und
+  Kontakt"** statt als offener Textblock (Inhaber wollte den Text weg; er ist als Pflichtangabe
+  nach Art. 19 GPSR aber nicht verzichtbar, seit 19.02.2026 bußgeldbewehrt bis 10.000 €).
+  ⛔ **Den Aufklapper nicht entfernen.** Die Warnhinweise stehen weiterhin offen darüber. Daran hängt: volle Herstellerhaftung, Risikobewertung und technische Unterlagen
+  (Art. 9 — **gibt es noch nicht**), Name und Anschrift auf Produkt oder Verpackung (Art. 11 —
+  **beim ersten Wareneingang kontrollieren**). Die Haftung folgt ohnehin aus § 4 ProdHaftG
+  (Quasi-Hersteller) — den Block von der Seite zu nehmen ändert daran nichts.
+- **Im Impressum und auf Rechnungen: „Ordvik – Inh. Benjamin Nino Zänker".** Ohne
+  Handelsregistereintrag ist „Ordvik" allein keine Firma im Rechtssinn und abmahnfähig.
+- **LUCID erledigt und verifiziert:** Registrierung `DE1283151979821`, Markenname Ordvik seit
+  22.07.2026. Damit ist das Vertriebsverbot nach § 9 Abs. 5 VerpackG abgewendet.
+- Behördenpflichten vollständig geprüft: **`_Doku\behoerden-und-pflichten.md`**. Ausdrücklich
+  **nicht** einschlägig: WEEE, Batterierecht, CE, Textilkennzeichnung, OSS, IOSS,
+  Handelsregister, Gewerbesteuer.
 
-| Produkt | VK | Sperrgrund |
-|---|---|---|
-| Vakuum-Reisebeutel | 24,95 € | Lieferant + Fotos |
-| Faltbare Reisetasche | 27,95 € | Lieferant + Fotos |
-| Untersitz-Bordtasche | 34,95 € | Lieferant + Fotos |
-| Vakuum-Koffer | 119,95 € | Lieferant + Fotos · ⚠️ Versandkosten/Bruchrisiko prüfen |
-| Vakuum-Rucksack | 59,95 € | **USB-Port → als Technik eingestuft** |
-| Mini-Vakuumpumpe | 22,95 € | **Akku + USB-C → WEEE + BattG** |
-| Digitale Kofferwaage | 16,95 € | **Elektronik + Batterie → WEEE** |
+## 🔑 Der Aufbau — vor jeder Werkzeug- oder Messfrage lesen
 
-⚠️ **Zwei Fehler, die beim Import aufgefallen sind und behoben wurden:**
-1. **„Versand aus Deutschland"** stand auf allen sieben Seiten. Bei Dropshipping aus China ist das schlicht falsch — irreführende Werbung, dieselbe Kategorie wie die entfernten Fake-Bewertungen. Überall auf „Kostenloser Versand" geändert.
-2. **Kaputte Umlaute** in Titeln und Beschreibungen (Mojibake aus der Argumentübergabe). Alle 7 korrigiert.
+🆕 **Seit 07.08.2026: Ordvik läuft direkt in Shopify. Es gibt keine eigene Website mehr.**
 
-Auf der Startseite stehen sie in einem **eigenen Block „Bald im Sortiment"** unter den vier kaufbaren Produkten — bewusst nicht dazwischengemischt, sonst wirkt der Shop leer und es wäre gegenüber Kunden unehrlich.
+Die selbstgebaute Astro-Seite ist aufgegeben, **Netlify ist gekündigt und das Konto gelöscht**.
+Damit gibt es **keinen Hosting-Anbieter, keinen Deploy und keinen Upload-Ordner mehr** — Shopify
+ist Storefront, Warenkorb und Kasse in einem.
 
-## 🏷 SLOGAN: „Ordnung reist mit." (23.07.2026)
-Erarbeitet mit 13 Agenten: vier Texter mit je einem eigenen Winkel (System-statt-Stauraum · Ankommen · Ruhe · Material), jeder Entwurf durch zwei Jurys (Anti-Floskel + Reise-Prüfer), dann Endauswahl aus den besten Teilen.
-
-**Warum dieser:** Drei Wörter, das mittlere ist ein Reiseverb — die Kategorie ist im ersten Blick geklärt, ohne „Reise" als Etikett davorzukleben. Verspricht nichts Messbares, nennt keine Zeit, keinen Beleg, keine Zahl. Hält also 19 Fußzeilen und einen Shop ohne Bewertungen aus.
-
-**Verworfen und warum:**
-- *„Ordnung, die mitreist."* — Muster „Technik, die begeistert". Setz „Wärme"/„Ruhe"/„Komfort" ein und der Satz funktioniert unverändert. Austauschbar.
-- *„Gepäck, das mitmacht."* — Ordvik verkauft kein Gepäck, sondern das, was hineinkommt.
-- *„Reisen mit ruhigem Kopf."* — steht wortgleich auf jeder Reiserücktrittsversicherung.
-
-**Umgesetzt:**
-| Stelle | Neu |
-|---|---|
-| Slogan / Fußzeile (19 Seiten) | **Ordnung reist mit.** Organizer und Taschen fürs Gepäck. |
-| Eyebrow | Ordvik · Reise-Organizer und Taschen |
-| H1 | Damit im *Gepäck* alles seinen Platz hat. |
-| Schlagworte | Fest eingeteilt · Wieder auffindbar · Fürs Handgepäck |
-| Story-Überschrift | Wir fangen gerade erst an. |
-| CTA-Band | Fang mit einem Stück an. |
-| Meta-Titel | Ordvik – Reise-Organizer & Taschen \| Ordnung reist mit |
-
-⚠️ **Das kursive Serifenwort wanderte von „Platz" auf „Gepäck"** — gleiche Länge, trägt optisch identisch, setzt aber das Kategoriesignal an die betonteste Stelle. Bewusst **kein „Koffer"**: den verkaufen wir nicht, und er schließt die Organizer-Tasche aus dem eigenen Bild aus.
-
-✅ **Nicht angefasst** (die Jury hielt jeden Ersatz für schwächer): die vier Produkt-H1s, das Zitat-Band „Ein Griff. Gefunden. Beim ersten Mal." und der Versteck-Satz im Statement.
-
-### 🔴 Drei Regelverstöße, die die Jury in MEINEM Text von heute fand
-1. **„Alle sofort lieferbar."** — hatte ich am 22.07. selbst geschrieben. Bei 10–15 Werktagen ein Verstoß gegen unsere eigene Regel 1 **und** wettbewerbsrechtlich angreifbar. Ersatzlos gestrichen; die Überschrift „Jetzt bestellbar" darüber reicht.
-2. **„robust gebaut"** in der Story — „robust" ist eine Haltbarkeitszusage über nie in der Hand gehaltene Ware, „gebaut" behauptet Eigenfertigung. Beides raus.
-3. **„Bereit für mehr Ordnung?"** — „mehr Ordnung" ist Volumen-Logik in Ordnungs-Kleidung, also genau das Muster, gegen das die Marke antritt.
-
-**Die Lehre:** Auch selbst geschriebene Werbetexte gehören durch den Regel-Check. Ich hatte alle drei Sätze am selben Tag verfasst, an dem ich die Regeln zitiert habe.
-
-### ⚠️ Bekannte Schwäche des Slogans (ehrlich notiert)
-„Ordnung reist mit." **verortet, aber differenziert nicht.** Er sagt in zwei Sekunden, in welchem Laden man steht — nicht, warum Ordvik und nicht Aurenis. Der Gegensatz System-statt-Stauraum steht komplett im Statement, also unterhalb der Falz. Bewusst in Kauf genommen: Wiedererkennbarkeit ohne Fehler schlägt Originalität mit Fehlern, solange die Marke nichts hat, womit sie einen Fehler auffangen könnte.
-**A/B-Kandidat für später**, falls die Absprungrate im Hero hoch ist: H1 „Dein *Gepäck*, sortiert."
-
-### 🧭 Startseite auf REISE umgestellt (22.07.)
-Der Shop hieß zwar „Ordnung & Funktion", sprach aber durchgehend vom **Alltag**. Nach der Entscheidung, Ordvik zur Reisemarke zu machen, war das ein Widerspruch — nachgezogen:
-
-| | vorher | jetzt |
-|---|---|---|
-| Titel | „Ordnung & Funktion \| Taschen und Organizer" | **„Ordnung für dein Gepäck \| Reise-Organizer & Taschen"** |
-| Hero-Zeile | „…gemacht für den echten Alltag" | „…damit du beim Packen nicht rätselst und im Hotel nicht suchst" |
-| Statement | „Eine große Tasche mit einem großen Fach…" | „Ein **Koffer** mit einem großen Fach… Auch am fünften Reisetag." |
-| Schlagworte | Durchdacht · Robust · **Alltagstauglich** | Durchdacht · Robust · **Reisetauglich** |
-| Raster-Überschrift | „Unsere Produkte" | **„Jetzt bestellbar"** (setzt den „Bald"-Block darunter ab) |
-| Spotlight | „…mit der du morgens einfach losgehst" | „Mit **Trolley-Schlaufe** für den Koffergriff – und klein genug für unter den Vordersitz" |
-
-⚠️ **Eine Formulierung bewusst geändert, weil sie zu viel behauptete:** „Wir **entwickeln** Taschen" → „Wir **suchen** Taschen **aus**". Wir entwickeln nichts, wir kuratieren. Dass Ordvik GPSR-Hersteller ist, ändert daran nichts.
-
-⚠️ **Falle beim Bearbeiten:** `perl -0pi -e` hat bei Ersetzungen mit Umlauten zweimal Mojibake erzeugt (`Ã¼` statt `ü`). Für Texte mit Umlauten das Edit-Werkzeug nehmen oder `-CSD` **und** UTF-8-Ein-/Ausgabe explizit setzen. Nach jeder Massenersetzung `grep -c 'Ã'` laufen lassen.
-
-### ✅ Rabattcode am 22.07. im Admin verifiziert
-Vorher stand er nur aus Notizen hier. Jetzt gesehen: **`WILLKOMMEN5` · 5 % auf die gesamte Bestellung · Status Aktiv · alle Kund:innen · 0× verwendet.**
-
-**Marke:** ORDVIK — funktionale Taschen & Ordnung fürs Gepäck. Zielmarkt **Deutschland**, **alles auf Deutsch**.
-**Ziel gerade:** **LAUNCH.** Siehe `00_LAUNCH-CHECKLISTE.md` — das ist die Arbeitsliste.
-
-## Inhaber / Rechtliches (in allen Texten so verwenden)
-Benjamin Nino Zänker · Hindenburgdamm 135, 12203 Berlin · **bnjmn.business0@gmail.com** · +49 1590 6809155
-**Kleinunternehmer §19 UStG** → keine MwSt ausweisen, Preise sind **Endpreise**, in Shopify je Produkt „Steuer erheben: **Nein**", auf der Website **kein** „inkl. MwSt.".
-⚠️ Privat-Mail benjamin.zaenker07@gmail.com hat **keinen** Store-Zugriff — immer bnjmn.business0 nutzen.
-
-## ⛔ WARENKORB-BUG BEHOBEN (19.07.) — bitte nicht rückgängig machen
-`/cart/add` **legt dazu, es ersetzt nicht**, und der Shopify-Warenkorb überlebt im Cookie. Folge: Kunde legt etwas rein, geht zurück, klickt nochmal „Zur Kasse" → Artikel lag bei Shopify **doppelt**, im Checkout kaum zu entfernen. Live reproduziert (2 Klicks = 69,90 € statt 34,95 €).
-**Fix:** Die Kette in `cart.js` beginnt jetzt mit **`/cart/clear`**. Der Shopify-Korb wird bei jedem Kassengang geleert und frisch aus dem localStorage-Korb aufgebaut — unser Warenkorb ist die einzige Wahrheit. Live verifiziert: 3 Altlasten im Korb → nach der Kette exakt 2 richtige Positionen mit korrekten Farben.
-⚠️ Durch den zusätzlichen Schritt liegt eine **Kodierungsebene mehr** in der Verschachtelung. `kasseUrl()` berechnet das; nicht von Hand URLs basteln.
-
-## ✅ STORE-HANDLE IST JETZT `ordvik-store` (20.07.)
-Der alte Handle `ordna-store` (Altlast aus der MARLO·ORDNA-Zeit) wurde vom User umbenannt. **`ordvik-store.myshopify.com` ist live**, der alte Handle leitet per **301** weiter. Damit steht im Checkout jetzt der Markenname.
-⚠️ Ich hatte hier notiert, das sei nicht mehr änderbar — **das war falsch**, in der Domains-Oberfläche war die Option nur nicht sichtbar.
-**Nachgezogen am 20.07.:** `cart.js` (Konstante `SHOP`), `consent.js` (Datenschutz-Link), die drei PDP-Skripte mit `SHOP=`. Kassenkette danach live getestet: 2 Artikel, beide Farben korrekt, 64,90 €. ✅
-**Wenn später eine eigene Domain (ordvik.de) dazukommt:** dieselben 5 Stellen nachziehen und erneut testen.
-
-## Shopify-Store
-- **Handle: `ordna-store`** (umbenannt von `jn0udw-04`, alter Handle redirectet weiter).
-- ⚠️ **Nicht verwechseln:** Der Ur-Store `marlo-ordna` / `idgfpn-54` ist **verwaist und eingefroren** („Plan wurde gekündigt", war Advanced 384 €/Monat). Finger weg, **nicht reaktivieren** (kostet 384 €/Monat).
-- Versand: **nur Deutschland**, „Kostenloser Versand · 10–15 Werktage" (Express gelöscht, EU-/International-Zonen gelöscht).
-- Richtlinien (Impressum, Kontakt, Versand, Widerruf **14 Tage**, AGB inkl. §19-Klausel) sind **befüllt + veröffentlicht**. Datenschutz = Shopify-Automatik.
-- **Stand 19.07. (im Admin nachgeprüft, ältere Notizen waren veraltet):**
-  - ✅ **Shopify Payments AKTIV** — „Zahlungen werden akzeptiert", Auszahlungskonto **N26 ****6946 (EUR)**.
-  - ✅ **Plan = Basic**, 1 €/Monat bis **14.10.2026**, danach 36 €. Nicht Advanced.
-  - ⛔ **Geschäftsadresse fehlt** — Shopify blockt: „Um deinen Shop zu eröffnen, zu verkaufen und bezahlt zu werden, musst du deine Geschäftsadresse angeben." Pflicht-Dialog, versperrt auch die Onlineshop-Einstellungen. **User-Aufgabe** (Formular mit Personendaten im Abrechnungsablauf).
-  - ~~⛔ Passwortschutz noch AN~~ → ✅ **AUS, am 30.07.2026 im Browser nachgeprüft.** `ordvik-store.myshopify.com` liefert den echten Storefront aus, kein `/password`-Redirect. Kaufweg und Zahlarten ebenfalls verifiziert — siehe Abschnitt „KAUFWEG LIVE VERIFIZIERT" am Ende dieser Datei.
-
-## ✅ LAGERBESTAND: ÜBERVERKAUF-SCHUTZ IST AN (20.07.)
-**Erledigt bei allen 4 Produkten:** „Inventar verfolgen" **AN**, Richtlinie **„Verkaufen, wenn nicht vorrätig: Aus"** (= Verkauf stoppt bei 0), Bestand je Produkt auf **20 Stück** gesetzt. Im Admin unter Produkte → Inventar nachgeprüft: alle vier auf 20 verfügbar / 20 auf Lager.
-
-**Warum das auch den Warenkorb-Fall löst:** Shopify prüft den Bestand **im Checkout**, nicht beim Hineinlegen. Fällt ein Artikel auf 0, während er schon im Korb liegt, wird der Kunde **beim Bezahlen blockiert**. Genau das war die Anforderung.
-
-⚠️ **Die 20 ist eine Notbremse, kein echter Lieferantenbestand.** Shopify weiß nichts über AliExpress. Die Zahl verhindert unbegrenzten Überverkauf — mehr nicht.
-- **Nach jeder Bestellung zählt Shopify herunter.** Bei 0 ist das Produkt still nicht mehr kaufbar. Also **den Bestand im Blick behalten** und rechtzeitig hochsetzen (Produkte → Inventar → Zahl anklicken → „Setzen auf").
-- **Echte Automatik geht nur über DSers** mit Bestands-Synchronisation. Blocker unverändert: DSers ist für diesen Store nicht verbunden, der eingefrorene Alt-Store `marlo-ordna`/`idgfpn-54` belegt einen der 3 Gratis-Slots. Siehe Launch-Checkliste Punkt 12.
-
-⚠️ **Reihenfolge-Falle beim Einschalten:** Sobald „Verfolgen" gespeichert wird, steht der Bestand auf **0** und das Produkt ist **sofort unverkäuflich**. Menge unmittelbar danach setzen. Das Mengenfeld auf der **Produktseite** liegt in einem iframe und nimmt weder simulierte Tastenanschläge noch JS an — es funktioniert nur über **Produkte → Inventar** („Setzen auf"-Feld, dort Wert tippen, Häkchen rechts, dann oben Speichern). Dort greift der erste Tastenanschlag nach dem Klick oft nicht; einfach ein zweites Mal tippen und per Zoom prüfen.
-
-## 📧 NEWSLETTER / KLAVIYO — eingerichtet 20.07.
 | | |
 |---|---|
-| Public API Key (öffentlich) | `Yq2ub6` |
-| Liste „Email List" | `TpKBc7` |
-| Double-Opt-In | **aktiv** (Pflicht in DE — nicht abschalten) |
-| Absender | Ordvik · bnjmn.business0@gmail.com |
-| Kanäle | nur E-Mail (SMS/WhatsApp/Social bewusst aus) |
-| Rabattcode | **WILLKOMMEN5** · 5 % auf die Bestellung · eine Nutzung pro Kunde · aktiv |
+| Frontend | **Shopify-Theme im Store `ordvik-store`** — Seiten werden im Shopify-Admin gepflegt, nicht in Dateien |
+| Logo | **`ordvik-marke-2026.png`** — das Zeichen vom 06.08.2026 (offenes O, darin der Würfel, darum der Ring) plus „Ordvik" in Newsreader. Quelle des Zeichens: `web\public\favicon.svg`. ⛔ **Nicht das Koffer-Symbol aus `assets\brand-kit\` nehmen — das ist der abgelöste Vorgänger.** ⚠️ ImageMagick rendert diese SVG falsch (füllt die Pfade); das Zeichen ist mit `-draw`-Vektorbefehlen nachgebaut, die Wortmarke aus `brand-kit\png\ordvik-logo-hell.png` freigestellt |
+| Produktdaten | **Shopify ist ab jetzt die Wahrheit** (Produkt, Preis, Varianten, Beschreibung, Bilder) |
+| Deploy | **entfällt.** Kein `deploy.ps1`, kein `_NETLIFY-UPLOAD`, kein Drag&Drop |
+| Weiterleitungen | **entfallen.** `_redirects`/`netlify.toml` waren Netlify-Formate und wirken nirgends mehr. Weiterleitungen gehen künftig über **Shopify → Weiterleitungen für URLs** |
+| Migrationsstand | `shopify-migration\01-inventur-produkte.md` — die letzte Bestandsaufnahme aus `web\`/`website\`, aus den Dateien gelesen. **Das ist die Übergabequelle, solange die Inhalte noch nicht in Shopify stehen.** |
+| alter Code | `web\` und `website\` werden gelöscht. Nichts Neues mehr dort eintragen |
 
-- **`website/newsletter.js`** baut das Anmeldeband selbst vor den Footer (wie `cart.js`/`consent.js` — eine Skriptzeile pro Seite, auf allen 11 Seiten drin). CSS am Ende von `brand.css` unter „Newsletter-Band".
-- ⚠️ **DSGVO-Kern: Es ist KEIN Klaviyo-Skript eingebunden.** Klaviyos `onsite.js` würde bei jedem Seitenaufruf laden und die IP übertragen — dasselbe Problem wie damals bei den Google Fonts. Stattdessen geht **ein einziger `fetch` raus, und nur beim Absenden des Formulars**. Wer nur liest, kontaktiert Klaviyo nie. **Bitte nicht durch ein Klaviyo-Einbettungsskript ersetzen.**
-- Endpunkt verifiziert (HTTP 202): `POST https://a.klaviyo.com/client/subscriptions/?company_id=Yq2ub6`, Header `revision: 2024-10-15`.
-- Erfolgstext sagt ausdrücklich, dass die **Bestätigungsmail** geklickt werden muss — sonst wartet jemand vergeblich auf den Gutscheincode.
-- **Datenschutzerklärung ergänzt** (`datenschutz.html`, Stand 20.07.): eigene Abschnitte zu Klaviyo, **Meta-Pixel** und **Cookie-Hinweis**. Damit ist die früher notierte Lücke „Shopify-Automatik nennt Pixel und Banner nicht" geschlossen.
+🔴 **Was aus der alten Seite verloren geht, wenn es nicht in Shopify nachgebaut wird:**
+Die Astro-Seite hatte einen Automatismus `SALE_BIS = 2026-08-31`, nach dem **alle Streichpreise
+von selbst verschwanden**. Shopifys `compareAtPrice` **läuft nicht ab**. Ohne Handgriff steht ab
+dem **01.09.2026** auf jedem Produkt ein Fake-Rabatt (§ 11 PAngV).
+➡️ **Am 31.08.2026 `compareAtPrice` in Shopify bei allen fünf Produkten leeren.**
 
-**Wo der Gutscheincode herkommt — bewusste Entscheidung:** Der Code steht **direkt in der Erfolgsmeldung des Formulars**, nicht in einer Mail. Grund: In Klaviyo ist **kein Willkommens-Flow eingerichtet**, es würde ihn also niemand verschicken. Ein Versprechen, das nicht ankommt, ist schlimmer als ein Code auf dem Bildschirm — zumal WILLKOMMEN5 ohnehin nur einmal pro Kunde gilt. Die Double-Opt-In-Mail geht trotzdem raus, sie bestätigt nur den Newsletter.
-➡️ **Wenn später ein Willkommens-Flow gebaut wird:** den Code aus der Erfolgsmeldung in `newsletter.js` nehmen und dort auf die Mail verweisen (der Kommentar an der Stelle erklärt es).
+🔴 **Die Domain hing per DNS an Netlify.** Mit dem gelöschten Konto ist dieser Weg tot.
+`[OFFEN: ordvik.de auf Shopify umstellen — DNS/Domainverbindung noch nicht bestätigt]`
 
-## 🔴 NEWSLETTER VERSCHICKT NICHT — Diagnose 20.07. (User hat es gemeldet)
-**Unser Code ist in Ordnung.** Live gegen die echte Netlify-Seite getestet:
-```
-POST https://a.klaviyo.com/client/subscriptions/?company_id=Yq2ub6  →  HTTP 202 Accepted
-```
-202 = Klaviyo nimmt die Anmeldung an. **Der Fehler liegt in der Klaviyo-Konfiguration, nicht in `newsletter.js`.**
+➡️ **Was sich dadurch umkehrt — hier wurde monatelang das Gegenteil gesagt:**
+- **Shopify sieht jetzt den ganzen Besuch**, nicht erst den Warenkorbklick. Die frühere Warnung
+  „Shopify sieht den Besucher erst ab dem Warenkorbklick" galt für den alten Aufbau und ist
+  **hinfällig**.
+- **Shopifys „Conversion-Rate" misst damit wieder Besuch → Kauf** und ist mit Branchenwerten
+  vergleichbar. Vorher war sie es nicht.
+- **Die Herkunft geht nicht mehr beim Domainwechsel verloren**, weil es keinen Domainwechsel mehr
+  gibt. UTM-Parameter landen in Shopifys eigener Zuordnung.
+- Anleitungen im Netz, die einen Shopify-Shop mit Theme beschreiben, **gelten hier ab jetzt**.
 
-**Wahrscheinlichste Ursache: der Absender ist eine `@gmail.com`-Adresse.** Seit 2024 setzt Google für gmail.com DMARC durch. Verschickt Klaviyo eine Mail mit Absender `bnjmn.business0@gmail.com`, sieht der empfangende Server eine Mail, die Gmail-Herkunft behauptet, aber über Klaviyos Server läuft → Abweisung oder Spam. **Das gilt für jeden Newsletter-Dienst, nicht nur Klaviyo.**
+Einzelheiten und was von der Messung übrig bleibt: `_Doku\analytics.md`.
 
-**User-Aufgabe zum Eingrenzen:** Klaviyo → *Profiles* → steht die Testadresse dort? Wenn ja, kam die Anmeldung an und nur der Versand hakt. Außerdem Settings → Sending domains auf Warnungen prüfen.
-**Lösung:** eigene Domain, dann `hallo@<domain>` als Absender authentifizieren.
-✅ **Abgefedert:** Der Rabattcode steht bewusst in der Erfolgsmeldung auf der Seite, nicht in einer Mail — wer sich anmeldet, bekommt ihn trotzdem.
+## Shopify und Domain
 
-## ✅ NEWSLETTER-POPUP (20.07.)
-Das Band im Footer sieht nur, wer ganz nach unten scrollt. Zusätzlich jetzt ein Popup in `newsletter.js`.
-- **Auslöser:** nach 25 s **oder** Exit-Intent (Maus verlässt das Fenster nach oben). Exit-Intent nur am Desktop — auf dem Handy gibt es keine Maus.
-- **Einmal pro Besucher** (`ordvik_nl_popup` im localStorage). Nach „Nein danke" **und** nach erfolgreicher Anmeldung gemerkt.
-- **Handy: Balken unten** statt Overlay. Google stuft Werbefenster ab, die beim Ankommen den Inhalt verdecken — ein Balken nach 25 s fällt nicht darunter. Gemessen: 328 px hoch bei 820 px Fensterhöhe, also 40 %.
-- Escape schließt, Fokus springt ins Feld, Schließkreuz 44×47 px.
+| | |
+|---|---|
+| Store-Handle | **`ordvik-store`** (alter `ordna-store` leitet per 301 weiter) |
+| Domain | **ordvik.de** — liegt bei **IONOS** (`ns1017.ui-dns.biz` u. a.), **nicht** bei Netlify. Am 08.08.2026 gemessen: **MX intakt** (`mx00/mx01.ionos.de`), `support@ordvik.de` empfängt Mail; **es fehlt allein der A-Eintrag.** `[OFFEN: im IONOS-DNS `A @ → 23.227.38.65` und `CNAME www → shops.myshopify.com` setzen, MX nicht anfassen]` |
+| Plan | Basic, 1 €/Monat bis **14.10.2026**, danach 36 € |
+| Zahlungen | Shopify Payments aktiv, Auszahlung N26 |
+| Versand | nur Deutschland, kostenlos, **6–13 Tage** (geändert 08.08.2026; Zone auf `DE` beschränkt, Methode heißt „Kostenloser Versand (6–13 Tage)"). Versandrichtlinie **und** AGB § 5 sind nachgezogen. ⚠️ Rest-Widerspruch: die **Ankündigungsleiste des veröffentlichten Themes v2** sagt noch 10–15 Werktage — behoben, sobald v3 veröffentlicht ist |
+| Rechtstexte | ✅ **überarbeitet 08.08.2026:** überall `support@ordvik.de` statt der Gmail-Adresse, Telefon **+49 1590 6809144**, Firmenbezeichnung „Ordvik – Inh. Benjamin Nino Zänker". Der alte Ur-Store-Name **MARLO·ORDNA** stand bis dahin in der Kontaktrichtlinie |
+| Richtlinien | befüllt und veröffentlicht, Widerruf 14 Tage, § 19-Klausel |
+| Meta-Pixel | **2475060593004232** — empfängt Events, Datenfreigabe Maximal, Katalog 5 Produkte |
+| Meta-Werbekonto | **1059216810416062**, EUR, Zahlungsmethode hinterlegt |
+| Facebook-Seite | `1154690714401976`, im Portfolio `bnjmn.business0` |
+| Newsletter | **keiner.** Klaviyo ist am 07.08.2026 gekündigt und das Konto gelöscht. `[OFFEN: ob Shopify E-Mail als Ersatz eingerichtet wird — nicht entschieden]` |
+| Warenkorbabbrecher | Shopify-Automatisierung **aktiv** |
 
-⚠️ **Nicht während des Cookie-Banners.** Zwei Fenster übereinander sind zudringlich, und das Banner liegt mit z-index 200 über dem Popup (140) — es wäre halb verdeckt gewesen. `cookieOffen()` prüft das und versucht es alle 5 s erneut, maximal 12-mal.
+⚠️ **Der Ur-Store `marlo-ordna` / `idgfpn-54` ist eingefroren** (war Advanced, 384 €/Monat).
+Nicht anfassen, nicht reaktivieren.
 
-### Drei Fehler, die beim Testen auffielen — alle nur durchs Messen
-1. **Eingabefeld war 220 px hoch.** Das Band im Footer setzt `flex:1 1 220px` — in der Zeile ist das die *Breite*, in der Spalte des Popups wird daraus die *Höhe*. Behoben mit `flex:0 0 auto`.
-2. **`requestAnimationFrame` feuert nicht im Hintergrund-Tab** — das Popup wäre dauerhaft auf Deckkraft 0 geblieben, also unsichtbar und ohne Klickfläche. Jetzt `setTimeout(…, 20)`.
-3. **Popup erschien über dem Cookie-Banner** (siehe oben).
-⚠️ Ein vierter „Fehler" war keiner: Die Deckkraft blieb im Test auf 0, weil Chrome CSS-Übergänge in Hintergrund-Tabs einfriert. Erst der Gegentest mit `transition:none` zeigte, dass die Regel greift.
+⛔ **Geschäftsadresse fehlt in Shopify** — Pflichtdialog, blockiert Teile der Einstellungen.
+User-Aufgabe.
 
-**Noch offen bei Klaviyo:**
-- Die **Bestätigungs- und Abmeldeseiten sind englisch** (Klaviyo-Standard). Für einen deutschen Shop unschön → Lists & Segments → Email List → „Consent pages" → „Customize for this List".
-- **Willkommens-Flow.** ⚠️ Versucht, geht per Automation nicht: Flows → „Build your own" öffnet den Namensdialog und **schließt ihn sofort wieder** (reproduzierbar, auch über Elementreferenz statt Klickkoordinate). Muss von Hand angelegt werden.
-- Absender ist eine **gmail-Adresse**. Sobald ordvik.de steht: eigene Domain als Absender authentifizieren, das verbessert die Zustellrate deutlich.
+## Die Produkte
 
-## Die 4 Produkte (alle live im Store, verifiziert)
-| Produkt | Produkt-ID | Varianten-ID | VK | AliExpress-Item | ~EK | PDP |
+**5 aktiv, 3 alte Platzhalter auf Entwurf** (30.07., reversibel).
+
+| Produkt | Produkt-ID | Varianten-ID | **VK** | Bezugspreis | **EK Supplier** *(inkl. Versand)* | AliExpress-Item |
 |---|---|---|---|---|---|---|
-| **Organizer-Tasche** (15 Fächer, 14″-Laptop) | 10989791150423 | **54012517089623** | 54,95 € | 1005011812226310 | ~24,70 € | `website/organizer-tasche.html` |
-| **Packwürfel-Set** (4-teilig, Kompression) | 10991521431895 | **54019063710039** | 34,95 € | 1005008530707168 | 7,49 € | `website/packwuerfel.html` |
-| **Kabel-Organizer** (Tech-Tasche, doppellagig) | 10991525921111 | **54019075735895** | 29,95 € | 1005006648158094 | 11,85 € | `website/kabel-organizer.html` |
-| **Kulturbeutel** (hängend, wasserabweisend) | 10991530672471 | **54019084714327** | 29,95 € | 1005005281703085 | 4,89 € | `website/kulturbeutel.html` |
+| Organizer-Tasche (15 Fächer, 14″) | 10989791150423 | **54012517089623** | **44,95 €** | 54,95 € | **14,78 €** | 1005011812226310 |
+| Packwürfel-Set (4-teilig) | 10991521431895 | **54019063710039** | **32,95 €** | 34,95 € | **8,91 €** | 1005008530707168 |
+| Kabel-Organizer (doppellagig) | 10991525921111 | **54019075735895** | **26,95 €** | 29,95 € | **7,86 €** | 1005006648158094 |
+| Kulturbeutel (hängend) | 10991530672471 | **54019084714327** | **24,95 €** | 29,95 € | **6,63 €** | 1005005281703085 |
+| Reise-Spender 4-in-1 | 11014273302871 | **54111718015319** | **22,95 €** *(erhöht 08.08.2026 von 19,95 €)* | 24,95 € | **8,38 €** | 1005012172875118 |
 
-Alle Produkte: **Steuer aus** (taxable:false) · **Inventar NICHT verfolgt** (immer kaufbar) · 6–7 echte Bilder auf Shopify-CDN · aktiv/veröffentlicht · deutsche Beschreibung.
+*EK-Basis: Supplier-Preisliste 05.08.2026, Kurs USD × 0,876. Dieselben Werte stehen abgesichert
+in `shopify-migration\01-inventur-produkte.md`. Die ältere `supplier-kalkulation.md`
+(Kurs 0,8765) weicht um 1 Cent ab — nicht die Quelle.*
 
-**Kauf-Link-Format:** `https://ordvik-store.myshopify.com/cart/<VARIANTEN-ID>:1` (der alte Handle `ordna-store` redirectet zwar per 301, aber die Site nutzt durchgängig `ordvik-store` — den auch verwenden).
-**Farbauswahl** läuft als **Warenkorb-Eigenschaft** (keine echte Shopify-Variante):
-`…/cart/add?id=<VAR>&quantity=1&properties[Farbe]=<Wert>`
-Farben (Stand 20.07., gegen die Picker geprüft): **Packwürfel = Beige/Rosé/Mint** (je 3, „Grau" und „Blau" sind raus — Blau war in Wahrheit Mint, Grau hatte kein Bild) · Kabel-Organizer = Schwarz/Grau/Blau · Kulturbeutel = Grau/Dunkelblau/Schwarz · Organizer-Tasche = nur Schwarz (Einzelbutton).
+🔴 **Preise am 05.08.2026 gesenkt, belegt durch Marktrecherche** (10 Agenten, adversarisch
+gegengeprüft, Amazon-Preise ohne DOM-Beleg verworfen). Zwei Befunde, die ältere Annahmen
+widerlegen: Beim **Packwürfel-Set war Ordvik schon konkurrenzfähig** — geprüfte deutsche
+Marken-4er-Sets kosten regulär 34,99 € **plus** Versand. Und bei der **Organizer-Tasche lag der
+alte Preis exakt auf Samsonite-Niveau** (54,96 €, bestätigt, 14″, Gratisversand, 4,5 ★) — für eine
+Marke ohne eine einzige Bewertung nicht verteidigbar.
 
-⚠️ **Der Shopify-Produkttext kann noch die alten Farben nennen** — dort steht die Farbe nur als Fließtext (die Auswahl läuft ja als Warenkorb-Eigenschaft). Bei Gelegenheit gegenlesen.
+⏰ **Der Sale endet am 31.08.2026.** Dann müssen **alle Streichpreise raus** — konkret:
+`compareAtPrice` in Shopify bei allen fünf Produkten leeren, dazu jede Aktionsauszeichnung im
+Theme. Ab dann ist der gesenkte Preis der Normalpreis, und ein stehengebliebener Streichpreis ist
+ein **Fake-Rabatt** (§ 11 PAngV).
+🔴 **Der Automatismus, der das bisher von selbst erledigt hätte, ist weg.** Er saß als `SALE_BIS`
+im Code der eigenen Website, die es seit dem 07.08.2026 nicht mehr gibt. **Shopify lässt
+`compareAtPrice` nicht ablaufen — das ist ab jetzt reine Handarbeit am 31.08.2026.**
 
-## 🛒 Warenkorb auf der eigenen Seite (`website/cart.js`) — NEU 19.07.
-Vorher sprang jeder Kaufklick direkt zu Shopify. Jetzt sammelt der Kunde **auf unserer Seite** (Schublade von rechts, Mengen änderbar, Zwischensumme) und geht **erst zum Bezahlen** zu Shopify.
-- Speicher: `localStorage` unter `ordvik_cart_v1`. Produktdaten (Preis/Bild/Name) stehen oben in `cart.js` — **bei Preisänderung dort mitpflegen!**
-- Kaufbuttons tragen `data-cart-add="<Varianten-ID>"` und (bei Farbwahl) `data-cart-farbe="<Wert>"`. `cart.js` fängt den Klick global ab.
-- **Weiterleitung zur Kasse — warum sie gekettet ist:** Unsere Farbe ist keine echte Shopify-Variante, sondern eine Warenkorb-Eigenschaft. Shopifys kurzer Sammel-Link `/cart/id:menge,id:menge` **kann keine Eigenschaften übertragen** → die Farbwahl ginge verloren. Deshalb werden `/cart/add`-Aufrufe über `return_to` verkettet: Artikel 1 → Artikel 2 → … → `/checkout`. Jede Farbe bleibt an ihrer Position.
-- ⚠️ **NOCH NICHT LIVE GETESTET.** Solange der Passwortschutz an ist, leitet jeder `/cart`-Aufruf auf `/password` um. **Direkt nach dem Deaktivieren des Passwortschutzes einen Testkauf mit 2 Artikeln + Farbwahl machen** und prüfen, ob beide Positionen mit korrekter Farbe im Shopify-Checkout ankommen.
+✅ **Zulässig ist der Streichpreis, weil auf keinen der fünf Artikel je ein Rabatt lief** — der
+alte Normalpreis *ist* damit der niedrigste Preis der letzten 30 Tage. `WILLKOMMEN5` ändert daran
+nichts: Ein an eine Anmeldung gebundener Einmalcode ist ein **bedingter, individueller** Nachlass
+und nicht der allgemeine Preis.
 
-## ⚠️ ZWEI STOREFRONTS — der Designbruch und wie er entschärft wurde (19.07.)
-**Das Problem:** Es gibt zwei Schaufenster. Unsere Netlify-Site (Ordvik-Design) **und** `ordna-store.myshopify.com`, das auf Shopifys Standard-Theme **„Horizon"** läuft — mit englischem Demo-Inhalt („Browse our latest products", „Welcome to our store", Cartoon-Hero). Wer im Shopify-Admin auf „Shop ansehen" klickt, landet dort.
-**Wo Kunden dort landeten:** Jede unserer Seiten verlinkte **6 Shopify-Rechtstexte** → 30 Links, die auf das Demo-Theme führten, ausgerechnet bei Impressum/AGB/Widerruf.
-**Behoben:** Die Rechtstexte liegen jetzt als **eigene Seiten im Ordvik-Design**: `impressum.html · kontakt.html · versand.html · widerruf.html · agb.html`. Inhalt 1:1 aus den veröffentlichten Shopify-Richtlinien gezogen (nicht neu formuliert), Gliederung automatisch (§-Überschriften erkannt).
-**Auch Datenschutz liegt jetzt bei uns** (`datenschutz.html`, Stand 19.07.2026) — auf User-Wunsch: **keine Weiterleitung zu `ordna-store.myshopify.com`, nirgends.** Ebenfalls entfernt: die `offers.url` im JSON-LD zeigten auf Shopify-Produktseiten, jetzt auf unsere PDPs.
-⚠️ **Preis dafür: Die Datenschutzerklärung aktualisiert sich nicht mehr von selbst.** Shopify pflegte seine Fassung automatisch. Bei Änderungen an Tools (Meta-Pixel, TikTok, Klaviyo, Reviews-App) oder Gesetzeslage **muss die Seite von Hand nachgezogen werden** — Quelle: `ordna-store.myshopify.com/policies/privacy-policy`, dann durch `_Doku/`-Generator laufen lassen.
-⚠️ **Bestehende Lücke, unabhängig davon:** Die Shopify-Automatik nennt den **Meta-Pixel und das Cookie-Banner nicht**. Für sauberen Abmahnschutz gehört eine generierte Erklärung her (IT-Recht Kanzlei / eRecht24), die die Tools namentlich aufführt.
-**Nicht vermeidbar:** Der **Checkout** liegt bei Shopify — dort wird bezahlt. Sichtbar wird das erst mit eigener Domain besser (siehe Handle-Abschnitt).
-**Nicht betroffen:** Der Shopify-Warenkorb wird nie gezeigt, `cart.js` springt direkt auf `/checkout`.
-## ✅ SHOPIFY-STOREFRONT ENTENGLISCHT (20.07.)
-Der englische Demo-Inhalt stand über **jedem Rechtstext**, den ein Kunde aus dem Checkout öffnet. Alles live gegengeprüft:
+⛔ **Der Supplier ist nicht identifiziert.** Kontaktname: **Tom** (Inhaber, 06.08.2026 — in
+älterer Doku lief er als „Ryan"). `[OFFEN: Firmenname, Anschrift und Kontakt-E-Mail]`
+Der Kontakt läuft seit dem 24.07. nur über WhatsApp. Am 03.08. kam eine Shopify-Zugriffsanfrage von
+**„圳强科技" / `16689929@qq.com`** — die niemand zuordnen konnte, weil nirgends steht, wie sein
+Unternehmen heißt. **Lieferantendaten hier festhalten**, sonst ist keine Anfrage prüfbar und kein
+AV-Vertrag abschließbar.
 
-| Was | Vorher | Jetzt |
+✅ **Beschaffungsweg entschieden (Inhaber, 03.08.2026): der Supplier macht das Fulfillment** — Weg A.
+Preise am **24.07.2026 per WhatsApp bestätigt** (DDP, Versand inklusive, 6–11 Tage, neutrales Paket,
+GPSR-Etikett, **alles in einem Paket**). **Damit gelten die Zahlen in `_Doku\unit-economics.md`
+ohne Vorbehalt** — die Spalte „EK Supplier" ist die maßgebliche, nicht „EK AliExpress".
+⚠️ DSers zeigt weiterhin auf AliExpress. Das ist kein Widerspruch, sondern eine Altlast: Es wird
+**nicht über DSers bestellt**. ⛔ Und weiterhin gilt: **niemals „Push to Shopify"** klicken.
+
+Alle: Steuer aus · **Inventar wird nicht verfolgt** · aktiv und veröffentlicht.
+
+**Kaufweg:** läuft ab dem 07.08.2026 über den **normalen Shopify-Warenkorb**. Die selbstgebaute
+`cart.js`-Kette (`/cart/clear` → `/cart/add` → `/checkout`) ist mit der eigenen Website weggefallen.
+⚠️ Das kurze Permalink-Muster `…/cart/<VARIANTEN-ID>:1` funktioniert bei Shopify weiter (z. B. für
+manuell verschickte Links), kann aber **keine Farbe übertragen**. Wer danach baut, verliert die
+Farbwahl.
+✅ **Die Farbwahl ist seit dem 07.08.2026 eine echte Shopify-Variante** (vorher
+Warenkorb-Eigenschaft). Option heißt bei allen fünf Produkten **`Farbe`**.
+🔑 **Die alte Varianten-ID ist jeweils die ERSTE Farbe geblieben** — Schwarz · Beige · Grau ·
+Dunkelblau · Grün. Damit sind alle bestehenden Kauf-Links intakt; nachgeprüft, nicht angenommen.
+⚠️ **Erste Farbe und Hauptbild müssen zusammenbleiben.** Wer die Reihenfolge ändert, erzeugt den
+Fehler, den die Launch-Prüfung beim Kabel-Organizer gefunden hat: Kunde sieht Grau, im Warenkorb
+liegt Schwarz.
+⚠️ Alle Varianten stehen auf `inventoryPolicy: CONTINUE` und `tracked: false`. **So lassen** —
+sonst schaltet Shopify still auf „ausverkauft".
+
+Farben (Stand 06.08.2026 abends, erweitert um Toms Katalog auf Anweisung des Inhabers):
+Packwürfel **Beige/Rosé/Grau/Mint** · Kabel-Organizer **Grau**/Schwarz/Blau (Grau zuerst —
+das Hauptbild zeigt Grau, Hauptbild und vorbelegte Farbe gehören zusammen; bis 06.08. stand
+Schwarz vorn = roter Launch-Befund) · Kulturbeutel
+**Dunkelblau/Grau/Schwarz/Weinrot/Blau/Lila/Beige** · Organizer-Tasche **Schwarz/Creme** ·
+Reise-Spender Grün/Weiß.
+✅ **Alle Farbbilder sind seit dem 08.08.2026 gleich scharf und gleich aufgebaut.** Toms
+WhatsApp-Katalogbilder (~500 px, hochskaliert) waren **Faktor 4 unschärfer** als die Studiobilder
+und zeigten eine **andere Komposition** — beim Farbwechsel brach also Qualität und Bildaufbau
+gleichzeitig ein. Ersetzt durch Umfärbungen des scharfen Originals, Farbe jeweils aus Toms
+eigenem Foto gemessen. **Verfahren, Grenzen und die Geisterbild-Falle: Skill `bilder-freistellen`.**
+⬜ Toms schriftliche Bestätigung, dass er JEDE gelistete Farbe liefert, steht noch aus — vor der
+ersten Bestellung einer neuen Farbe einholen.
+`[OFFEN: Shopify-Produkttexte nennen teils noch alte Farben]`
+
+🔴 **Beim Kabel-Organizer lagen am 08.08. noch 10 Bilder, davon 4 dieselbe Komposition und 4 mit
+englischem Einbrenn-Text** — eines mit „Cationic Oxford woven fabric" und Wasser über der Tasche,
+also einer technischen Zusage ohne Beleg. Alle sieben gelöscht. Das war **nach** der Aufräumaktion,
+bei der schon 11 solcher Collagen entfernt wurden.
+➡️ **Bilder nie an Dateinamen oder Alt-Text beurteilen — Kontaktbogen bauen und ansehen.**
+
+**In Vorbereitung, alle ohne Elektronik:** Vakuum-Reisebeutel 29,95 € · Faltbare Reisetasche
+27,95 € · Bordtasche 44,95 € · Vakuum-Koffer 119,95 €. Auf „Bald verfügbar", weil Lieferant und
+Fotos fehlen.
+
+## Rabattcodes
+
+| Code | Wirkung | Status |
 |---|---|---|
-| Hauptmenü | Home · Catalog · Contact | **Startseite · Produkte · Kontakt** |
-| Ankündigungsbalken | „Welcome to our store" | **„Versandkostenfrei in Deutschland · 14 Tage Widerrufsrecht"** |
-| Startseiten-Überschrift | „Browse our latest products" | **„Ordnung für dein Gepäck"** |
-| Startseiten-Knopf | „Shop all" | **„Alle Produkte"** |
-| Checkout-Konfiguration | „Konfiguration für My Store 4" | **„Ordvik Checkout"** |
+| `WILLKOMMEN5` | 5 % auf die Bestellung, einmal je Kunde | aktiv — **Ausgabe seit 08.08.2026 über Double-Opt-In:** Pop-up → Bestätigungsmail → Klick → Code per Mail. Kein Code mehr im Fenster. ⚠️ Wirkt erst, wenn **Theme v3 veröffentlicht** UND die Automatisierung **aktiviert** ist |
+| ~~`BUNDLE20`~~ | ersetzt durch eine **Staffel aus drei automatischen Rabatten** (08.08.2026) | **ab 2 Stück 20 % · ab 3 Stück 22 % · ab 5 Stück 25 %**, ohne Code. ✅ Im echten Warenkorb gegengeprüft: 3× Kulturbeutel = 58,39 €, 5× = 93,57 € — **Shopify wählt selbst die beste Stufe**. ⚠️ **Die Prozente stehen an zwei Orten**: hier/in Shopify und in der Theme-Einstellung `stufen` der Mengen-Auswahl (`1:0,2:20,3:22,5:25`). Wer nur eine Seite ändert, lässt den Shop einen Rabatt zeigen, den die Kasse nicht gibt |
 
-**Wo das liegt (Onlineshop → Themes → … → Code bearbeiten, Theme „Horizon"):**
-- Ankündigungsbalken: `sections/header-group.json` → `announcement…/settings/text`
-- Startseite: `templates/index.json` → Hero-Block `text` und Button-`label`
-- Der Code-Editor ist ein vollwertiges VS Code: **Strg+P** öffnet Dateien, **Strg+Shift+F** sucht über alle Dateien, **Strg+H** ersetzt in der Datei, **Strg+S** speichert (Timeline zeigt „File Saved"). Deutlich verlässlicher als der visuelle Theme-Editor.
-- ⚠️ Nicht `locales/en.default.schema.json` anfassen — das ist nur die Vorlagen-Beschriftung, nicht der angezeigte Text.
+## 🔑 Die Rabattarchitektur — die eine Sache, die man hier verstehen muss
 
-## ✅ CHECKOUT-BRANDING (20.07.)
-Einstellungen → Checkout → Bearbeiten → Zahnrad-Symbol oben links = Branding-Panel.
-- **Farbpalette auf Ordvik-Camel `#A6763F`** gesetzt (vorher Shopify-Blau `#005BD3`). Wirkt auf Links, Warenkorbsymbol, Akzente und Schaltflächen im gesamten Checkout.
-- Checkout ist durchgehend **deutsch**, Zahlarten Shop Pay · PayPal · Google Pay sichtbar.
-- ⬜ **Logo fehlt noch** — der Checkout zeigt nur den Shop-Namen als Text. Unter „Logo → Bild hinzufügen". Braucht eine Bilddatei; PNGs liegen in `assets/brand-kit/png/`. **Muss von Hand hochgeladen werden**, ich kann keine lokalen Dateien in Shopifys Dateiauswahl legen.
+**Es zählt die KLASSE, nicht das `combinesWith`-Flag.** Shopify kennt drei Rabattklassen —
+PRODUCT, ORDER, SHIPPING. `combinesWith.orderDiscounts` heißt wörtlich *„kombiniert mit der
+ORDER-Klasse"*. Wer das bei einem ORDER-Rabatt einschaltet, öffnet ihn damit zwangsläufig auch
+für **alle anderen ORDER-Rabatte** — also für seinesgleichen.
 
-### ⚠️ Falle: „Versand 10,00 €" in der Checkout-Vorschau ist NICHT echt
-Die Vorschau im Checkout-Editor rechnet mit **Platzhalter-Daten** (Musterkunde „Marc Jacobs", Willy-Brandt-Straße, 10,00 € Versand). Das hat mich kurz alarmiert, weil unsere Website kostenlosen Versand verspricht.
-**Nachgeprüft unter Einstellungen → Versand und Zustellung → Allgemeines Profil:** Zone **Deutschland → „Kostenloser Versand (10–15 Werktage)" = Kostenlos.** Alles korrekt. Die Vorschauzahl ignorieren.
+🔴 **Genau daran ist der 47-%-Unfall vom 08.08.2026 entstanden:** Alle drei Staffelstufen *und*
+`WILLKOMMEN5` waren ORDER. Sobald `orderDiscounts: true` gesetzt war, stapelten sich die Stufen
+gegenseitig — 22 % + 20 % + 5 %, 74,85 € auf 39,68 €.
 
-**Randnotiz:** Das Versandprofil deckt „1 Standort von 2" ab. Der zweite Standort ist `dsers-fulfillment-service` (App). Unser Bestand liegt auf **Hindenburgdamm 135**, deshalb greift der kostenlose Tarif. Sollte DSers später Bestände auf seinen eigenen Standort legen, muss dieser Standort im Versandprofil ergänzt werden — sonst findet der Checkout keinen Tarif und der Kunde kann nicht bezahlen.
+✅ **Gelöst am 08.08.2026 durch Klassentrennung statt offener Flags:**
 
-**Noch offen am Theme:** Das Hero-Bild ist weiter die **Horizon-Cartoon-Illustration** (Wanderer in Bergen) — passt nicht zur Marke. Ersetzen braucht ein eigenes Bild im Theme (Onlineshop → Themes → Anpassen → Hero-Sektion).
-✅ **„MARLO·ORDNA"-Altlast am 20.07. endgültig beseitigt.** Achtung, das war zweistufig: AGB und Widerruf waren schon sauber, **das Impressum aber nicht** — dort stand noch „MARLO·ORDNA (Einzelunternehmen)". Jetzt „Ordvik (Einzelunternehmen)", live gegengeprüft.
-⚠️ **Lehre daraus: Immer alle sechs Richtlinien einzeln prüfen**, nicht von zweien auf die anderen schließen.
-
-⚠️ **Zwei Fallen im Shopify-Admin, die mich hier Zeit gekostet haben:**
-1. **Öffentliche Policy-Seiten per `navigate` zu prüfen ist unzuverlässig** — der Browser liefert seine eigene Kopie, und `?cachebust=…` hilft nicht. Verlässlich ist nur:
-   `await fetch(url, {cache:'reload'}).then(r=>r.text())`
-2. **Menü-Bearbeitung (Inhalt → Menüs):** `triple_click` markiert den Text **nicht** — es wird angehängt statt ersetzt („CatalogProdukte"). Richtig: ins Feld klicken → **Strg+A** → tippen → Häkchen → **danach unten „Speichern"**. Das Häkchen allein speichert nicht; ohne den Speichern-Klick blockiert Shopify später die Navigation mit „Leave site?".
-
-## ✅ BESTELLBESTÄTIGUNG IST RECHTLICH IN ORDNUNG (geprüft 20.07.)
-Ich hatte die Bestätigungsmail als ungeprüfte Lücke notiert. **Sie ist keine.**
-
-Shopify hat für Deutschland eine eingebaute Regel in der Vorlage:
-```liquid
-{%- if billing_address.country_code == 'DE' ... -%}
-  {{ shop.terms_of_service | attach_as_pdf: "AGB" }}
-  {{ shop.refund_policy   | attach_as_pdf: "Widerrufsrecht" }}
-```
-→ Bei jeder deutschen Bestellung hängen **AGB und Widerrufsbelehrung als PDF** an der Bestellbestätigung. Genau das verlangt § 312f Abs. 2 BGB (Vertragsbestätigung auf dauerhaftem Datenträger).
-
-**Inhalt der angehängten Texte am 20.07. auf den öffentlichen Policy-Seiten geprüft:**
-| | |
-|---|---|
-| Widerrufsfrist | ✅ „binnen **vierzehn** Tagen" — amtlicher Wortlaut (ausgeschrieben, nicht als Ziffer) |
-| Anschrift + Name + E-Mail des Unternehmers | ✅ |
-| Muster-Widerrufsformular | ✅ |
-| Folgen des Widerrufs / Erstattungsfrist | ✅ |
-| Rücksendekosten trägt der Kunde | ✅ (steht drin → darf verlangt werden, § 357 BGB) |
-| Wertersatz-/Wertverlust-Klausel | ✅ |
-| AGB mit § 19-Klausel und Marke „Ordvik" | ✅ |
-
-⚠️ **Falle bei künftigen Prüfungen:** Nicht per Regex nach `14 Tage` suchen — der amtliche Text schreibt **„vierzehn"** aus. Hätte ich das nicht nachgesehen, wäre eine korrekte Belehrung fälschlich als Mangel gemeldet worden.
-
-## ✅ DSGVO: KEINE EXTERNEN AUFRUFE MEHR (19.07.)
-Hinweis kam aus dem Fokuwa-Projekt, war berechtigt und ist behoben.
-- **Google Fonts lagen als CDN-Einbindung auf allen 10 Seiten.** Jeder Besucher schickte seine IP an Google, **bevor** das Consent-Banner greift. Das LG München I hat genau das als DSGVO-Verstoß gewertet (Urteil 20.01.2022, Az. 3 O 17493/20; 100 € Schadensersatz).
-  → **Schriften jetzt selbst gehostet:** `website/fonts/Newsreader.ttf` + `Figtree.ttf`, `@font-face` steht oben in `brand.css`. Alle `fonts.googleapis.com`/`fonts.gstatic.com`-Verweise entfernt.
-- **Hero- und Story-Bild waren Pexels-Hotlinks** — selbes Problem, plus Abhängigkeit von fremder Verfügbarkeit. → lokal als `img/hero.jpg` + `img/story.jpg`.
-- **Kontrolle:** `grep -o 'https://[a-z0-9.-]*' *.html` → außer dem Shopify-Warenkorb und einem Textlink in der Datenschutzseite lädt die Site **nichts** von fremden Servern.
-⚠️ **Regel für neue Seiten:** keine CDN-Einbindungen. Schrift, Bild, Skript — alles lokal.
-
-## ✅ ERLEDIGT: canonical, og:url, Sitemap, robots.txt (20.07.)
-Feste Adresse ist vorerst **`https://ordvik.netlify.app`** (Domainkauf ist zurückgestellt — ohne feste Adresse ging es gar nicht, und die Netlify-URL ist eine).
-
-**Auf allen 11 Seiten ergänzt:** `canonical` · `og:url` · `og:site_name` · `twitter:card` (summary_large_image).
-Neu dazu: **`robots.txt`** (alles erlaubt, verweist auf die Sitemap) und **`sitemap.xml`** (11 URLs mit Priorität und Änderungsrhythmus).
-
-⚠️ **Der Startseiten-canonical zeigt bewusst auf `/`, nicht auf `/index.html`** — die Seite ist unter beiden Adressen erreichbar, und ohne diese Festlegung zählt Google sie als zwei.
-
-### 🔴 Dabei einen echten Fehler gefunden: `og:image` war relativ
-Auf allen Produktseiten stand `<meta property="og:image" content="img/…jpg">`. **Relative Pfade funktionieren dort nicht** — Facebook, WhatsApp und Co. lösen sie nicht auf. Jeder geteilte Link hätte eine **nackte Textkarte ohne Bild** ergeben, auch in Anzeigen und Posts. Ebenso betroffen: `image` und `offers.url` im JSON-LD (Google Rich Results).
-**Alles auf absolute URLs umgestellt.** Gegengeprüft: keine relativen Verweise mehr in `og:image` oder JSON-LD.
-
-⚠️ **Wenn `ordvik.de` kommt, müssen an DREI Stellen die Adressen mit:** `canonical` + `og:url` + `og:image` in den 11 HTML-Dateien, `sitemap.xml`, `robots.txt`. Ein `sed` über den Ordner reicht — aber es muss gemacht werden, sonst zeigen alle Signale auf die alte Adresse.
-
-## ⚡ LADEZEIT — Handy-Datenverbrauch drastisch gesenkt (20.07.)
-Auf Mobilfunk entscheidet die Ladezeit mit über den Kauf. Gemessener Ausgangszustand war schlecht:
-
-| Seite | vorher | jetzt | |
+| Rabatt | Klasse | `productDiscounts` | `orderDiscounts` |
 |---|---|---|---|
-| **Startseite** | 1.279 KB | **620 KB** | −52 % |
-| **Packwürfel-Seite** | **~6,4 MB** | **180 KB** | −97 % |
+| Staffel 20 / 22 / 25 % | **PRODUCT** | ⛔ **false** | ✅ true |
+| `WILLKOMMEN5` | **ORDER** | ✅ true | ⛔ **false** |
 
-**Drei Eingriffe:**
-1. **22 JPEGs von Qualität 90 auf 82** neu komprimiert (−535 KB gesamt). Sichtprüfung: kein erkennbarer Unterschied auf Produktfotos vor hellem Grund.
-2. **Handy-Fassungen für die zwei großen Motive:** `hero-m.jpg` (900 px, 116 KB statt 472 KB) und `story-m.jpg` (700 px, 73 KB statt 194 KB). Hero läuft über eine Media-Query in `brand.css`, Story über `srcset`.
-   ⚠️ Der Hero-Pfad musste dafür **aus dem inline-`style` der index.html in die CSS wandern** — inline kann keine Media-Query greifen.
-3. **Das 6-MB-Video lädt nicht mehr beim Seitenaufruf.** Es liegt weit unten auf der Packwürfel-Seite; die meisten Besucher scrollen nie so weit, luden es aber trotzdem komplett. Quelle steht jetzt in `data-src` und wird erst gesetzt, wenn die Sektion in Sichtweite kommt.
+⚠️ **`discountClasses` ist kein Eingabefeld.** Shopify leitet die Klasse aus `customerGets.items`
+ab: `all: true` → ORDER, eine Kollektion oder Produktliste → PRODUCT. Die Staffel hängt deshalb
+an der Kollektion **`gid://shopify/Collection/687733801303`** (Katalog). Wer `items` zurück auf
+„alle Artikel" stellt, kippt die Klasse und der 47-%-Unfall ist zurück.
 
-⚠️ **`autoplay` steht bewusst NICHT mehr im HTML** — das Attribut stößt das Laden sofort an, egal was bei `preload` steht. Es wird jetzt zusammen mit der Quelle per JavaScript gesetzt. **Bitte nicht zurück ins HTML schreiben**, sonst sind die 6 MB wieder da.
+⛔ **`productDiscounts: false` bei den drei Stufen ist die eigentliche Sperre. Nie auf true.**
 
-### ⚠️ Warum beim Video zwei Auslöser statt nur IntersectionObserver
-Der Observer ist der saubere Weg — **ich konnte ihn in der Vorschau aber nicht zum Feuern bringen**, auch ein frisch registrierter Test-Observer blieb auf einem sichtbaren Element stumm. Das ist mit hoher Wahrscheinlichkeit eine Eigenheit der Testumgebung (das Pane rendert offenbar nicht so, wie der Observer es braucht) und kein Fehler im Code. **Beweisen konnte ich es nicht.**
-Deshalb hängt ein sichtbares Stück Seite nicht allein an ungeprüftem Code: Es gibt zusätzlich einen **Scroll-Listener** mit simpler Abstandsrechnung. Was zuerst auslöst, gewinnt; `laden()` ist gegen Doppelaufruf gesichert. **Der Scroll-Weg ist verifiziert** (src wird gesetzt, Video lädt, 44,6 s Länge).
+**Ergebnis, im echten Warenkorb gemessen (08.08.2026), Kulturbeutel à 24,95 €:**
 
-### ✅ WebP UMGESETZT + Video neu kodiert (20.07., zweiter Durchgang)
-`ffmpeg` wurde per `winget install Gyan.FFmpeg` installiert (Version 8.1.2) — vorher fehlte es.
-
-| | vorher | jetzt | |
+| Warenkorb | Staffel | dann Code | Endpreis |
 |---|---|---|---|
-| **Startseite** (Handy) | 1.279 KB | **368 KB** | **−71 %** |
-| **Packwürfel-Seite** ohne Video | ~6.400 KB | **128 KB** | −98 % |
-| **Video** | 6.152 KB | **2.897 KB** | −53 % |
+| **1 ×** | — | −1,24 € | **23,71 €** |
+| **3 ×** | −16,46 € (22 %) | −2,91 € | **55,48 €** |
+| **5 ×** | −31,18 € (25 %) | −4,67 € | **88,90 €** |
 
-**WebP:** 26 Dateien erzeugt, alle `<img>` in `<picture>` gewickelt mit JPEG als Rückfallebene. Die JPEGs bleiben liegen — ein Browser ohne WebP bekommt sie automatisch.
+🔑 **Der Code rechnet auf den bereits reduzierten Betrag** (5 % von 58,39 €, nicht von 74,85 €) —
+so gewollt. Und es greift immer nur **eine** Staffelstufe.
 
-**Video:** 640 px (statt 720), 24 fps, CRF 31, `hqdn3d`-Entrauschen. Getestet wurden sechs Kombinationen aus Auflösung und Qualität; Standbilder bei 3-facher Vergrößerung verglichen — kein sichtbarer Unterschied. VP9/WebM hätte 400 KB mehr gespart, lohnt eine zweite Datei aber nicht.
-📁 **Original liegt in `Ordvik/_original-medien/`** (außerhalb von `website/`, wird nicht deployed).
+⚠️ **Nach jeder Rabattänderung im echten Warenkorb messen**, nie in der Oberfläche glauben:
+`/cart/clear`, dann `/cart/<VARIANTEN-ID>:<Menge>`, dann `fetch('/cart.js')` lesen und
+`items[].discounts` prüfen — dort steht, welcher Rabatt auf welcher Ebene greift.
 
-### ⚠️ Die WebP-Falle, die vorher den Umbau blockiert hat — so ist sie gelöst
-In einem `<picture>` hat die `<source>` **Vorrang vor dem `<img>`**. Ein simples `img.src = …` bliebe also wirkungslos, das alte Bild würde stehen bleiben — und genau das machen die Farbwechsler und die Galerie-Vorschaubilder.
-**Lösung:** Die Funktion **`hauptbildSetzen(pfad)`** in `cart.js` setzt **beides** — `img.src` und `source.srcset` (WebP-Pfad wird aus dem JPEG-Pfad abgeleitet). Alle Picker und Thumbnail-Klicks laufen jetzt darüber. Das `<source>` am Hauptbild trägt dafür `id="mainsrc"`.
-➡️ **Bei neuen Produktseiten:** Bildwechsel **niemals** direkt über `img.src`, immer über `hauptbildSetzen()`.
-**Live geprüft:** alle 3 Farbwähler × alle Farben + alle Galerie-Vorschaubilder auf allen 4 Produktseiten — jedes Mal wird die richtige WebP-Datei tatsächlich angezeigt.
+⚠️ **`BUNDLE20` stand bis zum 08.08.2026 auf ACTIVE**, obwohl diese Datei ihn seit Wochen als
+„ersetzt" führte — gefunden nur durch Abfrage. Jetzt deaktiviert.
+➡️ **Rabattstatus nie aus dieser Tabelle glauben, sondern abfragen.**
+| `DANKE15` | 15 % auf die nächste Bestellung, Beilagenkarte | aktiv |
+| `REISESET-ARCHIV-2607` | war das 3er-Set | ✅ **wirklich stillgelegt am 05.08.2026** |
 
-### 🔴 Fehler, den ich dabei selbst eingebaut und wieder entfernt habe
-Beim Farbfoto-Umbau hatte ich dem Warenkorb-Bild `loading="lazy"` mitgegeben. **Das war falsch:** Die Warenkorb-Schublade fährt von rechts ein, der Browser hält das Bild dabei für außerhalb des sichtbaren Bereichs und lädt es nicht. Ergebnis wären **leere Kästen im Warenkorb** gewesen — im letzten Schritt vor der Kasse. Gefunden nur, weil ich nachgemessen habe (`naturalWidth === 0`).
-Der Warenkorb nutzt jetzt ebenfalls `<picture>`, damit dort **dieselbe** WebP-Datei greift wie auf der Produktseite und kein zweiter Download entsteht.
+⚠️ **`REISESET-ARCHIV-2607` stand hier vier Wochen als „stillgelegt", war in Shopify aber
+`ACTIVE`** — auffindbar erst durch Abfrage, nicht durch Lesen der Doku. Ein Betragsrabatt für ein
+Produkt, das es nicht mehr gibt, wäre von jedem einlösbar gewesen, der den Code kennt.
+➡️ **Status von Rabattcodes nie aus dieser Tabelle glauben, sondern abfragen.**
 
-⚠️ **Beim Prüfen von Tippzielen: nur Handy-Breiten messen.** Mein erster Prüflauf meldete bei 1280 px Dutzende „zu kleine Tippziele" — das war ein Fehler *im Prüfer*, nicht auf der Seite. Die 44-px-Empfehlung gilt für Finger, nicht für Mauszeiger.
+## Entscheidungen des Inhabers — nicht ohne Rückfrage ändern
 
-## Website (`website/`)
-Multipage-Site, **ein Ordner = eine Netlify-Site**. 11 Seiten: `index.html` (Startseite) + 4 PDPs + 6 Rechtstextseiten. Dazu `brand.css` · `cart.js` · `consent.js` · `newsletter.js` · `favicon.svg` · `fonts/` · `img/`.
-- **Design:** Serif **Newsreader** + Sans **Figtree**; Palette Camel `#a6763f` / Charcoal / Cream `#f2ede4`. Ruhig, editorial, „teure Marke", bewusst **nicht** nach KI-Baukasten.
-- PDP-Aufbau: Galerie → Kaufpanel (+Farb-Picker) → Feature-Reihen → Specs-Tabelle → FAQ → **GPSR** → Cross-Sell → Footer → mobile Kaufleiste. JSON-LD Product-Schema **ohne Fake-Rating**.
+- 🆕 **Nur organische Reichweite, keine bezahlten Anzeigen** (03.08.2026). Wörtlich: *„ich schalte
+  ja keine paid ads sondern nur organic"*.
+  ➡️ **Was damit entfällt:** die USt-IdNr. als *Startsperre* (sie bleibt steuerlich Pflicht, blockiert
+  aber nichts mehr), das `Purchase`-Event als Optimierungsvoraussetzung, und **die gesamte
+  Break-even-ROAS-Rechnung**. Ohne Klickkosten gibt es keine nötige Kaufquote von 3–8,6 %.
+  ➡️ **Was dadurch NICHT entfällt:** Produkthaftpflicht (kein rückwirkender Schutz),
+  Krankenkassenmeldung, LUCID, GPSR, KI-Kennzeichnung nach AI Act Art. 50 (gilt für organische
+  Posts genauso), und das Verbot erfundener Bewertungen (§ 5 UWG gilt für jede geschäftliche
+  Kommunikation, nicht nur für Werbung).
+  ⚠️ **Der Ads-Skill `ordvik-ads` beschreibt damit einen Kanal, der nicht bespielt wird.** Er bleibt
+  als Rechengrundlage gültig (Deckungsbeitrag, Zoll, Reverse Charge), aber seine Kampagnen-,
+  Budget- und Kill-Regeln sind derzeit **nicht einschlägig**.
+- **Keine Elektronik im Sortiment** (23.07.). Kein Akku, keine Batterie, kein Display, kein USB,
+  kein Motor. Damit braucht der Launch keine WEEE-Registrierung. Gesperrte Artikel liegen in
+  `_spaeter-nach-WEEE\`. **Bei jedem neuen Produkt zuerst fragen: steckt Elektronik drin?**
+- **Keine Bundles aus verschiedenen Produkten** (24.07.). Der Sammel-Link kann die
+  Warenkorb-Eigenschaft nicht übertragen, die Farbe ging verloren. Mengenstaffel auf **dasselbe**
+  Produkt hat das Problem nicht und trägt die bessere Marge.
+- **Kein Abo, keine Zahlung, keine Kampagne durch den Assistenten.** Vorbereiten bis zum letzten
+  Klick, dann übergeben.
 
-> ### ⛔ FEHLERTYP „halb nachgezogen" — vom User gefunden 20.07., behoben
-> Als aus einem Produkt vier wurden, sind die **Cross-Sell-Kacheln nur auf `organizer-tasche.html` und `index.html`** aktualisiert worden. Auf `packwuerfel.html` und `kabel-organizer.html` stand der Kulturbeutel weiter als **„Bald" mit Platzhalter-Foto und „Vorschau →"** — also „gibt's noch nicht" für ein Produkt, das kaufbar ist. Dazu warb die Startseite noch mit „die Stücke, die **bald** dazukommen", obwohl alle vier live sind.
-> **Behoben und site-weit gegengeprüft:** 16 Produktkacheln, alle mit echtem Bild, Tag (4× Bestseller · 12× Neu) und „Ansehen →". Kein `pcard-tag soon`, kein „Foto folgt", kein `class="ph"` mehr. Die verbliebenen `soon`-Klassen gehören zu den Kaufbuttons („Bitte Farbe wählen") und sind korrekt.
->
-> **Die Lehre ist dieselbe wie beim Impressum-Fall:** Eine Änderung, die *jede* Produktseite betrifft, muss auf **allen** Seiten geprüft werden. Von „auf zwei Seiten stimmt es" folgt nichts über die anderen.
-> **Prüfbefehl nach jeder Sortimentsänderung** (aus `website/` heraus):
-> ```bash
-> grep -rn 'pcard-tag soon\|Foto folgt\|Vorschau →\|class="ph"' *.html   # muss leer sein
-> grep -ohE '<span class="pcard-cta">[^<]*' *.html | sort | uniq -c       # nur "Ansehen →"
-> ```
+## Preise und Unit Economics
 
-### 🖥️ `vorschau.ps1` — die Site lokal ansehen, bevor sie hochgeladen wird
-Im Projektordner (**neben** `website/`, nicht darin — sonst wäre die Datei nach dem Deploy öffentlich):
-```powershell
-.\vorschau.ps1        # dann http://localhost:8765/ im Browser öffnen, Strg+C beendet
-```
-**Warum nicht einfach die HTML-Datei doppelklicken:** Über `file://` hält der Browser CSS, JavaScript und Bilder hartnäckig im Zwischenspeicher. Änderungen an `brand.css` oder `cart.js` werden dann **nicht sichtbar** — man prüft die alte Fassung und hält sie für die neue. Genau das ist am 20.07. beim Header-Fix passiert und hat Zeit gekostet. Der Server schickt `no-store` mit, also sieht man immer den echten Stand.
-⚠️ Auf diesem Rechner gibt es **weder Python noch Node** — deshalb ist das Skript reines PowerShell und braucht keine Installation.
+Einzige Quelle: **`_Doku\unit-economics.md`**. Nie schätzen.
 
-## 📱 HANDY-KOPFZEILE — Quetschung behoben (20.07., vom User gemeldet)
-**Was der User sah:** Auf einem 412-px-Handy lief der **Warenkorb-Knopf rechts aus dem Bild**, die Leiste wirkte gequetscht.
+**Der Fixkostenboden je Bestellung: 3,00 € Zoll + 0,25 € + 1,9 % vom Preis.** Die
+150-€-Zollfreigrenze ist seit 01.07.2026 weg; der Ersatz sind 3 € je Warenkategorie, **einmal je
+Sendung**. Dieser Boden schrumpft nicht mit dem Preis — deshalb wirkt jede Senkung
+überproportional und jede Mengenstaffel überproportional gut.
 
-**Ursache — drei Dinge zusammen:**
-1. Die Wortmarke „Ordvik" hat **`letter-spacing:.24em`** — das ist auf dem Handy der größte Breitenfresser, mehr als die Schriftgröße.
-2. `header.site nav{gap:30px}` galt unverändert bis hinunter zu 320 px.
-3. **Ein Kaskadenfehler:** Weiter unten in `brand.css` stand `@media(max-width:520px){.brand{font-size:1.3rem}}` — **später** im Dokument als der Handy-Block und mit gleicher Spezifität. Diese Regel hat jede Verkleinerung wieder aufgehoben. So etwas findet man nicht durch Hinsehen, nur durch Messen.
+**Stand 05.08.2026, nach der Preissenkung:**
 
-Weil `.bar` auf `justify-content:space-between` steht, gibt es bei Überbreite keinen Umbruch — das letzte Element rutscht einfach aus dem sichtbaren Bereich.
-
-**Lösung — zwei Stufen, damit nichts springt** (alle Kopfzeilen-Maße stehen jetzt an **einer** Stelle in `brand.css`, direkt nach `header.site`):
-| ab | was passiert |
-|---|---|
-| **≤ 720 px** | Sperrung `.24em → .13em`, Schrift 1,24 rem, Lücken 30 → 10 px, Knöpfe kompakter, `nowrap` |
-| **≤ 430 px** | Schrift 1,06 rem, Sperrung `.07em`, Lücken 7 px, **das Wort „Warenkorb" verschwindet** |
-
-Der Warenkorb-Knopf hat dafür in `cart.js` ein **Beutel-Symbol** bekommen, das immer sichtbar ist — sonst wäre unter 430 px nur noch die Zahl übrig gewesen. Bewusst ein anderer Beutel als die Bildmarke links (die hat Fächer), sonst sähe es aus wie zweimal Logo. `aria-label="Warenkorb öffnen"` bleibt, für Screenreader ändert sich nichts.
-
-**Gemessen, nicht geschätzt** (lokaler Server, echte Viewport-Emulation):
-| Breite | Luft rechts | Wort sichtbar |
-|---|---|---|
-| 360 px | 18 px | nein (Symbol) |
-| 412 px (das Gerät des Users) | 21 px | nein (Symbol) |
-| 431 px — knapp über dem Umschaltpunkt, der engste Fall | 22 px | **ja** |
-| 1280 px | Desktop unverändert: 24 px Schrift, `.24em`, 30 px Lücken | ja |
-Kein Querscroll auf keiner Breite. Geprüft auf Startseite, PDP und Rechtstextseite.
-
-⚠️ **Falls die Kopfzeile je wieder klemmt:** Zuerst nach einer **späteren** `.brand`- oder `.cartbtn`-Regel in `brand.css` suchen, die den Handy-Block überschreibt. Genau das war hier die versteckte Hälfte des Fehlers.
-
-### 🧨 Die CSS-Falle, die in dieser Datei dreimal zugeschlagen hat
-`brand.css` ist **eine lange Datei ohne Modulgrenzen**. Media-Queries stehen teils oben bei den Grundregeln, teils unten bei den Bausteinen. Dreimal am 20.07. passiert:
-1. `.brand{font-size:1.3rem}` bei 520 px stand **nach** dem Handy-Block → Verkleinerung wirkungslos
-2. Die 430-px-Regel für `.navcta` stand nach der 720-px-Regel → Höhe still zurückgesetzt
-3. Die Grundform `.cartbtn` (Zeile ~338) stand **nach** dem Handy-Block oben → **alle** Warenkorb-Anpassungen wirkungslos
-
-Alle drei sehen im Editor völlig korrekt aus. **Gleiche Spezifität → die spätere Regel gewinnt**, egal ob sie in einer Media-Query steht.
-
-**Zwei Regeln, die daraus folgen:**
-- **Media-Query IMMER hinter die Grundregel des Bausteins schreiben**, nicht in einen Sammelblock oben. Deshalb stehen die Warenkorb-Handy-Regeln jetzt direkt unter `.cartbtn` — mit Kommentar, warum sie dort und nicht oben liegen.
-- **Nach jeder CSS-Änderung nachmessen, nie nur hinsehen.** Alle drei Fälle fielen ausschließlich beim Messen auf.
-
-## 📱 HANDY-DURCHGANG ALLER 11 SEITEN (20.07.)
-Nach der Kopfzeile habe ich die ganze Site systematisch geprüft, statt Stichproben zu nehmen — per Skript, das jede Seite in einem iframe bei 360 px und 412 px lädt und misst.
-
-**Ergebnis vorweg: Die Grundstruktur war solide.** Kein Querscroll, kein abgeschnittener Text, kein Bildüberlauf auf keiner Seite. Gefunden wurden Tippflächen und Lesbarkeit:
-
-| Was | Vorher | Jetzt | Warum es zählt |
-|---|---|---|---|
-| **Footer-Links** (Impressum, Widerruf, Versand, Kontakt …) | 23 px hoch, 8 px Lücke | **41 px** | Apple empfiehlt 44 px. Es traf ausgerechnet die Links, die jemand mit einem Problem sucht. |
-| **Mengen-Knöpfe im Warenkorb** (− / +) | 26×26 px | **40×40 px** | Ein Fehltipp ändert hier die Bestellmenge. |
-| **Schließkreuz** der Warenkorb-Schublade | 24×27 px | **36×39 px** | |
-| **Etikett „Neu"/„Bestseller"** | 9,9 px, stark gesperrt, Versalien | **11,2 px**, weniger Sperrung | war praktisch unlesbar |
-| **Logo-Link** | 27 px | **39 px** | Leiste wurde dadurch nicht höher |
-| **Kopfzeilen-Knöpfe** | 35 px vs. 39 px — sichtbar ungleich | **beide 42 px** | über `min-height`, nicht über Padding |
-
-⚠️ **Warum `min-height` und nicht Padding:** „Bestellen" enthält Text, der Warenkorb ein Symbol plus Zählerplakette. **Gleiches Padding ergibt bei unterschiedlichem Inhalt unterschiedliche Höhen** — ich habe das dreimal per Padding versucht und dreimal 2 px Differenz behalten. Die Mindesthöhe bleibt auch stabil, wenn sich Schrift oder Zähler ändern.
-
-**Gegengeprüft:** 1280 · 900 · 721 · 720 · 431 · 430 · 412 · 360 px. Beide Knöpfe auf jeder Breite exakt gleich hoch, Desktop unverändert (24 px Marke, `.24em`, 30 px Lücken).
-
-### 🛒 Warenkorb zeigte das falsche Farbfoto
-Kunde wählt Mint, sieht auf der Produktseite Mint — und im Warenkorb lag ein **beiges** Set mit der Beschriftung „Farbe: Mint". Nicht sachlich falsch, aber es sät Zweifel genau im letzten Schritt vor der Kasse.
-**Behoben:** `cart.js` hat jetzt die Tabelle **`FARBBILD`** (Variante → Farbe → Bildpfad) und die Funktion `bildFuer()`; fällt auf das Standardbild zurück, wenn eine Farbe fehlt.
-⚠️ **Bei neuen Farben an ZWEI Stellen pflegen:** `FARBBILD` in `cart.js` **und** das `data-img` im Picker der Produktseite. Die Pfade müssen identisch sein — ich hatte sie beim Anlegen geraten und lag beim Kabel-Organizer daneben (`kabel-organizer-grau.jpg`, nicht `kabel-organizer.jpg`).
-**Live getestet:** zwei Produkte mit verschiedenen Farben im Korb → beide Positionen mit dem richtigen Farbfoto, Mehrpaket-Hinweis erscheint korrekt, Summe 64,90 €.
-- **Bilder:** Produktbilder liegen als `object-fit:contain` auf weißem Grund (bewusst so — vorher waren sie abgeschnitten/unprofessionell).
-- **Keine erfundenen Bewertungen / kein „Bekannt aus"** — stattdessen ehrlicher „Ehrlich statt erfunden"-Block. Bitte so lassen (Abmahnrisiko).
-- **Netlify:** Es existiert bereits eine Site **„ordvik"**. Nach Änderungen **neu deployen** (Ordner-Upload = nur der User).
-
-## Tracking / Meta
-- **Meta-Pixel Ordvik: `1695156551761856`** — bereits in `website/consent.js` eingetragen.
-- `consent.js` = DSGVO-Cookie-Banner: Pixel lädt **erst nach „Alles akzeptieren"**, feuert `InitiateCheckout` bei Cart-Klick. **TikTok-Pixel = noch Platzhalter.**
-- Business-Portfolio: **„Zänker Brands"**, ID `1391439959572545` (hält alle Marken-Pixel).
-- ⚠️ Ordvik hat **noch keine eigene Facebook-Seite** → ohne Seite kann keine Meta-Anzeige laufen. **Geprüft 19.07.:** Im Konto existiert genau **eine** Seite, **„Kvistra"** (ID `61591675840152`, Kategorie Beauty, **0 Follower, 0 Beiträge, leer**). Empfehlung: **zweite Seite „Ordvik" anlegen** statt umzubenennen — Kategorie „Gepäck- und Taschengeschäft". Umbenennen nähme Kvistra seine Seite samt Vertriebskanal-Verknüpfung. **Facebooks Oberfläche lässt sich hier nicht automatisieren** (Klicks öffnen falsche Dialoge, Business-Suite-Direktlinks werden geblockt) → User-Aufgabe.
-- Shopify↔Meta-Vertriebskanal für Ordvik **nicht verbunden** → noch kein Kauf-Tracking im Checkout.
-
-## Fulfillment / DSers — Stand 20.07. (im Konto nachgeprüft, ältere Notizen waren falsch)
-
-✅ **Der Ordvik-Store IST in DSers verbunden.** Die alte Notiz „nicht verbunden" stimmt nicht mehr. Unter Einstellung → Verwaltung der Anwendung stehen genau zwei Shops, beide „Verbunden":
-| Eintrag | Domain | Marke |
-|---|---|---|
-| `pnucva-jn` | pnucva-jn.myshopify.com | Mysvik |
-| `jn0udw-04` | **ordvik-store.myshopify.com** | **Ordvik** |
-⚠️ Der Eintrag heißt intern noch `jn0udw-04` (Ur-Handle). **Nicht verwechseln und nicht löschen** — die Domain darunter ist der richtige Store. Der eingefrorene `idgfpn-54` ist raus, ebenso Kvistra (`h9181x-jv`) — von den 3 Gratis-Slots ist also einer frei.
-
-⛔ **Die Bestands-Automatik ist eine BEZAHLFUNKTION.** Unter Einstellung → Produkteinstellungen → „Automatische Aktualisierungen" stehen genau die vier Regeln, die wir brauchen — jeder Klick darauf öffnet aber sofort ein **Subscribe-Fenster**: „Automatic Inventory Update — Please UPGRADE to enjoy the paid feature."
-- **Advanced 19,90 $/Monat** (14 Tage gratis testen) · Pro 49,90 $ · Enterprise 499,90 $
-- Abgerechnet würde über den Shopify-Store **`pnucva-jn`** (Mysvik), nicht über Ordvik.
-- **Ich schließe keine Abos ab** — das ist deine Entscheidung. Alle vier Regeln stehen deshalb weiter auf „Nichts tun".
-- Die vier Regeln, die das Abo freischalten würde: Produkt ausverkauft → *Menge auf Null*; Variante nicht vorrätig → *Menge auf Null*; Mapping verloren → *Menge auf Null*; Bestand ändert sich (>0) → *Automatisch aktualisieren*.
-
-⬜ **Die 4 Ordvik-Produkte sind NICHT in DSers importiert.** „Meine Produkte" zeigt 5 Einträge — das sind die fünf Mysvik-Produkte. Ohne Import gibt es kein Mapping, ohne Mapping keine Bestandssynchronisation und keine Auto-Bestellung, egal welcher Plan.
-
-⬜ **AliExpress-Konto weiterhin nicht verbunden** (Supplier → AliExpress → „+ Konten hinzufügen"). Braucht deinen Login → **User-Aufgabe**, ich gebe keine Passwörter ein.
-
-**Reihenfolge, wenn das automatisch laufen soll:** AliExpress-Konto verbinden → 4 Ordvik-Produkte importieren → je Produkt Lieferant mappen → DSers-Abo (Advanced) → die vier Regeln umstellen. Erst dann überschreibt DSers unsere manuelle 20 mit dem echten Lieferantenbestand.
-
-- DSers-Settings (global, wichtig): Preis-Auto-Update = **„Nichts tun"** (schützt unsere VK-Preise — **so lassen!**), Versand Germany = AliExpress Standard (~14 Tage, getrackt).
-- Prüfen: evtl. noch App **„Alidropify"** installiert → entfernen (Doppel-Fulfillment-Risiko).
-
-## ⛔ BUNDLES AUS VERSCHIEDENEN PRODUKTEN ENTFERNT (24.07.2026, Inhaber-Entscheidung)
-**Reise-Set** (Packwürfel + Kulturbeutel + Kabel-Organizer, 79,85 €) und **Komplett-Set**
-(Organizer-Tasche + Packwürfel + Kulturbeutel, 104,85 €) sind komplett raus.
-
-Was entfernt wurde:
-- `index.html`: der `.bundle`-Block und das `.setband` darunter
-- `packwuerfel.html`, `kulturbeutel.html`, `kabel-organizer.html`: je das Reise-Set-Setband
-- `cart.js`: REISESET aus `rabatt()` — es bleibt nur noch BUNDLE20
-- Shopify: Rabattcode **`REISESET` → `REISESET-ARCHIV-2607` umbenannt.** Der alte Code greift
-  damit nicht mehr, auch wenn ihn jemand kennt. Reaktivieren = zurückbenennen.
-  ⚠️ „Weitere Aktionen → Deaktivieren" ließ sich weder per Klick noch per JS auslösen
-  (Status blieb „Aktiv"); Umbenennen war der Weg, der nachweislich wirkt.
-
-**Warum das richtig war:** Der kurze Shopify-Sammel-Link (`/cart/id:1,id:1,id:1`) kann
-**keine Warenkorb-Eigenschaft übertragen** — die Farbe ging verloren. Deshalb waren die
-Set-Farben fest vorgegeben (Packwürfel Beige, Rest Grau). Ein Angebot mit eingebautem
-Kompromiss. Die Mengenstaffel (mehrere Stück DESSELBEN Produkts) hat das Problem nicht,
-weil sie den langen `/cart/add`-Link nutzt — und trägt die höhere Marge.
-
-**CSS `.bundle*` und `.setband*` bleiben in `brand.css`** — sie kosten nichts und werden
-gebraucht, falls je wieder ein Set kommt.
-
-## 🖼 EINHEITLICHE BILDHINTERGRÜNDE (24.07.2026)
-Alle fünf Hauptbilder haben jetzt **#F1EDE4** (241,237,228) in den Ecken. Der Reise-Spender
-war der einzige mit reinweißem Hintergrund.
-
-Beim Neubau aus dem AliExpress-Original (`S64027f542e8847a19d6de7d7d306790cd.jpg`, 1600²)
-gleich mit erledigt: der grüne Behälter war vorher **oben und unten angeschnitten** (jetzt
-vollständig), der Aufkleberbogen und die rote **„Gift"-Grafik** sind weg.
-
-**Rezept, das funktioniert — die Toleranz ist der ganze Trick:**
-```bash
-magick orig.jpg -fill white -draw "rectangle 616,1248 1599,1599" \   # Sticker+Gift weg
-  -crop 1600x1398+0+0 +repage \                                      # Spiegelung unter dem Behälter abschneiden
-  -fill white -draw "rectangle 640,1220 1599,1397" \                 # Spiegelung unter den Flaschen weg
-  -alpha set -fuzz 4% \
-  -fill none -floodfill +0+0 white -fill none -floodfill +1599+0 white \
-  -fill none -floodfill +0+1397 white -fill none -floodfill +1599+1397 white \
-  -trim +repage -background "#F1EDE4" -alpha remove -alpha off \
-  -gravity center -extent 1700x1700 -resize 1200x1200 -quality 88 reise-spender.jpg
-```
-⚠️ **4 % ist die Obergrenze.** Bei 6 % werden die cremefarbenen Sprühkappen ausgehöhlt, bei
-12 % auch die Deckel — im direkten Bildvergleich geprüft. Grund: die Kappen (#F4EBDA) liegen
-nur ~8 % vom Weiß entfernt.
-
-⚠️ **Die Spiegelungen unter dem Produkt erreicht KEIN Floodfill** (Maskenwert 0 selbst bei
-16 %) — sie sind durch eine dunklere Standlinie vom Hintergrund getrennt und gehen weich ins
-Produkt über. Sie müssen **weggeschnitten** werden, wie oben. Global `-opaque white` ist
-keine Lösung: das macht die Glanzlichter im Produkt fleckig (getestet).
-
-**Noch offen:** Das Hauptbild im **Shopify-Produkt** zeigt weiter die weiße Fassung. Nach dem
-Netlify-Deploy ist das neue Bild unter `ordvik.netlify.app/img/reise-spender.jpg` per URL
-erreichbar und kann mit dem üblichen fetch→File→DataTransfer-Trick hochgeladen werden.
-Backup der alten Fassung: `_backup_bilder/reise-spender_weiss_vor-2607.jpg`.
-
-### ⛔ DAS FLOODFILL-REZEPT OBEN IST ÜBERHOLT (30.07.2026) — Multiply statt Maske
-Der Inhaber meldete: *„da fehlt etwas an der großen flasche"*. Gemessen war es das Gegenteil
-von „fehlt": **der weiche Schatten des Fotos blieb weiß stehen** und leuchtete als heller
-Fleck gegen das Creme. Ursache liegt im Verfahren selbst — Floodfill ist
-**zusammenhangsbasiert und stoppt an der Fuzz-Grenze**. Der Schatten ist ein weicher Verlauf
-von Weiß nach Grau; die Füllung läuft über das reine Weiß und bleibt am Schattenrand stehen.
-Alles innerhalb davon behält Fast-Weiß — und Fast-Weiß ist **heller als #F1EDE4**. Bei 4 %
-Toleranz war der Ring rund 11 % der Bildfläche.
-
-Erode auf dem Alphakanal war der falsche Hebel (probiert, 0/1/2 px): er nimmt einen 1-px-Saum,
-nicht einen 40-px-Ring.
-
-**Das richtige Verfahren braucht überhaupt keine Maske.** Der Hintergrund ist exakt
-`rgb(255,255,255)` (gemessen an fünf Stellen). Multipliziert man das *ganze* Bild mit dem
-Cremeton, wird Weiß **rechnerisch genau** zu Creme, und jeder Schatten wird ein cremefarbener
-Schatten mit stufenlosem Übergang:
-
-```bash
-magick orig.jpg -fill white -draw "rectangle 620,1250 1599,1599" \
-  -crop 1600x1400+0+0 +repage s1.png                       # Aufkleberbogen weg
-magick s1.png \( -clone 0 -fill "#F1EDE4" -colorize 100 \) \
-  -compose Multiply -composite s2.png                      # DAS ist der ganze Trick
-magick s2.png -bordercolor "#F1EDE4" -border 1 -fuzz 1% -trim +repage \
-  -background "#F1EDE4" -gravity center -extent 1520x1520 \
-  -resize 1200x1200 -quality 88 reise-spender.jpg
-```
-
-Warum das kein Problem mit den cremefarbenen Kappen hat: der Faktor ist
-(0.945 / 0.929 / 0.894) — eine **milde, warme Abdunklung für alle Pixel gleich**. Es gibt
-keine Schwelle, an der etwas „umkippt", also auch keine Kante und kein Halo. Das Produkt wird
-5–10 % wärmer; im direkten Vergleich nicht als Verlust erkennbar, und es setzt das Produkt
-sogar besser in die Cremewelt der Marke.
-
-**Damit ist die alte Warnung „Umfärben auf Marken-Creme unmöglich" falsch** — sie galt nur für
-den Maskenweg. Gegenprobe nach dem Neubau: Hintergrund an allen vier Ecken und mitten am Rand
-exakt `241,237,228`, Anteil Pixel heller als Creme **0,03 %** (vorher 10,86 %), Behälter samt
-rundem Sockel und Kappen unversehrt.
-
-**Prüfkommando** — schlägt jede stehengebliebene Weißfläche an (Werte über ~1 % nachsehen):
-```bash
-magick bild.jpg -channel R -separate +channel -threshold 96.5% -format "%[fx:100*mean]%%\n" info:
-```
-
-### 🖼 REISE-SPENDER-GALERIE ENTCOLLAGIERT (30.07.2026)
-Beim Prüfen des Hauptbildes fiel auf, was schlimmer war als der Weißfleck: **alle vier
-Galeriebilder waren Lieferanten-Werbecollagen mit eingebrannter englischer Verkaufsschrift** —
-„Compact&Portable", „Press to use, convenient and quick", „Free Label Stickers", grüne
-Rahmen, Anleitungs-Kacheln mit englischen Bildunterschriften. Bild 6 war eine
-**„Before using our products VS After using our product"**-Gegenüberstellung mit einer
-traurigen Schwarzweiß-Frau links und einer lächelnden Farbaufnahme rechts. Das ist das
-deutlichste Dropshipping-Signal, das ein Shop haben kann, und arbeitet direkt gegen den
-Auftrag „vertrauenswürdig wie eine echte bekannte gute Marke".
-
-**Versuch, bessere Quellbilder zu holen: gescheitert.** Das AliExpress-Listing
-(`1005012172875118`) liefert im Galerie-Modul genau diese sechs Collagen, sonst nichts. Die
-Produktseite zeigt im In-App-Browser ein **reCAPTCHA** — da gehe ich nicht durch. SKU- und
-Beschreibungsbilder laden erst nach der Prüfung nach, sind also nicht erreichbar.
-
-**Lösung: textfreie Quadrate aus den Collagen schneiden.** In jeder Collage steckt echte
-Fotografie, die Schrift sitzt in Bändern. Die vier ausgelieferten Zuschnitte:
-
-| Datei | Quelle | Zuschnitt | Ausgabe | Inhalt |
+| Produkt | VK | EK inkl. Zoll (1 Stk) | **DB einzeln** | DB im Bündel |
 |---|---|---|---|---|
-| `reise-spender-2` | -5 | `435x435+325+310` | 870² | Spender neben den vier Nachfüllflaschen |
-| `reise-spender-3` | -3 | `610x610+250+390` | 1000² | Hand drückt, Lotion in die Handfläche |
-| `reise-spender-4` | -4 | `395x395+430+350` | 790² | **Weiß und Grün** im gepackten Koffer |
-| `reise-spender-6` | -6 | `300x300+652+500` | 600² | Kammer wird mit Trichter befüllt |
+| Organizer-Tasche | 44,95 € | 17,78 € | **26,07 €** | 2× → 13,84 €/Stk EK, **~43 €** |
+| Packwürfel-Set | 32,95 € | 11,91 € | **20,16 €** | 3× → 7,27 €/Stk EK, **~55 €** |
+| Kabel-Organizer | 26,95 € | 10,86 € | **15,33 €** | 3× → 6,10 €/Stk EK, **~46 €** |
+| Kulturbeutel | 24,95 € | 9,63 € | **14,60 €** | 3× → 4,85 €/Stk EK, **~45 €** |
+| Reise-Spender | 19,95 € | 11,38 € | **7,94 €** | 3× → 6,63 €/Stk EK, **~28 €** |
 
-Rezept je Bild: `-crop … +repage -filter Lanczos -resize <z>x<z> -unsharp 0x0.8+0.55+0.02
--quality 86`, dazu WebP mit `-quality 82 -define webp:method=6`.
+🔑 **Der eigentliche Hebel sind die Staffelpreise des Lieferanten — nicht der Verkaufspreis.**
+Weil der Lieferant staffelt **und** der Zoll nur einmal je Sendung anfällt, **halbieren sich die
+Stückkosten fast**, wenn ein Kunde mehrere nimmt: Kulturbeutel 9,63 € → 3,92 € bei 5 Stück
+(−59 %), Kabel-Organizer −52 %, Reise-Spender −50 %, Packwürfel −47 %, Organizer-Tasche −34 %.
 
-**Zwei Fallen beim Zuschneiden, beide erst im Bildvergleich sichtbar geworden:**
-- Der erste Zuschnitt für Bild 6 (`+585+480`) zog das **grüne „VS"-Grafikelement** mit herein.
-- Der zweite (`+652+500`, 320 px breit) erwischte den **grünen Collagenrahmen** am rechten
-  Rand. Erst 300 px breit ist sauber. → Nach jedem Zuschnitt **ansehen**, nicht nur messen.
+**Was das konkret heißt:** 3 Kulturbeutel für 59,88 € (19,96 €/Stück, ein Fünftel unter
+Einzelpreis, BUNDLE20 automatisch) bringen **43,95 €** Deckungsbeitrag — das Dreifache eines
+Einzelverkaufs (14,60 €). Der Kunde zahlt pro Stück deutlich weniger und du verdienst mehr.
+**Das ist der Weg, günstig zu sein.** *(Alle Bündelwerte inkl. −20 %: `_Doku\unit-economics.md` § 2.)*
 
-**Ausgabegröße bewusst je Bild verschieden** (600–1000 px statt einheitlich 1200). Das
-Hauptbild wird in einer 618-px-Box gezeigt (im Browser gemessen); ein 300-px-Ausschnitt auf
-1200 zu blasen fügt kein Detail hinzu, nur Dateigröße. Die `width`/`height`-Attribute bleiben
-überall `1200`, deshalb ändert sich am Layout und am CLS nichts.
+⚠️ **Untergrenze: rund 15 € Einzelpreis.** Bei 19,95 € sind die Fixkosten 3,63 € — schon 18 %
+vom Umsatz. Bei 12,95 € wären es 28 %. Darunter trägt kein Rabatt mehr.
 
-`reise-spender-5` war **nirgends verlinkt** und lag als toter Ballast im Deploy-Ordner
-(213 KB) → aus `website/img/` entfernt, liegt im Backup.
-Backups: `_backup_bilder/reise-spender_vor-3007/` (Hauptbild) und
-`_backup_bilder/reise-spender_collagen_vor-3007/` (alle fünf Collagen).
+✅ **Der Reise-Spender war strukturell die schwächste Position** — deshalb am 08.08.2026 von
+19,95 € auf **22,95 €** angehoben. Rechnung: Der Fixkostenboden (3,00 € Zoll + 0,25 € + 1,9 %)
+schrumpft nicht mit dem Preis und fraß bei 19,95 € **18 % vom Umsatz**. Die Anhebung um 3 € geht
+fast vollständig in den Deckungsbeitrag: **7,94 € → 10,88 €, plus 37 %.**
+⚠️ Der Streichpreis bleibt **24,95 €** — der echte frühere Preis. Höher als 22,95 € geht nicht,
+ohne den Streichpreis unglaubwürdig zu machen (bei 24,95 € wären Preis und Referenz identisch).
+⚠️ **Die Marktseite ist für diesen Artikel nicht neu geprüft** — die Anhebung ist eine
+Margenentscheidung, keine belegte Wettbewerbsposition. Bei ausbleibenden Verkäufen zuerst hier
+gegenprüfen.
 
-⚠️ **Bleibt offen:** Die Zuschnitte tragen weiter das **blasse Verkäufer-Wasserzeichen**
-(`cn1092937037gsae`) — es steckt in der Fotografie selbst, nicht in einer Ebene. Und mit
-300–610 px Quellauflösung sind sie weicher als das Hauptbild. **Eigene Fotos bleiben der
-größte Qualitätshebel des Produkts.**
+ℹ️ **Break-even-ROAS und „nötige Kaufquote" standen hier bis 05.08.2026 und sind entfernt** — sie
+setzten bezahlte Werbung voraus. Es läuft **nur organische Reichweite**, es fließt kein Geld an
+Meta. Ohne Klickkosten gibt es keine Mindest-Kaufquote; auch 0,8 % sind profitabel, es dauert nur
+länger. Die alte Warnung „billiger machen ist fast immer falsch" galt genau für diesen
+Ads-Zusammenhang und ist damit **hinfällig**.
 
-## 🔧 GROSSE OPTIMIERUNGSRUNDE 25.07.2026 — Conversion, Vertrauen, Ladezeit, Recht
-Auftrag des Inhabers: *„optimiere den ganzen shop auf conversion ladezeit gutes aussehen …
-vertrauenswürdig wie eine echte bekannte gute marke … abmahnungsgründe minimieren"*.
-Grundlage: Audit mit 8 Prüfdimensionen, **64 Vorschläge, 51 nach adversarischer Gegenprobe
-bestätigt, 0 Regelverstöße**. Die Skeptiker haben nichts verworfen, sondern präzisiert.
+**Werbebudget: max. 20 €/Tag** — real 714 €/Monat inklusive Reverse Charge. **Der erste Monat ist
+ein Creative-Test mit Budgetdeckel, keine Umsatzmaßnahme.** Metas Lernphase (50 Conversions/Woche)
+wird nie erreicht.
 
-### 🔴 Die drei echten Fehler (nicht Kosmetik)
+## Was noch offen ist
 
-**1. GPSR fehlte auf 3 von 5 KAUFBAREN Produktseiten** — Packwürfel, Kabel-Organizer,
-Kulturbeutel. Alle vier *nicht* kaufbaren Seiten hatten ihn. Genau verkehrt herum.
-Art. 19 GPSR verlangt Herstellername und -anschrift dort, wo angeboten wird → echter
-Abmahngrund. Behoben, mit produktspezifischem Material und Sicherheitshinweisen (kein
-Textbaustein). Jetzt 9 von 9 Produktseiten.
+**Nur der Inhaber:**
 
-**2. Der Kaufknopf war auf 4 von 5 Seiten TOT.** `.btn.soon` enthält
-`pointer-events:none` — und die Knöpfe starteten mit dieser Klasse („Bitte Farbe wählen").
-Wer zuerst auf den größten Knopf der Seite tippt (das tun viele), bekam **keine Reaktion,
-keine Erklärung**. Jetzt `.btn.needpick`: sieht weiter zurückhaltend aus, ist aber klickbar,
-springt per `href="#pick"` zum Farbwähler und lässt ihn über `#pick:target` kurz aufleuchten
-— reines CSS, kein JavaScript.
+1. **USt-IdNr. ins Werbekonto**, bevor der erste Euro fließt — wartet auf die ELSTER-Post. Ohne
+   Nummer schlägt Meta 19 % auf, und die Schuld nach § 13b besteht trotzdem → **Doppelbelastung**.
+   Erste Voranmeldung **10.10.2026**.
+2. **Geschäftsadresse in Shopify.**
+3. **Krankenkasse** melden · **Produkthaftpflicht** abschließen (kein rückwirkender Schutz).
 
-**3. `rabatt()` zählte pro Warenkorb-POSITION statt pro Produkt.** Weil jede Farbe eine
-eigene Position ist, zeigte der Warenkorb bei **1× Beige + 1× Rosé keinen Rabatt** — also
-ausgerechnet bei dem Kauf, zu dem die Produktseite ausdrücklich einlädt („einer für dich,
-einer für die Familie"). Shopify hätte ihn gewährt, unsere Anzeige nicht: 69,90 € statt
-55,92 €. Live gegengeprüft, zeigt jetzt korrekt −13,98 €.
+**Vor dem ersten Werbeeuro zu klären:**
 
-### 🛒 Mengenstaffel als Angebotskarten (ausdrücklicher Wunsch)
-Vorher trug die Staffel **dieselbe CSS-Klasse wie der Farbwähler direkt darüber** — gleiche
-Pillen, gleiche Optik. Sie las sich als zweites Pflichtfeld statt als Angebot. Schlimmer: in
-der Ruhelage stand dort nur eine *größere Zahl*. Ersparnis, Streichpreis und Stückpreis
-erschienen erst **nach** dem Klick — der Kunde musste die teurere Option antippen, um zu
-erfahren, dass sie günstiger ist.
+- ⛔ **Conversions API steht auf „Connection pending"**, im Datensatz nur 3 `PageView` — kein
+  `Purchase`, kein `InitiateCheckout`. Bei null Bestellungen plausibel, aber **unbewiesen**.
+  ➡️ **Die erste echte Bestellung ist der Funktionsnachweis des Trackings.**
+- **Shopify-Absender** — Kunden sehen `store+…@shopifyemail.com`.
 
-Neu `.qtiers`/`.qtier` auf allen 5 PDPs: gestapelte Karten mit Radio-Punkt, „Du sparst
-13,98 €" als Plakette, `statt 69,90 €` **ausgeschrieben** (nackter Streichpreis ist nach der
-Omnibus-Richtlinie angreifbar), Stückpreis, und ein ehrlicher Anlass je Stufe.
-⚠️ Die Empfehlung heißt **„Unsere Empfehlung", nicht „Beliebteste Wahl"** — der Shop hat noch
-nichts verkauft, jede Beliebtheitsbehauptung wäre erfunden (§ 5 UWG). Eine redaktionelle
-Empfehlung darf man aussprechen, eine Verkaufszahl nicht.
+⛔ **Conversions-API-Gateway nicht buchen** — selbst gehosteter AWS-Server auf eigene Kosten. Die
+CAPI ist beim Datensatz aktiv, der Shopify-Kanal liefert serverseitig.
 
-### ⚡ Ladezeit: ~620 KB weniger beim ersten Aufruf
-| Posten | vorher | jetzt | |
-|---|---|---|---|
-| Newsreader | 441 KB TTF | **57 KB woff2** | −384 KB |
-| Figtree | 61 KB TTF | **20 KB woff2** | −41 KB |
-| Hero Desktop | 473 KB **JPEG** | **277 KB WebP q76** | −196 KB |
-| Hero Handy | 117 KB JPEG | **83 KB WebP** | −34 KB |
+**Verbessert den Shop, blockiert nichts:** eigene Produktfotos (**größter Hebel**), TikTok-Pixel.
 
-- **Die woff2 gab es nicht** — sie wurden einmalig von Google Fonts geholt (latin-Subset) und
-  liegen lokal. Regel 5 bleibt gewahrt: zur Laufzeit lädt der Browser nichts extern.
-- **`hero.webp` lag seit dem 20.07. ungenutzt im Ordner** — die CSS lud das JPEG. Jetzt per
-  `image-set()` mit JPEG-Rückfall.
-- **`preload` für Schriften und Hero** ergänzt (der Hero ist CSS-Hintergrund, den findet der
-  Preload-Scanner sonst gar nicht).
-- **`width`/`height` an alle 72 `<img>`** → kein Layout-Sprung mehr (CLS).
-- `fetchpriority="high"` am Hauptbild der 5 PDPs.
+## Reichweite und Klickwege — der Befund vom 06.08.2026
 
-### ✏️ Symbole → SVG-Masken (der Umbau, der die Schriften erst klein machte)
-→ ← ✓ standen als **Textzeichen** in der Seite. Messung: **Newsreader enthält keines der
-drei, Figtree nur die Pfeile** — der Haken fiel also schon immer auf eine Systemschrift
-zurück und sah auf Windows, Mac und Android jeweils anders aus. Und sie zwangen uns, die
-vollen Schriftdateien auszuliefern.
-Jetzt zeichnet CSS sie als Maske (`background:currentColor` + `mask`): auf jedem Gerät
-identisch, erbt die Textfarbe, skaliert mit der Schrift, `aria-hidden` für Screenreader
-(die lasen vorher „Ansehen Pfeil nach rechts").
-⚠️ **`cart.js` und `newsletter.js` erzeugen ebenfalls `<span class="arw">`** — dort war das
-Textzeichen noch drin und hätte den Pfeil **doppelt** gezeigt (Maske + Text). Mit bereinigt.
+**20.000 Views über alle Kanäle, null Website-Besucher.** Ursache waren nicht die Videos:
 
-### 🤝 Vertrauen — ohne einen einzigen erfundenen Sozialbeweis
-- **Kontaktseite** hatte **keinen einzigen klickbaren Kontakt** und war als „Rechtliches"
-  etikettiert. Jetzt `mailto:`/`tel:`-Karten, Antwortzeit, die vier häufigsten Anliegen mit
-  Verweisen. Auf dem Handy musste man die Adresse vorher abschreiben.
-- **Lieferzeit 10–15 Werktage** steht jetzt in der Preiszeile und der Kaufleiste aller
-  5 PDPs. Vorher erfuhr man sie erst im Checkout — der Moment, in dem „Dropshipping" klickt.
-  ⚠️ An **zwei** Stellen je Datei nötig: HTML *und* das `innerHTML` in `preisSetzen()`, sonst
-  überschreibt das Skript den Text beim ersten Mengenklick.
-- **Story-Signatur**: der Abschnitt sagte durchgehend „wir", ohne dass je ein Absender
-  auftauchte. Jetzt Name, Rolle, Direktkontakt — und die Ich-Form, die bei einem
-  Einzelunternehmen ohnehin die ehrliche ist.
-- **Footer** auf allen 17 Seiten: vier belegbare Zusagen + klickbarer Kontakt. Vorher eine
-  reine Pflichtleiste ohne jede Kontaktmöglichkeit.
-- **Widerrufsseite**: Zusammenfassung *vor* dem amtlichen Mustertext. Der Mustertext bleibt
-  wortgleich (Pflicht) — davor eine Box, die in fünf Punkten sagt, was gilt.
-
-### 📱 Handy: der Cookie-Banner verdeckte die einzige Kauffläche
-Gemessene Stapelung vorher: Cookie-Banner 200 · Newsletter-Popup 140 · Warenkorb 120 ·
-Kaufleiste 70. Der Banner sitzt `bottom:12px`, die Kaufleiste `bottom:0` — beim **ersten
-Besuch war der einzige Kaufknopf auf dem Handy unsichtbar.** Jetzt gestapelt
-(`body.has-buybar .cookiebar{bottom:calc(74px + 12px)}`), gemessen: Banner endet bei 726 px,
-Leiste beginnt bei 744 px.
-Außerdem lagen Banner und Popup **über der geöffneten Warenkorb-Schublade** und verdeckten
-„Zur Kasse". Schublade jetzt auf z-index 300; das Newsletter-Popup erscheint zusätzlich nicht
-mehr, solange der Warenkorb offen ist.
-
-### ♿ Fokus und Kontrast
-- **Die einzige Fokus-Regel im ganzen Stylesheet hat den Rahmen ENTFERNT** (`outline:0`).
-  Tastaturnutzer sahen nirgends, wo sie stehen. Jetzt `:focus-visible` global, mit heller
-  Variante auf dunklem Grund.
-- **`--line` liegt bei 1,3:1 Kontrast** — die Ränder aller Bedienelemente waren praktisch
-  unsichtbar (WCAG verlangt 3:1 für Bedienelemente). Neu `--line-ui` mit ≈3,1:1, nur für
-  Bedienelemente. `--line` bleibt für dekorative Trennlinien, wo zurückhaltend richtig ist.
-
-### 🧾 Zwei Aussagen korrigiert, die nicht stimmten
-- **Packwürfel:** „Zusammen wiegt das Set nur rund 0,28 kg – es kostet dich **kein Gramm**
-  deiner Gepäckfreigrenze." 0,28 kg *sind* 280 Gramm. Dazu „stabile Reißverschlüsse", während
-  die FAQ vier Bildschirme weiter unten ehrlich sagt, dass genau dieses Teil am ehesten
-  aufgibt. Wer beides liest, glaubt keinem von beidem. Beides ersetzt, mit Anker zur FAQ.
-- **Kabel-Organizer:** „Gepolstert und **robust**" + „**stabile** Doppel-Reißverschlüsse" —
-  Haltbarkeitszusagen über nie in der Hand gehaltene Ware. Genau dafür wurde am 23.07. schon
-  „robust gebaut" aus der Startseiten-Story gestrichen; hier stand es unverändert weiter.
-
-### 🛒 Warenkorb: kein Sackgassen-Zustand mehr
-- **Leer** zeigte drei Wörter und hatte keinen Weg zurück außer dem Schließkreuz — derselben
-  Geste, mit der man abbricht. Jetzt alle 5 Produkte mit Preis als Einstieg (Liste kommt aus
-  `PRODUKTE`, kann nicht auseinanderdriften) + „Weiter einkaufen".
-- **Zahlungsarten** jetzt am Kasse-Knopf, nicht nur auf der PDP — dort entsteht die Frage.
-- **Der Domain-Wechsel wird erklärt.** Vorher stand dazu eine Fußnote in 0,78 rem; die fremde
-  Adresse `ordvik-store.myshopify.com` kam unangekündigt.
-- **Ladezustand** am Kasse-Knopf: der Weg ist eine Kette aus 3–6 Weiterleitungen, auf
-  Mobilfunk mehrere Sekunden ohne Rückmeldung. Dazu ein `pageshow`-Handler — kommt der Kunde
-  per Zurück-Knopf aus dem Checkout, liefert der Browser die Seite aus dem bfcache samt
-  gesperrtem Knopf; ohne Neuzeichnen wäre der Warenkorb tot.
-
-### 🔁 ZWEITER DURCHGANG (25.07., nach „gehe nochmal alles durch")
-Die 51 bestätigten Funde noch einmal abgeglichen und alles Umsetzbare gemacht.
-
-**🔴 Der schwerste Fehler des ganzen Audits — Datenverlust im Kaufweg**
-Der Mengen-Picker baute ab Menge 2 einen **Direktlink nach Shopify**:
-`/cart/clear?return_to=/cart/add?…&return_to=/checkout?discount=BUNDLE20`.
-Damit wurde **ausschliesslich dieses eine Produkt** gekauft. Hatte der Kunde vorher etwas
-gesammelt, blieb es im localStorage liegen und wurde nicht mitbestellt — er sah danach einen
-gefüllten Warenkorb und dachte, er hätte alles bezahlt.
-Live reproduziert: 1 Packwürfel im Korb → auf der Kulturbeutel-Seite „3 Stück" → Sprung in
-den Checkout **nur mit den 3 Kulturbeuteln**.
-✅ Jetzt läuft alles über `cart.js`: `hinzufuegen(variante, farbe, anzahl)` nimmt eine Menge,
-der Klick-Abfang liest `data-cart-menge`. Gegengeprüft: 1× Packwürfel + 3× Kulturbeutel =
-124,80 € − 17,97 € = **106,83 €**, beide Positionen erhalten, kein Sprung.
-⚙️ **Nebengewinn:** Der Shop-Host stand in 5 PDP-Skripten + cart.js. Jetzt **nur noch in
-cart.js** — beim Domain-Wechsel eine Pflegestelle statt sechs.
-
-**⚖️ „Aus Berlin" entfernt (irreführend)**
-Stand mit einem **Ortsmarken-Symbol** direkt neben „Kostenloser Versand" — und las sich damit
-als Versandort. Verschickt wird aus China. Genau dieses Muster wurde am 22.07. schon als
-„Versand aus Deutschland" von sieben Seiten gestrichen; hier stand es abgeschwächt weiter.
-Ersetzt durch **„10–15 Werktage"** — die Lieferzeit gehört an die erste Stelle, an der jemand
-über einen Kauf nachdenkt.
-
-**🖼 Galerie**
-- Auf **Kabel-Organizer und Reise-Spender fehlte das Hauptbild in der Vorschauleiste.** Wer
-  ein anderes Bild anklickte, kam nie zum sauberen Produktfoto zurück — beim Reise-Spender
-  besonders bitter, weil die übrigen Bilder Lieferanten-Collagen sind. Ergänzt.
-- `.pdp-thumbs` von festem 4-Spalten-Raster auf **Flex** — 4 oder 5 Bilder verteilen sich
-  jetzt gleichmäßig, ohne Umbruch in eine zweite Reihe.
-- Vorschaubilder sind jetzt **`<button>`** statt `<div>` → mit der Tastatur erreichbar.
-  ⚠️ Beim Umbau zu grob ersetzt: `</picture></div>` traf auch `pdp-main` und `fart`, 35 falsche
-  `</button>`. Zeilenweise zurückgedreht (nur Zeilen, die auch den Thumb-Button aufmachen).
-  **Die Klammerbilanz hat es gefunden, nicht der Blick.**
-
-**📱 iOS zoomte in die Seite hinein**
-`.nlrow input[type=email]` stand auf `.96rem` ≈ 15,4 px. Safari auf dem iPhone zoomt bei
-jedem Feld unter **16 px** automatisch die ganze Seite — beim Antippen des Newsletter-Felds
-sprang also das Layout, und der Nutzer musste selbst zurückzoomen. Jetzt `1rem`.
-Der Einwilligungstext (rechtlich relevant, neben der Pflicht-Checkbox) stand auf 13,6 px →
-jetzt 14,7 px mit unterstrichenem Datenschutz-Link.
-
-**♿ Tastaturfalle im Warenkorb**
-Die geschlossene Schublade hatte nur `pointer-events:none`. Ihr Inhalt blieb damit **in der
-Tab-Reihenfolge und für Screenreader lesbar** — wer sich mit der Tastatur durch die Seite
-bewegte, landete in einem unsichtbaren Warenkorb. Jetzt `visibility:hidden`, plus
-Fokus-Führung: beim Öffnen aufs Schließkreuz, beim Schließen zurück zum Auslöser.
-
-**🛒 Warenkorb-Zeile**
-- **Zeilensumme** ergänzt: bei Menge 3 stand nur der Einzelpreis, man musste selbst
-  multiplizieren. Jetzt „104,85 € / 3 × 34,95 €".
-- **„Entfernen"-Knopf.** Vorher ging das nur, indem man das Minus so oft drückte, bis die
-  Menge unter 1 fiel — bei 5 Stück fünfmal, ohne jeden Hinweis.
-- ⚠️ **Zweimal gemessen, zweimal korrigiert:** „Entfernen" zuerst in `.ci-qty` gesetzt.
-  `.cartitem` ist ein Grid `62px 1fr auto` — die dritte Spalte wuchs auf 193 px, dem
-  Produktnamen blieben 79 px, und er brach **buchstabenweise** um (im Screenshot gesehen).
-  Nach dem Umzug in `.ci-txt` blieben es 79 px, weil die 40-px-Fingerziele allein 114 px
-  brauchen. Erst das Stapeln unter 400 px löste es: **219 px Namensbreite, eine Zeile.**
-
-**📱 Startseite zweispaltig am Handy**
-9 Kacheln einspaltig ergaben **10.508 px Seitenhöhe**. Jetzt zwei Spalten → **8.080 px**
-(−23 %). Kachelbreite bei 360 px: 156 px, Titel einzeilig.
-⚠️ Erste Fassung setzte die Einzelspalten-Grenze auf 379 px — damit blieb ausgerechnet
-**360 px (Galaxy S, die häufigste kleine Breite) einspaltig.** Auf 339 px korrigiert.
-
-**🏷 „Neu"-Etiketten**
-Vier von fünf Produkten trugen „Neu". Ein Etikett, das fast jeder hat, sagt nichts. Es bleibt
-nur beim **Reise-Spender** (am 23.07. dazugekommen — dort ist es wahr und unterscheidet).
-Inventar jetzt: „Bald" 11× · „Unser Erstes" 4× · „Neu" 1×.
-
-**⚓ Anker landeten hinter der Kopfzeile**
-`html{scroll-behavior:smooth}` war gesetzt, aber nur `#pick` hatte ein `scroll-margin-top`.
-`#shop`, `#details`, `#story`, `#zip`, `#kaufen` sprangen unter die feste Leiste — man klickt
-„Alle Töne" und die Überschrift ist verdeckt. Alle versorgt (96 px Desktop, 74 px Handy).
-
-**Kaufleiste läuft nicht mehr über.** Seit die Knopftexte länger sind („5 Stück in den
-Warenkorb") war es bei 360 px eng. Gemessen: Knopf endet 13 px vor dem Rand, keine
-Überlappung, kein Querscroll.
-
-### ⬜ Bewusst NICHT gemacht (und warum)
-Nach dem zweiten Durchgang bleibt nur noch das, was **nicht am Code hängt** — plus zwei
-Punkte, die einen größeren Umbau brauchen:
-
-| Fund | Grund |
+| Kanal | Klickbarer Weg? |
 |---|---|
-| ~~Reise-Spender-Galerie sind englische Werbecollagen mit Verkäufer-Wasserzeichen~~ | **Am 30.07. gelöst, siehe eigener Abschnitt unten.** Aus den Collagen wurden textfreie Ausschnitte geschnitten. Eigene Fotos bleiben trotzdem der größte Qualitätshebel — die Ausschnitte sind nur 300–610 px groß. |
-| Farbwahl beim Reise-Spender wechselt kein Bild | Es gibt kein **freistehendes** Foto der weißen Variante. Ein 404 ist schlechter als kein Bildwechsel. Seit 30.07. immerhin **im Koffer-Bild sichtbar** (Galeriebild 4 zeigt Weiß und Grün nebeneinander) — wer „Weiß" wählt, sieht die Farbe also, nur nicht durch einen Bildwechsel. |
-| Gmail-Adresse als Geschäftskontakt | ~~Braucht `ordvik.de`.~~ **Die Domain ist seit spätestens 30.07. live** (siehe eigener Abschnitt unten). Sie hat aber **keinen MX-Record**, kann also keine Mail empfangen — eine Adresse `hallo@ordvik.de` gibt es nicht. Es fehlt nicht mehr die Domain, sondern **E-Mail-Hosting**. |
-| PDP-Kopfblock aufs Handy nach oben (Name/Preis erst nach ~570 px) | Echter Grid-Umbau (`.pdp .grid` mit Grid-Areas). Wäre mit den Staffelkarten und der Galerie kollidiert, die beide heute umgebaut wurden. **Nächste Runde, mit eigenem Test.** |
-| Produktkarten `srcset`/`sizes` + AVIF-Stufe | Lohnt erst mit eigenen Fotos in mehreren Größen. Die Kacheln laden bereits WebP mit `loading="lazy"` und `width`/`height`. |
-| Zweiter Kaufknopf tiefer auf der Seite (Desktop hat nach dem ersten Bildschirm keinen mehr) | Sinnvoll, aber die mobile Kaufleiste deckt den Fall am Handy schon ab — und dort passiert der Verkehr. Am Desktop bewusst zurückgestellt, bis die Seite nicht mehr umgebaut wird. |
+| **TikTok** | ⛔ **nein.** Website-Link erst ab 1.000 Followern **oder** Business-Konto — und das verlangt seit 2026 die **Unternehmensverifizierung** (angefragt 06.08., Gewerbeanmeldung liegt vor). Instagram/YouTube dort zu verknüpfen braucht 1k/10k Follower. **Bis dahin reiner Reichweitenkanal.** |
+| **YouTube Shorts** | ⚠️ **Beschreibungslinks sind seit 2023 gesperrt** (Spamschutz) — nicht klickbar, egal was drinsteht. Einziger Weg: **Kanal-Link** (✅ gesetzt: `https://ordvik.de/?utm_source=youtube`). |
+| **Instagram** | ✅ Bio-Link (nur in der App änderbar) + Story-Link-Sticker |
+| **Pinterest** | ✅ **jeder Pin hat eine klickbare Ziel-URL, ohne jede Hürde** ⬜ Konto fehlt noch |
 
-⚠️ **Alles davon ist NUR LOKAL.** Bis zum Netlify-Upload steht online der Stand vom 24.07.
+🔴 **Und die zweite Ursache: drei der besten YouTube-Shorts stehen auf „speziell für Kinder"**
+(10.205 / 1.616 / 1.352 Aufrufe). Folge: Kommentare und Benachrichtigungen deaktiviert,
+Ausspielung an ein Kinderpublikum. ⬜ **Muss der Inhaber umstellen** (COPPA-Erklärung):
+Studio → Inhalte → alle markieren → Bearbeiten → Zielgruppe.
 
-## 🛒 WARENKORB HÄNGT JETZT DEN RABATT AN (24.07.2026) — vorher zahlte der Kunde zu viel
-`cart.js` baute die Checkout-URL ohne `discount`-Parameter (`var ziel = '/checkout';`).
-Der Rabatt hing **ausschließlich** am Mengen-Picker auf der Produktseite, der `data-cart-add`
-entfernt und den Warenkorb bewusst umgeht. Wer stattdessen 1× hineinlegte und in der
-Schublade mit „+" auf 2 erhöhte, ging **ohne Rabatt** zur Kasse — bei 2 Packwürfeln
-13,98 € zu viel, obwohl jede Produktseite „ab 2 Stück automatisch 20 % günstiger" verspricht.
+**UTM-Konvention:** `https://ordvik.de/?utm_source=<kanal>` — normaler Link mit Messmarkierung.
+Die Konvention bleibt; ausgewertet wird sie ab jetzt **in den Shopify-Analysen**, weil Shopify
+seit dem 07.08.2026 die ganze Seite ausliefert und den Besuch von der ersten Sekunde an sieht.
 
-Neu in `cart.js`: `rabatt()` rechnet **beide** Codes durch und gibt den besseren zurück
-(Shopify nimmt im Checkout nur einen). `kasseUrl()` hängt ihn an, `zeichnen()` zeigt Abzug
-und Endsumme im Warenkorb.
+⚠️ **Die Eigenbauten für Herkunft und Pinterest sind mit der Website weggefallen.** Bis zum
+06.08.2026 trug `cart.js` die `utm_source` als `attributes[Herkunft]` in die Bestellung, und die
+Astro-Produktseiten sendeten die Rich-Pin-Meta (`og:type=product`, `product:price:amount`) für
+Pinterest. Beides steckte im Code der eigenen Seite und existiert nicht mehr.
+`[OFFEN: prüfen, was das Shopify-Theme von sich aus an Herkunft und og:product-Meta liefert —
+nicht annehmen, dass es dasselbe ist]`
 
-| Warenkorb | Rabatt | Gesamt |
+**Pinterest:** Konto `ordvikde` (Business, `support@ordvik.de`), Domain bestätigt.
+Instagram-Automatik läuft und merkt auf die Pinnwand **`Soziales`** (11 Pins), ihre Pins verlinken
+auf ordvik.de. **15 fertige Pins** (Bilder 1000×1500 + Texte + CSV) in `assets\pinterest\`.
+
+**Pinnwände — Stand 06.08.2026, im Konto nachgesehen: nur ZWEI der vier existieren.**
+
+| Pinnwand | Status | Pins in der CSV |
 |---|---|---|
-| 2× Packwürfel | BUNDLE20 −13,98 € | **55,92 €** |
-| 3× Packwürfel | BUNDLE20 −20,97 € | **83,88 €** |
-| 3× Kulturbeutel | BUNDLE20 −17,97 € | **71,88 €** |
-| 2× Organizer-Tasche | BUNDLE20 −21,98 € | **87,92 €** |
-| 5× Reise-Spender | BUNDLE20 −24,95 € | **99,80 €** |
-| 3 verschiedene Produkte je 1× | kein Rabatt | voller Preis |
+| `Koffer packen & Packwürfel` | ✅ da | 6 |
+| `Handgepäck & Reisegrößen` | ✅ da | 3 |
+| `Kulturbeutel & Bad unterwegs` | ⬜ **fehlt** | 2 |
+| `Taschen- & Kabel-Organisation` | ⬜ **fehlt** | 4 |
 
-Alle Werte stimmen mit den beworbenen Preisen überein (mit Windows-JScript gegengerechnet).
-Seit dem Entfernen der Sets gibt es **nur noch BUNDLE20** — gemischte Warenkörbe bekommen
-keinen Rabatt mehr.
-⚠️ **BUNDLE20 wird bewusst konservativ gerechnet** (nur Positionen mit Menge ≥ 2). Greift der
-Code in Shopify großzügiger — etwa auch bei zwei *verschiedenen* Produkten, weil die
-Mindestmenge dort über alle ausgewählten Produkte zählt — bekommt der Kunde **mehr** als
-angezeigt, nie weniger. Das ist die richtige Fehlerrichtung. Beim ersten echten Verkauf
-im Live-Checkout gegenprüfen.
+⚠️ **Hier stand vier Wochen „4 suchoptimierte Pinnwände", belegt mit „per HTTP-Abfrage
+gegengeprüft, alle 200".** Der Status ist bei Pinterest aber nicht nur nichtssagend, er war hier
+**gegenläufig** — am 06.08.2026 gemessen:
 
-## ✅ BESTANDSVERFOLGUNG ABGESCHALTET (24.07.2026) — war ein stiller Verkaufsstopp
-Alle 5 Produkte standen auf `inventory_management: shopify`, Bestand **20**, Policy `deny`
-(„nicht mehr verkaufen, wenn ausverkauft"). Bei einem Dropshipping-Shop ohne eigenes Lager
-heißt das: **nach 20 verkauften Stück je Produkt schaltet Shopify das Produkt auf
-„Ausverkauft"** — obwohl beliebig nachbestellt werden kann. Bei einem 3er-Bundle wären das
-**6 Bestellungen**. Jetzt bei allen fünf „Inventar wird nicht verfolgt", per
-`products.json` gegengeprüft. **Neue Produkte immer sofort so anlegen.**
-
-> Beim Nachbarshop **Sipra** (`syashr-qp`) besteht dasselbe Problem, dort teils schon
-> mit Bestand **0** → nicht bestellbar. Noch nicht angefasst, User-Entscheidung.
-
-## ⚠️ MEHRERE ARTIKEL IN EINER BESTELLUNG = MEHRERE PAKETE
-> **Update 24.07.:** Gilt nur noch für den AliExpress-Weg. Mit dem neuen Supplier kommt
-> alles aus einer Hand — deshalb steht auf `versand.html` nur noch ein abgeschwächter
-> Hinweis. Sobald er bestätigt, dass alles aus einem Lager geht, kann auch der raus.
-
-**AliExpress kennt keine shopübergreifende Bestellung.** Ein AliExpress-Warenkorb wird beim Bezahlen **pro Verkäufer** in eigene Bestellungen zerlegt — mit eigener Bestellnummer, eigenem Versand und eigener Sendungsverfolgung. DSers macht es genauso: eine Shopify-Bestellung mit Artikeln von zwei Lieferanten wird zu **zwei AliExpress-Bestellungen**.
-
-✅ **Am 20.07. auf AliExpress nachgeprüft — alle vier Produkte kommen von VIER VERSCHIEDENEN Verkäufern:**
-| Produkt | Item-ID | Verkäufer |
+| Abfrage | Status | Wirklichkeit |
 |---|---|---|
-| Organizer-Tasche | 1005011812226310 | **Bagsac Store** |
-| Packwürfel-Set | 1005008530707168 | **A- Baking & Cooking Store** |
-| Kabel-Organizer | 1005006648158094 | **RuiYi Home Goods Store** |
-| Kulturbeutel | 1005005281703085 | **Black Mirror Mall Store** |
+| `/ordvikde/diese-pinnwand-gibt-es-garantiert-nicht-xyz123/` | **200** | gibt es nicht |
+| `/ordvikde/kulturbeutel-bad-unterwegs/` | **200** | gibt es nicht |
+| `/ordvikde/koffer-packen-packwürfel/` | **400** | **gibt es** |
 
-**Damit steht fest, es ist keine Wahrscheinlichkeit mehr:** Jede Bestellung mit zwei *verschiedenen* Produkten wird zu **zwei AliExpress-Bestellungen, zwei Paketen, zwei Sendungsnummern** — und Shopify verschickt **zwei Versandbenachrichtigungen**. Zweimal dasselbe Produkt ist dagegen ein Lieferant und ein Paket.
+Der 400 kommt vom rohen Umlaut in der URL. Ein Status-Check hätte also die zwei fehlenden Boards
+als vorhanden und die zwei vorhandenen als kaputt gemeldet.
+➡️ **Pinnwände nur im eingeloggten Konto zählen** (`de.pinterest.com/ordvikde/_saved/`) oder im
+Pinnwand-Auswahlfeld beim Pin-Erstellen. Lädt die Oberfläche nicht, geht es am Browser vorbei:
+`curl -A "<Desktop-UA>" https://de.pinterest.com/ordvikde/ | grep -oE '"name":"[^"]{3,60}"'` —
+das serverseitige HTML enthält die echten Pinnwandnamen. So ist der Befund bestätigt worden.
 
-**Ein echtes Bundle in EINEM Paket ist mit diesem Sortiment unmöglich.** Wer später Bundles bewerben will, muss vorher Produkte beim selben Verkäufer suchen.
+🔴 **Und die Folge, wenn es unbemerkt bliebe:** Pinterest legt eine fehlende Pinnwand beim
+CSV-Upload **lautlos neu an** — ohne Fehlermeldung und ohne Beschreibung. 6 der 15 Pins (40 %)
+landeten auf zwei nackten Pinnwänden, und der ganze Zweck der suchoptimierten Namen wäre weg.
 
-### ⭐ 5. PRODUKT: REISE-SPENDER 4-in-1 — 23.07.2026 (spät abends)
-**Shopify:** „Ordvik Reise-Spender – 4-in-1, auslaufsicher, nachfüllbar" · Produkt-ID
-**11014273302871** · Variante **54111718015319** · **24,95 €** (vorläufig — Supplier-Preis
-über Nacht angefragt; AliExpress-Quelle `1005012172875118`, 13,29 € Aktion / 26,59 € Anker,
-4,9 ★, 290 Bew.) · taxable false · 6 Bilder (alicdn per fetch-Trick hochgeladen) · aktiv.
-⚠️ **Inventar wird verfolgt, Bestand 20, policy deny** — gilt inzwischen für ALLE 5 Produkte
-(Doku sagte „Inventar aus", stimmt nicht mehr). Bei Bestand 0 nicht kaufbar → **Sammel-TODO:
-alle 5 auf „Weiterverkauf bei 0 erlauben" stellen oder Verfolgung aus.**
-- **PDP `website/reise-spender.html`**: Farbe Grün/Weiß (Warenkorb-Eigenschaft) + **Staffel
-  1/2/3/5** (24,95 / 39,92 / 59,88 / 99,80 €). **Live getestet: 5× Grün → Checkout 99,80 €,
-  BUNDLE20 −24,95 €, Farbe korrekt.** BUNDLE20 in Shopify auf **5 Produkte** erweitert.
-- Startseiten-Kachel + Sitemap-Eintrag ergänzt. cart.js: PRODUKTE-Tabelle um 54111718015319
-  erweitert (sonst hätte lesen() das Produkt aus dem Warenkorb GEFILTERT).
-- Specs bewusst OHNE Maße/ml-Angaben (nicht belegt — Lektion Vakuum-Beutel). FAQ nennt die
-  100-ml-Handgepäckregel ehrlich, ohne Kammergröße zu behaupten.
-- **Hauptbild neu gebaut (23.07. spät):** Alle 6 Galeriebilder des Lieferanten sind
-  Werbecollagen (engl. Text, Wasserzeichen, „Gift"-Grafik). Sauberes Produktfoto aus dem
-  **SKU-Varianten-Bild** gewonnen (`ae-pic-a1…S64027f…jpg`, 1600px): Zuschnitt ohne
-  Aufkleber-Bogen/Gift, auf Weiß belassen. ⚠️ **Umfärben auf Marken-Creme unmöglich** —
-  die cremefarbenen Kappen liegen ~8 % neben Weiß, jeder Floodfill frisst das Produkt an
-  (2× probiert, verworfen). Weißer Hintergrund = bewusster Kompromiss. Galerie-Thumbs
-  (-2/-3/-4/-6) sind weiter Collagen → bei Gelegenheit gegen eigene Fotos tauschen.
+**Massenupload liegt NICHT unter „Erstellen"**, sondern: ⌄ oben rechts → **Inhalte importieren** →
+Kasten **„Eine .csv- oder .txt-Datei, hochladen"** → **Hochladen**. Bis zu 200 Bilder je Datei,
+kostenlos, ohne Händlerstatus und ohne Werbekonto. Der Direktlink auf
+`/settings/bulk-create-pins/` **funktioniert nicht** — nur der Menüweg. Einzelheiten und die
+Handarbeit-Rückfallebene: `00_DEINE-KLICKS.md` § 3.
 
-### ✅ MINT ENTFERNT + PAKET-HINWEISE RAUS — 23.07.2026 (spät abends)
-- **Packwürfel „Mint" komplett entfernt** (Picker, Specs, Farbkarte, FAQ, cart.js-FARBBILD,
-  alle „3 Farben"-Nennungen → „2 Farben"): existiert beim Lieferanten nicht. Übrig: Beige/Rosé.
-- **„Getrennte Pakete"-Hinweise entfernt** (User-Entscheidung: künftig EIN Supplier):
-  cart.js-`.cartsplit`-Box raus, versand.html-Abschnitt raus, Bundle-Karten-Satz raus.
-  In versand.html bewusst EIN Absicherungssatz behalten („kann im Einzelfall in mehreren
-  Paketen erfolgen") — bis der Supplier bestätigt ist, wird noch über 4 AliExpress-Verkäufer
-  gefulfillt; ganz ohne Hinweis wäre das eine Falschaussage. Shopify-Versandrichtlinie +
-  Versandmail-Liquid enthalten den alten Text NOCH (→ nach Supplier-Bestätigung anpassen).
-- **Rabattcode `DANKE15` angelegt + aktiv** (15 % auf gesamte Bestellung, keine Mindestmenge):
-  für die Beilagen-Karte des Suppliers („Danke — 15 % auf die nächste Bestellung, gern
-  teilen"). Kartentext + Supplier-Nachricht 2 in `_Doku/supplier-kalkulation.md` §4c.
+## Was die Recherche über den Shop sagt
 
-### ✅ MENGEN-STAFFEL auf allen 4 PDPs — 23.07.2026 (abends)
-**Rabattcode `BUNDLE20`** (20 % ab Mindestartikelmenge 2, gilt für alle 4 kaufbaren Produkte,
-Shopify-ID 1908463305047) ist AKTIV und **zweifach live getestet** (2× Packwürfel Beige = 55,92 €
-statt 69,90 · 3× Kulturbeutel Grau = 71,88 € statt 89,85 — Farbe + Rabatt kamen korrekt an).
-- **Jede PDP hat jetzt einen Mengen-Picker** (`#qty`, nutzt die `.sizepick`-Optik): 1/2/3 Stück
-  mit ausgerechneten Staffelpreisen (Organizer-Tasche nur 1/2). Ehrlicher Anlass im Hinweistext
-  („einer für dich, einer für den Partner/die Familie"), keine erfundene Knappheit.
-- **Mechanik:** Menge 1 = wie bisher `data-cart-add` → cart.js-Warenkorb. **Ab 2 Stück führt der
-  Button DIREKT in den Checkout** (`/cart/clear?return_to=/cart/add?...&return_to=/checkout?discount=BUNDLE20`),
-  weil nur so der Code automatisch angewendet wird. Dabei wird `data-cart-add` ENTFERNT (sonst
-  fängt cart.js den Klick ab); `onclick` feuert die Pixel-Events.
-- **Großer Preis + mobile Buybar ziehen mit** (`preisSetzen()`, Staffelpreis + durchgestrichener
-  Originalpreis). Ohne das stand oben 34,95 € während der Knopf 55,92 € sagte — genau der
-  Widerspruch, der im letzten Moment abspringen lässt. Die Organizer-Tasche bekam dafür erst
-  einen `<span id="priceNum">`.
-- **Startseite** weist unter „Jetzt bestellbar" auf die Staffel hin (ab 2 Stück 20 %).
-- Muster-Implementierung: `packwuerfel.html` (Farbe+Menge kombiniert, `knopfSetzen()`),
-  `organizer-tasche.html` (nur Menge, beide Buttons inkl. Buybar). Rückweg 2→1 getestet
-  (Warenkorb-Modus wird korrekt wiederhergestellt), Mobil-Umbruch geprüft.
-- ⚠️ **Mint-Problem bleibt:** Packwürfel „Mint" existiert beim AliExpress-Lieferanten nicht
-  (nur Gray/Beige/Pink/Blue) — beim neuen Supplier angefragt. Bis zur Antwort kann ein Kunde
-  2× Mint bestellen, das nicht beschaffbar ist.
+**Creative-Strategie: `research\creative-strategie.md`** — Destillat der Konkurrenzanalyse vom
+06.08.2026 (Langfassung in `research\creative-analyse-2026-08-06\`). Die drei Kernsätze:
+wortlose 21–45-Sekunden-Beweis-Demos schlagen Hochglanz um **Faktor 7.500** (25,99 Mio. vs.
+3.427 Views, echte YouTube-Zähler) · **„bis zu 60 % mehr Platz" ist widerlegt und tabu**
+(Which?-Test) · der unbesetzte Vertrauens-Claim der Nische ist **Reißverschluss-Qualität +
+ehrliche cm-Maße**. Direkter Wettbewerber ist **TRAVEL DUDE** (preisgleich, bessere Story),
+und **Bagsmart hat am 30.07.2026 den deutschen Markt betreten.**
 
-### ✅ REISE-SET (Preis-Bundle) gebaut + live — 23.07.2026
-Kein Ein-Paket-Bundle (siehe oben, geht nicht), sondern ein **Preis-Bundle über einen Rabattcode** — der von diesem Sortiment einzig mögliche Weg.
-- **Rabattcode `REISESET`** im Ordvik-Shopify angelegt und **AKTIV**: „Betrag auf Bestellung", **15,00 € fester Betrag**, Berechtigung „Alle Kund:innen", Bedingung **Mindestartikelmenge 3**, nicht mit anderen Rabatten kombinierbar. (Zweiter Code neben `WILLKOMMEN5`.)
-- **Set = Packwürfel (54019063710039) + Kulturbeutel (54019084714327) + Kabel-Organizer (54019075735895).** Einzeln 94,85 € → mit Code **79,85 €** (15 € gespart).
-- **Kauf-Link** (direkt in den Checkout, Rabatt hängt am Link):
-  `https://ordvik-store.myshopify.com/cart/54019063710039:1,54019084714327:1,54019075735895:1?discount=REISESET`
-  **Live end-to-end getestet:** Checkout zeigt 3 Artikel, Zwischensumme 94,85 €, −15,00 € REISESET, Gesamt **79,85 €**. ✓
-- ⚠️ **Farbe geht über den Sammel-Link verloren** (Warenkorb-Eigenschaft, nicht Variante — dasselbe wie bei den PDPs). Deshalb sind die Set-Farben **fest vorgegeben und stehen so auf der Karte**:
-  **Packwürfel = Beige · Kulturbeutel = Grau · Kabel-Organizer = Grau.**
-  ⚠️ **Nicht „alles Grau"** — die Packwürfel gibt es NUR in Beige/Rosé/Mint, kein Grau. (Fehler vom 23.07., korrigiert.) Bei einer Set-Bestellung ohne Farb-Property genau diese drei Farben ordern.
-- ⚠️ **Der Bundle-Button umgeht `cart.js`** (eigene Warenkorb-Schublade), deshalb greift dort die „getrennte Pakete"-Hinweisbox NICHT. Abgedeckt ist es trotzdem: **die Bundle-Karte selbst sagt es** („getrennte Pakete, ohne Aufpreis"), plus Shopify-Versandrichtlinie + Versandbestätigungsmail. Der `onclick` feuert dieselben Pixel-Events (fbq/ttq InitiateCheckout) wie der normale Kassengang.
-- **Startseite `website/index.html`:** Bundle-Karte `.bundle` zwischen „Jetzt bestellbar" und „Bald im Sortiment". CSS `.bundle*` in `brand.css` (nach `.cta-band`). Bild-Trio links (Packwürfel spannt beide Reihen), Kaufpanel rechts; auf Handy gestapelt. Desktop + Mobil geprüft.
-- **Kalkulation:** DB einzeln 17,13 + 14,83 + 7,87 = 39,83 € → nach 15 € Rabatt **24,83 € DB fürs Set**. Der Rabatt lohnt, weil er die Artikel-pro-Bestellung hebt (Werbekosten fallen pro Kunde an, nicht pro Artikel).
+Zwei Befunde aus `research\insights.md`, die schwerer wiegen als jede Textarbeit:
 
-✅ **Erledigt 20.07. — der Hinweis steht jetzt an drei Stellen:**
-1. **`website/versand.html`** — eigener Abschnitt „Mehrere Artikel kommen getrennt an" (erklärt auch das *Warum*, statt es zu beschönigen).
-2. **`website/cart.js`** — Hinweisbox erscheint in der Warenkorb-Schublade, **sobald zwei verschiedene Produkte drin liegen** (zählt Produkte, nicht Positionen). CSS `.cartsplit` in `brand.css`. Beide Fälle live getestet.
-3. **Shopify-Versandrichtlinie** — derselbe Text, per TinyMCE ersetzt und über `ordvik-store.myshopify.com/policies/shipping-policy` verifiziert. Damit steht es auch im Checkout.
+1. **Bei drei von vier Produkten liegen wir am oberen Rand oder über dem Amazon-Feld.** Ein
+   DTC-Aufschlag ist normal, aber eine **Bringschuld der Seite**. Beim Kabel-Organizer ist sie
+   nicht einlösbar — tomtoc liefert für 16,99 € mit 4,8 ★ aus 3.221 Bewertungen. Der Artikel
+   gehört überprüft, nicht beworben.
+2. **Sieben von acht Kundeneinwänden sind Waren- und Logistikprobleme**, keine Textprobleme:
+   Plastikgeruch, Farbabweichung, fehlende Teile, falsche Maße. **Kein Hook löst davon einen.**
+   Beim Wareneingang Maße und Gewichte nachmessen — sie stammen aus Lieferanten-Listings.
 
-4. ✅ **Shopify-Versandbestätigungsmail** (Einstellungen → Benachrichtigungen → Versandbestätigung) — erledigt 20.07. Ein Liquid-Block hängt den Satz an `email_body` an, **aber nur bei Teillieferung** (`{% if fulfillment.item_count < item_count %}`). Wer alles in einem Paket bekommt, liest den Hinweis nicht.
-   ⚠️ **Technik:** Der Editor ist CodeMirror 6 → `document.querySelector('.cm-content').cmView.view.dispatch(...)`. Vor dem Speichern **Klammern zählen** (if/endif, capture/endcapture, for/endfor müssen paarweise aufgehen) — ein Syntaxfehler hier zerschießt jede Versandmail. Danach Seite neu laden und Inhalt gegenprüfen; die Speicherleiste allein ist kein Beweis.
+## Technikfallen
 
-## ⛔ NUR ARTIKEL OHNE ELEKTRONIK (User-Entscheidung 23.07.2026)
+**Die Handgriffe stehen in Skills**, die sich beim passenden Thema selbst laden — nicht mehr hier,
+damit diese Datei nicht bei jeder Sitzung mitgeladen wird:
 
-**Kofferwaage, Vakuumpumpe und Vakuum-Rucksack (USB-Port) sind aus `website/` entfernt** und liegen
-samt Erklärung in **`_spaeter-nach-WEEE/`**. Grund: Elektrogeräte brauchen eine Registrierung bei der
-**stiftung ear (WEEE)**, Kofferwaage + Pumpe zusätzlich das **Batteriegesetz**.
-
-➡️ **Damit braucht der Launch KEINE WEEE-Registrierung mehr** — das war der größte Blocker.
-
-Mit entfernt: die 3 Karten aus „Bald im Sortiment", alle Cross-Sell-Karten auf 4 Seiten, der
-Inline-Link zur Pumpe im Vakuum-Beutel-Text und 3 Sitemap-Einträge. **Geprüft: keine Restverweise,
-keine toten Links.** Die frei gewordenen Cross-Sell-Plätze wurden mit **echten, kaufbaren Produkten**
-belegt (statt „bald verfügbar") — besser für den Umsatz.
-
-⚠️ **Bei neuen Produkten immer zuerst fragen: steckt Elektronik drin?** (Akku, Batterie, Display,
-USB, Motor) → dann gesperrt, bis die Registrierung steht.
-
-**Sortiment danach:** 4 kaufbar · 4 in Vorbereitung (Vakuum-Beutel, Faltbare Reisetasche,
-Bordtasche, Vakuum-Koffer — alle ohne Elektronik).
-
-## 💶 Preiskorrekturen 23.07. (beide liefen sonst in den Verlust)
-- **Bordtasche 34,95 → 44,95 €.** Der Lieferanten-Einkauf stieg von 14,39 € auf **25,19 €**;
-  bei 34,95 € VK blieben nur 5,73 € bzw. **−0,57 €** mit Versand. Jetzt ~15,52 €.
-- **Vakuum-Reisebeutel 24,95 → 29,95 €** und von „8 Beuteln in 4 Größen" auf **4 Beutel · 2 Größen**.
-  Die alte Angabe war beim Lyftra-Import **erfunden** — 8 Beutel hätten 19,92 € Einkauf gekostet,
-  also **−5,09 € Verlust je Verkauf**.
-
-⚠️ **Merksatz:** Bei niedrigen Verkaufspreisen fressen 3 € Zoll + 6,30 € Versand den Deckungsbeitrag
-auf. **Billiger machen ist hier fast immer falsch** — eher Preis anheben oder Produkt streichen.
-
-⚠️ **AliExpress-„Normalpreise" sind erfunden** und wandern (derselbe Artikel: „29,98 € regulär" im
-Juli, „59,98 € regulär" im Juli-Ende bei *gesunkenem* Verkaufspreis). Verlässlich ist der
-**DSers-API-Preis** („stable purchase price via API") auf der Produktseite.
-
-⚠️ **Fremdmarken meiden:** Der günstigste Bordtaschen-Treffer war eine **„KONO"**-Tasche. Als Ordvik
-verkaufen geht nicht — Markenrecht, und wir treten laut GPSR selbst als Hersteller auf.
-
-## Arbeitsweise / Technik-Hinweise (spart Zeit)
-
-### 🔴 PERL + UMLAUTE — die Falle, die dieses Projekt DREIMAL getroffen hat
-**Regel: `perl` niemals ohne `-CSD` auf diese Dateien loslassen.** Und Suchmuster mit
-Sonderzeichen **immer als `\x{...}`** schreiben, nie als Literalzeichen.
-
-```bash
-perl -CSD -i -pe 's{<span class="arw">\x{2192}</span>}{...}g' *.html   # richtig
-perl -0777 -i -pe 's{...— ...}{...}g' *.html                           # ZERSTÖRT ALLE UMLAUTE
-```
-
-**Warum beides nötig ist — es sind zwei verschiedene Fehler:**
-1. **Ohne `-CSD`** liest Perl die UTF-8-Bytes als Latin-1. Steht dann *irgendein* Zeichen
-   über U+00FF im Ersetzungstext (ein Gedankenstrich reicht!), schaltet Perl die Ausgabe auf
-   UTF-8 um und kodiert **alles doppelt**: aus `ä` wird `Ã¤`. Erkennungszeichen ist die
-   Warnung **„Wide character in print"** — die ist kein Schönheitsfehler, sondern die Meldung,
-   dass gerade die ganze Datei zerschossen wird.
-2. **Mit `-CSD`, aber Literalzeichen im Muster:** Die Datei wird korrekt als UTF-8 gelesen,
-   das Muster von der Kommandozeile aber als Rohbytes — es matcht dann nie. Sieht aus wie
-   „Ersetzung hat nichts gefunden", ist aber ein Kodierungsfehler.
-
-**Reparatur, falls es doch passiert** (kein Backup nötig, verlustfrei — am 25.07. an
-17 Dateien angewendet und gegengeprüft): Datei als UTF-8 dekodieren; jedes Zeichen ≤ U+00FF
-war ursprünglich **ein Byte** → als solches schreiben; Zeichen darüber sind die absichtlich
-eingefügten → als UTF-8 schreiben.
-```powershell
-$txt = [Text.Encoding]::UTF8.GetString([IO.File]::ReadAllBytes($f))
-$out = New-Object System.Collections.Generic.List[byte]
-foreach ($ch in $txt.ToCharArray()) {
-  $cp = [int]$ch
-  if ($cp -le 0xFF) { $out.Add([byte]$cp) }
-  else { foreach ($b in [Text.Encoding]::UTF8.GetBytes([string]$ch)) { $out.Add($b) } }
-}
-[IO.File]::WriteAllBytes($f, $out.ToArray())
-```
-**Nach JEDER Massenersetzung prüfen** — `grep` allein reicht nicht, es muss byte-genau sein:
-```powershell
-$s=New-Object Text.UTF8Encoding($false,$true); $s.GetString([IO.File]::ReadAllBytes($f)) -match 'Ã¤|Ã¶|Ã¼|ÃŸ|â€'
-```
-➡️ **Bei Texten mit Umlauten ist das Edit-Werkzeug der sichere Weg.** Perl nur für rein
-technische Muster (IDs, Klassennamen, Attribute) und dann mit `-CSD`.
-
-- **AliExpress:** Suchseiten blocken Bots. Produktseiten gehen im echten Chrome (claude-in-chrome). Immer mit **Normalpreis** rechnen, nie mit Sale-Preis.
-- **Shopify-Produkt anlegen:** am schnellsten per **Duplizieren** eines bestehenden Produkts (Medien abwählen, „Als aktiv festlegen"), dann Titel/Preis/Bilder/Beschreibung anpassen.
-- **Preisfeld in Shopify:** dreifach klicken → tippen → **Tab** drücken (sonst greift Save den alten Wert).
-- **Beschreibung setzen:** `window.tinymce.activeEditor.setContent(html)` + `setDirty(true)` + `fire('change')`.
-- **Bilder hochladen:** im Produkt-Tab per JS die alicdn-URLs `fetch`→Blob→`File`, in `DataTransfer` legen, `change`/`input` auf dem (shadow-DOM) `input[type=file]` dispatchen. REST-PUT scheitert an CSRF → immer UI nutzen.
-- **Verifizieren:** `admin.shopify.com/store/ordvik-store/products/<id>.json` im Tab öffnen.
-- **Texte:** deutsch, konkret, ehrlich. Immer einen **Anti-KI-Floskel-Kritikpass** machen (keine „Tauche ein", keine erfundenen Statistiken, keine Fake-Reviews).
-- **⚠️ Duplizieren vererbt den SEO-Eintrag mit.** Am 24.07. trugen ALLE vier duplizierten Produkte den Suchmaschinen-Titel der Organizer-Tasche — inklusive des alten Markennamens „ORDNA". Google hätte für den Kabel-Organizer „Organizer-Tasche mit 15 Fächern | ORDNA" angezeigt. **Nach jedem Duplizieren den Suchmaschinen-Eintrag prüfen.**
-- **SEO-Eintrag bearbeiten (Verfahren, das funktioniert):** Der Bereich wird **lazy gerendert** — er existiert erst im DOM, wenn echt dorthin gescrollt wurde. `scrollTop`-Setzen per JS reicht NICHT (liefert `delta=0`). Also: 2× `computer:scroll` mit je 10 Ticks → Screenshot → Stift-Icon klicken → dann die Felder per nativem Setter füllen:
-  ```js
-  const nat=(el,v)=>{const p=el.tagName==='TEXTAREA'?HTMLTextAreaElement.prototype:HTMLInputElement.prototype;
-    Object.getOwnPropertyDescriptor(p,'value').set.call(el,v);
-    el.dispatchEvent(new Event('input',{bubbles:true}));
-    el.dispatchEvent(new Event('change',{bubbles:true}));};
-  ```
-  Danach ins Feld fokussieren, **ein Zeichen tippen + BackSpace** — Shopify aktiviert „Speichern" erst nach einem echten Tastatur-Event.
-- **⚠️ `computer:type` frisst Umlaute.** „Behälter" wird zu „Behalter", „Nachfüllbar" zu „Nachfullbar". Für alles mit ä/ö/ü/ß **immer** den nativen Setter oben nehmen, nie tippen. Danach im Screenshot gegenlesen.
-- **⚠️ Der Button bei (1010, 22) ist NICHT immer „Speichern".** Ohne ungespeicherte Änderungen sitzt dort „Ansicht als" — ein Klick öffnet den Vorschaumodus, graut alle Felder aus und **verwirft die Änderung**. Immer erst per Screenshot prüfen, ob die schwarze Leiste „Nicht gespeicherte Änderungen" da ist. Alternativ per JS: `[...document.querySelectorAll('button')].filter(b=>b.textContent.trim()==='Speichern' && !b.disabled).pop().click()`.
-- **URL-Handles sind noch alt** und wurden bewusst nicht angefasst (Redirect-Aufwand ohne Nutzen — die Website verlinkt auf den Cart, nicht auf Shopify-Produktseiten): Organizer-Tasche liegt unter `ordna-organizer-tasche-…`, der Kulturbeutel unter `…-wasserdicht-…` obwohl er nur wasser*abweisend* ist.
-
-## Was der Assistent NICHT macht (Sicherheitsgrenze)
-Zahlungen/Abos abschließen, Werbekampagnen veröffentlichen (= Geld), Passwörter eingeben, OAuth-Verknüpfungen im Namen des Users bestätigen, Business-Verifizierung. Das bleibt beim User — ich bereite alles bis zum letzten Klick vor.
-
-## Marken-Assets (`assets/brand-kit/`) — NEU 19.07.
-Ordvik hatte **kein Logo** (im HTML stand nur das Wort als CSS-Text). Jetzt: 9 SVG-Varianten + `vorschau.html` + `README.md` mit Anwendungsregeln.
-- **Bildmarke:** Tasche mit Henkel, innen in drei Fächer geteilt. Linienzeichnung, einfarbig, bis Favicon lesbar.
-- **Standardfarbe ist Tinte `#22201d`** — Camel `#a6763f` ist Akzent, max. ein Camel-Element pro Ansicht.
-- **Eingebaut:** alle 5 Seiten haben die Marke in Header + Footer (per `currentColor`, wechselt beim Scrollen korrekt mit) und `favicon.svg`. CSS am Ende von `website/brand.css`.
-- ⚠️ **Wortmarke ist in den SVGs echter Text, keine Pfade.** Im Browser korrekt; für Druck/Agentur vorher in Pfade wandeln (steht im README).
-- Offen: PNG-Export für Shopify-Theme-Logo und Meta-Profilbild.
-
-## 🎨 FARBVARIANTEN — Bilder wechseln mit der Auswahl (19.07.)
-Klickt der Kunde eine Farbe, tauscht das **Hauptbild gegen das echte Foto dieser Farbe**. Umgesetzt bei **Kulturbeutel** und **Kabel-Organizer**.
-- Technik: Farb-Button trägt `data-img="img/…"`, das Picker-Skript setzt `#mainimg`.
-- **Farbfelder tragen gemessene Werte**, keine geschätzten: Kulturbeutel Grau `#67696D` · Dunkelblau `#314461` · Schwarz `#1D1F23`. Kabel-Organizer Schwarz `#383839` · Grau `#747477` · Blau `#485667`.
-- **Wo die Variantenbilder liegen:** NICHT auf `alicdn.com`, sondern auf **`ae-pic-a1.aliexpress-media.com/kf/<ID>.jpg`**. Sie erscheinen erst im DOM, wenn man das Farbfeld anklickt. Vorgehen: Farbe klicken → neue Bild-IDs gegen die bekannten diffen → volle Auflösung laden.
-- ⚠️ **Niemals Produktbilder umfärben.** Beim Packwürfel hätte das den Fehler unten verdeckt.
-
-## ⛔ FARBFEHLER: „Blau" beim Packwürfel war Mintgrün
-Der Verkäufer nennt die Variante „Travel set-blue", das Foto zeigt aber klar **Mintgrün** (`#9CCBC1`). Wer „Blau" bestellt und Mint bekommt, reklamiert zu Recht. **Überall auf „Mint" korrigiert** (Picker, Specs, FAQ). Ebenso war Rosé zu blass hinterlegt → gemessen `#D78D88`.
-**Packwürfel-Bildwechsel läuft jetzt auch** (Beige/Rosé/Mint). Der eingebrannte Text wurde **übermalt statt weggeschnitten** — Zuschneiden hätte das Produkt angeschnitten. Textblöcke lagen auf weißem Grund, weiße Rechtecke drüber (`-draw "rectangle x1,y1 x2,y2"`), danach freigestellt. Beige braucht kein Variantenbild, unser Hauptbild ist bereits das beige Set.
-✅ **„Grau" beim Packwürfel ist entfernt** (geprüft 20.07.: Picker bietet nur noch Beige/Rosé/Mint, jede mit eigenem Bild; kein „Grau" mehr in PDP, Startseite oder `cart.js`). Die frühere Notiz „hat noch kein Bild" ist damit erledigt.
-**Die Entscheidung war richtig, und das ist jetzt extern belegt:** In den Amazon-Rezensionen ist die Farbabweichung ein wiederkehrender 3-Sterne-Grund (ASIN B07DBXCN4B — Form gelobt, Farbe „nicht das angekündigte Beige"). Eine Farbe anzubieten, deren Bild man nicht hat, produziert genau diese Rezension.
-
-## Bilder (`website/img/`) — NEU 19.07.
-**Alle Produktbilder liegen jetzt lokal, kein externer Hotlink mehr** (vorher alicdn + Shopify-CDN). 12 Dateien, alle 1200×1200, einheitliche Creme-Fläche `#f2ede4`, randfüllend.
-- **ImageMagick ist installiert:** `C:\Program Files\ImageMagick-7.1.2-Q16-HDRI\magick.exe` (Bash: als `$M` setzen, Pfad hat Leerzeichen → quoten).
-- **Freistell-Rezept:** Flood-Fill von den Ecken auf Creme, **nie** globaler Weiß-Austausch (cremefarbene Produkte würden verschwinden). Eingeschlossene Weißflächen über gezielte Saatpunkte nachfüllen — Saatpunkte findet man per `magick bild.jpg -resize 80x80! txt:-` und Suche nach `FFFFFF`.
-- **Text in Lieferantenbildern wird weggeschnitten, nicht wegretuschiert.** Infografik-Collagen bestehen aus sauberen Foto-Feldern → einzeln herausschneiden.
-- **Am Produkt selbst wird nie etwas verändert** (Farbe, Form, Retusche) → sonst irreführende Werbung + Retouren.
-- ⚠️ **Canva-KI-Designgenerator ersetzt das Produktfoto durch ein erfundenes** — getestet und bestätigt. Nur für Layout-Ideen nutzen, nie fürs Produktbild.
-- ⚠️ **Nicht verwenden:** `ordna-produkt-3/-5.jpg` (zeigen die **creme** Tasche, wir verkaufen nur Schwarz).
-- Vollständige Analyse: `_Doku/bild-audit.md`.
-
-## ✅ „15 Fächer" — geprüft, stimmt
-Lieferanten-Listing (1005011812226310, Bagsac) nennt im Titel ausdrücklich **„15 Fächern … 15-teiliger Organisation"**. Die „9 INTERIOR POCKETS" auf einem Produktbild meinen nur die *Innen*fächer. **Kein Widerspruch.** Maße 35,8 × 25,9 × 14 cm und 0,65 kg ebenfalls bestätigt (= unsere Specs).
-Kleine Nacharbeit: Die Aufzählung auf der PDP listet nur 12–14 Fächer einzeln auf → beim Auspacken nachzählen und ergänzen, damit die Aufzählung zur Zahl 15 passt.
-
-## 🛠 SKILLS — das Arbeitssystem (NEU 20.07., abgeschaut bei Fokuwa)
-In `.claude/skills/` liegen zwei Skills, die sich beim passenden Thema **von selbst laden**:
-
-| Skill | Wofür |
+| Thema | Skill |
 |---|---|
-| **`ordvik-ads`** | Anzeigen, Creatives, Kampagnenstruktur. Ziel-CPA je Produkt, Kill-/Scale-Regeln, Namenskonvention, die zwei Blocker vor dem ersten Werbeeuro. |
-| **`ordvik-research`** | Konkurrenz- und Hook-Recherche. 10-Punkte-Raster, Ablage, und die **Gegenprobe des Skeptikers**. |
+| Shopify-Admin, DSers, Produkte, Richtlinien | **`shopify-handgriffe`** |
+| Produktbilder, Freistellen, WebP | **`bilder-freistellen`** |
+| Markennamen prüfen | **`namenspruefung`** |
+| Kampagnen, Ziel-CPA, Kill-/Scale-Regeln | **`ordvik-ads`** |
+| Konkurrenz- und Hook-Recherche | **`ordvik-research`** |
 
-**Warum das das eigentliche Werkzeug ist:** Ein Skill ist keine Doku, die man liest, sondern eine Anweisung, die greift. Fokuwa hat damit eine Recherchequalität erreicht, die Ordvik bisher fehlte — inklusive eines Abschnitts, der die eigenen Befunde systematisch zerlegt, statt sie zu feiern.
+⚠️ **Der Skill `website-bauen` gilt für Ordvik nicht mehr.** Er beschreibt eine selbstgebaute
+Seite mit Deploy — Ordvik hat seit dem 07.08.2026 keine. Für andere Marken bleibt er gültig.
 
-**Die drei Regeln aus `ordvik-research`, die den Unterschied machen:**
-1. Jede Behauptung braucht eine wiederauffindbare Quelle (bei Meta-Anzeigen: die **Bibliotheks-ID**).
-2. Der Abschnitt **„Nicht belegt / offen"** ist Pflicht — was nicht geprüft wurde, wird hingeschrieben.
-3. Am Ende steht die **Gegenprobe des Skeptikers**. Eine Recherche, die alle eigenen Befunde überlebt, wurde nicht ernsthaft geprüft.
+**Was hier bleibt, weil es diese Dateien betrifft:**
 
-**Ablage dafür:** `research/insights.md` · `research/swipes/` · `research/teardowns/` · `cro/ergebnisse/`
+⚠️ **`perl` nie ohne `-CSD`.** Ohne den Schalter liest Perl UTF-8 als Latin-1 und kodiert bei
+einem einzigen Zeichen über U+00FF **alles doppelt** — „Wide character in print" meldet, dass
+gerade die Datei zerschossen wird. Mit `-CSD`, aber Literalzeichen im Muster, matcht es nie und
+sieht aus wie „nichts gefunden". **Bei Texten mit Umlauten das Edit-Werkzeug nehmen**,
+Sonderzeichen im Muster als `\x{...}`. Nach jeder Massenersetzung `grep -c 'Ã'`.
 
-### Stand der Recherche (20.07.2026) — zwei Läufe erledigt
-| Lauf | Quelle | Rohdaten |
-|---|---|---|
-| 1 | Meta-Werbebibliothek DE | `research/swipes/swipe-2026-07-20.md` |
-| 2 | Amazon.de (Rezensionen + Preise) | `research/swipes/swipe-2026-07-20b-amazon.md` |
-
-`research/insights.md` ist damit **befüllt** (Hooks, Einwände, Preisanker, Wording-Guide, der tragende Satz). **Reddit blockiert** („network security", auch über die JSON-Schnittstelle) → einzige offene Quelle.
-
-**⚠️ Die zwei Befunde, die alles andere überschatten:**
-
-**1. Wir liegen bei drei von vier Produkten am oberen Rand oder über dem Amazon-Feld.**
-
-| Produkt | Ordvik | Amazon | |
-|---|---|---|---|
-| Organizer-Tasche | 54,95 € | 15,99–39,99 € | 🔴 ~66 % über dem oberen Rand |
-| Packwürfel-Set | 34,95 € | 9,89–44,99 € | 🟡 im Feld |
-| Kulturbeutel | 29,95 € | 8,49–29,99 € | 🔴 am oberen Rand |
-| Kabel-Organizer | 29,95 € | 5,94–26,99 € | 🔴 **über dem gesamten Feld** |
-
-Amazon ist eine Preisvergleichsumgebung, unsere Seite nicht — ein DTC-Aufschlag ist normal. **Er ist keine Fehlkalkulation, sondern eine Bringschuld der Seite.** Beim **Kabel-Organizer** ist sie nicht einlösbar: tomtoc liefert für 16,99 € mit **4,8★ aus 3.221 Bewertungen**. Der Artikel gehört überprüft, nicht beworben.
-⚠️ **Verschärfend:** Unsere Fotos sind Lieferantenbilder. Dieselben Bilder stehen unter anderem Markennamen bei Amazon — eine Rückwärts-Bildersuche führt vom 54,95-€- zum 29-€-Angebot. **Das ist das stärkste Argument für eigene Fotos, das dieses Projekt bisher hatte.**
-
-**2. Sieben von acht Kundeneinwänden sind Waren- und Logistikprobleme, keine Copy-Probleme.** Plastikgeruch, Farbabweichung, fehlende Teile, Knicke, gerissene Reißverschlüsse, falsche Maßangaben. **Kein Hook löst davon auch nur einen.** Konsequenz: Die erste Testbestellung ist wichtiger als das erste Creative.
-✅ **Bereits umgesetzt (20.07.):** Auf allen 4 PDPs eine ehrliche FAQ-Antwort zu **Geruch und Knicken** ergänzt (statt es dem Kunden beim Auspacken zu überlassen), beim Packwürfel zusätzlich zum **Reißverschluss unter Kompression**, bei allen mit Farbwahl der Hinweis auf **gemessene** Farbfelder.
-⬜ **Offen und selbst gefunden:** Unsere Maße und Gewichte stammen aus Lieferanten-Listings — **beim ersten Wareneingang nachmessen und nachwiegen** (falsche Maßangaben sind ein belegter 3-Sterne-Grund, ASIN B07QPV9JSG / B09Y88QB9C).
-
-**Kategoriefalle:** „Handtaschen Organizer" meint auf Amazon **Filz-Einsätze für 7–20 €** oder Schrank-Trennwände — nicht unsere Tasche. Für SEO und Produktbenennung ist der richtige Vergleichsbegriff **Laptoptasche / Arbeitstasche 14 Zoll**.
-
-## ⚖️ GPSR: ORDVIK IST HERSTELLER — Entscheidung des Inhabers, 20.07.2026
-Auf allen vier Produktseiten fehlte die **Herstellerangabe nach Art. 19 GPSR**. Dort stand nur „Verantwortlicher (EU)" — das ist die Händlerangabe und ersetzt die Herstellerangabe **nicht**. Der Mangel war ohne Testkauf von jeder Seite ablesbar.
-
-**Der User hat Weg 1 gewählt: Eigenmarke.** Umgesetzt im GPSR-Block aller 4 PDPs:
-> **Hersteller & Verantwortlicher (EU)**
-> Ordvik – Benjamin Nino Zänker · Hindenburgdamm 135 · 12203 Berlin, Deutschland · bnjmn.business0@gmail.com
-> *„Wir bringen dieses Produkt unter eigenem Namen in Verkehr und gelten damit als Hersteller im Sinne der EU-Produktsicherheitsverordnung (GPSR)."*
-
-Beide Rollen stehen bewusst in **einem** Block — sie sind dieselbe Person, zwei identische Adressblöcke nebeneinander wären nur verwirrend. Der Erklärsatz macht nachvollziehbar, *warum* Ordvik Hersteller ist (Art. 13 GPSR: Inverkehrbringen unter eigenem Namen).
-
-⚠️ **Was damit an dir hängt — das ist keine Formalie:**
-- **Volle Herstellerhaftung.** Bei einem Schaden durch das Produkt haftet Ordvik wie ein Hersteller, nicht wie ein Händler.
-- **Eigene Risikobewertung und technische Unterlagen** sind Pflicht (Art. 9 GPSR). Die gibt es noch nicht.
-- **Art. 11 GPSR** verlangt zusätzlich Name und Anschrift **auf dem Produkt oder der Verpackung** — das löst keine Website. **Beim ersten Wareneingang kontrollieren.**
-- Rückwärts drehbar wäre das nur, indem die Marke aus allen Produktnamen verschwindet.
-
-⬜ **Noch offen:** Die **Shopify-Produkttexte** enthalten die Herstellerangabe nicht. Kundenseitig deckt unsere Website es ab; wer aber direkt auf `ordvik-store.myshopify.com` ein Produkt öffnet, sieht sie nicht. Restrisiko, solange die Shopify-Storefront nicht beworben wird — bei Gelegenheit nachziehen.
-
-## 💶 UNIT ECONOMICS — `_Doku/unit-economics.md`
-Die einzige Quelle für Ziel-CPA und Break-even-ROAS. **Nie schätzen.**
-
-### 🔴 KORRIGIERT 20.07.2026 — Zollfreigrenze ist seit 01.07.2026 weg
-Die 150-€-Freigrenze gilt nicht mehr. Ersatz: **3 € Pauschale je Warenkategorie** (befristet bis 30.06.2028), Einfuhrumsatzsteuer bleibt daneben. Da jede Bestellung an genau einen Verkäufer geht, fällt sie **einmal je Bestellung** an. Eine „Handling Fee" ab November 2026 ist angekündigt, Höhe unbekannt.
-
-| Produkt | Deckungsbeitrag = Ziel-CPA | BE-ROAS | |
-|---|---|---|---|
-| Organizer-Tasche | **19,50 €** *(war 22,50)* | 2,82 | 🟢 einziger Startkandidat |
-| Packwürfel-Set | 17,13 € *(war 20,13)* | 2,04 | 🟡 |
-| Kulturbeutel | 14,83 € *(war 17,83)* | 2,02 | 🟡 |
-| Kabel-Organizer | 7,87 € *(war 10,87)* | 3,81 | 🔴 **nicht bewerben** |
-
-⚠️ **Offen und wichtiger als die Marge: WER zahlt die 3 €?** Eingepreist im AliExpress-Checkout (trifft uns) oder vom Zusteller beim Kunden nachgefordert (kollidiert mit „kostenloser Versand" und dem §-19-Endpreis → **Preisangaben-Risiko**)? **Beim ersten Einkauf Checkout- und Zustellbeleg aufheben.**
-✅ **Ein Posten hat sich zu unseren Gunsten verschoben:** 2× dasselbe Produkt bringt jetzt **+9,59 €** statt +6,59 € — Versand, Grundgebühr und Zollpauschale fallen nur einmal an. Der Mengenhebel ist stärker geworden.
-
-⚠️ **Der überraschendste Befund:** Weil unsere vier Produkte bei **vier verschiedenen Verkäufern** liegen, kostet jeder zusätzliche Artikel eigenen Versand. **Ein Bündel aus zwei verschiedenen Produkten bringt 0,30 € mehr Deckungsbeitrag — zweimal dasselbe Produkt bringt 6,59 €.** Der übliche „AOV hoch durch Cross-Sell"-Reflex funktioniert bei Ordvik also nicht. Wenn Mengenanreiz, dann auf **dasselbe** Produkt.
-
-⚠️ **Ungeprüft:** Ob die notierten Einkaufspreise den AliExpress-Versand schon enthalten. Beim ersten echten Einkauf gegenprüfen.
-
-## Werbebudget (User-Vorgabe 19.07.)
-**Max. 20 €/Tag zum Testen.** Erhöhen erst bei stabilem ROAS über ~1,8–2, dann in 20-%-Schritten. 20 €/Tag ≈ 600 €/Monat.
-⚠️ Bei Ziel-CPA 22,50 € sind das ~26 Käufe/Monat. **Metas Lernphase (50 Conversions/Woche) wird nie erreicht** — Ergebnisse sind ein Creative-Test, kein Optimierungssignal.
-
-## Anzeigenmotive (`assets/ads/`) — NEU 19.07.
-**4 fertige Motive, 1080×1350**, je zwei für Organizer-Tasche und Packwürfel. Neu bauen: `bash build-ads.sh` (liest `website/img/`, setzt Schrift/Farben/Logo). Texte stehen unten im Skript in den `make_ad`-Aufrufen.
-- Hilfsskript **`freistellen.sh`** — weißer Hintergrund → Creme. **Toleranz ist der kritische Regler:** dunkles Produkt 12, helles/cremefarbenes Produkt **3–5** (bei den Packwürfeln fraß 12 die Produktkanten weg). Ergebnis immer ansehen.
-- Schriften liegen als TTF in `assets/ads/fonts/` (Newsreader + Figtree, für ImageMagick).
-- **Kabel-Organizer + Kulturbeutel bekommen bewusst KEINE Anzeigen** — kein textfreies Lieferantenbild vorhanden.
-- Details/Regeln: `assets/ads/README.md`.
+ℹ️ **Die alten Website-Fallen sind entfallen** (`cart.js`/`consent.js`-Pfade, `SHOP`-Konstante,
+die Unterordner-Falle, „Netlify schreibt HTML beim Ausliefern um"). Sie galten den Dateien der
+eigenen Seite, die es seit dem 07.08.2026 nicht mehr gibt. Nachzulesen im `LOG.md`, falls je
+wieder eine eigene Seite gebaut wird.
 
 ## Ordner
-- `assets/ads/` — **Anzeigenmotive + Bau-Skripte** (`README.md` lesen)
-- `assets/brand-kit/` — **Logo-Set + Marken-Regeln** (`README.md` lesen, `vorschau.html` im Browser öffnen)
-- `website/` — die Site (dieser Ordner wird zu Netlify hochgeladen)
-- `produktbilder/ORDNA_Tasche/` — Lieferantenbilder Organizer-Tasche
-- `_Doku/` — `shopify-richtlinien-texte.md` (einfügefertige Rechtstexte) · `SHOPIFY-SETUP.md` (Setup-/Rechtspflichten) · `meta-ads-startpaket.md` (Kampagnen-Struktur + fertige Anzeigentexte, Ordvik-Abschnitt) · `shopify-produkttext-ordna.md` · `reise-produkte-research.md` (Produkt-Ideen) · **`retouren-regeln.md`** (Entscheidungsregel nach Warenwert — *vor* der ersten Retoure lesen) · **`von-fokuwa-uebernehmen.md`** (was aus dem Fokuwa-Projekt übertragbar ist — Rechnungswesen, Retouren-Regeln, Flow-Texte; **die größte Lücke ist Buchhaltung**)
-- `00_LAUNCH-CHECKLISTE.md` — **die To-do-Liste bis Launch**
 
-> **Ort:** `…\Arbeit\07_Dropshipping\Ordvik\` — liegt bewusst im Dropshipping-Sammelordner neben den Schwestermarken (Mysvik, Kvistra, Lyftra), ist aber in sich abgeschlossen. **Diese Datei ist die Quelle der Wahrheit für Ordvik** (die große `..\CLAUDE.md` verweist nur hierher).
-> **Wichtig beim Hosten:** Zu Netlify gehört **nur der Unterordner `website/`** — nicht dieser Projektordner. Sonst wären `CLAUDE.md`, `_Doku/` und die Launch-Checkliste öffentlich im Netz abrufbar.
-
-## 🔍 TOOL-BESTANDSAUFNAHME 30.07.2026 — im echten Chrome nachgeprüft
-Auftrag des Inhabers: *„mit welchen tool wir dort arbbeiten öffnme das mal alles in meinem
-browser … auch dieses tool für offene warenkörbe und das damit wir alles analysieren … was
-nutzen wir da und iost das alles bereits eingerichtet oder nichjt?"*
-
-Alles unten ist **im Admin nachgesehen**, nicht aus der Doku übernommen. An vier Stellen war
-die Doku falsch.
-
-### E-Mail: Klaviyo — zwei Anbindungen, nicht eine
-- **Auf der Website:** ein einziger `fetch()` an `a.klaviyo.com/client/subscriptions/` beim
-  Absenden des Formulars. Public Key `Yq2ub6`, Liste `TpKBc7` („Email List"). Bewusst **kein**
-  Klaviyo-`onsite.js` — das würde bei jedem Seitenaufruf laden, ein Cookie setzen und die IP
-  übertragen. Wer nur liest, kontaktiert Klaviyo nie.
-- **In Shopify ist zusätzlich die App „Klaviyo: Email Marketing & SMS" installiert**
-  (Einstellungen → Apps, gesehen 30.07.). Die Launch-Checkliste vermerkt das als „Shopify
-  verbunden"; dieser Abschnitt der CLAUDE.md beschrieb bisher nur den fetch-Weg. Der
-  Unterschied ist praktisch wichtig: **die App-Integration gibt Klaviyo Zugriff auf Shopifys
-  Checkout-Daten** — erst damit sind Abandoned-Checkout-Flows überhaupt möglich. Der fetch-Weg
-  allein könnte das nicht.
-
-### Warenkorb-Abbrecher: NICHTS aktiv — und ein Problem, das kein Tool löst
-Dreifach belegt:
-1. Marketing → Automations: **leere Liste**.
-2. Einstellungen → Checkout sagt wörtlich: *„Die Einstellungen für abgebrochene Checkouts
-   werden nicht mehr hier verwaltet"* → verweist auf genau diese leere Seite.
-3. Die Vorlage „Abgebrochener Checkout" existiert unter Benachrichtigungen, hat aber **keinen
-   Schalter** — sie wird von nichts ausgelöst.
-
-⚠️ **Der strukturelle Punkt, der bei der Tool-Wahl gern übersehen wird:** Unser Warenkorb
-lebt in `localStorage` auf der Netlify-Seite. Shopify und Klaviyo sehen einen Besucher erst,
-wenn er im **Shopify-Checkout eine E-Mail eingetippt** hat. Wer vorher abbricht — und das ist
-die Mehrheit — ist für **jedes** Abandoned-Cart-Tool unsichtbar, egal welches man kauft.
-Machbar ist also „abgebrochener **Checkout**", nicht „abgebrochener **Warenkorb**".
-
-Zwei Wege, **genau einen** wählen (beide gleichzeitig = doppelte Mails an denselben Kunden):
-| Weg | Aufwand | Haken |
-|---|---|---|
-| Shopify → Marketing → Automations → Vorlage aktivieren | ein Klick, kostenlos | Absender bleibt `shopifyemail.com` |
-| Klaviyo-Flow „Abandoned Checkout" | mehr Arbeit | besser gestaltbar, braucht aber ebenfalls die Domain |
-
-### Analytics
-- **Cloudflare Web Analytics** — Beacon `b61f225d27da42d1b11258dd45b1e996` auf **allen 17
-  Seiten**, cookiefrei, in `datenschutz.html` offengelegt. Ob Daten ankommen: Login nötig.
-- **Shopify-Statistiken** laufen immer mit (aber erst ab dem ersten Besucher im Checkout).
-- **⛔ Meta-Pixel `1695156551761856`: mit dem eingeloggten Facebook-Konto NICHT ERREICHBAR.**
-  Vierfach belegt:
-  - Direktaufruf `events_manager2/list/dataset/1695156551761856/overview` **leitet weg** auf
-    die Konto-Übersicht (das macht Meta bei fehlendem Zugriff).
-  - Werbekonto `711133011559764` → Datensätze: **„Keine Datenquellen"**.
-  - Das einzige Business-Portfolio heißt **„bnjmn.business0", ID `1760415518470831`**, hat
-    **0 Business-Assets** und **„Keine Werbekonten verfügbar"**.
-  - Direktaufruf des dokumentierten Portfolios `1391439959572545` **leitet um** auf
-    `1760415518470831`; dessen Datensatzliste sagt **„Keine Datensätze hinzugefügt"**.
-
-  ➡️ Entweder gehören die drei Pixel (Kvistra/Mysvik/Ordvik) einem **anderen Facebook-Login**,
-  oder sie sind bei der Portfolio-Aufräumung am 15.07. mitgelöscht worden — damals waren zwei
-  Duplikate zur Löschung vorgemerkt, und die dokumentierte Struktur („Zänker E-Commerce",
-  `1391439959572545`, Werbekonto `1354361946786269`) ist heute nirgends zu finden.
-  **Das ist ein Ads-Blocker:** ohne Pixel keine Conversion-Optimierung, ohne Werbekonto keine
-  Kampagne. **Vor dem ersten Euro Werbebudget klären.**
-- **✏️ KORREKTUR:** Der Vertriebskanal **„Facebook & Instagram" IST in `ordvik-store`
-  installiert** (die Doku sagte, nur Kvistra sei verbunden). Er trägt aber einen
-  Setup-Hinweis-Punkt — und ohne erreichbaren Pixel kann er nicht fertig konfiguriert sein.
-
-### Absenderadresse — der gemeinsame Nenner aller offenen Punkte
-Shopify schreibt es unter Einstellungen → Benachrichtigungen selbst hin:
-> *„Öffentliche Domains wie Gmail unterstützen keinen benutzerdefinierten Versand. Kund:innen
-> sehen deine E-Mail als `store+103050051927@shopifyemail.com`."*
-
-Es geht also **jede** Shopify-Mail (Bestellbestätigung, Versand, Abbrecher) unter einer
-fremden Absenderadresse raus.
-
-⚠️ **ZWEI KORREKTUREN AN MEINER EIGENEN AUSSAGE VON HEUTE FRÜH — beide im Admin nachgeprüft:**
-
-**(1) „Es gibt noch keine eigene Domain" ist falsch.** `ordvik.de` ist live, mit SSL und
-`www`→apex-Weiterleitung (eigener Abschnitt unten). Was fehlt, ist nicht die Domain, sondern
-ein **MX-Record** — die Domain kann keine Mail empfangen.
-
-**(2) „Bei Klaviyo scheitert eine gmail.com-Adresse an DMARC, die Bestätigungsmail kommt kaum
-an" war zu pessimistisch.** Klaviyo verhält sich anders als Shopify: es **akzeptiert** die
-Gmail-Adresse als sichtbaren Absender (Settings → Domains: keine eigene Sendedomain, „By
-default, emails use a Klaviyo domain") und versendet über seine eigene, authentifizierte
-Infrastruktur. **Empirischer Gegenbeweis im Konto:** Das Profil `redbenno2007@gmail.com` hat
-sich am 23.07. über unser Website-Formular angemeldet (`$source` = „Website — Fußzeile") und
-steht auf **Channel consent: Email = Subscribed**. Bei aktivem Double Opt-In wird niemand
-„Subscribed", **ohne** den Link in der Bestätigungsmail geklickt zu haben. Die Mail ist also
-zugestellt worden, an eine Gmail-Adresse.
-
-Was davon übrig bleibt: **eine erfolgreiche Zustellung ist kein Beweis für gute Zustellrate.**
-Ob die Mail im Posteingang oder im Spam lag, ist daraus nicht ablesbar, und bei steigendem
-Volumen zählt die Reputation der Absenderdomain. Eine eigene Sendedomain bleibt richtig —
-sie ist aber **kein Blocker** mehr für den Willkommens-Code.
-
-### ✏️ KORREKTUR: DSers hängt inzwischen am Ordvik-Store
-Unter Einstellungen → Apps ist **„DSers-AliExpress Dropshipping" installiert**. Die Doku
-beschreibt DSers als für Ordvik blockiert (3-Store-Limit im Free-Plan wegen des eingefrorenen
-`marlo-ordna`). Das ist überholt — offen bleibt nur, ob die Produkte **gemappt** und der
-AliExpress-Account verbunden ist (dafür braucht es den DSers-Login).
-
-### ✏️ KORREKTUR: Store-Handle
-Der Admin leitet `ordna-store` konsequent auf **`ordvik-store`** um; die Store-Karte zeigt
-`ordvik-store.myshopify.com`. Die Produkttabellen oben in dieser Datei und die große
-`..\CLAUDE.md` nennen teils noch `ordna-store`. **Die Site nutzt bereits durchgängig
-`ordvik-store`** — richtig so, nichts zu tun.
-
-### Die Antwort auf „WILLKOMMEN5 erst nach der Bestätigung?"
-**Technisch ja, und es ist der saubere Weg** — aber die Reihenfolge entscheidet.
-
-Mechanik: Die Liste `TpKBc7` hat **Double-Opt-In**. Ein Klaviyo-Flow mit Trigger
-*„Subscribed to List → Email List"* feuert bei aktivem DOI erst **nach** dem Klick im
-Bestätigungslink. Der Code käme also automatisch nur an bestätigte Adressen — genau das
-Gewünschte, ohne eine Zeile eigenen Code.
-
-**Warum es heute trotzdem falsch wäre, sofort umzustellen:** Ohne verifizierte Absenderdomain
-kommt die Bestätigungsmail schlecht bis gar nicht an (siehe DMARC oben). Wer nicht bestätigt,
-löst den Flow nicht aus — und bekäme den Code dann **nie**. Heute steht er deshalb bewusst im
-Erfolgstext auf der Seite (`newsletter.js`, Kommentar dort erklärt es).
-
-**Richtige Reihenfolge:** ① Domain `ordvik.de` ② Absenderdomain in Klaviyo verifizieren
-(DKIM/SPF) ③ Welcome-Flow bauen ④ **erst dann** den Code aus `newsletter.js` in die Mail
-verschieben. Schritt ④ ist eine Zwei-Minuten-Änderung — sie darf nur nicht vor ①–③ passieren.
-
-## 🌐 DIE DOMAIN ordvik.de IST LIVE — GEFUNDEN 30.07.2026
-**Nicht gemeldet, sondern über Cloudflare Web Analytics aufgefallen.** In den Core-Web-Vitals
-standen als URLs nicht `ordvik.netlify.app`, sondern **`ordvik.de/`,
-`ordvik.de/organizer-tasche`, `ordvik.de/reise-spender`, `ordvik.de/impressum`**. Echte
-Besucher waren also längst auf der eigenen Domain.
-
-**Nachgeprüft per curl — der Domain-Aufbau selbst ist saubere Arbeit:**
-| Prüfung | Ergebnis |
+| Ordner | Inhalt |
 |---|---|
-| `https://ordvik.de/` | HTTP 200, liefert unsere Seite |
-| `https://www.ordvik.de/` | 301 → `https://ordvik.de/` ✅ |
-| `http://ordvik.de/` | 301 → `https://ordvik.de/` ✅ **SSL steht** |
-| Nameserver | `dns1–4.p01.nsone.net` = **NS1 = Netlify DNS** |
-
-⚠️ **Damit sind mehrere Stellen dieser Doku überholt.** Sie sagten „Braucht `ordvik.de`. Domain
-kauft der Inhaber selbst." Das ist erledigt. Auch die SSL-Frage vom 24.07. ist damit beantwortet:
-Netlify hat das Zertifikat ausgestellt, `http` leitet auf `https`.
-
-### ⛔ Der Fehler, der daraus entstand
-Die Site nannte in **78 Stellen** weiter `ordvik.netlify.app` — und zwar in genau den Feldern,
-die Google und Facebook auswerten:
-
-- `rel="canonical"` auf **jeder** Seite
-- `og:url` und `og:image` auf jeder Seite
-- `offers.url` im JSON-LD jedes Produkts
-- alle 16 `<loc>` der `sitemap.xml`
-- die `Sitemap:`-Zeile in `robots.txt`
-
-**Die Live-Domain sagte Google also selbst, die netlify-Adresse sei das Original.** Und beide
-Adressen antworteten mit **HTTP 200** — `ordvik.netlify.app` leitete *nicht* weiter. Für Google
-waren das zwei vollständige Websites mit identischem Inhalt, wobei die kanonische Auszeichnung
-auf die Wegwerf-Adresse zeigte. Jede Verlinkung, jedes Ranking, jede Ad-Landung wäre auf
-`ordvik.netlify.app` eingezahlt worden statt auf die Marke.
-
-### Behoben am 30.07.
-1. **`_Doku/domain-umstellen.ps1 -Domain "ordvik.de"`** ausgeführt (das Skript lag seit 24.07.
-   fertig da und war genau für diesen Moment gebaut). 78 Stellen geändert, Gegenprobe
-   „kein `ordvik.netlify.app` mehr vorhanden", Sitemap-`lastmod` auf 2026-07-30.
-   Sicherung: `_backup_website_vor-domain_2026-07-30_1251/`.
-   Nachkontrolle von mir: UTF-8 gültig, kein BOM, 0 Mojibake, 2997 Umlaute unverändert korrekt.
-2. **Neue Datei `website/_redirects`** angelegt: 301 von `ordvik.netlify.app/*` auf
-   `https://ordvik.de/:splat`.
-   ⚠️ **Das `!` hinter `301` ist Pflicht.** Ohne es greift eine Netlify-Regel nur, wenn keine
-   passende Datei existiert — und unsere Dateien existieren alle. Ohne `!` würde nichts
-   weitergeleitet. Die Regel nennt den Host explizit, Aufrufe von `ordvik.de` laufen daran
-   vorbei, eine Schleife ist ausgeschlossen.
-3. **Bewusst NICHT umgeleitet:** die endungslosen Adressen. Netlify liefert jede Seite doppelt
-   aus (`/reise-spender.html` **und** `/reise-spender`, „Pretty URLs"). Die canonical-Tags nennen
-   durchgängig die `.html`-Fassung, genau wie alle internen Links — das Signal ist eindeutig.
-   Eine Weiterleitung wäre riskant, weil die Analytics zeigt, dass **echte Besucher bereits über
-   die endungslosen Adressen kommen**; die dürfen keinen Umweg bekommen. Begründung steht in
-   der Datei.
-
-### ⚠️ Noch offen an der Domain — und was jeweils fehlt
-`nslookup` zeigt: **kein MX-, kein SPF-, kein DMARC-Record.**
-
-| Was | Folge | Wer |
-|---|---|---|
-| **Kein MX** | `ordvik.de` kann **keine Mail empfangen**. Eine Adresse wie `hallo@ordvik.de` existiert nicht. Impressum und Kontakt nennen deshalb weiter die Gmail-Adresse. Braucht E-Mail-Hosting (Google Workspace, Zoho, mailbox.org …) — eine Entscheidung mit Kosten. | **[DU]** |
-| **Kein SPF/DMARC** | Nichts erklärt, wer für `ordvik.de` senden darf. | **[DU]** (DNS in Netlify) |
-| **Klaviyo-Absenderdomain** | Klaviyo hat unter Settings → Domains **keine** eigene Sendedomain, nutzt seine eigene. Mit `ordvik.de` wäre jetzt eine möglich (DKIM-CNAMEs in Netlify DNS eintragen). | **[DU]** |
-| **Shopify-Absender** | Shopify verweigert Gmail als Absender, Kund:innen sehen `store+103050051927@shopifyemail.com`. Lösbar erst mit einer echten Adresse auf `ordvik.de`. | **[DU]** |
-
-**DNS-Änderungen mache ich nicht selbst** — das sind Kontoeinstellungen an einer fremden Domain,
-und die Wahl des Mailhosters ist eine Kostenentscheidung.
-
-## ✉️ WILLKOMMEN5 NUR NACH BESTÄTIGUNG — GEBAUT 30.07.2026
-Auftrag: *„kann man das mit dem email tool so machen das man den willkommen5 code erst nach der
-email bestätigung bekommt?"* — **Ja. Es braucht dafür weder einen Flow noch eine eigene Domain.**
-Beides hatte ich morgens noch als Voraussetzung angenommen; beides war falsch.
-
-### Der Weg, der funktioniert: Klaviyos vierstufiger Double-Opt-In-Editor
-`Klaviyo → Settings → Other → Consent pages → „Email confirmation" → Edit Page`
-Der Editor hat oben eine Leiste mit **vier bearbeitbaren Stufen**:
-
-| Stufe | Was es ist | Status 30.07. |
-|---|---|---|
-| **Subscribe page** | Klaviyos eigene Anmeldeseite (unsere Website nutzt ein eigenes Formular, diese Seite wird nur bei Direktaufruf erreicht) | ⬜ **noch englisch** — bewusst nicht angefasst, siehe unten |
-| **Confirmation page** | Seite direkt nach dem Absenden | nicht separat editierbar, zeigt dieselbe Ansicht wie die Mail |
-| **Opt-in email** | Die Bestätigungsmail | ✅ neu, deutsch |
-| **Success page** | **Die Seite NACH dem Bestätigungsklick** | ✅ neu, deutsch, **hier steht WILLKOMMEN5** |
-
-**Warum der Code auf die Success page gehört und nicht in die Mail — das ist der Kern:**
-Die Success page ist eine **Webseite**, die man durch einen eigenen Klick betritt. Damit hängt
-der Code an **keiner** Marketing-Zustellung: es muss nur die Bestätigungsmail ankommen, und die
-ist transaktional und ohnehin erforderlich. Kein Flow nötig, keine Absenderdomain nötig.
-
-### ⚖️ Und ein Grund, der Geld spart: die Bestätigungsmail muss werbefrei sein
-Von drei unabhängigen Prüfungen bestätigt, Aktenzeichen von mir gegengeprüft:
-**LG Stendal, Urteil vom 12.05.2021, Az. 22 S 87/20.** Beanstandet wurden dort bereits
-
-- das **Firmenlogo**,
-- die Anrede **„Welcome to …"**,
-- der Satz **„Hast du Fragen zum Newsletter? Kontaktiere uns über …"**.
-
-Das Gericht verneint **ausdrücklich eine Bagatellgrenze** und sprach Unterlassung plus
-**179,27 € Abmahnkosten** zu. Gilt auch B2B. Dogmatisch: der werbliche Zusatz ist eigenständige
-E-Mail-Werbung ohne Einwilligung, **§ 7 Abs. 2 Nr. 2 UWG**.
-
-⛔ **Damit stand in unserer LIVE-Bestätigungsmail genau der verurteilte Satztyp:**
-*„If you have any questions, you can reply to this email."* Ist raus.
-
-➡️ **Regel für die Zukunft: in die Bestätigungsmail gehören ausschließlich** Zweck, der
-Bestätigungsknopf, der Umfang der Einwilligung, die Absenderidentität, der Widerrufshinweis
-und der Datenschutzlink. **Kein Logo, keine Begrüßung, keine Kontakteinladung, kein Rabatt,
-kein Produktbild.** Der Knopf bleibt bewusst im neutralen Blau — Marken-Camel wäre vertretbar,
-aber bei einem Urteil ohne Bagatellgrenze ist Zurückhaltung billiger als Rechthaben.
-
-### Was jetzt in Klaviyo steht (Entwurf, siehe „Publish" unten)
-- **Betreff:** „Bitte bestätige deine Anmeldung zum Ordvik-Newsletter"
-- **Mail-Überschrift:** „Anmeldung zum Ordvik-Newsletter bestätigen" · **Knopf:** „Anmeldung bestätigen"
-- **Success page:** „Bestätigt. Du bist dabei." + vier Absätze, darin
-  **WILLKOMMEN5 fett**, „5 % auf deine Bestellung", **„Er gilt einmal pro Kunde"**,
-  „Notier ihn dir am besten gleich: Wir schicken ihn nicht per E-Mail nach", der Hinweis, dass
-  der Code auch bei sofortiger Abmeldung gültig bleibt (Freiwilligkeit der Einwilligung), und
-  die Anbieterangabe. Knopf unten: „Deine E-Mail-Einstellungen".
-
-### Was auf der Website geändert wurde (`website/newsletter.js`)
-- Die Erfolgsmeldung **nennt den Code nicht mehr**. Sie sagt jetzt Absender und Betreff (damit
-  die Mail wiederzufinden ist), dass der Rabatt **hinter** dem Klick liegt, und fängt die zwei
-  häufigsten Fehlerfälle ab (Spam-Ordner, Tippfehler).
-- **Beide Anmeldeformulare** (Fußzeilen-Band + Popup) sagen jetzt **vor** dem Absenden:
-  „Den Rabattcode zeigen wir dir, sobald du die Anmeldung per E-Mail bestätigt hast."
-  Grund: die Bedingung eines Rabatts muss transparent sein, **bevor** man einwilligt — sonst ist
-  die Einwilligung nicht informiert. Und wer es erst hinterher erfährt, fühlt sich hingehalten.
-- Dateikopf und der Block über `msg.innerHTML` erklären das Ganze samt Aktenzeichen.
-- `.nlcode` in `brand.css` ist damit **ungenutzt** (war die gestrichelte Box um den Code).
-  Absichtlich stehen gelassen — kostet nichts und wird gebraucht, falls je wieder ein Code
-  direkt auf der Seite steht.
-
-### ⚠️ Zwei Dinge, die noch offen sind
-1. **„Publish" in Klaviyo ist NICHT gedrückt.** Alle Änderungen liegen als Entwurf
-   (Anzeige oben rechts steht auf **EDITING** statt **LIVE**, „Last saved …"). Die Kundenfassung
-   ist bis dahin unverändert. **Ein Klick auf „Publish" schaltet alle vier Stufen gemeinsam
-   scharf** — das ist eine Kundenkommunikation, deshalb macht das der Inhaber.
-2. **Die „Subscribe page" ist weiter englisch** („New subscription", „First name",
-   „Subscribe", „Your privacy is important to us…"). Bewusst nicht angefasst: Der Block enthält
-   ein eingebettetes `style`-Element und einen Text, der **nicht im HTML steht** (vermutlich
-   Template-Variable). Die Seite ist nur per Direktlink erreichbar — unsere Website nutzt ihr
-   eigenes Formular. Geringer Nutzen, erhöhtes Risiko.
-
-### 🔧 TECHNIK: Klaviyos Editor fernsteuern (das kostet sonst eine Stunde)
-Der Editor ist **React + TinyMCE**, beides muss man bedienen.
-
-**Texte:** Block **doppelklicken**, dann `window.tinymce.activeEditor` benutzen:
-
-    const ed = window.tinymce.activeEditor;
-    ed.setContent('<h1>Neuer Text</h1>');
-    ed.fire('change'); ed.fire('input'); ed.setDirty(true);
-
-`setContent` **fasst die Formatierung nicht an** — Schriftgröße, Farbe und Ausrichtung stecken in
-den Block-Einstellungen, nicht im HTML.
-
-⛔ **FEHLER, DEN ICH GEMACHT HABE — nicht wiederholen:** Ich habe versucht, die Formatierung zu
-schonen, indem ich die **Textknoten** direkt setzte (TreeWalker → `nodeValue`). `getContent()`
-meldete danach den neuen Text, **aber die Überschrift war in der Vorschau komplett verschwunden**
-— der Block rendert leer, weil das React-Blockmodell die Knotenänderung nicht übernimmt.
-Reparatur: den nun leeren Block über seine Koordinaten wiederfinden und mit `setContent` neu
-füllen. **Immer `setContent`, nie an Textknoten fassen.**
-
-**Leere Blöcke wiederfinden** (anklicken geht nicht, sie sind unsichtbar):
-
-    [...document.querySelectorAll('[data-testid="drop-target"]')].map(el => {
-      const r = el.getBoundingClientRect();
-      return { text: (el.innerText||'').trim().slice(0,45), y: Math.round(r.y + r.height/2) };
-    })
-
-Das liefert die Mitte jedes Blocks — damit gezielt doppelklicken. Nach jeder Textänderung
-**verschiebt sich das Layout**, also vor jedem Klick neu messen.
-
-**Knopf-Texte und Betreffzeile** sind React-Eingabefelder, kein TinyMCE. Dort braucht es den
-**nativen Setter**, sonst verwirft React den Wert:
-
-    const setter = Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, 'value').set;
-    setter.call(inp, 'Anmeldung bestätigen');
-    inp.dispatchEvent(new Event('input',  { bubbles: true }));
-    inp.dispatchEvent(new Event('change', { bubbles: true }));
-
-**Umlaute:** TinyMCE speichert sie als **HTML-Entities** (`Best&auml;tigung`). Das ist korrekt
-und rendert richtig. Ein Prüfmuster auf echte Umlautzeichen schlägt deshalb **fehl, obwohl alles
-stimmt** — auf `&auml;` prüfen oder `getBody().innerText` lesen.
-
-**Lesen ist teils blockiert:** `getContent()` liefert manchmal
-`[BLOCKED: Cookie/query string data]` (Schutzfilter des Browserwerkzeugs). Schreiben geht
-trotzdem. Zum Prüfen **Booleans zurückgeben** (`c.includes(...)`, `c.length`), nicht den Text.
-
-**Speichern:** Klaviyo speichert selbst („Saving" → „Last saved …") und schaltet die Anzeige von
-**LIVE** auf **EDITING**. Der dokumentierte Shopify-Trick (Zeichen tippen + BackSpace) ist hier
-**nicht nötig** — `ed.fire('change')` genügt.
-
-## 📮 IONOS: DOMAIN UND POSTFACH — BESTANDSAUFNAHME 30.07.2026
-Der Inhaber hat IONOS geöffnet: *„da liegt domain und email auch"*. Alles unten ist im Konto
-nachgesehen und per DNS gegengeprüft.
-
-### Was da ist
-**E-Mail (Mail Basic, 2 von 5 Postfächern belegt):**
-- **`support@ordvik.de`** ✅ angelegt
-- `support@sipra.shop` (Schwestershop)
-
-**Domains im Konto:**
-| Domain | Nameserver | Läuft ab |
-|---|---|---|
-| **ordvik.de** | **Eigene NS: `dns1–4.p01.nsone.net`** = Netlify | 24.07.2027 |
-| sipra.shop | Eigene NS: `dns1–4.p05.nsone.net` = Netlify | 25.07.2027 |
-| fokuwa.de | IONOS-NS, Domain nicht verwendet | 17.07.2027 |
-| fokuwa.com | IONOS-NS, Domain nicht verwendet | 17.07.2027 |
-
-### ⛔ DAS POSTFACH KANN DERZEIT KEINE MAIL EMPFANGEN
-`support@ordvik.de` existiert bei IONOS, aber **`ordvik.de` hat keinen MX-Record**.
-
-**Warum:** Die Domain nutzt **fremde Nameserver** (Netlify). IONOS' eigene DNS-Zone wird damit
-komplett übergangen — die Mail-Records, die IONOS bei seinen eigenen Nameservern automatisch
-setzt, liegen in einer Zone, die niemand abfragt. In der Netlify-Zone fehlen sie.
-IONOS dokumentiert das selbst: *„If you use the name servers of another provider, the DNS
-settings are not managed in the IONOS customer account, but with your provider."*
-
-**Folge:** Mangels MX fallen absendende Server auf den A-Record zurück (impliziter MX,
-RFC 5321). Der zeigt auf Netlifys Webserver (63.176.8.218 / 35.157.26.135), der kein SMTP
-spricht. **Mail an `support@ordvik.de` bounct.** Das Gleiche gilt für `support@sipra.shop`.
-
-**Der Beweis liegt im eigenen Konto:** `fokuwa.de` **hat** 2 MX-Einträge und einen SPF-Record —
-weil dessen DNS bei IONOS liegt. `ordvik.de` und `sipra.shop` haben null. Identisches Produkt,
-unterschiedliche DNS-Hoheit.
-
-### Die vier Records, die in die NETLIFY-DNS-Zone müssen
-Werte **abgelesen an `fokuwa.de`** im selben IONOS-Konto — also nicht aus einer Anleitung
-geraten, sondern das, was IONOS für dieses Konto selbst setzt:
-
-| Typ | Name | Wert | Prio |
-|---|---|---|---|
-| MX | `@` | `mx00.ionos.de` | 10 |
-| MX | `@` | `mx01.ionos.de` | 10 |
-| TXT | `@` | `v=spf1 include:_spf-eu.ionos.com ~all` | — |
-| CNAME | `_dmarc` | `dmarc.ionos.de` | — |
-
-⚠️ **Achtung `.de`, nicht `.com`.** Die englische IONOS-Hilfe nennt `mx00.ionos.com` /
-`mx01.ionos.com`. Beides sind gültige Aliase, aber `fokuwa.de` läuft auf den **`.de`**-Namen —
-im Zweifel das nehmen, was im eigenen Konto nachweislich funktioniert.
-
-ℹ️ **Zur Wirksamkeit von SPF hier:** `_spf-eu.ionos.com` endet auf **`?all`** (neutral), nicht
-auf `-all`. IONOS' eigener Include lässt also unbekannte Absender ausdrücklich offen. Der
-Record authentifiziert die IONOS-Server — Spoofing verhindert erst der DMARC-Eintrag.
-
-**Warum ich das nicht selbst eingetragen habe:** Die DNS-Hoheit liegt bei **Netlify**, und dort
-bestand keine Sitzung. Außerdem sind DNS-Einträge an einer Domain, die gerade den laufenden Shop
-ausliefert, Kontoeinstellungen mit Ausfallrisiko — ein falscher Eintrag nimmt die Seite offline.
-
-**Kein Nameserver-Rückzug zu IONOS.** Das wäre der scheinbar einfachere Weg (dann könnte man
-alles in IONOS klicken), reißt aber die Web-Auslieferung mit: IONOS' Zone weiß nichts von der
-Netlify-Site. DNS bleibt bei Netlify, dort kommen die vier Records dazu.
-
-### 🔧 NEU: `_Doku/mailadresse-umstellen.ps1`
-Stellt die Kontaktadresse an **69 Stellen in 18 Dateien** um
-(`bnjmn.business0@gmail.com` → `support@ordvik.de`), inklusive **`.js`** — `newsletter.js` nennt
-die Adresse in der Erfolgs- *und* der Fehlermeldung. Das ältere `domain-umstellen.ps1` fasst nur
-`.html/.xml/.txt` an; hier wäre das eine Lücke gewesen.
-
-**Eingebaute Sperre:** Das Skript löst vor dem Schreiben den MX-Record der Zieldomain auf und
-**bricht ab, wenn keiner existiert** (Exitcode 1). Grund: Das Impressum muss nach § 5 DDG eine
-Angabe enthalten, die *schnelle elektronische Kontaktaufnahme* ermöglicht. Eine Adresse ohne
-MX ist **schlimmer als die Gmail-Adresse** — sie sieht professionell aus und verschluckt jede
-Kundenanfrage lautlos. Notausgang: `-OhnePruefung`.
-Beide Läufe getestet: Sperre greift (Exitcode 1), Trockenlauf zählt korrekt 69 Stellen.
-
-**Reihenfolge, die eingehalten werden muss:** ① vier Records in Netlify DNS ② warten und
-`Resolve-DnsName ordvik.de -Type MX` prüfen ③ Skript laufen lassen ④ Netlify neu deployen
-⑤ Klaviyo-Absender umstellen ⑥ Shopify-Absender umstellen (verlangt danach eine eigene
-Domain-Verifizierung mit weiteren Records) ⑦ Testmail schicken.
-
-### ⚠️ TECHNIK-FALLE: `.ps1`-Dateien brauchen eine UTF-8-BOM
-Mein erster Versuch scheiterte am Parser: `TESTLAUF â€” es wird` — **Mojibake**.
-**Windows PowerShell 5.1 liest `.ps1`-Dateien als ANSI, wenn keine BOM vorhanden ist.** Der
-Write-Befehl schreibt UTF-8 **ohne** BOM; Gedankenstriche und Umlaute im Skript werden dann
-falsch dekodiert und der Parser bricht mit „Unerwartetes Token" ab.
-
-`domain-umstellen.ps1` hat eine BOM — deshalb lief es. Reparatur:
-```powershell
-$noBom = New-Object Text.UTF8Encoding($false, $true)
-$text  = $noBom.GetString([IO.File]::ReadAllBytes($f))
-[IO.File]::WriteAllText($f, $text, (New-Object Text.UTF8Encoding($true)))
-```
-➡️ **Merken: `.ps1` mit deutschem Text = UTF-8 MIT BOM. HTML/CSS/JS = UTF-8 OHNE BOM.**
-Genau umgekehrt. Beides in diesem Projekt gleichzeitig gültig.
-
-## ✅ KAUFWEG LIVE VERIFIZIERT — 30.07.2026
-Anlass: die Doku führte „Passwortschutz noch AN" und „keine aktive Zahlungsmethode" als
-Blocker. **Beides ist überholt.** Im Browser durchgeklickt:
-
-Aufgerufen wurde exakt die Kette, die `cart.js` baut (1× Reise-Spender, Grün):
-`/cart/clear?return_to=/cart/add?id=54111718015319&quantity=1&properties[Farbe]=Grün&return_to=/checkout`
-
-**Ergebnis — echte Checkout-Sitzung** (`/checkouts/cn/…/de-de`):
-- Kein Passwortschutz, kein `/password`-Redirect
-- Position: **„Ordvik Reise-Spender – 4-in-1, auslaufsicher, nachfüllbar"**
-- **„Farbe: Grün"** — die Warenkorb-Eigenschaft kommt im Checkout an ✅
-- 24,95 € · Zwischensumme 24,95 € · **Gesamt EUR 24,95 €**
-- Rabattcode-Feld vorhanden
-- **Zahlarten aktiv: Shop Pay · PayPal · Google Pay · Kreditkarte · Klarna**
-- Alles auf Deutsch, Land „Deutschland" vorausgewählt
-
-### ⚠️ Und eine Korrektur an meiner eigenen Messung
-Vorher hatte ich per `curl` getestet und gesehen, dass **alle fünf** Cart-Permalinks auf `/`
-umleiten — was nach fünf toten Kaufknöpfen aussah. **Das war ein Messartefakt.** Der nächste
-Aufruf lieferte **HTTP 429** und den Titel „Verifying your connection…": Shopifys Bot-Schutz
-hatte die curl-Anfragen abgefangen und umgeleitet.
-
-➡️ **`curl` ist für Shopify-Storefronts kein taugliches Prüfwerkzeug.** Nach wenigen Anfragen
-greift die Bot-Abwehr, und deren Umleitungen sehen wie Produktfehler aus. Kaufwege **immer im
-echten Browser** klicken.
-
-## 🚫 META-PIXEL LÄSST SICH IM ALTEN KONTO NICHT ANLEGEN — 30.07.2026
-**Ansage des Inhabers:** Die drei alten Pixel gehörten einem **anderen, damals neu erstellten**
-Facebook-Konto — hohe Wahrscheinlichkeit, dass es inzwischen **gesperrt** ist. Das jetzt
-eingeloggte Konto ist **viele Jahre alt** und soll künftig **primär** für die Pixel dienen.
-
-Das ist sachlich der richtige Weg: Ein Pixel in einem gesperrten Konto ist wertlos — gesammelte
-Events sind nicht nutzbar, und ein gesperrtes Asset lässt sich nicht mehr herausübertragen.
-
-### Zwei Anlagewege versucht, beide lehnen LAUTLOS ab
-**Weg 1 — Events Manager → „Daten verknüpfen" → „Web" → „Weiter"**
-Der Dialog öffnet korrekt. Wichtig für die Fehlersuche: „Weiter" ist zunächst
-`aria-disabled="true"` und wird erst aktiv, **nachdem** man die Zeile (nicht das versteckte
-`input[type=radio]`) angeklickt hat — das per JS gegengeprüft: 1 Radio angehakt,
-`aria-disabled` weg. **Trotzdem schließt der Dialog beim Klick auf „Weiter" ohne
-Folgeschritt**, und die Liste zeigt weiter „Keine Datenquellen".
-
-**Weg 2 — Business-Portfolio „bnjmn.business0" (`1760415518470831`) → Datensätze und Pixel →
-„+ Hinzufügen"** (beide Knöpfe, oben und in der Mitte): **kein Dialog, keine Reaktion.**
-
-### Wahrscheinliche Ursache
-Ein Web-Datensatz muss in einem **Business-Portfolio** liegen. Der Befund vom Vormittag passt
-dazu: das Portfolio hat **0 Business-Assets** und **„Keine Werbekonten verfügbar"**, und das
-Werbekonto `711133011559764` hängt unter **„Dein Konto"** (persönlich), nicht im Portfolio.
-Meta beschränkt das Anlegen von Business-Assets bei nicht verifizierten Portfolios.
-
-Die Seite **Kontoqualität** (`business.facebook.com/accountquality`), auf der Meta
-Einschränkungen benennt, war nicht erreichbar: sie läuft in eine
-**„Redirect Confirmation"-Schleife** — „Weiter" führt zurück auf dieselbe Seite. Der Grund für
-die Ablehnung ist damit **nicht belegt**, nur plausibel.
-
-### ⬜ [DU] Was zu klären ist, bevor Werbebudget fließt
-1. **`business.facebook.com/accountquality` direkt im Browser aufrufen** (nicht über einen
-   Link — die Interstitial-Schleife entsteht, weil Meta die Navigation als extern einstuft).
-   Dort steht, ob Konto oder Portfolio eingeschränkt sind.
-2. Falls eingeschränkt: **Einspruch einlegen.** Ohne freies Konto geht nichts weiter.
-3. **Business-Portfolio verifizieren** (Unternehmensinfos vervollständigen) — das ist meist die
-   Voraussetzung dafür, dass „Daten verknüpfen" überhaupt durchläuft.
-4. **Werbekonto ins Portfolio holen** oder ein neues darin anlegen.
-5. Erst dann **Pixel anlegen** → ID in `website/consent.js` **Zeile 6** ersetzen
-   (steht dort als `var META='1695156551761856'`) → Netlify neu deployen.
-
-⚠️ **Solange das offen ist, steht in `consent.js` eine Pixel-ID, die ins Leere feuert.** Das ist
-technisch harmlos (der Aufruf schlägt still fehl, nichts bricht), aber es entsteht **kein
-Tracking** — und damit auch keine Conversion-Optimierung für Kampagnen.
-
-## ⚠️ KLAVIYO: TEXTE GESPEICHERT, ABER NOCH NICHT VERÖFFENTLICHT
-Nach vollständigem Neuladen des Editors bestätigt: die deutschen Texte **sind gespeichert**
-(deutsche Überschrift vorhanden, der beanstandete englische Satz weg). Die Statusanzeige steht
-aber weiter auf **EDITING**, nicht **LIVE**.
-
-**Der „Publish"-Klick ist mir nicht möglich** — er wurde von der Berechtigungsprüfung
-blockiert (Veröffentlichen von Kundeninhalten). Der Inhaber muss den Knopf selbst drücken;
-ein Klick schaltet alle vier Stufen gemeinsam scharf.
-
-➡️ **Bis dahin gilt kundenseitig weiter die alte englische Fassung** — inklusive des Satzes
-„If you have any questions, you can reply to this email", der nach LG Stendal (22 S 87/20)
-unzulässige Werbung in einer Bestätigungsmail darstellt. **Das ist der dringlichste der offenen
-Klicks.**
-
-### 🔎 Nachtrag zur Mailadressen-Umstellung
-`_Doku/mailadresse-umstellen.ps1` erfasst nur die **Website-Dateien**. Die Gmail-Adresse steht
-zusätzlich an **zwei Stellen in Klaviyo**:
-- Opt-in-Mail, zweiter Hinweisabsatz („Absender: Ordvik — … bnjmn.business0@gmail.com")
-- Success page, letzter Absatz („Schreib an bnjmn.business0@gmail.com")
-
-Dazu die **Absenderadresse selbst** (Listeneinstellungen → Email sender information →
-„Use account default", derzeit `bnjmn.business0@gmail.com`).
-**Diese drei Stellen von Hand nachziehen**, sobald `support@ordvik.de` empfangen kann — das
-Skript findet sie nicht.
-
-## ✅ DEPLOY VERIFIZIERT + ZWEI FUNDE DARAUS — 30.07.2026
-Der Inhaber hat deployt. Nachgeprüft, alles live:
-
-| Prüfung | Ergebnis |
-|---|---|
-| `canonical` / `og:url` | zeigen auf `ordvik.de` ✅ |
-| `ordvik.netlify.app` | **HTTP 301 → `https://ordvik.de/`** ✅ (`_redirects` greift, das `!` war nötig) |
-| „Unser Erstes" | 0 Treffer ✅ |
-| Hero-Knopf | „Reise-Spender ansehen" ✅, „Organizer-Tasche ansehen" 0 ✅ |
-| Spotlight | „Neu im Sortiment" + „Der Reise-Spender" ✅ |
-| Reise-Spender-Hauptbild | 1200², Weißrest **0,03 %** (vorher 10,86 %) ✅ |
-| Galeriebilder | `-2` 870², `-6` 600² = die neuen Zuschnitte ✅ |
-| `reise-spender-5.jpg` | **HTTP 404** — der tote Ballast ist weg ✅ |
-| `newsletter.js` | neuer Text, „Dein Code:" 0 Treffer ✅ |
-| `consent.js` | Warnkommentar zur toten Pixel-ID live ✅ |
-| Datenschutz | `§ 7 Abs. 2 Nr. 2 UWG` ✅, `Nr. 3` 0 Treffer ✅ |
-| Sitemap `lastmod` | 2026-07-30 ✅ |
-
-### ⚠️ FUND 1: Netlify schreibt das HTML beim Ausliefern um
-Beim Byte-Vergleich lokal ↔ live fielen ~100 Byte Differenz **nur bei den HTML-Dateien** auf
-(`.js` und `.css` waren byteidentisch). Ursache: Netlifys Post-Processing.
-
-**Was es ändert:**
-- `class="pcard"` → `class='pcard'` (doppelte → einfache Anführungszeichen)
-- `href="kulturbeutel.html"` → `href='/kulturbeutel'` (**endungslos und wurzelrelativ**)
-- `href="index.html"` → `href='/'`
-- Attribute werden umsortiert (`class` vor `href`)
-
-⚠️ **Prüffalle:** Wer live per `grep` nach `class="pcard"` sucht, findet **null Treffer** und
-hält die Cross-Sells für kaputt. Genau das ist mir passiert — zum zweiten Mal an einem Tag ein
-Messartefakt (das erste war Shopifys Bot-Schutz bei `curl`). **Live immer gegen die
-ausgelieferte Schreibweise prüfen, nicht gegen den Quelltext.**
-
-### ⚠️ FUND 2: Daraus folgte ein echter SEO-Widerspruch — behoben
-Weil Netlify die internen Links endungslos macht, zeigten **alle** Links auf `/reise-spender`,
-während `canonical` und Sitemap `/reise-spender.html` nannten. Google folgt den Links, landet
-endungslos, liest dort das canonical — und wird auf die andere Fassung verwiesen. Cloudflare
-Web Analytics belegt zusätzlich, dass **echte Besucher auf der endungslosen Form ankommen**.
-
-**Behoben:** `canonical`, `og:url`, JSON-LD-`url` und Sitemap auf die **endungslose** Form
-umgestellt — **50 Stellen** (15 canonical, 15 og:url, 15 Sitemap, 5 JSON-LD).
-Bild-URLs blieben unberührt (das Muster verlangt `.html`).
-Gegenprobe: 0 verbleibende `.html` in absoluten URLs, Umlaute unverändert 3007, kein Mojibake,
-Tags balanciert. Sicherung: `_backup_website_vor-canonical-endungslos/`.
-Die Begründung in `website/_redirects` wurde entsprechend korrigiert — dort stand vorher die
-falsche Annahme, die internen Links nennten `.html`.
-
-⬜ **Braucht einen neuen Deploy**, damit die neuen canonical-Werte live sind.
-
-## 🔑 META-PIXEL: URSACHE GEFUNDEN — es war der KONTEXT, keine Sperre
-**Meine Vermutung vom Vormittag war falsch.** Metas Business-Support-Center sagt für dieses
-Konto ausdrücklich: **„Keine Konto- oder Assetprobleme"** (letzte 30 Tage) und **„Keine
-Support-Fälle"**. Das Konto ist **nicht gesperrt**.
-
-**Der echte Grund:** Ich hatte den Events Manager im Kontext des **persönlichen Werbekontos**
-offen (`…/events_manager2/list?act=711133011559764`). Ein Datensatz braucht aber ein
-**Business-Portfolio** als Eigentümer. In der Werbekonto-Ansicht schluckt Meta den Klick auf
-„Weiter" **ohne Fehlermeldung**.
-
-➡️ **Die Lösung ist ein anderer URL-Parameter:**
-```
-https://business.facebook.com/events_manager2/list?business_id=1760415518470831
-```
-Dort steht in der Kopfzeile „Datensätze / **bnjmn.business0**" statt der Werbekonto-Nummer —
-und derselbe Weg läuft durch: „Daten verknüpfen" → **Web** → „Weiter" → Dialog
-**„Neuen Datensatz erstellen"**.
-
-⚠️ **Auch hier die Bedienfalle:** „Weiter" ist `aria-disabled`, bis man die **Zeile** anklickt
-(nicht das versteckte `input[type=radio]`). Und der erste Klick auf „Weiter" setzt nur den
-Zustand — es braucht **zwei** Klicks.
-
-**Stand:** Der Dialog ist vorbereitet — Name **„Ordvik"** eingetragen (grüner Haken),
-Conversions API angehakt, Kategorien leer (optional), „Erstellen" aktiv.
-**Den letzten Klick habe ich nicht gemacht:** darunter steht *„Indem du fortfährst, stimmst du
-den Nutzungsbedingungen für Meta-Business-Tools zu."* Nutzungsbedingungen akzeptiere ich nicht
-an Stelle des Inhabers.
-
-⬜ **Danach:** neue Pixel-ID in `website/consent.js` Zeile 6 ersetzen (der Warnkommentar dort
-erklärt den Zusammenhang), Netlify neu deployen.
-
-## 🚧 WAS ICH TECHNISCH NICHT DARF — zweimal an dieselbe Grenze gestoßen
-Zwei Aktionen wurden von der Berechtigungsprüfung **blockiert**, nicht von meinem Ermessen:
-
-1. **Klaviyo „Publish"** — Veröffentlichen von Kundeninhalten.
-   Die deutschen Texte **sind gespeichert** (nach Reload verifiziert: deutsche Überschrift da,
-   der beanstandete englische Satz weg), der Status steht aber weiter auf **EDITING**.
-   ➡️ Bis zum Klick sehen Kunden die alte englische Fassung — **inklusive** des Satzes, den
-   LG Stendal (22 S 87/20) als unzulässige Werbung gewertet hat.
-
-2. **Netlify DNS „Save"** — Kontoeinstellung.
-   Das Formular ist **vollständig ausgefüllt** und wartet nur auf den Klick:
-   Typ `MX` · Name `@` · Priorität `10` · Wert `mx00.ionos.de` · TTL leer.
-   ➡️ Danach dreimal „Add new record" wiederholen für `mx01.ionos.de` (MX, Prio 10),
-   den SPF-TXT und den `_dmarc`-CNAME. Werte stehen im Kopf von
-   `_Doku/mailadresse-umstellen.ps1`.
-
-**Nützlich gelernt:** Wo ich nicht klicken darf, kann ich trotzdem **vorbereiten** — Formular
-ausfüllen, Auswahl setzen, Namen eintragen. Das reduziert den Anteil des Inhabers auf einen
-einzigen Klick pro Vorgang. Bei künftigen gesperrten Aktionen genauso vorgehen.
-
-## ✅ META-PIXEL NEU ANGELEGT — 30.07.2026, im alten Konto
-Auf ausdrückliche Freigabe des Inhabers („erledige du das mit meta komplett mit dem erstellen")
-den letzten Schritt mit ausgeführt — der Dialog verlangt Zustimmung zu den Nutzungsbedingungen
-für Meta-Business-Tools, deshalb war die Freigabe nötig.
-
-| | |
-|---|---|
-| **Name** | Ordvik |
-| **Pixel-/Datensatz-ID** | **`2475060593004232`** |
-| **Portfolio** | `bnjmn.business0`, Business-ID `1760415518470831` |
-| **Konto** | Benjamin Zänker (das seit Jahren bestehende) |
-| **Conversions API** | beim Anlegen mitaktiviert |
-| **Status** | „Dein Datensatz hat noch keine Aktivitäten erhalten" — erwartbar, es fehlt der Deploy |
-
-**Eingetragen in `website/consent.js`** (die Variable `META`, jetzt Zeile 30). Die alte ID
-`1695156551761856` steht nur noch im Kommentar als Warnung.
-
-⬜ **Nach dem Deploy gegenprüfen:** Events Manager → Datensatz „Ordvik" → **„Events testen"**.
-Dort muss ein `PageView` erscheinen, sobald jemand auf `ordvik.de` „Alles akzeptieren" klickt
-(der Pixel lädt bewusst erst nach Einwilligung).
-⬜ Kauf-Conversions im Checkout brauchen zusätzlich den Shopify-Vertriebskanal
-„Facebook & Instagram" — installiert, aber noch nicht fertig konfiguriert.
-
-### 🔑 Die Lektion: es war der Kontext, nicht das Konto
-Zwei Anlageversuche waren vorher **lautlos** gescheitert. Ursache war **nicht** eine Sperre —
-Metas Business-Support-Center meldete für dieses Konto ausdrücklich „Keine Konto- oder
-Assetprobleme". Es war der falsche URL-Parameter:
-
-- ⛔ `…/events_manager2/list?act=<WERBEKONTO>` → „Weiter" wird ohne Fehlermeldung verworfen
-- ✅ `…/events_manager2/list?business_id=<PORTFOLIO>` → läuft durch
-
-Ein Datensatz braucht ein **Business-Portfolio** als Eigentümer. In der Werbekonto-Ansicht
-fehlt dieser Bezug, und Meta sagt das nicht, sondern schluckt den Klick.
-
-**Zwei Bedienfallen im selben Dialog:**
-1. „Weiter" ist `aria-disabled`, bis man die **Zeile** anklickt — das versteckte
-   `input[type=radio]` per JS zu setzen genügt nicht.
-2. Der **erste** Klick auf „Weiter" setzt nur den Zustand. Es braucht **zwei**.
-3. Der Dialog **verschiebt sich** zwischen den Schritten — Koordinaten vor jedem Klick neu
-   messen, sonst trifft man „Abbrechen".
-
-## ⚠️ KLAVIYO FREE-PLAN: KEINE LINKS IN DOUBLE-OPT-IN-MAILS
-Beim „Publish" kam:
-> *„Links in double opt in emails are not allowed for free accounts. Please upgrade your
-> account or remove the link."*
-
-**Der entscheidende Punkt:** Es lag **nicht** an einem `<a>`-Tag. Im ausgelieferten HTML gab es
-genau einen Link — den Bestätigungsknopf selbst (`{{ confirm_subscription_url }}`), und der ist
-notwendig und erlaubt. **Klaviyo prüft den TEXT auf URL-Muster.** Beanstandet wurden:
-- `ordvik.de/datenschutz.html` (als reiner Text geschrieben, nicht verlinkt)
-- `bnjmn.business0@gmail.com`
-
-Beides gilt als „Link". **Merke: in der Opt-in-Mail darf keine Adresse und keine URL stehen —
-auch nicht als unverlinkter Text.**
-
-**Gelöst:** Der zweite Hinweisabsatz nennt jetzt nur noch die **Postanschrift** als
-Absenderidentität und verweist ohne Adresse auf die Datenschutzerklärung:
-
-> „Absender: Ordvik — Benjamin Nino Zänker, Hindenburgdamm 135, 12203 Berlin, Deutschland.
-> Deine Einwilligung kannst du jederzeit widerrufen: in jeder Newsletter-Mail genügt ein Klick
-> auf ‚Abmelden'. Wie wir deine Adresse verarbeiten und welche Rechte du hast, steht in der
-> Datenschutzerklärung auf unserer Website."
-
-Rechtlich tragfähig: Die Absenderidentität ist über Name und Anschrift gegeben, die
-Widerrufsmöglichkeit benannt, und die Information nach Art. 13 DSGVO wurde bereits **auf dem
-Anmeldeformular** erteilt — dort ist die Datenschutzerklärung verlinkt, und dort wurde die
-Einwilligung erklärt. Die Bestätigungsmail muss sie nicht wiederholen.
-
-Gegengeprüft: kein `<a>`-Tag, kein `http`, kein `@`, kein `.de`-Muster im Blockinhalt.
-„Last saved now".
-
-ℹ️ **Die Success page darf Links behalten** — die Beschränkung gilt nur für die *Mail*. Dort
-steht weiter der Knopf „Deine E-Mail-Einstellungen" und die Kontaktadresse; beides war schon
-in der englischen Live-Fassung enthalten.
-
-⬜ **[DU] „Publish" noch einmal versuchen** — der Grund für die Ablehnung ist beseitigt.
-
-## 🎯 ADS-BEREITSCHAFT — Stand 30.07.2026, geprüft
-
-### ✅ Was steht
-| | |
-|---|---|
-| Klaviyo Double-Opt-In | **LIVE** — deutsch, werbefrei, WILLKOMMEN5 auf der Success page |
-| Meta-Pixel | **feuert** — Konfigurationsanfrage geht an `signals/config/2475060593004232`, `domain=ordvik.de`, `fbevents.js` geladen. Lädt korrekt erst nach Einwilligung (`fbq` vorher undefined). |
-| Website-Deploy | live: endungslose canonicals, neue Pixel-ID, alle Bilder |
-| Kaufweg | live durchgeklickt: 2 Artikel, beide Farben korrekt, 64,90 €, Zahlarten aktiv |
-| Passwortschutz | aus |
-| Inventar | **alle 8 Produkte „Inventar nicht nachverfolgt"** → kein stiller Verkaufsstopp mehr |
-| Kontaktadresse | 69 Stellen auf `support@ordvik.de` umgestellt (Deploy steht noch aus) |
-
-### ⛔ ZWEI ECHTE ADS-BLOCKER
-**1. Shopify↔Meta sendet keine Daten.**
-Der Vertriebskanal „Facebook & Instagram" meldet im Admin wörtlich:
-> „Stelle die Datenfreigabe zwischen Shopify und Meta wieder her — **Deine Verbindung sendet
-> keine Daten.**"
-
-**Folge:** Es kommen **keine Kauf-Conversions** aus dem Checkout bei Meta an. Der Pixel auf der
-Website meldet Seitenaufrufe und den Kassen-Klick, aber **nicht den abgeschlossenen Kauf** — der
-passiert auf `ordvik-store.myshopify.com`, nicht auf `ordvik.de`.
-Wer unter diesen Bedingungen eine kaufoptimierte Kampagne startet, lässt Meta auf ein Signal
-optimieren, das nie eintrifft. Das Budget geht an Leute, die klicken, nicht an solche, die kaufen.
-⬜ **[DU]** „Verbindung wiederherstellen" im Kanal — das ist ein OAuth-Schritt, den ich nicht
-ausführen darf.
-
-**2. Der Meta-Katalog enthält drei Karteileichen.**
-„Produktstatus: Genehmigt — **8 Produkte**". Es gibt aber nur fünf echte. Die drei anderen sind
-alte Platzhalter, alle **aktiv und auf 4 Kanälen veröffentlicht**:
-- „Hängender Kulturbeutel (wasserabweisend) · **bald verfügbar**"
-- „Kabel- & Tech-Organizer (doppellagig) · **bald verfügbar**"
-- „Kompressions-Packwürfel Set (6-teilig) · **bald verfügbar**"
-
-Es sind Doppel-Einträge zu Produkten, die es längst richtig gibt. In Katalog- oder
-Advantage+-Anzeigen erscheinen sie als bewerbbare Artikel mit „bald verfügbar" im Titel — und
-auf der Shopify-Storefront sind sie kaufbar.
-⬜ Auf Entwurf setzen oder archivieren. Kann ich übernehmen, sobald der Inhaber es freigibt —
-es entfernt Produkte aus dem Verkauf, deshalb frage ich vorher.
-
-### ⚠️ Was vor dem ersten Werbeeuro noch fehlt
-- **Deploy** — die neue Kontaktadresse (`support@ordvik.de`, 69 Stellen) ist noch nicht live.
-- **DNS: 3 von 4 Einträgen fehlen.** Vorhanden ist nur `MX mx00.ionos.de`. Es fehlen:
-  `MX mx01.ionos.de` (Prio 10, Ausfallsicherung), `TXT v=spf1 include:_spf-eu.ionos.com ~all`,
-  `CNAME _dmarc → dmarc.ionos.de`. Ohne SPF ist ausgehende Mail aus dem IONOS-Webmail nicht
-  authentifiziert.
-- **Testmail an `support@ordvik.de`** — die Adresse steht jetzt im Impressum. Ein MX genügt für
-  den Empfang, aber bewiesen ist es erst mit einer angekommenen Mail. Falls sie bounct:
-  `_backup_website_vor-mailadresse_2026-07-30_1509` zurückspielen.
-- **Klaviyo-Absender** steht weiter auf der Gmail-Adresse (Listeneinstellungen → Email sender
-  information). Dazu die Success page, letzter Absatz.
-- **Shopify-Absender** ebenso → Kunden sehen `store+…@shopifyemail.com`.
-- **Warenkorbabbrecher: nichts aktiv.** Sobald Ads Traffic bringen, ist das die teuerste Lücke.
-  Entweder Shopify-Automation (ein Klick) oder Klaviyo-Flow — genau eines von beidem.
-
-### 🟡 Was den Shop besser machen würde, aber keinen Start blockiert
-- **Eigene Produktfotos** — bleibt der größte Qualitätshebel. Die Galerie-Zuschnitte sind
-  300–610 px groß und tragen ein blasses Verkäufer-Wasserzeichen.
-- Klaviyos „Subscribe page" noch englisch (nur per Direktlink erreichbar).
-- TikTok-Pixel noch Platzhalter.
-- PDP-Kopfblock am Handy: Name und Preis erst nach ~570 px.
-- Zweiter Kaufknopf tiefer auf der Desktop-Seite.
-- `srcset`/AVIF für die Produktkacheln — lohnt erst mit eigenen Fotos in mehreren Größen.
-
-## ⚠️ RECHTSFRAGE NICHT BEANTWORTET — Recherche abgebrochen
-Der Inhaber fragte nach Gewerbeanmeldung, Krankenkasse, Haftpflicht und weiteren Meldepflichten.
-Der dafür gestartete Rechercheauftrag (4 Rechtsgebiete + 5 adversarische Prüfungen, 20 Agenten)
-ist **vollständig am Sitzungslimit gescheitert** — 0 von 20 Agenten mit Ergebnis.
-
-**Es liegt also KEINE geprüfte Antwort vor.** Was im Chat dazu gesagt wurde, ist Orientierung
-aus dem vorhandenen Projektstand, nicht das Ergebnis einer Prüfung. Die Recherche ist zu
-wiederholen, sobald das Limit zurückgesetzt ist — der Auftrag liegt fertig unter
-`workflows/scripts/ordvik-behoerden-pflichten-wf_b75577e6-ffa.js` und lässt sich mit
-`resumeFromRunId` erneut starten.
-
-Gesichert ist aus den eigenen Unterlagen nur:
-- **Gewerbeanmeldung** steht in `00_LAUNCH-CHECKLISTE.md` als **offener Blocker** (Punkt 4).
-- **LUCID/Verpackungsregister** steht dort als **Blocker B** — mit dem Hinweis auf
-  § 9 Abs. 5 VerpackG (Vertriebsverbot), wenn der Versender nicht registriert ist.
-- Durch die **GPSR-Herstellerrolle** (bewusst gewählt am 20.07.) trägt der Inhaber
-  Herstellerpflichten samt Risikobewertung und technischer Unterlagen — die es laut Checkliste
-  **noch nicht gibt**.
-
-## 🧹 DREI KARTEILEICHEN AUF ENTWURF GESETZT — 30.07.2026
-Gefunden beim Prüfen der Ads-Bereitschaft: Der Shopify-Store hatte **acht** aktive Produkte,
-nicht fünf. Die drei zusätzlichen waren ältere Platzhalter, die jeweils ein Produkt duplizierten,
-das es inzwischen richtig gibt — erkennbar an den **niedrigeren IDs**:
-
-| Platzhalter (Entwurf seit 30.07.) | duplizierte |
-|---|---|
-| `10990897791319` „Hängender Kulturbeutel (wasserabweisend) · bald verfügbar" | `10991530672471` Ordvik Kulturbeutel |
-| `10990896218455` „Kabel- & Tech-Organizer (doppellagig) · bald verfügbar" | `10991525921111` Ordvik Kabel-Organizer |
-| `10990891893079` „Kompressions-Packwürfel Set (6-teilig) · bald verfügbar" | `10991521431895` Ordvik Packwürfel-Set |
-
-**Warum das vor Ads wichtig war:** Alle drei waren **aktiv und auf 4 Kanälen veröffentlicht**.
-Der Meta-Kanal meldete „Produktstatus: Genehmigt — **8 Produkte**", der Katalog enthielt sie also.
-In Katalog- oder Advantage+-Anzeigen wären sie als bewerbbare Artikel mit „bald verfügbar" im
-Titel erschienen — und auf der Shopify-Storefront waren sie kaufbar.
-
-Umgesetzt per Sammelaktion „Als Entwurf festlegen" (Shopifys eigener Hinweis dazu: *„werden sie
-für alle Vertriebskanäle und Apps ausgeblendet"*). **Reversibel** — Status jederzeit
-zurückstellbar. Danach im Admin gegengeprüft: 5× Aktiv, 3× Entwurf.
-
-⬜ **Der Meta-Katalog braucht ggf. einen Moment**, bis er die drei austrägt. Vor dem ersten
-Kampagnenstart im Kanal nachsehen, ob dort noch „8 Produkte" steht.
-
-## ✅ DNS VOLLSTÄNDIG — 30.07.2026, alle vier Einträge live
-Nach zwei Fehlversuchen (Berechtigungsfilter blockierte das Speichern) ging es im dritten Anlauf
-durch. In der Netlify-Zone von `ordvik.de` stehen jetzt sechs Einträge:
-
-| Typ | Name | Wert | Prio |
-|---|---|---|---|
-| NETLIFY | `ordvik.de` | `ordvik.netlify.app` | — |
-| NETLIFY | `www.ordvik.de` | `ordvik.netlify.app` | — |
-| MX | `ordvik.de` | `mx00.ionos.de` | 10 |
-| MX | `ordvik.de` | `mx01.ionos.de` | 10 |
-| TXT | `ordvik.de` | `v=spf1 include:_spf-eu.ionos.com ~all` | — |
-| CNAME | `_dmarc` | `dmarc.ionos.de` | — |
-
-Per `Resolve-DnsName` gegengeprüft: **alle vier neuen Einträge lösen auf.** Die beiden
-NETLIFY-Einträge wurden nicht angefasst — sie liefern die Website aus.
-
-### 🔧 Zwei Fallen im Netlify-DNS-Formular
-1. **Beim Typ `TXT` ist das Wertfeld ein `textarea`, kein `input`.** Ein
-   `document.querySelector('input[name="value"]')` liefert dort `null` und der Setter wirft.
-   Beide Fälle abfangen:
-   ```js
-   const el = document.querySelector('[name="value"]');
-   const proto = el.tagName === 'TEXTAREA'
-     ? window.HTMLTextAreaElement.prototype : window.HTMLInputElement.prototype;
-   Object.getOwnPropertyDescriptor(proto, 'value').set.call(el, wert);
-   el.dispatchEvent(new Event('input',  { bubbles: true }));
-   el.dispatchEvent(new Event('change', { bubbles: true }));
-   ```
-2. **Screenshot und Viewport haben unterschiedliche Maßstäbe.** Der Viewport ist 1920×945, der
-   Screenshot 1568×772 — Faktor **0,817**. Die per JS gemessene Y-Koordinate des Save-Knopfes
-   muss damit multipliziert werden, sonst klickt man daneben. Mehrfach verifiziert
-   (743 → 607, 841 → 687, 694 → 567).
-
-### Warum SPF hier nur begrenzt schützt
-`_spf-eu.ionos.com` endet auf **`?all`** (neutral), nicht auf `-all`. Der Record authentifiziert
-die IONOS-Server, verhindert aber für sich genommen kein Spoofing — dafür sorgt erst der
-DMARC-Eintrag.
-
-## ⛔ SHOPIFY↔META HÄNGT AM ALTEN KONTO — gefunden 30.07.2026
-Der Inhaber hatte „Verbindung wiederherstellen" geklickt. **Das hat gewirkt** — die Übersicht
-meldet jetzt „Du bist jetzt auf dem neuesten Stand." statt „Deine Verbindung sendet keine Daten",
-und der Katalog zeigt korrekt **5 Produkte** (nach dem Entwurf-Setzen der drei Platzhalter).
-
-**Aber unter Einstellungen steht der eigentliche Fehler:**
-
-> „Das Kundenverhalten wird mit diesem Datensatz erfasst"
-> **Ordvik** — Eigentum von **Zänker Brands**
-> **ID: 1695156551761856** — „ist mit keinem Werbekonto verknüpft"
-
-Das ist der **ALTE, tote Pixel** aus dem fremden Konto. Damit laufen die Events auseinander:
-
-| Quelle | Datensatz |
-|---|---|
-| Website (`consent.js` auf ordvik.de) | **2475060593004232** — neu, erreichbar |
-| Shopify-Checkout | **1695156551761856** — alt, nicht erreichbar |
-
-**Folge:** Seitenaufrufe landen im einen, Käufe im anderen Datensatz — und einer davon ist vom
-eingeloggten Konto aus nicht einsehbar. Meta könnte einen Kauf keiner Anzeige zuordnen. Genau
-das hätte die Kampagnen unbrauchbar gemacht, obwohl äußerlich alles „verbunden" aussah.
-
-**Umstellen von Shopify aus geht nicht.** Der Versuch über „Ändern" wird abgewiesen:
-> „Um Präferenzen für die Datenfreigabe zu ändern, benötigst du den **Admin-Zugriff auf das
-> verknüpfte Unternehmen**. Wende dich an einen Admin des verknüpften Business-Portfolios."
-
-Der Kanal ist an das Portfolio **„Zänker Brands"** gebunden, und das aktuelle Facebook-Konto hat
-dort keine Adminrechte. Das passt zur Ansage des Inhabers, die alten Pixel stammten aus einem
-neu erstellten und vermutlich gesperrten Konto.
-
-### ⬜ [DU] Der einzige Weg: Kanal trennen und neu verbinden
-Im Kanal oben rechts das **„…"-Menü** bietet nur: App verwalten · An Navigation anheften ·
-**Deinstallieren**. Ein Wechsel des Portfolios ohne Deinstallation ist nicht vorgesehen.
-
-1. **Facebook & Instagram deinstallieren** (Vertriebskanäle → Facebook & Instagram → „…" →
-   Deinstallieren)
-2. **Neu installieren** und dabei mit dem **aktuellen** Facebook-Konto verbinden — das Portfolio
-   muss **`bnjmn.business0`** (`1760415518470831`) sein, nicht „Zänker Brands"
-3. Beim Einrichten als Datensatz **„Ordvik" `2475060593004232`** wählen
-4. Danach Datenfreigabe auf **„Maximal"** stellen (war vorher schon so)
-5. Katalog neu synchronisieren — es müssen **5 Produkte** sein
-
-⚠️ **Nicht von mir ausführbar:** Deinstallation plus OAuth-Neuverbindung. Beides sind
-Kontoentscheidungen.
-
-ℹ️ **Das Fenster „Verknüpfe das Facebook-Konto, das du für dein Unternehmen verwendest"** beim
-Öffnen des Kanals ist etwas anderes — es verknüpft das *persönliche* Profil für Empfehlungen und
-ist optional. Es zu schließen ändert nichts an der Datenverbindung.
-
-## ⚖️ BEHÖRDEN UND PFLICHTEN — Recherche abgeschlossen 30.07.2026
-➡️ **Ergebnis liegt in `_Doku/behoerden-und-pflichten.md`** (342 Zeilen). Erarbeitet aus vier
-Rechtsgebieten mit je drei unabhängigen Gegenprüfungen — 20 Rechercheeinheiten, 72 Einzelpunkte.
-Der erste Anlauf war am Sitzungslimit gescheitert; der zweite lief vollständig durch.
-
-**Die Prüfung hat mehrere Annahmen widerlegt, die in unseren eigenen Unterlagen standen:**
-
-1. ⛔ **„Ohne Gewerbeanmeldung darfst du nicht verkaufen" ist falsch** — steht dreimal in den
-   Projektdateien. § 1 Abs. 1 GewO ist Gewerbefreiheit; § 14 verlangt die Anzeige *gleichzeitig*
-   mit dem Beginn, nicht vorher, und § 15 Abs. 2 erlaubt eine Betriebsverhinderung nur bei
-   **zulassungspflichtigen** Gewerben. Versandhandel mit Taschen ist zulassungsfrei.
-   ➡️ Das echte Vertriebsverbot ist **§ 9 Abs. 5 VerpackG** (LUCID), nicht der Gewerbeschein.
-   ⚠️ Ausnahme: Für die **Webdesign**-Tätigkeit greift § 8 SchwarzArbG mit Rahmen bis 50.000 €.
-2. ⛔ **Berufsgenossenschaft:** Die Meldepflicht **gilt als erfüllt**, wenn eine fristgerechte
-   Gewerbeanzeige vorliegt (§ 192 Abs. 1 S. 2 SGB VII + Datenweiterleitung nach § 14 Abs. 8
-   GewO). Keine zweite Anmeldung. Und: Der Inhaber ist dort **nicht versichert** — eine
-   Deckungslücke, keine gute Nachricht.
-3. ⛔ **„Produkthaftpflicht schließt Nicht-EU-Importware aus" ist nicht belegbar** — es gibt
-   einen spezialisierten Markt genau dafür. Die realen Fallen: Quasi-Hersteller-Baustein muss
-   **zugebucht** werden, und wer Eigenmarke plus China-Bezug im Antrag verschweigt, riskiert
-   Leistungsfreiheit nach §§ 19 ff. VVG.
-4. ⛔ **Die Haftung folgt NICHT aus GPSR**, sondern aus **§ 4 Abs. 1 S. 2 ProdHaftG**
-   (Quasi-Hersteller, EuGH 07.07.2022, C-264/21) und § 4 Abs. 3. **Den GPSR-Block von der
-   Website zu nehmen, würde daran nichts ändern.**
-5. 🆕 **Reverse Charge auf Meta-Ads:** § 13b UStG nimmt Kleinunternehmer **ausdrücklich mit auf**.
-   19 % auf die Werbeausgaben schuldet der Inhaber selbst, ohne Vorsteuerabzug — bei 20 €/Tag
-   rund **114 €/Monat zusätzlich**, plus Voranmeldepflicht. **Das fehlt in jeder bisherigen
-   ROAS-Rechnung.**
-6. 🆕 **Seit 19.02.2026 ist GPSR bußgeldbewehrt** (novelliertes ProdSG, BGBl. I Nr. 29):
-   32 Tatbestände, Rahmen bis 10.000 € je Verstoß. § 6 ProdSG verlangt zudem **Deutsch** für
-   Warnhinweise. In unseren Unterlagen bisher nirgends abgebildet.
-7. 🆕 **Seit 01.07.2026 ist die 150-€-Zollfreigrenze entfallen** — stattdessen **3 € Pauschalzoll
-   je Warenkategorie**. Beim Kulturbeutel-EK von 4,89 € sind das über 60 % Aufschlag. Jede
-   Kalkulation, die älter als vier Wochen ist, rechnet mit alter Rechtslage.
-8. ℹ️ **Dropshipper sind laut ZSVR NICHT systembeteiligungspflichtig**, wenn sie Ware und
-   Verpackung nie berühren — verpflichtet ist bei DDP der chinesische Versender. Die eigene
-   LUCID-Registrierung ist **freiwillige Überkonformität**, aber genau das Mittel, das dem
-   Vertriebsverbot die Grundlage entzieht.
-
-**Was hier ausdrücklich NICHT gilt** (spart Zeit): ElektroG/WEEE · Batterierecht · EWKFondsG ·
-Textilkennzeichnung (Anhang V Nr. 16 nimmt Reiseartikel aus) · CE · Handelsregister · Bilanz ·
-Gewerbesteuer (Freibetrag 24.500 € Gewinn) · OSS · IOSS · Vollständigkeitserklärung ·
-Betriebsnummer · Art. 16 GPSR (bereits in Deutschland niedergelassen) · Transport-, Umwelt-,
-D&O- und erweiterte Produkthaftpflicht.
-
-⚠️ **Impressum-Detail aus der Prüfung:** Ohne Handelsregistereintrag ist „Ordvik" keine Firma im
-Rechtssinn, sondern eine Geschäftsbezeichnung. Im Impressum und auf Rechnungen muss der volle
-Name stehen — **„Ordvik – Inh. Benjamin Nino Zänker"**. Nur „Ordvik" allein wäre abmahnfähig.
-
-## ✅ META: DOMAIN VERIFIZIERT + SEITE GEFUNDEN — 30.07.2026
-➡️ **Vollständiger Plan: `_Doku/ads-startplan.md`.**
-
-### Der stillste Blocker war die fehlende Domain-Verifizierung
-`ordvik.de` war in Metas Business-Portfolio **gar nicht eingetragen** („Keine Domains
-hinzugefügt"). Ohne verifizierte Domain lässt sich unter *Aggregated Event Measurement* **kein
-Conversion-Event priorisieren** — und darüber läuft seit iOS 14.5 die Zuordnung von Käufen zu
-Anzeigen bei allen, die das Tracking ablehnen. Ein feuernder Pixel reicht dafür nicht.
-
-**Das Tückische:** Nichts meldet einen Fehler. Kampagnen laufen, Zahlen erscheinen — sie sind
-nur unvollständig. Anders als bei den Karteileichen im Katalog sieht man diesem Mangel nichts an.
-
-**Erledigt, Status `Verified`:**
-| | |
-|---|---|
-| Domain-Asset-ID | `1576021010798101` |
-| Token | `facebook-domain-verification=wctyvzyp4x6449adkyql2959r6w1qd` |
-| Weg | **DNS-TXT** in der Netlify-Zone (`@`), nicht das Meta-Tag |
-| Zweitabsicherung | dasselbe Token als `<meta name="facebook-domain-verification">` in `website/index.html` |
-
-⚠️ **Warum der DNS-Weg besser war als das Meta-Tag:** Das Meta-Tag hätte einen Deploy gebraucht,
-und der stand aus. Der TXT-Eintrag löste nach sechs Sekunden auf, die Verifizierung lief sofort
-durch. **Beide Wege nutzen denselben Token** — man kann also den DNS-Weg gehen und das Meta-Tag
-trotzdem einbauen; es schadet nicht und trägt, falls die DNS-Zone je umzieht.
-
-### ⛔ KORREKTUR: Es GIBT eine Ordvik-Facebook-Seite
-Die Doku sagte seit dem 19.07., es existiere nur eine Seite („Kvistra"), und Ordvik brauche eine
-neue. **Falsch.** Unter `facebook.com/pages/?category=your_pages` stehen zwei:
-**„Ordvik"** (ID `1154690714401976`, `facebook.com/61591976737285`, Kategorie
-Produkt/Dienstleistung) und `sipra.shop`.
-
-Die Seite ist nur **nicht im Business-Portfolio** — die Portfolio-Seitenliste zeigt allein
-`sipra.shop`. Das ist ein Zuordnungsproblem, kein Fehlen. **Lehre: „im Portfolio nicht sichtbar"
-ist nicht dasselbe wie „existiert nicht".** Derselbe Denkfehler wie bei den Pixeln am Vormittag.
-
-⬜ **[DU]** Zuordnung ist bis zur letzten Checkbox vorbereitet — die zweite Box ist eine
-Zustimmung zu Metas Nutzungsbedingungen, die akzeptiere ich nicht an deiner Stelle.
-
-### ⛔ Zwei harte Blocker bleiben
-1. **`bnjmn.business0` hat NULL Werbekonten.** Das Konto `711133011559764` hängt privat unter
-   „Dein Konto" und kommt so nicht an den Pixel `2475060593004232`.
-   ⚠️ Ein Werbekonto lässt sich ins Portfolio verschieben, aber **nicht ohne Weiteres wieder
-   heraus** — vorher sicher sein, dass dieses Portfolio das Dach bleibt.
-2. **Keine Zahlungsmethode.** Wörtlich: *„Du hast keine Zahlungsmethoden hinzugefügt."*
-
-### 💶 Die USt-IdNr.-Falle, die im Werbekonto schon angezeigt wird
-Meta blendet ein: *„Gib deine USt-IdNr. an, um sicherzustellen, dass auf deine Zahlungen keine
-USt aufgeschlagen wird."* Das ist **keine Kosmetik**:
-- **Ohne** Nummer schlägt Meta 19 % auf die Rechnung. Als Kleinunternehmer **kein
-  Vorsteuerabzug** → endgültige Kosten. Und die Schuld nach § 13b UStG besteht **trotzdem**,
-  weil sie am Unternehmerstatus hängt, nicht an der Nummer → **Doppelbelastung**.
-- **Mit** Nummer rechnet Meta netto ab, die 19 % werden einmal per Voranmeldung abgeführt.
-➡️ Nummer eintragen, **bevor** der erste Euro fließt. Erste Voranmeldung 10.10.2026.
-
-### 🔢 Break-even neu gerechnet — die alten Werte sind zu optimistisch
-`unit-economics.md` kennt den Reverse Charge nicht. Korrekt:
-
-| Produkt | VK | DB | BE-ROAS bisher | **BE-ROAS real** |
-|---|---|---|---|---|
-| Organizer-Tasche | 54,95 € | 19,50 € | 2,82 | **3,35** |
-| Packwürfel-Set | 34,95 € | 17,13 € | 2,04 | **2,43** |
-| Kulturbeutel | 29,95 € | 14,83 € | 2,02 | **2,40** |
-| Kabel-Organizer | 29,95 € | 7,87 € | 3,81 | **4,53** ⛔ |
-| **Reise-Spender** | 24,95 € | **nie gerechnet** | — | — |
-
-⬜ **Der Reise-Spender hat keine Deckungsbeitragsrechnung** — und er führt inzwischen die
-Startseite an. Vor dem ersten Werbeeuro nachholen.
-
-**20 €/Tag sind real 714 €/Monat.** Überschlag: ~50.000 Impressionen → ~500 Klicks → **7–8 Käufe**
-→ rund 150 € Deckungsbeitrag. Für ein ausgeglichenes Ergebnis bräuchte es ~7 % Conversion-Rate.
-➡️ **Der erste Monat ist ein Creative-Test mit Budgetdeckel, keine Umsatzmaßnahme.** So planen,
-sonst dreht man nach zehn Tagen am falschen Rad.
-
-### 🚫 Conversions-API-Gateway: NICHT buchen
-Meta bewirbt es im Events Manager mit „17,8 % geringere Kosten pro Ergebnis". Es ist ein
-**selbst gehosteter Server auf AWS** — Hostingkosten beim Inhaber. Die Conversions API ist beim
-Anlegen des Datensatzes am 30.07. **bereits mitaktiviert** worden, und der Shopify-Kanal liefert
-serverseitig. Es wäre ein dritter, bezahlter Weg für dieselben Daten. Die 17,8 % gelten für
-Werbetreibende **ohne** CAPI.
-
-### 🔧 Zwei Bedienfallen (beide gekostet: Zeit)
-1. **Metas „+ Hinzufügen"-Knopf mit Aufklapp-Pfeil öffnet auf den Textteil NICHT.** Nur ein
-   Klick auf den **Pfeil rechts** (hier x≈1489 bei 1568 px Screenshotbreite) klappt das Menü auf.
-   Und ein Klick auf den Menüeintrag wird verschluckt — der Eintrag muss per Tastatur angefahren
-   werden: `Tab` → `Up` (Fokus prüfen!) → `Return`.
-2. **Netlifys DNS-Formular: bei Typ `TXT` wird das Wertfeld zum `textarea`.** Der Typwechsel
-   tauscht das Element aus, also **nach** dem Setzen von `type` neu abfragen. Faktor
-   Screenshot↔Viewport weiterhin **0,817** (1568/1920).
+| `shopify-migration\` | Inventur der alten Seite — Übergabequelle für die Inhalte, bis sie in Shopify stehen |
+| `_Doku\` | `unit-economics.md` · **`analytics.md`** (womit organisch gemessen wird) · `behoerden-und-pflichten.md` · `ads-startplan.md` · `supplier-kalkulation.md` · `retouren-regeln.md` |
+| `assets\brand-kit\` | Logo-Set, Tinte `#22201d`, Camel `#a6763f` nur als Akzent |
+| `assets\ads\` | Anzeigenmotive und Bau-Skripte |
+| `research\` | `insights.md`, `swipes\`, `teardowns\` |
+| `_spaeter-nach-WEEE\` | die gesperrten Elektro-Artikel |
+| `00_LAUNCH-CHECKLISTE.md` | die Arbeitsliste bis Launch |
+| `LOG.md` | die vollständige Historie |
+
+## Sitzungs-Protokoll
+
+**Start:** `00_LAUNCH-CHECKLISTE.md` lesen, dann diese Datei.
+
+**Ende — drei Handgriffe, immer:**
+1. **Fakten korrigieren.** Hat sich eine Zahl, ID oder ein Status geändert? Dann hier und in
+   `_Doku\unit-economics.md` nachziehen — **am selben Tag.**
+2. **Erledigtes entfernen**, nicht durchstreichen. Diese Datei beschreibt, *was gilt*. Erledigtes
+   gehört ins `LOG.md`.
+3. **Drei Zeilen ins `LOG.md`** — was passiert ist und warum.
+
+⚠️ **Warum das nicht optional ist:** Am 01.08.2026 war `unit-economics.md` vier Tage überholt,
+obwohl sie „einzige Quelle" heißt — der Supplier hatte bessere Preise bestätigt, die nie
+zurückflossen. Folge: der Deckungsbeitrag stand um 16 € zu niedrig da, und daraus folgte die
+falsche Aussage „Werbung rechnet sich nicht". **Neue Erkenntnis gehört am selben Tag in die
+Leitdatei — und eine wiederkehrende Falle in den passenden Skill.**

@@ -1,6 +1,17 @@
 # FOKUWA MASTER-BRIEFING v15 — „Bau den besten Shop, den du je gebaut hast"
 
-*Start-Prompt für Claude Code (Fable 5). Ersetzt v1–v14 vollständig. Diese Datei ist die einzige Wahrheitsquelle – eine frische Session braucht keinen weiteren Kontext.*
+*Start-Prompt für Claude Code (Fable 5). Ersetzt v1–v14 vollständig.*
+
+⛔ **HISTORIE — diese Datei ist NICHT mehr die Wahrheitsquelle.** Sie beschreibt das
+eingestellte Fokus- und Elektro-Sortiment. Maßgeblich sind `CLAUDE.md`, `01_TODO.md`
+und `plan/qa-review.md`.
+
+⛔ **Und zwei Dienste darin gibt es nicht mehr:** **Klaviyo** und **Netlify** wurden am
+07.08.2026 gekündigt und beide Konten gelöscht. Jede Stelle unten, die einen
+Klaviyo-Flow, einen Newsletter über Klaviyo, ein Netlify-Deploy oder `deploy.ps1`
+nennt, ist damit gegenstandslos. **Shopify ist das Frontend.**
+`[OFFEN: ob es überhaupt wieder einen Newsletter gibt — Shopify hat eine eigene
+E-Mail-Funktion, ob sie eingerichtet wird, ist nicht entschieden]`
 
 ---
 

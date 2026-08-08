@@ -43,18 +43,25 @@ liegt das Feld in einem iframe und nimmt keine Eingaben an).
 > wenn ein Kunde nicht bestellen kann. (Genau das ist bei Lyftra passiert: sieben fertige
 > Produktseiten, kein einziger funktionierender Kauf-Button.)
 
-## Schritt 5 — Website bauen
-In `website/`. Startseite + je Produkt eine Seite. Kauf-Links aus `00_FAKTEN.md` §3.
-Pflichtbestandteile jeder Produktseite: Galerie · Kaufpanel · Specs · FAQ · **GPSR-Block** ·
-Footer mit Rechts-Links · Cookie-Banner (`consent.js`).
+## Schritt 5 — Storefront einrichten
+🔴 **Keine eigene Website bauen.** Seit dem 07.08.2026 ist **Shopify das Frontend** — Netlify
+ist gekündigt und das Konto gelöscht, es gibt keinen Hoster und keinen Deploy mehr. Wer für
+eine neue Marke wieder einen `website/`-Ordner anlegt, baut etwas, das nirgendwo hin kann.
+
+Stattdessen im Shopify-Admin: Theme wählen, Startseite und Sammlungen einrichten, je Produkt
+die Produktseite füllen. Pflichtbestandteile jeder Produktseite bleiben gleich:
+Bilder · Beschreibung · Maße/Specs · FAQ · **GPSR-Block** · Lieferzeit · § 19-Hinweis.
+Footer-Menü mit den Rechts-Links.
 
 ## Schritt 6 — Recht ausrollen
-Master-Texte aus `00_FIRMA/10_Recht/` ausfertigen → Shopify-Richtlinien **und** `website/recht/`.
-Datum in `00_FAKTEN.md` §8 und im zentralen Ausrollstand eintragen.
+Master-Texte aus `00_FIRMA/10_Recht/` ausfertigen → **Shopify-Richtlinien** (Einstellungen →
+Richtlinien) und ins Footer-Menü. Datum in `00_FAKTEN.md` §8 und im zentralen Ausrollstand
+eintragen.
 
 ## Schritt 7 — Tracking
 Meta-Pixel im Events-Manager anlegen (unter dem bestehenden Business-Portfolio, kein neues!)
-→ ID in `website/consent.js` und `00_FAKTEN.md` §5.
+→ über den **Facebook-&-Instagram-Vertriebskanal** mit dem Store verbinden, ID in
+`00_FAKTEN.md` §5 festhalten.
 
 ## Schritt 7b — Register und Buchhaltung nachziehen ⚠️ wird am häufigsten vergessen
 Die neue Marke ist **kein neues Unternehmen**, sondern ein weiteres Etikett auf demselben
@@ -73,9 +80,17 @@ Einzelunternehmen. Trotzdem muss sie an vier Stellen bekannt gemacht werden:
 > 100.000 € — und damit **mitten im Jahr** aus der Kleinunternehmerregelung raus.
 > Siehe `20_Finanzen/00_VERFAHRENSDOKU.md` §8.
 
-## Schritt 8 — Freigabe prüfen
-`.\00_FIRMA\50_Skripte\deploy.ps1 -Marke <Marke>` → muss Exit 0 geben.
-Dann den geöffneten TEMP-Ordner bei Netlify hochladen.
+## Schritt 8 — Kaufweg prüfen
+*(Dieser Schritt hieß bis 07.08.2026 „Freigabe prüfen" und lief über `deploy.ps1`. Das Skript
+ist gelöscht — es hat einen Upload-Ordner für Netlify vorbereitet, und beides gibt es nicht
+mehr. Begründung: `00_FIRMA/50_Skripte/00_HINWEIS-deploy-entfaellt.md`.)*
+
+Stattdessen im Shop selbst durchklicken: jedes Produkt in den Warenkorb, richtige Variante,
+richtiger Preis, Rabattcode zieht, Checkout erreichbar.
+
+⚠️ **Die Schutzwirkung des alten Skripts fällt weg.** Es hat verhindert, dass EK-Preise,
+Lieferanten-Item-IDs, IBAN oder Admin-Links versehentlich öffentlich werden. Beim Einfügen
+von Texten und Bildern in Shopify jetzt selbst darauf achten.
 
 ## Schritt 9 — Launch-Gates abarbeiten
 `01_TODO.md` von oben nach unten. Was `[USER]` ist, sammeln und dem Nutzer als Block geben —

@@ -107,7 +107,7 @@ Diese Punkte dürfen beim Angleichen **nicht** verloren gehen:
 
 7. **P6 Tracking komplett.** Pixel-ID in `consent.js:26`, Datenschutz §9 austauschen (`datenschutz.html:75` sagt derzeit korrekt "keine Tracking-Dienste" — wird die Reihenfolge vertauscht, entsteht ein Rechtsverstoß), dann `<script src="consent.js" defer>` in alle 11 Seiten, dann UTM-Konvention in `tracking/`, dann Testkauf mit Nachweis von PageView/ATC/Purchase. Diese Reihenfolge ist in `consent.js:6-20` bereits vorgeschrieben.
 
-8. **P7 Rechnungs-Automatik + Belegablage** — spätestens jetzt, zwingend **vor** dem ersten Verkauf. Ab der ersten Bestellung muss jede Rechnung den §19-Satz und eine lückenlose Nummer FW-RE-2026-XXXX tragen. Wird der erste Verkauf ohne eingerichtetes System abgewickelt, entsteht eine Lücke im Nummernkreis, die rückwirkend nicht sauber zu schließen ist. Klaviyo-Konto kann danach folgen.
+8. **P7 Rechnungs-Automatik + Belegablage** — spätestens jetzt, zwingend **vor** dem ersten Verkauf. Ab der ersten Bestellung muss jede Rechnung den §19-Satz und eine lückenlose Nummer FW-RE-2026-XXXX tragen. Wird der erste Verkauf ohne eingerichtetes System abgewickelt, entsteht eine Lücke im Nummernkreis, die rückwirkend nicht sauber zu schließen ist. ⛔ Der frühere Zusatz „Klaviyo-Konto kann danach folgen" ist gestrichen — Klaviyo ist am 07.08.2026 gekündigt und gelöscht.
 
 9. **Swipes + die zwei fehlenden Teardowns** — direkt vor der Creative-Produktion, weil sie deren Input sind. Vorher ist es Arbeit auf Vorrat.
 

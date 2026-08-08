@@ -46,8 +46,14 @@ Sortiert nach Nummern-Präfix (01, 02, …). Stand: 15.07.2026.
 ### 05_Privat — Privates *(Gerüst)*
 - **Schule_5PK** — Abitur-Prüfungskomponente (leer)
 
-### 07_Dropshipping — 3 Marken-Websites + Shopify  ✅ *aufgeräumt (nur noch Ordner)*
-- **`Ordvik/`** (Taschen) · **`Mysvik/`** (Cozy/Wärme) · **`Kvistra/`** (Haar-Beauty) → je eine **fertige Multipage-Website** (Startseite + Produktseiten + `brand.css` + `consent.js`)
+### 07_Dropshipping — Marken auf Shopify  ✅ *aufgeräumt (nur noch Ordner)*
+
+🆕 **Stand 07.08.2026: Es gibt keine selbstgebauten Marken-Websites mehr.** Sie sind aufgegeben,
+**Shopify ist das Frontend**. Netlify ist gekündigt und das Konto gelöscht — es gibt keinen
+Hosting-Anbieter und keinen Deploy-Weg mehr. Die Ordnerbeschreibung darunter ist älteren Datums.
+
+- **`Ordvik/`** (Taschen) · **`Mysvik/`** (Cozy/Wärme) · **`Kvistra/`** (Haar-Beauty)
+  ⚠️ Mysvik und Kvistra sind eingestellt, maßgeblich ist `07_Dropshipping/CLAUDE.md`
 - **`produktbilder/`** — Produktfotos
 - **`_Doku/`** — alle Anleitungen (`SHOPIFY-SETUP.md`, `shopify-richtlinien-texte.md`, `shopify-produkttext-ordna.md`, `00_START-HIER.md`)
 - **`_Archiv/`** — alte Einzel-Landingpages + `netlify-deploy/` *(überholt)*

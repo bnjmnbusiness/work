@@ -240,7 +240,7 @@ Thanks a lot!
 
 > **Danke für deine Bestellung!**
 > Als Dankeschön: **15 % auf deine nächste Bestellung** mit dem Code **DANKE15**
-> auf ordvik.netlify.app *(später: ordvik.de)*
+> auf ordvik.de
 > Gern auch zum Weitergeben an Familie und Freunde.
 
 ⚠️ Bewusst OHNE Ablaufdatum und ohne „nur für dich" — der Code ist teilbar, genau wie es auf

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Ordvik">
+  <title>Ordvik — Favicon (Vollfläche, ohne Innenteilung für kleine Größen)</title>
+  <rect width="64" height="64" rx="12" fill="#22201d"/>
+  <g fill="none" stroke="#e0a463" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M25.5 24v-3.5c0-4.2 3-7.2 6.5-7.2s6.5 3 6.5 7.2V24" stroke-width="3"/>
+    <rect x="15" y="24" width="34" height="26" rx="4.5" stroke-width="3.6"/>
+    <path d="M32 24v26" stroke-width="2.8" opacity=".6"/>
+  </g>
+</svg>

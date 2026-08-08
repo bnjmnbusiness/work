@@ -130,7 +130,8 @@ Der User rechnet mit **~20 € beim eigenen Lieferanten** *(aus dem Gedächtnis 
 | Rechtstexte | 0 (zurückgestellt) → später ~10–25 | ⚠️ vor Ads Pflicht (Gate 1) |
 | Rechnungstool (P7, Empfehlung Lexware Office S) | ~8 | [OFFEN] |
 | Apps (Reviews, Consent) | 0–15 | Free-Tiers anpeilen |
-| Klaviyo | 0 (Free bis 250 Kontakte) | |
+| ~~Klaviyo~~ | ⛔ entfällt | gekündigt und gelöscht 07.08.2026 — kostet nichts mehr, es gibt aber auch keinen Newsletter |
+| ~~Netlify~~ | ⛔ entfällt | gekündigt und gelöscht 07.08.2026 — kein Hosting mehr, Shopify ist das Frontend |
 | Werbebudget | 150 | fix |
 
 **Break-even-Bestellungen/Monat:** Fixkosten ohne Ads (~45–90 €) ≈ 3–6 Bestellungen · inkl. 150 € Ads ≈ **11–15 Bestellungen/Monat** (bei Ø DB ~17–20 €). Der organische Content muss mittragen — so ist es in Teil 9 geplant.

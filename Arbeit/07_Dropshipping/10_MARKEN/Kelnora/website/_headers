@@ -1,0 +1,54 @@
+# Kelnora — HTTP-Header für Netlify
+# Diese Datei wird von Netlify beim Deploy automatisch gelesen. Sie muss im
+# hochgeladenen Ordner liegen (also in website/), sonst passiert nichts.
+
+/*
+  # Verhindert, dass die Seite in einen fremden Rahmen (iframe) gesteckt wird.
+  # Schützt vor Clickjacking — jemand legt eine unsichtbare Kelnora-Seite über
+  # seine eigene und fängt Klicks ab.
+  X-Frame-Options: SAMEORIGIN
+
+  # Der Browser soll Dateitypen nicht "erraten", sondern nehmen, was der Server sagt.
+  X-Content-Type-Options: nosniff
+
+  # Beim Klick auf einen externen Link wird nur die Domain weitergegeben, nicht die
+  # ganze Adresse. Relevant, weil unsere Kassen-Links Varianten-IDs enthalten.
+  Referrer-Policy: strict-origin-when-cross-origin
+
+  # Wir brauchen weder Kamera noch Mikrofon noch Standort. Ausdrücklich abschalten,
+  # damit kein eingebundenes Skript danach fragen kann.
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
+
+  # Keine Vorschau der Seite in Suchmaschinen-Caches über die Anzeige hinaus.
+  X-Robots-Tag: index, follow, max-image-preview:large
+
+# ─────────────────────────────────────────────────────────────────────────────
+# ⚠️ BEWUSST KEINE Content-Security-Policy.
+# Eine CSP müsste Meta-Pixel (connect.facebook.net), Klaviyo (a.klaviyo.com),
+# Shopify und Netlifys eigenes Analytics-Skript einzeln erlauben. Vergisst man
+# eine Adresse, bricht das Tracking oder die Newsletter-Anmeldung — und zwar
+# lautlos und nur unter bestimmten Bedingungen, also genau das, was man beim
+# Testen übersieht. Eine falsche CSP auf einem Shop ist schlimmer als keine.
+# Wenn sie kommt: erst mit `Content-Security-Policy-Report-Only` mitlaufen
+# lassen, Verstöße sammeln, dann scharf schalten.
+# ─────────────────────────────────────────────────────────────────────────────
+
+# Bilder, Videos und Schriften ändern sich nie unter demselben Namen —
+# ein Jahr Zwischenspeicher spart Wiederbesuchern das erneute Laden.
+/img/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/fonts/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# CSS und JavaScript ändern sich bei jedem Deploy und haben KEINEN Versionsstempel
+# im Dateinamen. Deshalb nur kurz zwischenspeichern und immer gegenprüfen lassen —
+# sonst sehen wiederkehrende Besucher nach einem Deploy die alte Fassung.
+/brand.css
+  Cache-Control: public, max-age=0, must-revalidate
+/cart.js
+  Cache-Control: public, max-age=0, must-revalidate
+/consent.js
+  Cache-Control: public, max-age=0, must-revalidate
+/newsletter.js
+  Cache-Control: public, max-age=0, must-revalidate

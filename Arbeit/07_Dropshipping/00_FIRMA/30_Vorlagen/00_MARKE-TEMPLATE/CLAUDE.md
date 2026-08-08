@@ -4,9 +4,14 @@
 > Diese Datei ist **zeitlos**: keine IDs, keine Preise, keine Daten. Die stehen in `00_FAKTEN.md`.
 > Zielgröße: unter 80 Zeilen.
 
-## ⚠️ DEPLOY
-Zu Netlify geht **ausschließlich** der Unterordner `website/` — niemals der Markenordner.
-Freigabe prüfen mit: `.\00_FIRMA\50_Skripte\deploy.ps1 -Marke <MARKE>`
+## ⚠️ FRONTEND
+**Shopify ist das Frontend.** Diese Marke hat keine eigene Website und bekommt keine — es
+gibt seit dem 07.08.2026 keinen Hoster und keinen Deploy mehr. Alles, was Kunden sehen,
+wird im Shopify-Admin gepflegt.
+
+⛔ **Nichts aus diesem Ordner wird jemals hochgeladen.** Hier liegen EK-Preise,
+Lieferantenquellen und interne Notizen. Öffentlich wird nur, was von Hand in Shopify
+eingetragen wird — beim Einfügen von Texten und Bildern selbst darauf achten.
 
 ## Was diese Marke ist
 <Zwei Sätze: Sortiment, Zielgruppe, Tonfall. Beispiel: „Ordvik verkauft funktionale Taschen
@@ -30,8 +35,8 @@ erwachsen — nie verspielt.">
 
 ## Arbeitsregeln
 Es gelten die Regeln aus `..\..\00_FIRMA\04_ARBEITSREGELN.md` (R1–R14). Besonders:
-**R5** nichts erfinden · **R6** `website/` ist öffentlich · **R7** Sicherheitsgrenze ·
-**R10** keine Passwörter in Dateien · **R13** kein DSers-Push.
+**R5** nichts erfinden · **R7** Sicherheitsgrenze · **R10** keine Passwörter in Dateien ·
+**R13** kein DSers-Push.
 
 ## Verbote dieser Marke
 <Kategoriespezifisch. Beispiele:

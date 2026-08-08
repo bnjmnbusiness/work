@@ -1,6 +1,14 @@
 # PLAN — Fokuwa
 
-*Stand: 19.07.2026 · Quelle: BRIEFING.md v15 (einzige Wahrheitsquelle) · Pflege: jede Session. `TODO.md` ist die operative Wahrheit, dieser Plan das Gerüst.*
+*Stand: 19.07.2026 · Quelle: BRIEFING.md v15.*
+
+⛔ **HISTORIE — beschreibt das eingestellte Fokus- und Elektro-Sortiment.** Maßgeblich
+sind `CLAUDE.md` und `01_TODO.md`.
+
+⛔ **Klaviyo und Netlify gibt es nicht mehr** (gekündigt, Konten gelöscht 07.08.2026).
+Phase 7 „Automation" lässt sich mit Klaviyo nicht mehr umsetzen, und es gibt kein
+Netlify-Deploy — **Shopify ist das Frontend.**
+`[OFFEN: Ersatz für den Newsletter — Shopify-E-Mail ist möglich, aber nicht entschieden]`
 
 ## Kurzfassung (Phase-0-Verständnis in 5 Sätzen)
 1. Fokuwa ist eine deutsche Fokus- & Produktivitäts-Brand (Claim: „Dein Kopf gehört dir.") und wird mit Apple-Level-Craft, ehrlicher Kommunikation und null Dark Patterns gebaut — echte Knappheit und echte Beweise ja, Fakes nie.

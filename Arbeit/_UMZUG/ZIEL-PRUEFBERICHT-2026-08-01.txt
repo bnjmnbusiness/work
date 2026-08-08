@@ -1,0 +1,27 @@
+﻿ZIEL-PRUEFBERICHT - zurueckgespielte Dateien auf dem neuen Rechner
+Geprueft am : 01.08.2026 00:41:24
+Sicherung   : C:\Users\benin\Desktop\_UMZUG_2026-07-31
+Desktop     : C:\Users\benin\Desktop
+Dauer       : 1,1 Minuten
+
+Manifest-Eintraege        : 3477
+Am Ziel bitidentisch      : 3474
+Fehlend am Ziel           : 0
+Falsche Groesse           : 1
+Hash-Abweichung           : 1
+Ohne Ziel-Zuordnung       : 0
+Bewusst nicht uebernommen : 1
+
+ABWEICHUNGEN GESAMT: 2
+----------------------------------------------------------------------
+
+FALSCHE GROESSE (1):
+  - C:\Users\benin\Desktop\work\Arbeit\07_Dropshipping\CLAUDE.md  (soll 43710 / ist 45550 Bytes)
+
+HASH-ABWEICHUNG (1):
+  - C:\Users\benin\Desktop\work\.git\index
+      soll 34C1BE38ABC4260DDE81A3EC167252C3BB4095562492A67AB2D21301929212C3
+      ist  700770FCEC37AD8E52D55BAFBAA63462C800EB4AE623E8FCDFFF875359300CEB
+
+BEWUSST NICHT UEBERNOMMEN (kein Fehler) (1):
+  - 04_CLAUDE-CONFIG\.claude.json

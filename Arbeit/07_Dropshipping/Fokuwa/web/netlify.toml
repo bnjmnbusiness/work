@@ -1,0 +1,123 @@
+# ══════════════════════════════════════════════════════════════════════════════
+# Netlify — Fokuwa
+# ══════════════════════════════════════════════════════════════════════════════
+# ⚠️ NUR dieser Ordner (web/) gehört zu Netlify, NIE der Markenordner. Daneben
+# liegen Einkaufspreise (produkte.ts kennt ekNetto), Lieferantenquellen und
+# interne Notizen — unter fokuwa.de/CLAUDE.md wären sie öffentlich.
+#
+# Der Build läuft bei Netlify: `npm run build` erzeugt dist/, und nur das wird
+# ausgeliefert. produkte.ts selbst geht NICHT mit ins dist — Astro kompiliert
+# nur die verwendeten Werte in das HTML, und ekNetto wird nirgends ausgegeben.
+
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+# ══════════════════════════════════════════════════════════════════════════════
+# WEITERLEITUNGEN VON DER ALTEN STATISCHEN FOKUWA-SEITE
+# ══════════════════════════════════════════════════════════════════════════════
+# Die Vorgängerseite lief mit /impressum.html usw. Diese URLs können in Links,
+# in der Search Console und im Shopify-Konto stehen. Ohne 301 laufen sie ins
+# Leere. 301 (permanent), NICHT 302: nur bei 301 überträgt Google die Bewertung.
+
+[[redirects]]
+  from = "/index.html"
+  to = "/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/impressum.html"
+  to = "/impressum"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/agb.html"
+  to = "/agb"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/datenschutz.html"
+  to = "/datenschutz"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/widerruf.html"
+  to = "/widerruf"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/versand.html"
+  to = "/versand"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/kontakt.html"
+  to = "/kontakt"
+  status = 301
+  force = true
+
+# Die alten Fokus-Produkte gibt es unter dieser Marke nicht mehr. Auf die
+# Startseite umleiten statt 404 — ein 301 auf eine sinnvolle Seite ist besser
+# als ein toter Link.
+[[redirects]]
+  from = "/fokus-wuerfel.html"
+  to = "/"
+  status = 301
+
+[[redirects]]
+  from = "/ohrstoepsel.html"
+  to = "/"
+  status = 301
+
+[[redirects]]
+  from = "/timer-box-klein.html"
+  to = "/"
+  status = 301
+
+[[redirects]]
+  from = "/timer-box-gross.html"
+  to = "/"
+  status = 301
+
+[[redirects]]
+  from = "/challenge.html"
+  to = "/"
+  status = 301
+
+# ══════════════════════════════════════════════════════════════════════════════
+# Sicherheits- und Cache-Kopfzeilen
+# ══════════════════════════════════════════════════════════════════════════════
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    X-Frame-Options = "SAMEORIGIN"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=(), payment=()"
+
+[[headers]]
+  for = "/fonts/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/img/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+# ⚠️ Die Skripte NICHT unbegrenzt cachen: cart.js trägt die Preise, und ein
+# Kunde mit alter cart.js im Cache kauft mit alten Preisen. Eine Stunde ist der
+# Kompromiss.
+[[headers]]
+  for = "/*.js"
+  [headers.values]
+    Cache-Control = "public, max-age=3600, must-revalidate"

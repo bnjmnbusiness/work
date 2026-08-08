@@ -1,0 +1,8 @@
+# Sipra — robots.txt
+# Alles darf indexiert werden. Es gibt keine Login-, Konto- oder Suchbereiche,
+# die man ausschließen müsste — der Checkout liegt bei Shopify, nicht hier.
+
+User-agent: *
+Allow: /
+
+Sitemap: https://sipra.shop/sitemap.xml

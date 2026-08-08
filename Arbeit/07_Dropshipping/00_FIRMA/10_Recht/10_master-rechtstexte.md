@@ -273,10 +273,15 @@ Erklärung automatisch und deckt die Shopify-eigene Datenverarbeitung ab.
 Zwei Dinge beachten:
 1. Öffne die automatisierte Erklärung einmal und prüfe, dass sie auf **Deutsch**
    angezeigt wird (sonst Store-Sprache auf Deutsch stellen).
-2. **Spätestens wenn Meta-/TikTok-Pixel, Klaviyo o. ä. dazukommen**, reicht die
-   automatische Erklärung nicht mehr: dann auf eine generierte Erklärung
+2. **Spätestens wenn Meta-/TikTok-Pixel oder ein E-Mail-Marketing-Dienst dazukommen**,
+   reicht die automatische Erklärung nicht mehr: dann auf eine generierte Erklärung
    (IT-Recht Kanzlei / eRecht24) umstellen, die diese Tools namentlich nennt –
    zusammen mit dem Cookie-Consent-Banner.
+
+🔴 **Und die Gegenrichtung, die genauso falsch ist:** Eine Datenschutzerklärung darf **keine
+Empfänger nennen, die es nicht mehr gibt**. Klaviyo und Netlify sind am **07.08.2026 gekündigt
+und die Konten gelöscht** — beide dürfen in keinem Rechtstext mehr als Auftragsverarbeiter oder
+Empfänger stehen. Nach jeder Kündigung eines Dienstes die Datenschutzerklärung durchsehen.
 
 ---
 
@@ -289,6 +294,7 @@ Zwei Dinge beachten:
 - [ ] Widerrufsbelehrung: stehen alle **drei** Fristbeginn-Absätze drin
       (Ware / letzte Ware / letzte Teilsendung)? Alle drei sind Pflicht, solange
       die AGB Teilsendungen ankündigen
-- [ ] Alle 4 Footer-Links auf der Landingpage durchklicken – keiner darf mehr 404 zeigen
+- [ ] Alle 4 Rechts-Links im Theme-Footer durchklicken – keiner darf 404 zeigen
+      *(hieß bis 07.08.2026 „auf der Landingpage" — es gibt keine mehr, Shopify ist das Frontend)*
 - [ ] Checkout-Fußzeile prüfen: Shopify verlinkt die Richtlinien dort automatisch
 ```

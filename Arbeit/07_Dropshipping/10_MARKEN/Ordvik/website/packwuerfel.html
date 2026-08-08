@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Kompressions-Packwürfel-Set, 4-teilig | Ordvik</title>
-<meta name="description" content="Ordvik Packwürfel-Set: 4 Kompressions-Würfel teilen den Koffer in klare Zonen und pressen Luft heraus. Wasserabweisend, leicht, 2 Farben. 34,95 €, kostenloser Versand.">
+<meta name="description" content="Ordvik Packwürfel-Set: 4 Kompressions-Würfel teilen den Koffer in klare Zonen und pressen Luft heraus. Wasserabweisend, leicht, 2 Farben. 32,95 €, kostenloser Versand.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <meta name="theme-color" content="#1c1a17">
 <link rel="canonical" href="https://ordvik.de/packwuerfel">
@@ -38,6 +38,8 @@
 </head>
 <body class="has-buybar">
 
+<div class="saleband"><b>Bis zu 20&nbsp;% günstiger</b> auf alle fünf Produkte – Aktion bis 31.&nbsp;August 2026.<small>Streichpreise beziehen sich auf den niedrigsten Preis der letzten 30 Tage.</small></div>
+
 <header class="site on-light" id="header">
   <div class="wrap bar">
     <a class="brand" href="index.html"><svg class="bmark" viewBox="0 0 64 64" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M23 21v-5c0-5.2 4-9 9-9s9 3.8 9 9v5" stroke-width="2.6"/><rect x="8" y="21" width="48" height="35" rx="5" stroke-width="3.2"/><path d="M24 21v35M40 21v35" stroke-width="2.4" opacity=".45"/></g></svg><span>Ordvik</span></a>
@@ -65,7 +67,7 @@
       <span class="eyebrow">Reise-Organizer · 4-teilig</span>
       <h1>Der Koffer, endlich <span class="serif-i">sortiert.</span></h1>
       <p class="lead">Vier Kompressions-Würfel teilen dein Gepäck in klare Zonen – Oberteile, Hosen, Wäsche. Ein zusätzlicher Reißverschluss presst die Luft heraus. Du packst schneller und findest alles auf einen Griff.</p>
-      <div class="pdp-price"><span id="priceNum">34,95&nbsp;€</span><small>Endpreis · kostenloser Versand · Lieferung in 10–15 Werktagen · 14 Tage Widerruf</small></div>
+      <div class="pdp-price"><span id="priceNum">32,95&nbsp;€</span><span class="pdp-was">statt <s>34,95&nbsp;€</s></span><small>Endpreis · kostenloser Versand · Lieferung in 10–15 Werktagen · 14 Tage Widerruf · Aktionspreis bis 31.08.2026, Streichpreis = niedrigster Preis der letzten 30 Tage</small></div>
 
       <div class="sizelabel">Farbe <a href="#details">Alle Töne</a></div>
       <div class="sizepick" id="pick" aria-label="Farbe wählen">
@@ -87,32 +89,32 @@
             <span class="qt-s">Vier Würfel – für einen Koffer</span>
           </span>
           <span class="qt-p">
-            <span class="qt-now">34,95&nbsp;€</span>
-            <span class="qt-unit">34,95&nbsp;€ pro Set</span>
+            <span class="qt-now">32,95&nbsp;€</span>
+            <span class="qt-unit">32,95&nbsp;€ pro Stück</span>
           </span>
         </button>
         <button type="button" class="qtier tipp" data-q="2" aria-pressed="false">
           <span class="qt-mark" aria-hidden="true"></span>
           <span class="qt-txt">
-            <span class="qt-h">2 Sets <span class="qt-badge">Du sparst 13,98&nbsp;€</span></span>
+            <span class="qt-h">2 Sets <span class="qt-badge">Du sparst 13,18&nbsp;€</span></span>
             <span class="qt-s">Zwei Koffer, zwei Systeme – beide Sets in der gewählten Farbe</span>
           </span>
           <span class="qt-p">
-            <span class="qt-now">55,92&nbsp;€</span>
-            <span class="qt-was">statt <s>69,90&nbsp;€</s></span>
-            <span class="qt-unit">27,96&nbsp;€ pro Set</span>
+            <span class="qt-now">52,72&nbsp;€</span>
+            <span class="qt-was">statt <s>65,90&nbsp;€</s></span>
+            <span class="qt-unit">26,36&nbsp;€ pro Stück</span>
           </span>
         </button>
         <button type="button" class="qtier" data-q="3" aria-pressed="false">
           <span class="qt-mark" aria-hidden="true"></span>
           <span class="qt-txt">
-            <span class="qt-h">3 Sets <span class="qt-badge">Du sparst 20,97&nbsp;€</span></span>
+            <span class="qt-h">3 Sets <span class="qt-badge">Du sparst 19,77&nbsp;€</span></span>
             <span class="qt-s">Für die Familie – jeder packt seinen eigenen Koffer</span>
           </span>
           <span class="qt-p">
-            <span class="qt-now">83,88&nbsp;€</span>
-            <span class="qt-was">statt <s>104,85&nbsp;€</s></span>
-            <span class="qt-unit">27,96&nbsp;€ pro Set</span>
+            <span class="qt-now">79,08&nbsp;€</span>
+            <span class="qt-was">statt <s>98,85&nbsp;€</s></span>
+            <span class="qt-unit">26,36&nbsp;€ pro Stück</span>
           </span>
         </button>
       </div>
@@ -235,7 +237,22 @@
     v.autoplay = true;
     v.src = v.dataset.src;
     var p = v.play();
-    if (p && p.catch) p.catch(function () { /* Verweigert: Standbild bleibt stehen, kein Fehler */ });
+    /* Verweigert der Browser das Autoplay (Datensparmodus, iOS-Energiesparmodus,
+       „Bewegung reduzieren", strengere Safari-Regeln), blieb hier vorher dauerhaft
+       das Standbild stehen — ohne Abspielknopf, weil das Element kein `controls`
+       hat. Von außen sieht das aus, als fehlte das Video ganz; genau so wurde es
+       am 02.08. auch gemeldet. Deshalb: bei Ablehnung die nativen Bedienelemente
+       einschalten, damit man es antippen kann. Läuft das Autoplay, bleiben sie aus
+       und die Optik ist unverändert. */
+    if (p && p.catch) p.catch(function () { v.controls = true; });
+
+    /* Zweiter Auslöser, gleiche Begründung wie oben beim Laden: Ältere Browser
+       geben bei play() gar kein Promise zurück, dann greift der catch nie. Also
+       nach 1,5 s nachsehen, ob wirklich etwas läuft — und wenn nicht, den
+       Abspielknopf zeigen. Läuft es, passiert hier nichts. */
+    setTimeout(function () {
+      if (v.paused && !v.controls) v.controls = true;
+    }, 1500);
     window.removeEventListener('scroll', pruefen);
     window.removeEventListener('resize', pruefen);
   }
@@ -293,19 +310,19 @@
            organizer-tasche.html. -->
       <a class="pcard" href="reise-spender.html">
         <div class="pcard-media"><span class="pcard-tag">Neu</span><picture><source srcset="img/reise-spender.webp" type="image/webp"><img src="img/reise-spender.jpg" width="1200" height="1200" alt="Ordvik 4-in-1 Reise-Spender" loading="lazy"></picture></div>
-        <div class="pcard-body"><h3>Reise-Spender 4-in-1</h3><p class="pcard-sub">Auslaufsicher · nachfüllbar</p><div class="pcard-foot"><span class="pcard-price">24,95&nbsp;€</span><span class="pcard-cta">Ansehen <span class="arw" aria-hidden="true"></span></span></div></div>
+        <div class="pcard-body"><h3>Reise-Spender 4-in-1</h3><p class="pcard-sub">Auslaufsicher · nachfüllbar</p><div class="pcard-foot"><span class="pcard-price">19,95&nbsp;€<span class="pcard-was">24,95&nbsp;€</span></span><span class="pcard-cta">Ansehen <span class="arw" aria-hidden="true"></span></span></div></div>
       </a>
       <a class="pcard" href="kabel-organizer.html">
         <div class="pcard-media"><picture><source srcset="img/kabel-organizer.webp" type="image/webp"><img src="img/kabel-organizer.jpg" width="1200" height="1200" alt="Ordvik Kabel-Organizer" loading="lazy"></picture></div>
-        <div class="pcard-body"><h3>Kabel- &amp; Tech-Organizer</h3><p class="pcard-sub">Doppellagig · kein Kabelsalat</p><div class="pcard-foot"><span class="pcard-price">29,95&nbsp;€</span><span class="pcard-cta">Ansehen <span class="arw" aria-hidden="true"></span></span></div></div>
+        <div class="pcard-body"><h3>Kabel- &amp; Tech-Organizer</h3><p class="pcard-sub">Doppellagig · kein Kabelsalat</p><div class="pcard-foot"><span class="pcard-price">26,95&nbsp;€<span class="pcard-was">29,95&nbsp;€</span></span><span class="pcard-cta">Ansehen <span class="arw" aria-hidden="true"></span></span></div></div>
       </a>
       <a class="pcard" href="kulturbeutel.html">
         <div class="pcard-media"><picture><source srcset="img/kulturbeutel.webp" type="image/webp"><img src="img/kulturbeutel.jpg" width="1200" height="1200" alt="Ordvik hängender Kulturbeutel" loading="lazy"></picture></div>
-        <div class="pcard-body"><h3>Hängender Kulturbeutel</h3><p class="pcard-sub">Wasserabweisend · mit Haken</p><div class="pcard-foot"><span class="pcard-price">29,95&nbsp;€</span><span class="pcard-cta">Ansehen <span class="arw" aria-hidden="true"></span></span></div></div>
+        <div class="pcard-body"><h3>Hängender Kulturbeutel</h3><p class="pcard-sub">Wasserabweisend · mit Haken</p><div class="pcard-foot"><span class="pcard-price">24,95&nbsp;€<span class="pcard-was">29,95&nbsp;€</span></span><span class="pcard-cta">Ansehen <span class="arw" aria-hidden="true"></span></span></div></div>
       </a>
       <a class="pcard" href="organizer-tasche.html">
         <div class="pcard-media"><picture><source srcset="img/organizer-tasche.webp" type="image/webp"><img src="img/organizer-tasche.jpg" width="1200" height="1200" alt="Ordvik Organizer-Tasche" loading="lazy"></picture></div>
-        <div class="pcard-body"><h3>Organizer-Tasche</h3><p class="pcard-sub">15 Fächer · 14″-Laptopfach</p><div class="pcard-foot"><span class="pcard-price">54,95&nbsp;€</span><span class="pcard-cta">Ansehen <span class="arw" aria-hidden="true"></span></span></div></div>
+        <div class="pcard-body"><h3>Organizer-Tasche</h3><p class="pcard-sub">15 Fächer · 14″-Laptopfach</p><div class="pcard-foot"><span class="pcard-price">44,95&nbsp;€<span class="pcard-was">54,95&nbsp;€</span></span><span class="pcard-cta">Ansehen <span class="arw" aria-hidden="true"></span></span></div></div>
       </a>
     </div>
 
@@ -370,14 +387,14 @@
       <span>Fragen? Schreib uns:</span>
       <a href="mailto:support@ordvik.de">support@ordvik.de</a>
       <span aria-hidden="true">·</span>
-      <a href="tel:+4915906809155">+49 1590 6809155</a>
+      <a href="tel:+4915906809144">+49 1590 6809144</a>
       <span class="fk-hint">Antwort in 24–48 Stunden, Mo–Fr</span>
     </div>    <div class="legal">© 2026 Ordvik · Benjamin Nino Zänker, Berlin · Gemäß § 19 UStG wird keine Umsatzsteuer erhoben und ausgewiesen. Preise sind Endpreise.</div>
   </div>
 </footer>
 
 <div class="buybar">
-  <div class="p">34,95&nbsp;€<small>Endpreis · gratis in 10–15 Werktagen</small></div>
+  <div class="p">32,95&nbsp;€<small>Endpreis · gratis in 10–15 Werktagen</small></div>
   <a class="btn light needpick" id="buyBtnBar" href="#pick"><span class="bt">Farbe wählen</span> <span class="arw" aria-hidden="true"></span></a>
 </div>
 
@@ -459,10 +476,9 @@ document.querySelectorAll('#qty .qtier').forEach(function(b){
   });
 });
 </script>
+<script src="mess.js" defer></script>
 <script src="cart.js" defer></script>
 <script src="consent.js" defer></script>
 <script src="newsletter.js" defer></script>
-<!-- Cloudflare Web Analytics — cookiefrei, misst ohne Einwilligung, keine Personenbezuege -->
-<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "b61f225d27da42d1b11258dd45b1e996"}'></script>
 </body>
 </html>

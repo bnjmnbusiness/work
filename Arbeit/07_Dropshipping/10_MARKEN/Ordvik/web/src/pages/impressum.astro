@@ -1,0 +1,36 @@
+---
+/* ═══════════════════════════════════════════════════════════════════════════
+   IMPRESSUM — Pflichtangaben nach § 5 DDG
+   ═══════════════════════════════════════════════════════════════════════════
+
+   ⛔ Der Text ist geprüft und veröffentlicht. Zeichengenau übernommen aus
+   website/impressum.html. Nicht umformulieren, nicht kürzen, nicht
+   "verbessern" — auch nicht die Firmenbezeichnung.
+   ═══════════════════════════════════════════════════════════════════════════ */
+import Basis from '../layouts/Basis.astro';
+---
+
+<Basis
+  titel="Impressum | Ordvik"
+  beschreibung="Anbieterkennzeichnung nach § 5 DDG für Ordvik – Benjamin Nino Zänker, Berlin."
+  pfad="impressum"
+>
+  <section class="legalpage">
+    <div class="wrap">
+      <span class="eyebrow">Rechtliches</span>
+      <h1>Impressum</h1>
+      <div class="legaltext">
+        <p>Angaben gemäß § 5 DDG:</p>
+        {/* Firmenzeile in der von work\CLAUDE.md verbindlich festgelegten
+            Form „Ordvik – Inh. Benjamin Nino Zänker" — identisch mit den
+            GPSR-Blöcken der Produktseiten (Launch-Prüfung 06.08., gelb). */}
+        <h2>Ordvik – Inh. Benjamin Nino Zänker</h2>
+        <p>Einzelunternehmen<br />Hindenburgdamm 135<br />12203 Berlin<br />Deutschland</p>
+        <p>Kontakt:<br />E-Mail: support@ordvik.de<br />Telefon: +49 1590 6809144</p>
+        <p>Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV:<br />Benjamin Nino Zänker, Anschrift wie oben</p>
+        <p>Verbraucherstreitbeilegung:<br />Wir sind nicht bereit und nicht verpflichtet, an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen.</p>
+      </div>
+      <p class="legalback"><a href="/"><span class="arw back" aria-hidden="true"></span> Zurück zum Shop</a></p>
+    </div>
+  </section>
+</Basis>

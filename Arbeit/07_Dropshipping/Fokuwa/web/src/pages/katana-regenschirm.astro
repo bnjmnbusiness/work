@@ -1,0 +1,430 @@
+---
+import Basis from '../layouts/Basis.astro';
+import Kaufweg from '../components/Kaufweg.astro';
+import { PRODUKT as p, FIRMA, LIEFERZEIT, LIEFER_TAGE, DUO, euro } from '../data/produkte';
+
+/* FAQ — die echten Einwände, ehrlich beantwortet. Dieselben Texte speisen die
+   sichtbare Sektion UND das FAQPage-JSON-LD (eine Quelle, kein Drift). */
+const faq: { f: string; a: string }[] = [
+  {
+    f: 'Ist das eine Waffe?',
+    a:
+      'Nein. Es ist ein voll funktionsfähiger Regenschirm — keine Klinge, keine ' +
+      'Schneide, kein Waffenteil. Verkauf und Mitführen sind in Deutschland zulässig.',
+  },
+  {
+    f: 'Darf ich ihn überall mitnehmen?',
+    a:
+      'Grundsätzlich ja. In Waffenverbotszonen und im öffentlichen Nahverkehr darf die ' +
+      'Polizei aber verdachtsunabhängig kontrollieren — trag ihn dort in der Hülle statt ' +
+      'offen. Veranstalter, Flughäfen und Clubs können ihn über ihr Hausrecht ablehnen.',
+  },
+  {
+    f: 'Wie groß ist er?',
+    a:
+      'Rund 94 cm lang, 16 Streben auf einem Eisengestell, manuelle Öffnung ' +
+      '(Herstellerangabe — wir messen jede Charge nach, sobald sie bei uns eintrifft).',
+  },
+  {
+    f: 'Wann kommt er an?',
+    a:
+      `In ${LIEFERZEIT}. Der Schirm wird direkt aus der Fertigung verschickt, ein EU-Lager ` +
+      'gibt es für dieses Modell nicht — deshalb schreiben wir die echte Zahl hin. ' +
+      'Du bekommst eine Sendungsverfolgungsnummer per E-Mail.',
+  },
+  {
+    f: 'Was, wenn er mir nicht gefällt?',
+    a:
+      '14 Tage Widerrufsrecht ohne Angabe von Gründen. Die Rücksendekosten trägst du — ' +
+      'auch das sagen wir lieber vorher als im Kleingedruckten.',
+  },
+  {
+    f: 'Wie funktioniert der Duo-Rabatt?',
+    a:
+      `Ab ${DUO.ab} Schirmen zieht die Kasse automatisch ${euro(DUO.betrag)} ab — ohne ` +
+      'Code, auch bei zwei verschiedenen Farben.',
+  },
+];
+
+/* JSON-LD. Preis und Verfügbarkeit kommen aus produkte.ts — dieselbe Quelle
+   wie die sichtbare Anzeige. Es gibt keine zweite Zahl, die veralten könnte.
+   ⛔ Keine aggregateRating und keine review: Es gibt keine echten Bewertungen,
+   und erfundene sind im Haus ausgeschlossen. */
+const produktLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Product',
+  name: p.name,
+  sku: p.modell,
+  description: p.problem + ' ' + p.beschreibung,
+  image: [`https://fokuwa.de/img/${p.bild}`],
+  brand: { '@type': 'Brand', name: FIRMA.marke },
+  offers: {
+    '@type': 'Offer',
+    url: `https://fokuwa.de/${p.slug}`,
+    priceCurrency: 'EUR',
+    price: p.preis.toFixed(2),
+    availability: 'https://schema.org/InStock',
+    itemCondition: 'https://schema.org/NewCondition',
+    seller: { '@type': 'Organization', name: FIRMA.bezeichnung },
+    /* Versand- und Rückgabedaten (PageSpeed/SEO-Pass 06.08.2026): Damit zeigt
+       Google „Kostenloser Versand" und „14 Tage Rückgabe" direkt im
+       Suchergebnis — Vertrauen, bevor jemand überhaupt geklickt hat. Alle
+       Werte kommen aus denselben Konstanten wie die sichtbare Seite. */
+    shippingDetails: {
+      '@type': 'OfferShippingDetails',
+      shippingRate: { '@type': 'MonetaryAmount', value: 0, currency: 'EUR' },
+      shippingDestination: { '@type': 'DefinedRegion', addressCountry: 'DE' },
+      deliveryTime: {
+        '@type': 'ShippingDeliveryTime',
+        transitTime: {
+          '@type': 'QuantitativeValue',
+          minValue: LIEFER_TAGE.min,
+          maxValue: LIEFER_TAGE.max,
+          unitCode: 'DAY',
+        },
+      },
+    },
+    hasMerchantReturnPolicy: {
+      '@type': 'MerchantReturnPolicy',
+      applicableCountry: 'DE',
+      returnPolicyCategory: 'https://schema.org/MerchantReturnFiniteReturnWindow',
+      merchantReturnDays: 14,
+      returnMethod: 'https://schema.org/ReturnByMail',
+      returnFees: 'https://schema.org/ReturnFeesCustomerResponsibility',
+    },
+  },
+};
+
+/* Produkt + FAQ als Array in EINEM script-Tag — Google akzeptiert das, und
+   Basis.astro braucht keinen zweiten Strukturdaten-Slot. */
+const ld = JSON.stringify([
+  produktLd,
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faq.map((q) => ({
+      '@type': 'Question',
+      name: q.f,
+      acceptedAnswer: { '@type': 'Answer', text: q.a },
+    })),
+  },
+]);
+---
+
+<Basis
+  titel={`${p.name} — Fokuwa`}
+  beschreibung={`${p.name} mit 16 Streben und Eisengestell, Gesamtlänge ca. 94 cm. ${euro(p.preis)}, Versand innerhalb Deutschlands kostenlos.`}
+  pfad={p.slug}
+  bild={p.bild}
+  preis={p.preis}
+  strukturdaten={ld}
+>
+  <div class="wrap pdp">
+    {/* ───────── Galerie ───────── */}
+    <div class="galerie">
+      <div class="haupt">
+        {/* srcset am LCP-Bild (PageSpeed-Pass 06.08.2026). Der Farbwechsel
+            bleibt sicher: hauptbildSetzen() in cart.js entfernt srcset/sizes
+            ausdrücklich, bevor es src tauscht — sonst gewänne das alte Bild. */}
+        <picture>
+          <source
+            id="mainsrc"
+            srcset={`/img/${p.bild.replace('.webp', '-400.webp')} 400w, /img/${p.bild} 1000w`}
+            sizes="(max-width: 940px) 100vw, 55vw"
+            type="image/webp"
+          />
+          <img
+            id="mainimg"
+            src={`/img/${p.bild}`}
+            alt={p.bildAlt}
+            width="1000" height="1000"
+            fetchpriority="high"
+          />
+        </picture>
+      </div>
+
+      <div class="thumbs">
+        {p.galerie.map((g, i) => (
+          <button type="button" class="t" data-bild={`/img/${g.bild}`} aria-pressed={i === 0 ? 'true' : 'false'}>
+            <img src={`/img/${g.bild.replace('.webp', '-400.webp')}`} alt={g.alt} width="400" height="400" loading="lazy" />
+          </button>
+        ))}
+      </div>
+    </div>
+
+    {/* ───────── Kaufspalte ───────── */}
+    <div>
+      <h1>{p.name}</h1>
+
+      <ul class="merkzeile">
+        {p.merkmale.map((m) => <li>{m}</li>)}
+      </ul>
+
+      <p>{p.problem}</p>
+      <p>{p.beschreibung}</p>
+
+      <div class="preis">
+        {/* ⛔ Kein Streichpreis: Es gibt keinen 30-Tage-Bestpreis (§ 11 PAngV).
+            produkte.ts lässt `bezugspreis` deshalb bewusst leer. */}
+        <span class="zahl">{euro(p.preis)}</span>
+        <span class="zusatz">
+          Versand kostenlos ·{' '}
+          {/* Das Skript unten ersetzt die Wochenangabe durch das konkrete
+              Zustellfenster („voraussichtlich 28. Aug. – 4. Sep."). Bewusst im
+              Browser gerechnet: ein beim Bauen erzeugtes Datum veraltet still.
+              Ohne JavaScript bleibt dieser ehrliche Text stehen. */}
+          <span data-lieferfenster data-min={LIEFER_TAGE.min} data-max={LIEFER_TAGE.max}>
+            Lieferzeit {LIEFERZEIT}
+          </span>
+        </span>
+      </div>
+
+      {/* ───────── Farbwahl ─────────
+          Die Farbe ist KEINE Shopify-Variante, sondern eine
+          Warenkorb-Eigenschaft. Kaufweg.astro liest data-wert und data-img
+          und schreibt sie auf BEIDE Kaufknöpfe. */}
+      <div class="farbwahl">
+        <div class="titel">Farbe: <span data-fw-aktuell>{p.farben[0].name}</span></div>
+        <div class="felder">
+          {p.farben.map((f, i) => (
+            <button
+              type="button"
+              class="fw-feld"
+              style={`background:${f.hex}`}
+              data-wert={f.name}
+              data-img={`/img/${f.bild}`}
+              aria-label={`Farbe ${f.name}`}
+              aria-pressed={i === 0 ? 'true' : 'false'}
+            ></button>
+          ))}
+        </div>
+      </div>
+
+      {/* Mengenwahl — macht den Duo-Rabatt WÄHLBAR statt nur erwähnt.
+          Kaufweg.astro hört auf .qtier/data-q und pflegt Menge + Knopftext auf
+          beiden Kaufknöpfen. Alle Zahlen aus produkte.ts (preis, DUO):
+          79,90 ist die Rechnung 2×44,95−10, kein erfundener Vergleichspreis. */}
+      <div class="mengenwahl">
+        <div class="titel">Menge</div>
+        <div class="stufen">
+          <button type="button" class="qtier" data-q="1" aria-pressed="true">
+            <span class="qt-menge">1 Schirm</span>
+            <span class="qt-preis">{euro(p.preis)}</span>
+          </button>
+          <button type="button" class="qtier" data-q="2" aria-pressed="false">
+            <span class="qt-menge">{DUO.ab} Schirme</span>
+            <span class="qt-preis">{euro(p.preis * DUO.ab - DUO.betrag)}</span>
+            <span class="qt-vorteil">Duo-Rabatt: {euro(DUO.betrag)} gespart</span>
+          </button>
+        </div>
+        <p class="small" style="margin:.4rem 0 0">
+          Der Duo-Rabatt wird an der Kasse automatisch abgezogen — auch bei zwei
+          verschiedenen Farben.
+        </p>
+      </div>
+
+      <button type="button" class="knopf gross" data-cart-add={p.variantenId}>
+        <span data-kaufen-text>In den Warenkorb</span>
+      </button>
+
+      {/* Vertrauenszeile direkt unter dem Kaufknopf — die drei Einwände, die
+          hier entscheiden, in scanbarer Form. Nur Zusagen, die die Seite auch
+          hält; kein „Käuferschutz"-Versprechen, das vom Zahlungsweg abhinge. */}
+      <ul class="haken">
+        <li>Kostenloser Versand innerhalb Deutschlands</li>
+        <li>14 Tage Widerrufsrecht</li>
+        <li>Bezahlung über die verschlüsselte Shopify-Kasse</li>
+      </ul>
+
+      {/* ───────── Datenblatt ───────── */}
+      <h2 style="font-size:var(--t-md); margin-top:var(--s-5)">Daten</h2>
+      <table class="datenblatt">
+        <tbody>
+          {Object.entries(p.daten).map(([k, v]) => (
+            <tr>
+              <th scope="row">{k}</th>
+              <td>
+                {v.wert}
+                {!v.geprueft && <span class="quelle">Lieferantenangabe, von uns noch nicht nachgemessen</span>}
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  {/* ───────── Vorteile — die Bilder erzählen, was der Absatz oben nur
+      behauptet. Nur Belegtes: Optik, Streben, Hülle. Kein „sturmfest". */}
+  <section class="wrap" aria-label="Details">
+    <div class="vorteil rv">
+      <figure>
+        <img src="/img/katana-huelle.webp"
+          srcset="/img/katana-huelle-400.webp 400w, /img/katana-huelle.webp 1000w"
+          sizes="(max-width: 860px) 100vw, 50vw"
+          alt="Geschlossener Schirm neben der schwertförmigen Hülle, aufrecht stehend"
+          width="1000" height="1000" loading="lazy" decoding="async" />
+      </figure>
+      <div>
+        <h3>Geschlossen fängt es erst an.</h3>
+        <p class="small">
+          Die meiste Zeit seines Lebens ist ein Schirm zu. Dieser steht dann in
+          seiner schwertförmigen Hülle neben der Tür, am Schreibtisch, im
+          Schirmständer — als Objekt, nicht als nasser Knäuel. Es gibt keinen
+          Moment, in dem er nach Notbehelf aussieht.
+        </p>
+      </div>
+    </div>
+
+    <div class="vorteil rv">
+      <figure>
+        <img src="/img/katana-griff.webp"
+          srcset="/img/katana-griff-400.webp 400w, /img/katana-griff.webp 1000w"
+          sizes="(max-width: 860px) 100vw, 50vw"
+          alt="Nahaufnahme des gewickelten Griffs mit rundem Stichblatt"
+          width="1000" height="1000" loading="lazy" decoding="async" />
+      </figure>
+      <div>
+        <h3>Der Griff macht den Unterschied.</h3>
+        <p class="small">
+          Gewickelter Griff, rundes Stichblatt, sauberer Übergang in den Schaft.
+          Das ist das Detail, das jeder zuerst anfasst — und der Grund, warum
+          dieser Schirm verliehen, fotografiert und wieder zurückverlangt wird.
+        </p>
+      </div>
+    </div>
+
+    <div class="vorteil rv">
+      <figure>
+        <img src="/img/katana-rot.webp"
+          srcset="/img/katana-rot-400.webp 400w, /img/katana-rot.webp 1000w"
+          sizes="(max-width: 860px) 100vw, 50vw"
+          alt="Geöffneter roter Katana-Regenschirm mit 16 Streben"
+          width="1000" height="1000" loading="lazy" decoding="async" />
+      </figure>
+      <div>
+        <h3>Das Geschenk, das nicht im Schrank verschwindet.</h3>
+        <p class="small">
+          Ein Regenschirm ist das langweiligste Geschenk der Welt — bis er wie
+          ein Katana aussieht. In Schwarz und Rot, und zu zweit bestellt zieht
+          die Kasse automatisch {euro(DUO.betrag)} ab.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  {/* ───────── Warnhinweise ─────────
+      GPSR Art. 19: „klar und gut sichtbar" im Online-Angebot — nicht
+      weggeklappt und nicht nur verlinkt. Grundlage der Formulierungen ist die
+      Rechtsprüfung vom 06.08.2026 (plan/qa-review.md): Der Verkauf und das
+      Führen sind nach § 42a WaffG zulässig, aber Kontrollen in
+      Waffenverbotszonen sind nach § 42c WaffG verdachtsunabhängig möglich.
+      Deshalb Hinweise statt Behauptungen. */}
+  <section class="block grau" aria-labelledby="warn-h">
+    <div class="wrap eng">
+      <div class="warnkasten">
+        <h3 id="warn-h">Wichtige Hinweise vor dem Kauf</h3>
+        <ul>
+          {p.warnhinweise.map((w) => <li>{w}</li>)}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  {/* ───────── FAQ — dieselben Texte wie im FAQPage-JSON-LD ───────── */}
+  <section class="block faq" aria-labelledby="faq-h">
+    <div class="wrap eng">
+      <h2 id="faq-h">Häufige Fragen</h2>
+      {faq.map((q, i) => (
+        <details open={i === 0}>
+          <summary>{q.f}</summary>
+          <p>{q.a}</p>
+        </details>
+      ))}
+    </div>
+  </section>
+
+  {/* ───────── GPSR-Herstellerblock ─────────
+      Pflicht auf der Produktseite. Fokuwa vertreibt unter eigener
+      Handelsmarke und ist damit HERSTELLER nach Art. 3 Nr. 8 VO (EU) 2023/988,
+      nicht bloß Händler. Seit dem 19.02.2026 ist ein Verstoß nach dem
+      novellierten ProdSG bußgeldbewehrt. */}
+  <section class="block gpsr" aria-labelledby="gpsr-h">
+    <div class="wrap eng">
+      <h2 id="gpsr-h">Hersteller und Produktsicherheit</h2>
+      <dl>
+        <dt>Hersteller im Sinne der GPSR</dt>
+        <dd>
+          {FIRMA.bezeichnung}<br />
+          {FIRMA.strasse}, {FIRMA.ort}, {FIRMA.land}
+        </dd>
+
+        <dt>Elektronische Adresse</dt>
+        <dd><a href={`mailto:${FIRMA.mail}`}>{FIRMA.mail}</a></dd>
+
+        <dt>Produktart</dt>
+        <dd>Regenschirm</dd>
+
+        <dt>Modellbezeichnung</dt>
+        <dd>{p.modell}</dd>
+      </dl>
+
+      <p class="small">
+        Als „Lieferantenangabe" gekennzeichnete Maß-, Gewichts- und
+        Materialangaben im Datenblatt stammen vom Vorlieferanten und wurden von
+        uns noch nicht selbst nachgemessen. Wir tragen die geprüften Werte nach,
+        sobald die erste Lieferung vorliegt.
+      </p>
+    </div>
+  </section>
+
+  {/* Feste Kaufleiste für schmale Bildschirme. Kaufweg.astro pflegt Farbe und
+      Menge auf BEIDEN Knöpfen — mit querySelectorALL, nicht Einzahl. */}
+  <div class="kaufleiste">
+    {/* data-Preise für das Skript unten: Bei Mengenwahl „2" muss hier 79,90
+        stehen, nicht 44,95 — sonst widersprechen sich Preis und Knopftext
+        in derselben Leiste. Werte aus produkte.ts. */}
+    {/* ⚠️ Attributnamen ohne Ziffer nach Bindestrich: data-preis-1 landet im
+        dataset als „preis-1", NICHT als preis1 — der Zugriff ging ins Leere
+        und die Leiste blieb bei 44,95. Im Browser gefunden, 06.08.2026. */}
+    <span
+      class="kl-preis"
+      data-preis-solo={euro(p.preis)}
+      data-preis-duo={euro(p.preis * DUO.ab - DUO.betrag)}
+    >{euro(p.preis)}</span>
+    <button type="button" class="knopf" data-cart-add={p.variantenId}>
+      <span data-kaufen-text>In den Warenkorb</span>
+    </button>
+  </div>
+
+  <Kaufweg />
+
+  {/* Zustellfenster live rechnen. Quelle sind die data-Attribute aus
+      produkte.ts (LIEFER_TAGE) — keine zweite Zahl im Code. Schlägt irgendwas
+      fehl, bleibt der statische Text „Lieferzeit 3 bis 4 Wochen" stehen. */}
+  <script>
+    /* Kaufleisten-Preis an die Mengenwahl koppeln. Kaufweg.astro pflegt Menge
+       und Knopftext — den Preis in der Leiste kennt es nicht, deshalb hier. */
+    const klPreis = document.querySelector<HTMLElement>('.kl-preis');
+    document.querySelectorAll<HTMLElement>('.qtier').forEach((b) => {
+      b.addEventListener('click', () => {
+        if (!klPreis) return;
+        const p = b.dataset.q === '2' ? klPreis.dataset.preisDuo : klPreis.dataset.preisSolo;
+        if (p) klPreis.textContent = p;
+      });
+    });
+
+    const el = document.querySelector<HTMLElement>('[data-lieferfenster]');
+    if (el) {
+      const min = parseInt(el.dataset.min || '', 10);
+      const max = parseInt(el.dataset.max || '', 10);
+      if (min > 0 && max >= min) {
+        const fmt = (t: Date) =>
+          t.toLocaleDateString('de-DE', { day: 'numeric', month: 'short' });
+        const ab = new Date(); ab.setDate(ab.getDate() + min);
+        const bis = new Date(); bis.setDate(bis.getDate() + max);
+        el.textContent = `Zustellung voraussichtlich ${fmt(ab)} – ${fmt(bis)}`;
+      }
+    }
+  </script>
+</Basis>

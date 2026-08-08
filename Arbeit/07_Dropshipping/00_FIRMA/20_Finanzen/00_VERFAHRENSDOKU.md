@@ -36,7 +36,8 @@ Wer digital Belege ablegt, muss erklären können, **wie** das geschieht. Die Go
 | **Shopify Payments** | Kartenzahlungen, Auszahlung auf das Bankkonto | Payout-Reports in Shopify |
 | **AliExpress / DSers** | Wareneinkauf | Bestellbestätigungen als PDF/Screenshot |
 | **Meta Ads** | Werbekosten | monatliche Rechnung per Mail |
-| **Netlify, Domain-Anbieter, Klaviyo** | laufende Kosten | Rechnungen per Mail |
+| **Domain-Anbieter (IONOS)** | laufende Kosten | Rechnungen per Mail |
+| ~~Netlify~~ · ~~Klaviyo~~ | **beendet 07.08.2026** — gekündigt, Konten gelöscht. Keine laufenden Kosten mehr; bereits angefallene Belege bleiben im Archiv (10 Jahre) | — |
 | **Bankkonto N26 ****6946** | Zahlungsein- und -ausgänge | Kontoauszüge als PDF |
 | **Dateiablage** `00_FIRMA/20_Finanzen/` | das Belegarchiv | lokaler Rechner + Backups (siehe 6.) |
 | **Mein ELSTER** | EÜR und Einkommensteuererklärung | einmal jährlich |
@@ -67,7 +68,7 @@ Wer digital Belege ablegt, muss erklären können, **wie** das geschieht. Die Go
 4. Maßgeblich für die EÜR ist das **Zuflussprinzip**: gebucht wird, wann das Geld auf dem Konto ist, nicht wann bestellt wurde.
 
 ### Ausgaben
-1. Beleg kommt per Mail (AliExpress, Meta, Shopify, Netlify) oder als Download.
+1. Beleg kommt per Mail (AliExpress, Meta, Shopify, IONOS) oder als Download.
 2. **Am Tag des Eingangs** als PDF in den Monatsordner legen. Screenshots nur, wenn es kein PDF gibt.
 3. Dateiname nach dem Schema unten. Der Beleg wird **nie umbenannt oder überschrieben**, nachdem er abgelegt ist.
 
@@ -85,7 +86,7 @@ Der Punkt im Betrag wird zum Bindestrich. Die **Marke steht im Dateinamen, nicht
 ```
 20_Finanzen/JJJJ/MM/
 ├── wareneinkauf/   AliExpress-Bestellungen + Zahlungsbelege
-├── kosten/         Shopify, Netlify, Domains, Werbung, Klaviyo
+├── kosten/         Shopify, Domains, Werbung
 └── exporte/        Shopify-Bestell- und Auszahlungs-CSV je Store
 ```
 Monatsordner wird angelegt, wenn der erste Beleg kommt.
@@ -132,7 +133,8 @@ Die GoBD verlangen, dass ein gebuchter Beleg nicht spurlos geändert werden kann
 
 Erster Arbeitstag des Monats:
 
-1. **Belege des Vormonats** vollständig abgelegt? Postfach durchsehen: Shopify, Meta, Netlify, Klaviyo, Domains.
+1. **Belege des Vormonats** vollständig abgelegt? Postfach durchsehen: Shopify, Meta, Domains (IONOS), AliExpress.
+   *(Netlify und Klaviyo sind am 07.08.2026 gekündigt und die Konten gelöscht — von dort kommt nichts mehr. Für Zeiträume davor können noch Schlussrechnungen eintreffen; die gehören normal ins Archiv.)*
 2. **Shopify je Store**: Umsatz des Monats ablesen → in `JJJJ/00_JAHRESUEBERSICHT.md` eintragen, Spalte je Marke.
 3. **CSV-Exporte** ziehen (Bestellungen + Auszahlungen) → `exporte/`.
 4. **Summe über alle Marken** bilden → **§ 19-Ampel** im `00_COCKPIT.md` aktualisieren.

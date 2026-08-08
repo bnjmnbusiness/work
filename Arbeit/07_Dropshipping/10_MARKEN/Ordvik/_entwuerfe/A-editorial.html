@@ -1,0 +1,1269 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ordvik — Reise-Organizer und Taschen | Ordnung reist mit.</title>
+<meta name="description" content="Fünf Stücke für das Gepäck: Organizer-Tasche, Packwürfel, Kulturbeutel, Kabel-Organizer und Reise-Spender. Versand kostenlos innerhalb Deutschlands, 14 Tage Widerruf.">
+<meta name="theme-color" content="#f2ede4">
+<meta name="color-scheme" content="light">
+<link rel="preload" as="font" type="font/woff2" href="https://ordvik.de/fonts/Newsreader.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="https://ordvik.de/fonts/Figtree.woff2" crossorigin>
+<link rel="preload" as="image" href="https://ordvik.de/img/hero-m.webp" media="(max-width:899px)" fetchpriority="high">
+<link rel="preload" as="image" href="https://ordvik.de/img/hero.webp" media="(min-width:900px)" fetchpriority="high">
+<style>
+/* ==============================================================
+   ORDVIK — Entwurf A: Editorial / Magazin
+   Eine Datei, kein CDN, keine Bibliothek.
+
+   RASTER
+   Alle Abschnitte teilen sich `.grid12`: zwei Randspuren und
+   12 benannte Spalten (c 1 … c 12).
+
+     [full-start] Rand [main-start] 1 2 3 … 12 [main-end] Rand [full-end]
+
+   Die Randspur ist absichtlich `--edge - --cgap` breit. Weil
+   zwischen jeder Spur eine Spalten-Lücke liegt, sitzt `main-start`
+   dadurch exakt `--edge` vom Papierrand entfernt — und Bildunter-
+   schriften unter randabfallenden Bildern lassen sich mit genau
+   `padding-inline: var(--edge)` auf die Satzkante zurückholen.
+   ============================================================== */
+
+@font-face{
+  font-family:"Newsreader";
+  src:url("https://ordvik.de/fonts/Newsreader.woff2") format("woff2");
+  font-weight:400 600;font-style:normal;font-display:swap;
+}
+@font-face{
+  font-family:"Figtree";
+  src:url("https://ordvik.de/fonts/Figtree.woff2") format("woff2");
+  font-weight:400 600;font-style:normal;font-display:swap;
+}
+
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;overflow-x:clip;scroll-behavior:smooth}
+body,h1,h2,h3,p,figure,blockquote,ol,ul,dl,dd,address{margin:0}
+ol,ul{padding:0;list-style:none}
+img,video{display:block;max-width:100%}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+a{color:inherit}
+[id]{scroll-margin-top:clamp(4.5rem,8vw,6.5rem)}
+
+:root{
+  --paper:#f2ede4;
+  --paper-2:#eae2d3;
+  --paper-3:#e2d9c8;
+  --ink:#22201d;
+  --ink-soft:#3a3630;
+  --muted:#5f5a52;
+  --camel:#a6763f;
+  --camel-deep:#8a5f2e;   /* fuer kleinen Text auf Papier: 4,9:1 */
+  --camel-light:#c79a5f;  /* fuer kleinen Text auf Tinte:  6,2:1 */
+  --rule:rgba(34,32,29,.18);
+  --rule-soft:rgba(34,32,29,.09);
+
+  --serif:"Newsreader",ui-serif,Georgia,"Times New Roman",serif;
+  --sans:"Figtree",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;
+
+  --ease:cubic-bezier(.16,1,.3,1);
+  --slow:1.2s;
+
+  --cgap:clamp(.85rem,1.7vw,1.6rem);
+  --edge:max(1.4rem,(100vw - 1440px)/2);
+  --gap-sec:clamp(5.5rem,11vw,12rem);
+  --gap-half:clamp(3.2rem,6.5vw,7.5rem);
+}
+
+body{
+  background:var(--paper);
+  color:var(--ink);
+  font-family:var(--sans);
+  font-size:clamp(1rem,.94rem + .25vw,1.075rem);
+  line-height:1.62;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+  font-variant-numeric:oldstyle-num;
+}
+
+/* ---------- Raster ---------- */
+.grid12{
+  display:grid;
+  grid-template-columns:
+    [full-start] calc(var(--edge) - var(--cgap))
+    [main-start] repeat(12,[c] minmax(0,1fr))
+    [main-end] calc(var(--edge) - var(--cgap))
+    [full-end];
+  column-gap:var(--cgap);
+}
+.grid12 > *{grid-column:main-start / main-end}
+.grid12 > .full{grid-column:full-start / full-end}
+
+/* ---------- Typografie ---------- */
+h1,h2,h3{
+  font-family:var(--serif);
+  font-weight:400;
+  letter-spacing:-.03em;
+  line-height:.96;
+  hyphens:manual;
+  text-wrap:balance;
+}
+h1{font-size:clamp(3.35rem,13.2vw,8.5rem)}
+h2{font-size:clamp(2.35rem,6.3vw,5.1rem);line-height:.99}
+h3{font-size:clamp(1.85rem,4.1vw,3.05rem);line-height:1}
+em{font-style:italic}
+h1 em,h2 em,h3 em{color:var(--camel-deep)}
+
+p{hyphens:auto}
+.rt{max-width:62ch}
+.rt-narrow{max-width:44ch}
+
+.kicker{
+  font-family:var(--sans);
+  font-size:.7rem;
+  letter-spacing:.22em;
+  text-transform:uppercase;
+  font-weight:500;
+  color:var(--camel-deep);
+  line-height:1.55;
+  font-variant-numeric:lining-nums;
+}
+.lede{
+  font-family:var(--serif);
+  font-size:clamp(1.25rem,1.05rem + .9vw,1.7rem);
+  line-height:1.44;
+  color:var(--ink-soft);
+  letter-spacing:-.012em;
+}
+.small{font-size:.86rem;line-height:1.62;color:var(--muted)}
+.vh{
+  position:absolute;width:1px;height:1px;padding:0;margin:-1px;
+  overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0;
+}
+.inline-a{color:var(--camel-deep);text-underline-offset:3px}
+
+/* ---------- Fokus ---------- */
+:focus-visible{outline:2px solid var(--camel-deep);outline-offset:4px;border-radius:2px}
+.on-dark :focus-visible,.menu :focus-visible{outline-color:var(--paper)}
+
+.skip{
+  position:absolute;left:50%;top:0;transform:translate(-50%,-160%);
+  background:var(--ink);color:var(--paper);padding:.8rem 1.4rem;
+  z-index:200;font-size:.9rem;text-decoration:none;
+}
+.skip:focus{transform:translate(-50%,0)}
+
+/* ---------- Kopfzeile ---------- */
+.site{
+  position:sticky;top:0;z-index:90;
+  padding-block:clamp(.9rem,1.7vw,1.4rem);
+  transition:padding .55s var(--ease);
+}
+.site::after{
+  content:"";position:absolute;inset:0;z-index:-1;
+  background:rgba(242,237,228,.86);
+  -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--rule-soft);
+  opacity:0;transition:opacity .55s var(--ease);
+}
+.site.stuck::after{opacity:1}
+.site.stuck{padding-block:.72rem}
+.bar{display:flex;align-items:baseline;justify-content:space-between;gap:1rem}
+.mark{
+  font-family:var(--serif);
+  font-size:clamp(1.3rem,1.1rem + .7vw,1.65rem);
+  letter-spacing:.21em;text-transform:uppercase;
+  text-decoration:none;line-height:1;font-weight:500;
+}
+.navlinks{display:flex;gap:clamp(1.3rem,2.4vw,2.6rem);align-items:baseline}
+.navlinks a{
+  font-size:.775rem;letter-spacing:.15em;text-transform:uppercase;
+  text-decoration:none;font-weight:500;color:var(--ink-soft);
+  position:relative;padding-block:.25rem;
+}
+.navlinks a::after{
+  content:"";position:absolute;left:0;right:0;bottom:0;height:1px;
+  background:var(--ink);transform:scaleX(0);transform-origin:left;
+  transition:transform .55s var(--ease);
+}
+.navlinks a:hover::after,.navlinks a:focus-visible::after{transform:scaleX(1)}
+.menubtn{
+  display:none;font-size:.775rem;letter-spacing:.15em;text-transform:uppercase;
+  font-weight:500;align-items:center;gap:.6rem;
+}
+.menubtn .bars{display:inline-block;width:20px;height:9px;position:relative}
+.menubtn .bars::before,.menubtn .bars::after{
+  content:"";position:absolute;left:0;right:0;height:1px;background:currentColor;
+}
+.menubtn .bars::before{top:0}
+.menubtn .bars::after{bottom:0}
+@media (max-width:899px){
+  .navlinks{display:none}
+  .menubtn{display:inline-flex}
+}
+
+/* ---------- Overlay-Menü (Handy) ---------- */
+.menu{
+  position:fixed;inset:0;z-index:120;background:var(--ink);color:var(--paper);
+  display:grid;grid-template-rows:auto 1fr auto;
+  padding:clamp(1rem,4vw,2rem) var(--edge) clamp(1.6rem,5vw,2.5rem);
+  opacity:0;visibility:hidden;transform:translateY(-1.5%);
+  transition:opacity .55s var(--ease),transform .55s var(--ease),visibility .55s;
+  overflow-y:auto;
+}
+.menu[data-open="true"]{opacity:1;visibility:visible;transform:none}
+.menu-top{display:flex;justify-content:space-between;align-items:baseline;gap:1rem}
+.menu-close{font-size:.775rem;letter-spacing:.15em;text-transform:uppercase;font-weight:500}
+.menu nav{align-self:center;padding-block:clamp(1.6rem,7vw,3rem)}
+.menu li{border-bottom:1px solid rgba(242,237,228,.16)}
+.menu li:first-child{border-top:1px solid rgba(242,237,228,.16)}
+.menu li a{
+  display:grid;grid-template-columns:2.2em minmax(0,1fr) auto;
+  align-items:baseline;gap:.65rem;padding:.7rem 0;text-decoration:none;
+}
+.menu .tt{
+  font-family:var(--serif);letter-spacing:-.03em;line-height:1.08;
+  font-size:clamp(1.5rem,7vw,2.4rem);hyphens:auto;
+}
+.menu .n{
+  font-size:.66rem;letter-spacing:.18em;color:var(--camel-light);
+  font-variant-numeric:lining-nums;font-weight:500;
+}
+.menu .pr{font-size:.8rem;color:rgba(242,237,228,.62);font-variant-numeric:lining-nums}
+.menu-foot{display:flex;flex-wrap:wrap;gap:.55rem 1.4rem;font-size:.8rem;color:rgba(242,237,228,.68)}
+.menu-foot a{text-decoration:none}
+.menu-foot a:hover{text-decoration:underline;text-underline-offset:3px}
+
+/* ---------- Titelseite ---------- */
+.cover{
+  padding-top:clamp(2.4rem,7vw,5.5rem);
+  padding-bottom:clamp(2rem,4vw,3.5rem);
+  min-height:min(80svh,860px);
+  align-content:center;
+  row-gap:clamp(1.5rem,3.2vw,2.4rem);
+}
+.cover-rule{
+  display:flex;align-items:baseline;justify-content:space-between;gap:1rem;
+  border-top:1px solid var(--ink);padding-top:.6rem;
+}
+@media (max-width:639px){.cover-rule .r{display:none}}
+h1.title{margin-block:clamp(.3rem,1.4vw,1rem)}
+.line{display:block;overflow:hidden;padding-bottom:.1em;margin-bottom:-.1em}
+.line > span{display:block;will-change:transform}
+h1 .ind{display:inline-block;margin-left:clamp(0px,7vw,4.5rem)}
+.cover-foot{
+  display:grid;gap:clamp(1.4rem,3vw,2.4rem);
+  border-top:1px solid var(--rule);padding-top:clamp(1.2rem,2.4vw,1.9rem);
+}
+@media (min-width:900px){
+  .cover-foot{grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:3rem}
+}
+.cta-row{display:flex;flex-wrap:wrap;gap:.7rem}
+
+/* ---------- Knöpfe und Links ---------- */
+.btn{
+  display:inline-flex;align-items:center;gap:.75em;
+  padding:1.02em 1.9em;font-size:.85rem;font-weight:500;
+  letter-spacing:.09em;text-transform:uppercase;text-decoration:none;
+  border:1px solid var(--ink);background:var(--ink);color:var(--paper);
+  transition:background .5s var(--ease),color .5s var(--ease),transform .5s var(--ease);
+}
+.btn .arw{transition:transform .5s var(--ease)}
+.btn:hover{background:transparent;color:var(--ink);transform:translateY(-2px)}
+.btn:hover .arw{transform:translateX(6px)}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--rule)}
+.btn.ghost:hover{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+
+.tlink{
+  display:inline-flex;align-items:center;gap:.6em;
+  font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;font-weight:500;
+  text-decoration:none;padding-bottom:.35rem;position:relative;
+}
+.tlink::after{
+  content:"";position:absolute;left:0;right:0;bottom:0;height:1px;
+  background:currentColor;transform-origin:right;
+  transition:transform .6s var(--ease);
+}
+.tlink:hover::after,.tlink:focus-visible::after{transform:scaleX(0);transform-origin:left}
+.tlink .arw{transition:transform .6s var(--ease)}
+.tlink:hover .arw{transform:translateX(7px)}
+
+/* ---------- Bildrahmen, Parallax ---------- */
+.frame{position:relative;overflow:hidden;background:var(--paper-2)}
+.frame > img,.frame > picture > img,.frame > video{
+  width:100%;height:100%;object-fit:cover;
+}
+.frame.par > img,.frame.par > picture > img{
+  position:absolute;inset:-11% 0 auto 0;height:122%;
+  transform:translate3d(0,var(--py,0),0);will-change:transform;
+}
+
+figure{margin:0}
+.plate .frame{aspect-ratio:16/9}
+@media (max-width:899px){.plate .frame{aspect-ratio:4/5}}
+.cap{
+  display:block;padding-top:.9rem;font-size:.8rem;line-height:1.58;
+  color:var(--muted);max-width:46ch;
+}
+.cap .who{
+  display:block;margin-bottom:.28rem;color:var(--camel-deep);
+  letter-spacing:.16em;text-transform:uppercase;font-size:.67rem;font-weight:500;
+}
+.plate > .cap{padding-inline:var(--edge)}
+
+/* ---------- Vorwort ---------- */
+.vorwort{padding-block:var(--gap-sec)}
+@media (min-width:900px){
+  .vorwort .lbl{grid-column:c 1 / span 3}
+  .vorwort .body{grid-column:c 5 / span 7}
+}
+.vorwort .lbl h2{margin-top:.7rem;font-size:clamp(1.7rem,3.4vw,2.4rem)}
+.vorwort .body{margin-top:clamp(1.4rem,3vw,0rem)}
+.vorwort .body p + p{margin-top:1.15em}
+.vorwort .body > p:first-of-type::first-letter{
+  font-family:var(--serif);float:left;font-size:4.2em;line-height:.76;
+  padding:.08em .1em 0 0;color:var(--camel-deep);font-weight:500;
+}
+.sig{
+  margin-top:2.2rem;padding-top:1rem;border-top:1px solid var(--rule-soft);
+  font-size:.82rem;color:var(--muted);
+}
+.sig strong{font-weight:500;color:var(--ink)}
+
+/* ---------- Inhaltsverzeichnis ---------- */
+.toc{padding-bottom:var(--gap-sec)}
+.toc .hd{border-top:1px solid var(--ink);padding-top:.6rem;margin-bottom:clamp(.8rem,1.8vw,1.4rem)}
+@media (min-width:1100px){.toc ol{grid-column:c 1 / span 9}}
+.toc li + li{border-top:1px solid var(--rule-soft)}
+.toc a{
+  display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:baseline;
+  gap:clamp(.7rem,1.6vw,1.3rem);text-decoration:none;
+  padding:clamp(.72rem,1.4vw,1.05rem) 0;
+  transition:color .45s var(--ease);
+}
+.toc a:hover{color:var(--camel-deep)}
+.toc .n{font-size:.72rem;letter-spacing:.16em;color:var(--camel-deep);font-weight:500;font-variant-numeric:lining-nums}
+.toc .t{
+  font-family:var(--serif);font-size:clamp(1.22rem,3.1vw,1.9rem);
+  letter-spacing:-.025em;line-height:1.12;
+  display:flex;align-items:baseline;gap:.75rem;min-width:0;
+}
+.toc .leader{flex:1 1 auto;border-bottom:1px dotted var(--rule);transform:translateY(-.3em);min-width:1rem}
+@media (max-width:640px){.toc .leader{display:none}}
+.toc .p{font-size:.92rem;font-variant-numeric:lining-nums;white-space:nowrap;color:var(--ink-soft)}
+
+/* ---------- Kollektion ---------- */
+.kollektion{padding-bottom:var(--gap-sec)}
+.sec-open{padding-bottom:var(--gap-half);row-gap:clamp(1rem,2vw,1.5rem)}
+@media (min-width:900px){
+  .sec-open h2{grid-column:c 1 / span 8}
+  .sec-open .lead{grid-column:c 9 / span 4;align-self:end}
+}
+
+.piece{padding-block:var(--gap-half);row-gap:clamp(1.6rem,3.4vw,2.6rem);align-items:center}
+.piece .txt{display:flex;flex-direction:column;align-items:flex-start}
+.piece .num{
+  font-family:var(--serif);font-size:clamp(3rem,6.6vw,6rem);line-height:.8;
+  color:var(--camel);opacity:.32;letter-spacing:-.05em;
+  font-variant-numeric:lining-nums;margin-bottom:.26em;
+}
+.piece h3{margin-bottom:.6rem}
+.piece .prob{
+  font-family:var(--serif);font-style:italic;color:var(--camel-deep);
+  font-size:clamp(1.06rem,.98rem + .45vw,1.32rem);line-height:1.42;
+  max-width:32ch;margin-bottom:1.05rem;
+}
+.piece .desc{max-width:46ch;color:var(--ink-soft)}
+.piece .specs{
+  margin-top:1.15rem;font-size:.74rem;letter-spacing:.13em;text-transform:uppercase;
+  color:var(--muted);line-height:1.9;
+}
+.piece .buy{
+  margin-top:clamp(1.4rem,2.6vw,2rem);width:100%;
+  display:flex;flex-wrap:wrap;align-items:baseline;gap:.9rem 1.6rem;
+  border-top:1px solid var(--rule);padding-top:1rem;
+}
+.piece .price{
+  font-family:var(--serif);font-size:clamp(1.6rem,3.4vw,2.15rem);
+  letter-spacing:-.02em;font-variant-numeric:lining-nums;line-height:1;
+}
+.piece .buy .tlink{margin-left:auto}
+
+.media{position:relative}
+.media .frame{aspect-ratio:1/1}
+.inset{
+  position:absolute;width:38%;max-width:250px;aspect-ratio:1/1;
+  overflow:hidden;background:var(--paper-3);border:6px solid var(--paper);
+  box-shadow:0 20px 46px -28px rgba(34,32,29,.6);
+}
+.inset img{width:100%;height:100%;object-fit:cover}
+
+/* Handy: Bilder randabfallend, Text im Satzspiegel */
+@media (max-width:899px){
+  .piece > .media{grid-column:full-start / full-end}
+  .inset{width:34%;border-width:5px}
+  .p1 .inset,.p4 .inset{left:auto;right:6%;bottom:-8%}
+  .p2 .inset{right:6%;bottom:-8%}
+}
+
+/* Desktop: asymmetrische Varianten — je Artikel ein anderes Verhältnis */
+@media (min-width:900px){
+  .p1 > .txt{grid-column:c 1 / span 4}
+  .p1 > .media{grid-column:c 6 / full-end}
+  .p1 .media .frame{aspect-ratio:4/3}
+  .p1 .inset{left:-8%;bottom:-9%}
+
+  .p2 > .media{grid-column:full-start / c 8}
+  .p2 > .txt{grid-column:c 9 / main-end}
+  .p2 .media .frame{aspect-ratio:4/3}
+  .p2 .inset{right:5%;bottom:-12%}
+
+  .p3 > .media{grid-column:c 2 / span 4;margin-top:clamp(2rem,5vw,5rem)}
+  .p3 > .txt{grid-column:c 8 / span 5}
+
+  .p4 > .txt{grid-column:c 1 / span 5}
+  .p4 > .media{grid-column:c 8 / span 5;margin-top:clamp(2rem,6vw,6rem)}
+  .p4 .inset{left:-16%;bottom:-14%;width:44%}
+
+  .p5 > .media{grid-column:full-start / full-end}
+}
+
+/* Fünfter Artikel: Text im Bild */
+.p5{padding-block:var(--gap-half) 0}
+.p5 .media .frame{aspect-ratio:21/9}
+@media (max-width:899px){.p5 .media .frame{aspect-ratio:3/4}}
+.p5 .scrim{
+  position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(to top,
+    rgba(22,20,17,.9) 0%,rgba(22,20,17,.7) 32%,
+    rgba(22,20,17,.16) 68%,rgba(22,20,17,0) 100%);
+}
+.p5 .over{
+  position:absolute;left:0;right:0;bottom:0;
+  padding:clamp(1.6rem,4vw,3.4rem) var(--edge);
+  color:var(--paper);
+}
+@media (min-width:900px){.p5 .over .inner{max-width:46rem}}
+.p5 .num{color:var(--camel-light);opacity:.85}
+.p5 .prob{color:#e8d6bd}
+.p5 .desc{color:rgba(242,237,228,.9)}
+.p5 .specs{color:rgba(242,237,228,.74)}
+.p5 .buy{border-top-color:rgba(242,237,228,.3)}
+
+/* ---------- Doppelseiten ---------- */
+.plate-full{padding-block:var(--gap-half)}
+.plate-wide{aspect-ratio:2/1}
+@media (max-width:899px){.plate-wide{aspect-ratio:4/5}}
+.pull{
+  font-family:var(--serif);font-size:clamp(1.6rem,4.2vw,3rem);
+  line-height:1.16;letter-spacing:-.028em;max-width:20ch;
+  margin-top:clamp(1.6rem,3vw,2.4rem);
+}
+@media (min-width:900px){.pull{grid-column:c 4 / span 7}}
+
+.spread{padding-block:var(--gap-half);row-gap:clamp(2rem,4vw,3rem);align-items:start}
+.spread .big{grid-column:full-start / full-end}
+@media (min-width:900px){
+  .spread .big{grid-column:full-start / c 8}
+  .spread .side{grid-column:c 9 / span 4;align-self:center}
+}
+.spread .big .frame{aspect-ratio:1/1}
+.spread .big .cap{padding-inline:var(--edge)}
+@media (min-width:900px){
+  .spread .big .cap{padding-left:var(--edge);padding-right:0}
+}
+.vidwrap{position:relative;background:var(--paper-3)}
+.vidwrap video{width:100%;height:auto;aspect-ratio:720/868;object-fit:cover}
+.vidbtn{
+  position:absolute;right:.7rem;bottom:.7rem;
+  background:rgba(22,20,17,.76);color:var(--paper);
+  font-size:.67rem;letter-spacing:.14em;text-transform:uppercase;font-weight:500;
+  padding:.55rem .95rem;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
+  transition:background .4s var(--ease);
+}
+.vidbtn:hover{background:rgba(22,20,17,.94)}
+.side .hd{margin-bottom:.75rem}
+
+/* ---------- Marke ---------- */
+.marke{padding-block:var(--gap-sec);row-gap:clamp(2rem,4vw,3rem);align-items:center}
+.marke .media{grid-column:full-start / full-end}
+@media (min-width:900px){
+  .marke .media{grid-column:full-start / c 6}
+  .marke .txt{grid-column:c 7 / span 6}
+}
+.marke .media .frame{aspect-ratio:2/3}
+@media (max-width:899px){.marke .media .frame{aspect-ratio:4/5}}
+.marke h2{margin-block:.9rem 1.35rem}
+.marke p + p{margin-top:1.1em}
+.marke .btn{margin-top:2.1rem}
+
+/* ---------- Vertrauen ---------- */
+.vertrauen{
+  background:var(--paper-2);
+  padding-block:var(--gap-sec);
+  row-gap:clamp(2.2rem,4vw,3rem);
+  border-block:1px solid var(--rule-soft);
+}
+@media (min-width:1000px){
+  .vertrauen .head{grid-column:c 1 / span 4}
+  .vertrauen .list{grid-column:c 6 / span 7}
+  .vertrauen .head-in{position:sticky;top:clamp(5.5rem,9vw,7.5rem)}
+}
+.vertrauen h2{margin-block:.9rem 1.2rem}
+.vertrauen .head .small{max-width:34ch}
+.vertrauen ol{counter-reset:v}
+.vertrauen li{
+  counter-increment:v;
+  display:grid;grid-template-columns:auto minmax(0,1fr);
+  gap:clamp(1rem,2.2vw,2rem);
+  padding-block:clamp(1.35rem,2.4vw,2rem);
+  border-top:1px solid var(--rule);
+}
+.vertrauen li::before{
+  content:counter(v,decimal-leading-zero);
+  font-size:.72rem;letter-spacing:.14em;color:var(--camel-deep);font-weight:500;
+  font-variant-numeric:lining-nums;padding-top:.5em;
+}
+.vertrauen h3{
+  font-family:var(--serif);font-size:clamp(1.22rem,2.4vw,1.6rem);
+  letter-spacing:-.022em;line-height:1.22;margin-bottom:.45rem;
+}
+.vertrauen li p{color:var(--ink-soft);max-width:52ch;font-size:.97rem}
+
+/* ---------- Fuß ---------- */
+.foot{
+  background:var(--ink);color:var(--paper);
+  padding-block:clamp(3.5rem,7vw,6rem) clamp(2rem,4vw,3rem);
+  row-gap:clamp(2.4rem,4vw,3.4rem);
+}
+.foot a{text-decoration:none}
+.foot .cols{
+  display:grid;gap:clamp(2rem,4vw,3rem);
+  grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));
+}
+.foot h3{
+  font-family:var(--sans);font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;
+  font-weight:500;color:var(--camel-light);margin-bottom:1.05rem;
+}
+.foot li + li{margin-top:.55rem}
+.foot .cols a{
+  font-size:.95rem;color:rgba(242,237,228,.84);
+  display:inline-flex;gap:.6rem;align-items:baseline;
+  transition:color .4s var(--ease);
+}
+.foot .cols a:hover{color:var(--paper)}
+.foot .pr{color:rgba(242,237,228,.6);font-variant-numeric:lining-nums;font-size:.85rem}
+.foot address{font-size:.95rem;color:rgba(242,237,228,.84);line-height:1.7}
+.wordmark{
+  grid-column:full-start / full-end;
+  padding-inline:var(--edge);
+  font-family:var(--serif);
+  font-size:clamp(3.2rem,17vw,15rem);
+  line-height:.86;letter-spacing:.01em;text-align:center;
+  color:rgba(242,237,228,.13);
+  user-select:none;margin-top:clamp(1rem,3vw,2rem);
+}
+.legal{
+  border-top:1px solid rgba(242,237,228,.18);padding-top:1.4rem;
+  display:grid;gap:.55rem;font-size:.82rem;
+  color:rgba(242,237,228,.68);line-height:1.65;
+}
+.legal .row{display:flex;flex-wrap:wrap;gap:.35rem 1.3rem;justify-content:space-between}
+
+/* ---------- Bewegung ---------- */
+.js .rise{opacity:0;transform:translateY(30px)}
+.js .rise.in{
+  opacity:1;transform:none;
+  transition:opacity var(--slow) var(--ease) var(--d,0s),
+             transform var(--slow) var(--ease) var(--d,0s);
+}
+.js .lift .frame{clip-path:inset(0 0 13% 0)}
+.js .lift.in .frame{clip-path:inset(0 0 0 0);transition:clip-path 1.4s var(--ease) var(--d,0s)}
+.js h1 .line > span{transform:translateY(105%)}
+.js h1.in .line > span{transform:none;transition:transform 1.35s var(--ease) var(--d,0s)}
+
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{
+    animation-duration:.001ms!important;animation-iteration-count:1!important;
+    transition-duration:.001ms!important;transition-delay:0s!important;
+  }
+  .js .rise,.js h1 .line > span{opacity:1!important;transform:none!important}
+  .js .lift .frame{clip-path:none!important}
+  .frame.par > img,.frame.par > picture > img{
+    position:static;inset:auto;height:100%;transform:none!important;
+  }
+}
+
+@media print{
+  .site,.menu,.vidbtn{display:none}
+  body{background:#fff;color:#000}
+}
+</style>
+</head>
+<body>
+
+<a class="skip" href="#inhalt">Zum Inhalt springen</a>
+
+<header class="site grid12" id="kopf">
+  <div class="bar">
+    <a class="mark" href="https://ordvik.de/" aria-label="Ordvik — zur Startseite">Ordvik</a>
+    <nav class="navlinks" aria-label="Hauptnavigation">
+      <a href="#kollektion">Kollektion</a>
+      <a href="#marke">Die Marke</a>
+      <a href="#vertrauen">Vertrauen</a>
+      <a href="https://ordvik.de/kontakt.html">Kontakt</a>
+    </nav>
+    <button class="menubtn" id="menubtn" type="button" aria-expanded="false" aria-controls="menu">
+      <span>Menü</span><span class="bars" aria-hidden="true"></span>
+    </button>
+  </div>
+</header>
+
+<div class="menu" id="menu" data-open="false" aria-hidden="true">
+  <div class="menu-top">
+    <span class="mark">Ordvik</span>
+    <button class="menu-close" id="menuclose" type="button">Schließen</button>
+  </div>
+  <nav aria-label="Menü">
+    <ol>
+      <li><a href="https://ordvik.de/organizer-tasche.html"><span class="n">01</span><span class="tt">Organizer-Tasche</span><span class="pr">54,95&nbsp;€</span></a></li>
+      <li><a href="https://ordvik.de/packwuerfel.html"><span class="n">02</span><span class="tt">Packwürfel-Set</span><span class="pr">34,95&nbsp;€</span></a></li>
+      <li><a href="https://ordvik.de/kulturbeutel.html"><span class="n">03</span><span class="tt">Kulturbeutel</span><span class="pr">29,95&nbsp;€</span></a></li>
+      <li><a href="https://ordvik.de/kabel-organizer.html"><span class="n">04</span><span class="tt">Kabel-Organizer</span><span class="pr">29,95&nbsp;€</span></a></li>
+      <li><a href="https://ordvik.de/reise-spender.html"><span class="n">05</span><span class="tt">Reise-Spender</span><span class="pr">24,95&nbsp;€</span></a></li>
+      <li><a href="#marke"><span class="n">—</span><span class="tt">Die Marke</span><span class="pr"></span></a></li>
+      <li><a href="#vertrauen"><span class="n">—</span><span class="tt">Vertrauen</span><span class="pr"></span></a></li>
+    </ol>
+  </nav>
+  <div class="menu-foot">
+    <a href="https://ordvik.de/versand.html">Versand</a>
+    <a href="https://ordvik.de/widerruf.html">Widerruf</a>
+    <a href="https://ordvik.de/kontakt.html">Kontakt</a>
+    <a href="https://ordvik.de/impressum.html">Impressum</a>
+    <a href="https://ordvik.de/datenschutz.html">Datenschutz</a>
+  </div>
+</div>
+
+<main id="inhalt">
+
+  <!-- ========================= TITELSEITE ========================= -->
+  <section class="cover grid12" aria-labelledby="titel">
+    <div class="cover-rule">
+      <span class="kicker">Ausgabe 01 · Berlin · Sommer 2026</span>
+      <span class="kicker r">Reise-Organizer und Taschen</span>
+    </div>
+
+    <h1 class="title" id="titel">
+      <span class="line"><span>Ordnung</span></span>
+      <span class="line"><span class="ind">reist <em>mit</em>.</span></span>
+    </h1>
+
+    <div class="cover-foot">
+      <p class="lede rt">Fünf Stücke für das Gepäck. Jedes löst ein Problem, das man erst
+        bemerkt, wenn man um Mitternacht im Hotelzimmer den Koffer auskippt und trotzdem
+        nicht findet, was man sucht.</p>
+      <div class="cta-row">
+        <a class="btn" href="#kollektion">Die Kollektion<span class="arw" aria-hidden="true">→</span></a>
+        <a class="btn ghost" href="#marke">Wer dahintersteht</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Aufmacher, randabfallend -->
+  <figure class="plate lift rise">
+    <div class="frame par" data-par="7">
+      <picture>
+        <source media="(max-width:899px)" srcset="https://ordvik.de/img/hero-m.webp">
+        <img src="https://ordvik.de/img/hero.webp" width="1920" height="1280"
+             alt="Geöffneter Reisekoffer, in dem Packwürfel den Inhalt in klare Fächer teilen"
+             fetchpriority="high" decoding="async">
+      </picture>
+    </div>
+    <figcaption class="cap">
+      <span class="who">Der Ausgangspunkt</span>
+      Ein Koffer, der in Fächern denkt statt in Stapeln. Alles, was Ordvik führt,
+      folgt aus diesem einen Bild.
+    </figcaption>
+  </figure>
+
+  <!-- ========================= VORWORT ========================= -->
+  <section class="vorwort grid12" aria-labelledby="vorwort-h">
+    <div class="lbl rise">
+      <p class="kicker">Vorwort</p>
+      <h2 id="vorwort-h">Warum es Ordvik gibt</h2>
+    </div>
+    <div class="body rt rise" style="--d:.1s">
+      <p>Es gibt zwei Arten zu packen. Die eine stapelt, bis der Deckel zugeht, und sucht
+        dann am Zielort. Die andere gibt jedem Ding vorher einen Platz — und findet es
+        wieder, ohne den halben Koffer auf das Bett zu räumen.</p>
+      <p>Ordvik ist für die zweite Art gemacht. Kein Manifest, keine Reisephilosophie:
+        fünf Stücke, die im Alltag halten, was sie im Regal versprechen. Feste Fächer
+        statt einem großen Loch. Reißverschlüsse, die nicht haken. Maße, bei denen
+        jemand nachgesehen hat, ob sie ins Handgepäck passen.</p>
+      <p>Wir sind neu, und das schreiben wir hin, statt es zu verstecken. Was wir heute
+        belegen können und was noch nicht, steht weiter unten —
+        <a class="inline-a" href="#vertrauen">offen und vollständig</a>.</p>
+      <p class="sig"><strong>Benjamin Zänker</strong> · Inhaber, Berlin</p>
+    </div>
+  </section>
+
+  <!-- ========================= INHALT ========================= -->
+  <nav class="toc grid12" aria-label="Inhaltsverzeichnis">
+    <div class="hd rise"><span class="kicker">Inhalt — fünf Stücke</span></div>
+    <ol class="rise" style="--d:.08s">
+      <li><a href="https://ordvik.de/organizer-tasche.html">
+        <span class="n">01</span>
+        <span class="t">Organizer-Tasche<span class="leader" aria-hidden="true"></span></span>
+        <span class="p">54,95&nbsp;€</span></a></li>
+      <li><a href="https://ordvik.de/packwuerfel.html">
+        <span class="n">02</span>
+        <span class="t">Packwürfel-Set<span class="leader" aria-hidden="true"></span></span>
+        <span class="p">34,95&nbsp;€</span></a></li>
+      <li><a href="https://ordvik.de/kulturbeutel.html">
+        <span class="n">03</span>
+        <span class="t">Kulturbeutel<span class="leader" aria-hidden="true"></span></span>
+        <span class="p">29,95&nbsp;€</span></a></li>
+      <li><a href="https://ordvik.de/kabel-organizer.html">
+        <span class="n">04</span>
+        <span class="t">Kabel-Organizer<span class="leader" aria-hidden="true"></span></span>
+        <span class="p">29,95&nbsp;€</span></a></li>
+      <li><a href="https://ordvik.de/reise-spender.html">
+        <span class="n">05</span>
+        <span class="t">Reise-Spender 4-in-1<span class="leader" aria-hidden="true"></span></span>
+        <span class="p">24,95&nbsp;€</span></a></li>
+    </ol>
+  </nav>
+
+  <!-- ========================= KOLLEKTION ========================= -->
+  <section class="kollektion" id="kollektion" aria-labelledby="koll-h">
+
+    <div class="sec-open grid12">
+      <p class="kicker rise">Die Kollektion</p>
+      <h2 id="koll-h" class="rise" style="--d:.06s">Fünf Stücke,<br>kein <em>Katalog</em>.</h2>
+      <p class="lead small rise rt-narrow" style="--d:.14s">
+        Wir führen bewusst wenig. Jedes Stück muss eine Sache besser machen als das,
+        was ohnehin schon im Koffer liegt. Ab zwei Stück derselben Sorte gilt der Code
+        <strong style="color:var(--camel-deep);font-weight:500">BUNDLE20</strong> —
+        20&nbsp;% auf die Bestellung.
+      </p>
+    </div>
+
+    <!-- 01 -->
+    <article class="piece p1 grid12" aria-labelledby="p1h">
+      <div class="txt rise">
+        <span class="num" aria-hidden="true">01</span>
+        <h3 id="p1h">Organizer-Tasche</h3>
+        <p class="prob">Der Rucksack, in dem das Ladegerät immer ganz unten liegt.</p>
+        <p class="desc">Fünfzehn Fächer, jedes für eine Sache. Das gepolsterte Hauptfach
+          nimmt Laptops bis 14&nbsp;Zoll auf, der Griff sitzt da, wo die Hand ihn sucht.
+          Aufgeklappt sieht man alles auf einmal — das ist der ganze Trick.</p>
+        <p class="specs">15 Fächer · bis 14 Zoll · gepolstert · Schwarz</p>
+        <div class="buy">
+          <span class="price">54,95&nbsp;€</span>
+          <a class="tlink" href="https://ordvik.de/organizer-tasche.html">Ansehen<span class="arw" aria-hidden="true">→</span></a>
+        </div>
+      </div>
+      <div class="media lift rise" style="--d:.12s">
+        <div class="frame par" data-par="5">
+          <img src="https://ordvik.de/img/organizer-tasche.webp" width="1200" height="1200"
+               alt="Ordvik Organizer-Tasche in Schwarz, geschlossen mit Tragegriff"
+               loading="lazy" decoding="async">
+        </div>
+        <div class="inset" aria-hidden="true">
+          <img src="https://ordvik.de/img/organizer-tasche-bepackt.webp" width="1200" height="1200" alt="" loading="lazy" decoding="async">
+        </div>
+      </div>
+    </article>
+
+    <!-- Platte I -->
+    <figure class="plate-full grid12 rise">
+      <div class="full lift">
+        <div class="frame par plate-wide" data-par="6">
+          <img src="https://ordvik.de/img/organizer-tasche-faecher-gefuellt.webp" width="1200" height="1200"
+               alt="Aufgeklappte Organizer-Tasche, deren Fächer mit Kabeln, Adaptern und Zubehör gefüllt sind"
+               loading="lazy" decoding="async">
+        </div>
+      </div>
+      <blockquote class="pull">„Fünfzehn Fächer klingen nach Übertreibung. Bis man am Gate
+        das erste Mal <em>nicht</em> suchen muss."</blockquote>
+    </figure>
+
+    <!-- 02 -->
+    <article class="piece p2 grid12" aria-labelledby="p2h">
+      <div class="media lift rise">
+        <div class="frame par" data-par="5">
+          <img src="https://ordvik.de/img/packwuerfel.webp" width="1200" height="1200"
+               alt="Ordvik Packwürfel-Set, vier Größen in Beige nebeneinander"
+               loading="lazy" decoding="async">
+        </div>
+        <div class="inset" aria-hidden="true">
+          <img src="https://ordvik.de/img/packwuerfel-rose.webp" width="1200" height="1200" alt="" loading="lazy" decoding="async">
+        </div>
+      </div>
+      <div class="txt rise" style="--d:.12s">
+        <span class="num" aria-hidden="true">02</span>
+        <h3 id="p2h">Packwürfel-Set</h3>
+        <p class="prob">Der Koffer, der beim Öffnen in sich zusammenfällt.</p>
+        <p class="desc">Vier Größen, jede mit einem zweiten Reißverschluss zum
+          Komprimieren. Was hinein muss, wird flach — und was danach noch hinein soll,
+          passt auch. In Beige oder Rosé, in beiden Fällen alle vier Teile im Set.</p>
+        <p class="specs">4-teilig · komprimierbar · Beige oder Rosé</p>
+        <div class="buy">
+          <span class="price">34,95&nbsp;€</span>
+          <a class="tlink" href="https://ordvik.de/packwuerfel.html">Ansehen<span class="arw" aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </article>
+
+    <!-- Doppelseite: Vorher/Nachher und bewegtes Bild -->
+    <div class="spread grid12">
+      <figure class="big lift rise">
+        <div class="frame par" data-par="5">
+          <img src="https://ordvik.de/img/packwuerfel-vorher-nachher.webp" width="1200" height="1200"
+               alt="Vergleich: links locker gefaltete Kleidung, rechts derselbe Stapel im komprimierten Packwürfel"
+               loading="lazy" decoding="async">
+        </div>
+        <figcaption class="cap">
+          <span class="who">Doppelseite</span>
+          Links gefaltet, rechts komprimiert. Derselbe Inhalt, dieselbe Menge —
+          nur die Luft dazwischen ist weg.
+        </figcaption>
+      </figure>
+      <div class="side rise" style="--d:.14s">
+        <p class="kicker hd">Bewegtes Bild</p>
+        <div class="vidwrap">
+          <video id="vid" muted loop playsinline preload="none" width="720" height="868"
+                 poster="https://ordvik.de/img/packwuerfel-video-poster.webp"
+                 aria-label="Kurze Aufnahme: der zweite Reißverschluss zieht den Packwürfel flach"></video>
+          <button class="vidbtn" id="vidbtn" type="button" aria-pressed="false">Abspielen</button>
+        </div>
+        <p class="cap">Der zweite Reißverschluss zieht die Luft heraus. Ohne Ton,
+          in Wiederholung.</p>
+      </div>
+    </div>
+
+    <!-- 03 -->
+    <article class="piece p3 grid12" aria-labelledby="p3h">
+      <div class="media lift rise">
+        <div class="frame par" data-par="4">
+          <img src="https://ordvik.de/img/kulturbeutel.webp" width="1200" height="1200"
+               alt="Ordvik Kulturbeutel, hängend am Haken und aufgeklappt mit gefüllten Fächern"
+               loading="lazy" decoding="async">
+        </div>
+      </div>
+      <div class="txt rise" style="--d:.1s">
+        <span class="num" aria-hidden="true">03</span>
+        <h3 id="p3h">Kulturbeutel</h3>
+        <p class="prob">Das fremde Badezimmer, in dem keine Ablage frei ist.</p>
+        <p class="desc">Aufhängen, aufklappen, fertig. Der Haken hält am Türblatt so gut
+          wie an der Duschstange, das Außenmaterial ist wasserabweisend. Wieder
+          zugezogen ist er flach genug fürs Handgepäck.</p>
+        <p class="specs">Hängend, mit Haken · wasserabweisend · Grau, Dunkelblau, Schwarz</p>
+        <div class="buy">
+          <span class="price">29,95&nbsp;€</span>
+          <a class="tlink" href="https://ordvik.de/kulturbeutel.html">Ansehen<span class="arw" aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </article>
+
+    <!-- 04 -->
+    <article class="piece p4 grid12" aria-labelledby="p4h">
+      <div class="txt rise">
+        <span class="num" aria-hidden="true">04</span>
+        <h3 id="p4h">Kabel-Organizer</h3>
+        <p class="prob">Die Tasche, in der sich alles mit allem verknotet.</p>
+        <p class="desc">Zwei Lagen, Gummischlaufen in mehreren Breiten. Netzteil, Kabel,
+          Maus, Stick — jedes an seiner Schlaufe. Beim Aufklappen liegt alles sichtbar
+          nebeneinander, statt sich am Boden der Tasche zu verheddern.</p>
+        <p class="specs">Doppellagig · Gummischlaufen · Schwarz, Grau, Blau</p>
+        <div class="buy">
+          <span class="price">29,95&nbsp;€</span>
+          <a class="tlink" href="https://ordvik.de/kabel-organizer.html">Ansehen<span class="arw" aria-hidden="true">→</span></a>
+        </div>
+      </div>
+      <div class="media lift rise" style="--d:.12s">
+        <div class="frame par" data-par="5">
+          <img src="https://ordvik.de/img/kabel-organizer.webp" width="1200" height="1200"
+               alt="Ordvik Kabel-Organizer, aufgeklappt mit Gummischlaufen für Kabel und Zubehör"
+               loading="lazy" decoding="async">
+        </div>
+        <div class="inset" aria-hidden="true">
+          <img src="https://ordvik.de/img/kabel-organizer-lifestyle.webp" width="1200" height="1200" alt="" loading="lazy" decoding="async">
+        </div>
+      </div>
+    </article>
+
+    <!-- 05 -->
+    <article class="piece p5 grid12" aria-labelledby="p5h">
+      <div class="media lift rise">
+        <div class="frame par" data-par="4">
+          <img src="https://ordvik.de/img/reise-spender.webp" width="1200" height="1200"
+               alt="Ordvik Reise-Spender 4-in-1 mit vier getrennten Kammern für Pflegeprodukte"
+               loading="lazy" decoding="async">
+        </div>
+        <div class="scrim" aria-hidden="true"></div>
+        <div class="over">
+          <div class="inner txt">
+            <span class="num" aria-hidden="true">05</span>
+            <h3 id="p5h">Reise-Spender 4-in-1</h3>
+            <p class="prob">Die Flasche, die im Kulturbeutel ausläuft.</p>
+            <p class="desc">Vier Kammern in einem Körper, jede einzeln zu dosieren.
+              Verschlossen bleibt drin, was drin ist — und klein genug fürs Handgepäck
+              ist er ohnehin.</p>
+            <p class="specs">4 Kammern · auslaufsicher · handgepäcktauglich · Grün oder Weiß</p>
+            <div class="buy">
+              <span class="price">24,95&nbsp;€</span>
+              <a class="tlink" href="https://ordvik.de/reise-spender.html">Ansehen<span class="arw" aria-hidden="true">→</span></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </article>
+
+  </section>
+
+  <!-- ========================= MARKE ========================= -->
+  <section class="marke grid12" id="marke" aria-labelledby="marke-h">
+    <figure class="media lift rise">
+      <div class="frame par" data-par="6">
+        <picture>
+          <source media="(max-width:899px)" srcset="https://ordvik.de/img/story-m.webp">
+          <img src="https://ordvik.de/img/story.webp" width="1200" height="1800"
+               alt="Ruhiges Reisemotiv: gepacktes Gepäck kurz vor der Abfahrt"
+               loading="lazy" decoding="async">
+        </picture>
+      </div>
+    </figure>
+    <div class="txt rise" style="--d:.12s">
+      <p class="kicker">Die Marke</p>
+      <h2 id="marke-h">Wer <em>dahinter</em>steht.</h2>
+      <div class="rt">
+        <p>Ordvik ist ein Einzelunternehmen aus Berlin. Kein Team, kein Investor, keine
+          Kette — eine Person, die die Stücke aussucht, den Namen verantwortet und mit
+          der eigenen Anschrift dafür einsteht.</p>
+        <p>Das heißt auch: Wer hier schreibt, bekommt die Antwort von demselben Menschen,
+          der die Ware ausgesucht hat. Kein Ticketsystem, keine Warteschleife. Und wenn
+          etwas nicht stimmt, hören wir das lieber einmal zu oft als gar nicht.</p>
+        <p>Der Name kommt von <em>orden</em>, dem skandinavischen Wort für Ordnung.
+          Der Satz darunter ist keine Kampagne, sondern die Beschreibung der Aufgabe:
+          Ordnung reist mit.</p>
+        <a class="btn ghost" href="https://ordvik.de/kontakt.html">Schreib uns<span class="arw" aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================= VERTRAUEN ========================= -->
+  <section class="vertrauen grid12" id="vertrauen" aria-labelledby="vert-h">
+    <div class="head">
+      <div class="head-in rise">
+        <p class="kicker">Das Kleingedruckte, groß gesetzt</p>
+        <h2 id="vert-h">Was wir sagen können — und was <em>noch nicht</em>.</h2>
+        <p class="small">In vielen Shops stehen Sterne, die niemand vergeben hat. Hier
+          steht stattdessen, woran du uns messen kannst.</p>
+      </div>
+    </div>
+
+    <div class="list rise" style="--d:.1s">
+      <ol>
+        <li><div>
+          <h3>Keine Bewertungen. Noch nicht.</h3>
+          <p>Ordvik ist neu und hat bislang keine Bestellung ausgeliefert. Deshalb findest
+            du hier keine Sterne, keine Kundenstimmen, keine Verkaufszahlen und kein
+            „bekannt aus". Die ersten Bewertungen kommen von echten Käufern — oder sie
+            kommen eben nicht.</p>
+        </div></li>
+        <li><div>
+          <h3>Lieferzeit: 10 bis 15 Werktage.</h3>
+          <p>Die Ware kommt direkt aus der Produktion zu dir, nicht aus einem Lager um die
+            Ecke. Das dauert länger. Wir schreiben die Spanne deshalb hierhin und nicht
+            ins Kleingedruckte.</p>
+        </div></li>
+        <li><div>
+          <h3>Versand kostenlos, innerhalb Deutschlands.</h3>
+          <p>Ohne Mindestbestellwert. Wir liefern derzeit ausschließlich nach Deutschland
+            — bewusst, solange wir nicht für jedes weitere Land sauber aufgestellt sind.</p>
+        </div></li>
+        <li><div>
+          <h3>14 Tage Widerruf, ohne Begründung.</h3>
+          <p>Passt nicht, gefällt nicht, war doch nichts: Du kannst innerhalb von 14 Tagen
+            widerrufen. Die vollständige Belehrung samt Muster-Formular steht unter
+            <a class="inline-a" href="https://ordvik.de/widerruf.html">Widerruf</a>.</p>
+        </div></li>
+        <li><div>
+          <h3>Der Preis ist der Preis.</h3>
+          <p>Keine Streichpreise, keine „nur noch heute"-Uhren, keine erfundene Knappheit.
+            Was am Produkt steht, wird an der Kasse abgebucht. Alle Preise sind Endpreise;
+            ein Ausweis der Umsatzsteuer erfolgt nach § 19 UStG nicht.</p>
+        </div></li>
+        <li><div>
+          <h3>Eine Anschrift, kein Postfach.</h3>
+          <p>Ordvik — Inh. Benjamin Nino Zänker, Hindenburgdamm 135, 12203 Berlin.
+            <a class="inline-a" href="https://ordvik.de/impressum.html">Impressum</a> und
+            <a class="inline-a" href="https://ordvik.de/kontakt.html">Kontakt</a> sind
+            einen Klick entfernt, und die E-Mail geht an einen Menschen.</p>
+        </div></li>
+      </ol>
+    </div>
+  </section>
+
+</main>
+
+<!-- ========================= FUSS ========================= -->
+<footer class="foot grid12 on-dark">
+  <h2 class="vh">Weitere Seiten und rechtliche Hinweise</h2>
+
+  <div class="cols">
+    <div>
+      <h3>Kollektion</h3>
+      <ul>
+        <li><a href="https://ordvik.de/organizer-tasche.html">Organizer-Tasche <span class="pr">54,95&nbsp;€</span></a></li>
+        <li><a href="https://ordvik.de/packwuerfel.html">Packwürfel-Set <span class="pr">34,95&nbsp;€</span></a></li>
+        <li><a href="https://ordvik.de/kulturbeutel.html">Kulturbeutel <span class="pr">29,95&nbsp;€</span></a></li>
+        <li><a href="https://ordvik.de/kabel-organizer.html">Kabel-Organizer <span class="pr">29,95&nbsp;€</span></a></li>
+        <li><a href="https://ordvik.de/reise-spender.html">Reise-Spender <span class="pr">24,95&nbsp;€</span></a></li>
+      </ul>
+    </div>
+    <div>
+      <h3>Service</h3>
+      <ul>
+        <li><a href="https://ordvik.de/versand.html">Versand und Lieferzeit</a></li>
+        <li><a href="https://ordvik.de/widerruf.html">Widerruf und Rückgabe</a></li>
+        <li><a href="https://ordvik.de/kontakt.html">Kontakt</a></li>
+        <li><a href="https://ordvik.de/agb.html">AGB</a></li>
+      </ul>
+    </div>
+    <div>
+      <h3>Rechtliches</h3>
+      <ul>
+        <li><a href="https://ordvik.de/impressum.html">Impressum</a></li>
+        <li><a href="https://ordvik.de/datenschutz.html">Datenschutz</a></li>
+        <li><a href="https://ordvik.de/agb.html">Allgemeine Geschäftsbedingungen</a></li>
+        <li><a href="https://ordvik.de/widerruf.html">Widerrufsbelehrung</a></li>
+      </ul>
+    </div>
+    <div>
+      <h3>Anschrift</h3>
+      <address>
+        Ordvik — Inh. Benjamin Nino Zänker<br>
+        Hindenburgdamm 135<br>
+        12203 Berlin<br>
+        <a href="mailto:support@ordvik.de">support@ordvik.de</a>
+      </address>
+    </div>
+  </div>
+
+  <p class="wordmark" aria-hidden="true">Ordvik</p>
+
+  <div class="legal">
+    <p>Alle Preise sind Endpreise. Kein Ausweis der Umsatzsteuer nach § 19 UStG.</p>
+    <p>Versand ausschließlich innerhalb Deutschlands, kostenlos. Lieferzeit 10–15
+      Werktage. 14 Tage Widerrufsrecht.</p>
+    <div class="row">
+      <span>© 2026 Ordvik — Inh. Benjamin Nino Zänker, Berlin</span>
+      <span>Ordnung reist mit.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  var root = document.documentElement;
+  root.classList.add("js");
+
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+  /* ---------- Kopfzeile ---------- */
+  var head = document.getElementById("kopf");
+  var raf = false;
+
+  function onScroll(){
+    if (raf) return;
+    raf = true;
+    requestAnimationFrame(function(){
+      raf = false;
+      head.classList.toggle("stuck", (window.scrollY || window.pageYOffset) > 48);
+      parallax();
+    });
+  }
+
+  /* ---------- Parallax ----------
+     Das Bild ist 122 % hoch und sitzt 11 % oberhalb im Rahmen. Es darf
+     sich also um bis zu 11 % seiner eigenen Höhe bewegen, ohne dass eine
+     Kante sichtbar wird — data-par bleibt darunter. */
+  var parEls = [].slice.call(document.querySelectorAll("[data-par]"));
+
+  function parallax(){
+    if (reduce.matches) return;
+    var vh = window.innerHeight || 800;
+    for (var i = 0; i < parEls.length; i++){
+      var el = parEls[i];
+      var r = el.getBoundingClientRect();
+      if (r.bottom < -240 || r.top > vh + 240) continue;
+      var p = ((vh / 2) - (r.top + r.height / 2)) / ((vh + r.height) / 2);
+      if (p < -1) p = -1; else if (p > 1) p = 1;
+      var amt = parseFloat(el.getAttribute("data-par")) || 5;
+      el.style.setProperty("--py", (p * amt).toFixed(2) + "%");
+    }
+  }
+
+  /* ---------- Einblenden ---------- */
+  var reveal = [].slice.call(document.querySelectorAll(".rise, .lift"));
+
+  function revealAll(){
+    for (var i = 0; i < reveal.length; i++) reveal[i].classList.add("in");
+  }
+
+  if ("IntersectionObserver" in window && !reduce.matches){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (e.isIntersecting){
+          e.target.classList.add("in");
+          io.unobserve(e.target);
+        }
+      });
+    }, { rootMargin: "0px 0px -10% 0px", threshold: 0.06 });
+    reveal.forEach(function(el){ io.observe(el); });
+
+    /* Notbremse: Der Text darf niemals unsichtbar bleiben, nur weil der
+       Observer in einer exotischen Umgebung nicht auslöst. Nach drei
+       Sekunden wird alles gezeigt — wer bis dahin schon eingeblendet
+       wurde, merkt davon nichts. */
+    setTimeout(revealAll, 3000);
+  } else {
+    revealAll();
+  }
+
+  /* ---------- Titelzeilen laufen ein ----------
+     Erst nach dem Laden der Schrift starten: sonst animiert die Zeile in
+     der Ersatzschrift und springt mittendrin um. */
+  var titel = document.getElementById("titel");
+  if (titel){
+    var spans = titel.querySelectorAll(".line > span");
+    for (var s = 0; s < spans.length; s++){
+      spans[s].style.setProperty("--d", (s * 0.13) + "s");
+    }
+    var started = false;
+    var start = function(){
+      if (started) return;
+      started = true;
+      requestAnimationFrame(function(){ titel.classList.add("in"); });
+    };
+    if (document.fonts && document.fonts.ready){
+      document.fonts.ready.then(start);
+      setTimeout(start, 1200);
+    } else {
+      start();
+    }
+  }
+
+  /* ---------- Menü ---------- */
+  var menu = document.getElementById("menu");
+  var btn = document.getElementById("menubtn");
+  var closeBtn = document.getElementById("menuclose");
+  var lastFocus = null;
+
+  function setMenu(open){
+    menu.setAttribute("data-open", open ? "true" : "false");
+    menu.setAttribute("aria-hidden", open ? "false" : "true");
+    btn.setAttribute("aria-expanded", open ? "true" : "false");
+    root.style.overflow = open ? "hidden" : "";
+    if (open){
+      lastFocus = document.activeElement;
+      var first = menu.querySelector("a, button");
+      if (first) setTimeout(function(){ first.focus(); }, 80);
+    } else if (lastFocus){
+      lastFocus.focus();
+    }
+  }
+
+  if (btn && menu){
+    btn.addEventListener("click", function(){
+      setMenu(menu.getAttribute("data-open") !== "true");
+    });
+    closeBtn.addEventListener("click", function(){ setMenu(false); });
+    menu.addEventListener("click", function(e){
+      if (e.target.closest && e.target.closest("a")) setMenu(false);
+    });
+    document.addEventListener("keydown", function(e){
+      if (menu.getAttribute("data-open") !== "true") return;
+      if (e.key === "Escape"){ setMenu(false); return; }
+      if (e.key === "Tab"){
+        var f = menu.querySelectorAll("a, button");
+        if (!f.length) return;
+        var first = f[0], last = f[f.length - 1];
+        if (e.shiftKey && document.activeElement === first){ e.preventDefault(); last.focus(); }
+        else if (!e.shiftKey && document.activeElement === last){ e.preventDefault(); first.focus(); }
+      }
+    });
+  }
+
+  /* ---------- Video: Quelle erst anhängen, wenn sie gebraucht wird ---------- */
+  var vid = document.getElementById("vid");
+  var vidbtn = document.getElementById("vidbtn");
+  var loaded = false;
+
+  function loadVid(){
+    if (loaded) return;
+    loaded = true;
+    var s = document.createElement("source");
+    s.src = "https://ordvik.de/img/packwuerfel-video.mp4";
+    s.type = "video/mp4";
+    vid.appendChild(s);
+    vid.load();
+  }
+
+  function setBtn(playing){
+    vidbtn.textContent = playing ? "Pause" : "Abspielen";
+    vidbtn.setAttribute("aria-pressed", playing ? "true" : "false");
+  }
+
+  if (vid && vidbtn){
+    vidbtn.addEventListener("click", function(){
+      loadVid();
+      if (vid.paused){
+        var p = vid.play();
+        if (p && p.catch) p.catch(function(){});
+        setBtn(true);
+      } else {
+        vid.pause();
+        setBtn(false);
+      }
+    });
+
+    if ("IntersectionObserver" in window && !reduce.matches){
+      var vio = new IntersectionObserver(function(entries){
+        entries.forEach(function(e){
+          if (e.isIntersecting){
+            loadVid();
+            var p = vid.play();
+            if (p && p.catch) p.catch(function(){});
+            setBtn(true);
+          } else if (!vid.paused){
+            vid.pause();
+            setBtn(false);
+          }
+        });
+      }, { threshold: 0.45 });
+      vio.observe(vid);
+    }
+  }
+
+  /* ---------- Start ---------- */
+  window.addEventListener("scroll", onScroll, { passive: true });
+  window.addEventListener("resize", onScroll, { passive: true });
+  onScroll();
+
+  if (reduce.addEventListener){
+    reduce.addEventListener("change", function(){
+      if (!reduce.matches) return;
+      parEls.forEach(function(el){ el.style.removeProperty("--py"); });
+      revealAll();
+      if (vid && !vid.paused){ vid.pause(); setBtn(false); }
+    });
+  }
+})();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,52 @@
+# Ordvik — Weiterleitungen für Netlify
+# Diese Datei wird von Netlify beim Deploy automatisch gelesen. Sie muss im
+# hochgeladenen Ordner liegen (also in website/), sonst passiert nichts.
+
+# ─────────────────────────────────────────────────────────────────────────────
+# Die Netlify-Adresse auf die eigene Domain umleiten.
+#
+# WARUM: Am 30.07.2026 wurde festgestellt, dass BEIDE Adressen die Seite mit
+# HTTP 200 ausliefern — ordvik.de UND ordvik.netlify.app. Für Google sind das
+# zwei Websites mit identischem Inhalt. Google wählt dann selbst eine aus, und
+# jede Verlinkung, die auf der falschen landet, zahlt nicht auf die Marke ein.
+# Die canonical-Tags allein reichen nicht: sie sind ein Hinweis, eine 301 ist
+# eine Anweisung.
+#
+# Das Rufzeichen hinter 301 ist hier PFLICHT. Ohne es greift die Regel nur,
+# wenn keine passende Datei existiert — und unsere Dateien existieren alle.
+# Ohne "!" würde also gar nichts weitergeleitet.
+#
+# Die Regel trifft nur Anfragen an den genannten Host. Aufrufe von ordvik.de
+# selbst laufen daran vorbei, es kann also keine Endlosschleife entstehen.
+# ─────────────────────────────────────────────────────────────────────────────
+http://ordvik.netlify.app/*   https://ordvik.de/:splat   301!
+https://ordvik.netlify.app/*  https://ordvik.de/:splat   301!
+
+# ─────────────────────────────────────────────────────────────────────────────
+# Netlify liefert jede Seite unter ZWEI Adressen aus: /reise-spender.html und
+# /reise-spender (ohne Endung, "Pretty URLs"). Auch das sind für Google zwei
+# URLs mit demselben Inhalt.
+#
+# ⚠️ KORREKTUR 30.07. (nach dem ersten Deploy gemessen): Hier stand vorher, die
+# canonical-Tags nennten die .html-Fassung "genauso wie alle internen Links".
+# Das war falsch. Netlify schreibt das HTML beim Ausliefern um und macht die
+# internen Links ENDUNGSLOS — im Quelltext steht href="kulturbeutel.html", live
+# kommt href='/kulturbeutel' an. (Nebenbei werden doppelte Anführungszeichen zu
+# einfachen und Attribute umsortiert; wer live mit grep nach 'class="..."' sucht,
+# findet nichts und hält es für einen Fehler.)
+#
+# Damit zeigte JEDER interne Link auf eine Adresse, die das canonical dann für
+# ungültig erklärte. Cloudflare Web Analytics belegt zudem, dass echte Besucher
+# genau auf der endungslosen Form ankommen (ordvik.de/reise-spender).
+#
+# ➡️ Deshalb sind canonical, og:url, JSON-LD-url und die Sitemap am 30.07. auf
+# die ENDUNGSLOSE Form umgestellt (50 Stellen). Jetzt zeigen Links, Sitemap,
+# canonical und der tatsächliche Besucherpfad auf dieselbe Adresse.
+#
+# BEWUSST KEINE Weiterleitung der .html-Fassung: sie antwortet weiter mit 200,
+# aber niemand verlinkt sie mehr, und das canonical führt sie zusammen. Eine
+# 301 würde nur alte Lesezeichen und die Shopify-Richtlinien-Links verlängern.
+# ─────────────────────────────────────────────────────────────────────────────
+
+# 404 wird von Netlify automatisch auf 404.html gelegt, sobald die Datei
+# im Wurzelverzeichnis liegt. Sie liegt dort — keine Regel nötig.

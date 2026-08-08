@@ -2,11 +2,18 @@
 
 Stand: 12.07.2026 · Gilt für alle 3 Landingpages (NORDWOLKE, MARLO·ORDNA, LUNALOCKS)
 
+> 🔴 **Überholt seit dem 07.08.2026: es gibt keine extern gehostete Landingpage mehr.**
+> Netlify ist gekündigt und das Konto gelöscht, die selbstgebauten Websites sind aufgegeben —
+> **Shopify ist das Frontend.** Damit entfallen aus diesem Fahrplan der externe Hosting-Schritt,
+> die Cart-Permalinks von einer fremden Domain und jede Verdrahtung von Varianten-IDs in HTML.
+> Der Rest (Produkte, Zahlungen, Recht, Muster, Marketing) gilt weiter.
+> Die Produkt- und Markennamen unten sind ohnehin Historie.
+
 ## Wie alles zusammenhängt
 
 ```
-Landingpage (HTML, extern gehostet)
-      │  Klick auf „Jetzt bestellen" (Cart-Permalink)
+Shopify-Storefront (Produktseite im Shop selbst)
+      │  Klick auf „In den Warenkorb"
       ▼
 Shopify-Checkout  ──►  Bestellung geht in Shopify ein
       ▼
@@ -76,16 +83,19 @@ So füllst du sie:
    Die 2er-Buttons auf den Seiten hängen `?discount=CODE` an den Checkout-Link – der Code wird dann automatisch angewendet. Wichtig: Die angezeigten Bundle-Preise (79,90 € / 55,90 €) müssen mit dem Rabatt exakt zusammenpassen.
 5. Test: Jede Option durchklicken (beim Hoodie auch Farben wechseln) → du musst im Shopify-Checkout mit richtiger Variante, Menge und Rabatt landen.
 
-## Schritt 4: Landingpages live stellen (ca. 30 Min)
+## Schritt 4: Shop live stellen (ca. 30 Min)
 
-**Empfehlung: extern hosten** (die Seiten sind bewusst als eigenständige HTML-Dateien gebaut – maximale Ladegeschwindigkeit und Gestaltungsfreiheit für Ads):
+> **Dieser Schritt hieß bis 07.08.2026 „Landingpages extern hosten" und ist gestrichen.**
+> Der externe Hoster (Netlify) ist gekündigt und das Konto gelöscht, die selbstgebauten
+> HTML-Seiten werden nicht weitergeführt. Es gibt keinen Upload-Schritt mehr.
 
-1. Kostenloses Hosting: **Cloudflare Pages** oder **Netlify** – HTML-Dateien einfach per Drag & Drop hochladen, SSL kommt automatisch.
-2. Eigene Domain (z. B. `nordwolke.de`) beim Registrar deiner Wahl kaufen und mit dem Hosting verbinden. Pro Marke eine Domain oder eine gemeinsame Domain mit Unterseiten – für Ads wirkt eine eigene Domain pro Marke vertrauenswürdiger.
-3. Jede Datei am besten als `index.html` in einen eigenen Ordner/Subdomain legen.
-4. **Wichtig:** Die Footer-Links (Impressum, Datenschutz, AGB, Widerruf) auf die entsprechenden Shopify-Seiten verlinken (siehe Schritt 6) – Pflicht auch auf der Landingpage!
-
-Alternative: Die Seiten in Shopify selbst als Theme-Template einbauen ist möglich, aber deutlich fummeliger – erst sinnvoll, wenn alles läuft.
+1. Die Marke bekommt **kein eigenes Frontend** — verkauft wird über die Shopify-Storefront
+   (Produktseiten, Sammlungen, Theme).
+2. Eigene Domain beim Registrar kaufen und in Shopify unter **Einstellungen → Domains**
+   verbinden. SSL kommt von Shopify.
+3. Passwortschutz aus, sobald der Shop steht → **[USER]**.
+4. **Wichtig:** Impressum, Datenschutz, AGB und Widerruf müssen im Footer-Menü des Themes
+   verlinkt sein (siehe Schritt 6).
 
 ## Schritt 5: Zahlungen aktivieren (ca. 30 Min + Wartezeit)
 
@@ -119,19 +129,22 @@ Ohne diese Punkte riskierst du Abmahnungen – das ist der Teil, den die meisten
 - **Reihenfolge-Empfehlung**: Mit **LUNALOCKS** starten – beste Marge (~29 € bei nur ~5 € EK), niedrigster Testpreis, und Vorher/Nachher-Locken sind perfekter TikTok-Content. Hoodie ist saisonal (ab September pushen), die Tasche läuft ganzjährig.
 - **TikTok**: 3–5 organische Videos pro Woche (UGC-Stil, Vorher/Nachher, „POV"-Format), die besten als Spark Ads boosten.
 - **Meta Ads**: 1 Kampagne, 3 Ad-Sets à 10–20 €/Tag, breites Targeting, Creative entscheidet.
-- **E-Mail**: Shopify Email oder Klaviyo, mindestens ein Warenkorbabbrecher-Flow.
+- **E-Mail**: Klaviyo gibt es nicht mehr (gekündigt 07.08.2026, Konto gelöscht). Shopify hat
+  eine eigene E-Mail-Funktion — `[OFFEN: ob Shopify Email eingerichtet wird, ist nicht
+  entschieden]`. Der Warenkorbabbrecher läuft bei Ordvik bereits über die
+  **Shopify-Automatisierung**; wo die aktiv ist, braucht es keinen zweiten Flow.
 - Preistest: 34,95 € vs. 39,95 € beim Curler-Set – bei der Marge lohnt jeder Euro.
 
 ## Checkliste vor Livegang
 
 - [ ] 3 Produkte via DSers importiert, Preise & Varianten korrekt (LUNALOCKS: „Brown with cap")
 - [ ] Versand „kostenlos" im Versandprofil, Lieferzeit 10–15 Werktage überall angegeben
-- [ ] Varianten-IDs in allen 3 HTML-Dateien eingesetzt und Checkout-Link getestet (Hoodie: alle 5 Farben)
-- [ ] Rabattcodes `KUSCHELDUO` (10 € ab 2) und `LUNADUO` (14 € ab 2) angelegt und mit den 2er-Buttons getestet
-- [ ] Seiten am Handy geprüft: Sticky-Kaufleiste unten sichtbar, Farbauswahl bedienbar
-- [ ] Landingpages gehostet, Domain + SSL aktiv
+- [ ] Varianten und Farben im Shopify-Produkt korrekt, Kaufweg einmal durchgeklickt
+- [ ] Rabattcodes `KUSCHELDUO` (10 € ab 2) und `LUNADUO` (14 € ab 2) angelegt und getestet
+- [ ] Shop am Handy geprüft: Produktseite lesbar, Kaufknopf und Auswahl bedienbar
+- [ ] Domain in Shopify verbunden, SSL aktiv, Passwortschutz aus
 - [ ] Shopify Payments + PayPal aktiv, Testbestellung erfolgreich
-- [ ] Impressum / Datenschutz / AGB / Widerruf in Shopify UND im Landingpage-Footer verlinkt
+- [ ] Impressum / Datenschutz / AGB / Widerruf als Richtlinien hinterlegt und im Theme-Footer verlinkt
 - [ ] Gewerbe angemeldet, LUCID-Registrierung erledigt, GPSR-Verantwortlicher geklärt
 - [ ] Erfundene Bewertungen & „Bekannt aus" entfernt oder durch echte ersetzt
 - [ ] Muster bestellt, eigene Fotos/Videos gemacht

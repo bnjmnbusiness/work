@@ -12,11 +12,12 @@
 | Verpackung / LUCID | ✅ |
 | Meta ↔ Shopify verbunden, Datenfreigabe **Maximal** | ✅ |
 | Katalog synchronisiert (7 Produkte genehmigt) | ✅ |
-| **Website aktuell online** | ❌ **BLOCKER** |
+| **Shop online und erreichbar** | ❌ **BLOCKER** |
 
-🔴 **Das Komplett-Set existiert online noch nicht.** Der Netlify-Upload ist nicht angekommen —
-live steht die alte Fassung. Eine Anzeige aufs Komplett-Set würde ins Leere führen.
-**Erst hochladen, dann Ads.**
+🔴 **Stand 07.08.2026: Der Shop ist nicht erreichbar.** Die eigene Website ist aufgegeben, Netlify
+gekündigt und das Konto gelöscht; Ordvik wird auf ein Shopify-Theme umgestellt und die Domain muss
+dorthin umziehen. **Solange das nicht steht, führt jede Anzeige ins Leere.**
+➡️ Die frühere Bedingung „erst hochladen, dann Ads" heißt jetzt: **erst Domain und Theme, dann Ads.**
 
 ---
 
@@ -232,7 +233,7 @@ nicht Gewinn.
 
 ## 8. Ablauf in der richtigen Reihenfolge
 
-1. ⬜ **Netlify-Upload** — sonst führt die Anzeige ins Leere
+1. ⬜ **Shop erreichbar machen** — Domain auf Shopify, Theme steht. Sonst führt die Anzeige ins Leere
 2. ⬜ **Testkauf im eigenen Shop** — prüfen, dass Meta den Kauf als Ereignis empfängt
    (Events-Manager → Datenquelle Ordvik → „Purchase" muss auftauchen)
 3. ⬜ **3–5 Creatives** bauen (Handy reicht)

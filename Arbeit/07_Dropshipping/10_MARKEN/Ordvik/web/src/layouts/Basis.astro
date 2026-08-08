@@ -1,0 +1,217 @@
+---
+/* ═══════════════════════════════════════════════════════════════════════════
+   BASIS — Kopf, Fuß, Skripte, Aktionsband. Für jede Seite.
+   ═══════════════════════════════════════════════════════════════════════════
+
+   WAS DAS ERSETZT: Kopfzeile, Fußzeile, consent.js, cart.js, mess.js und der
+   Newsletter-Block standen in JE 17 HTML-Dateien. Eine Navigationsänderung
+   hieß 17 Dateien bearbeiten — grob 70–80k Token, nur um eine Zeile zu ändern.
+
+   ⚠️ REIHENFOLGE DER SKRIPTE IST NICHT BELIEBIG:
+   mess.js zuerst, weil cart.js beim Warenkorbklick window.mess() aufruft.
+   Läuft cart.js früher, gehen die ersten Ereignisse verloren.
+
+   ⚠️ mess.js gehört NICHT hinter den Consent-Banner. § 25 TDDDG knüpft an
+   das Speichern und Auslesen auf dem Endgerät an — Umami tut beides nicht.
+   Hinter dem Banner würde es nur die Zustimmenden messen: die halbe Wahrheit.
+   consent.js ist allein für Meta-Pixel und TikTok zuständig.
+   ═══════════════════════════════════════════════════════════════════════════ */
+import Aktionsband from '../components/Aktionsband.astro';
+import Kopf from '../components/Kopf.astro';
+import Fuss from '../components/Fuss.astro';
+
+/* CSS als Import statt <link> (Phase 1, 06.08.2026): Astro bündelt beide
+   Dateien in EINE minifizierte, gehashte Datei. Vorher: brand.css (68 KB) +
+   register.css (32 KB) unminifiziert und render-blockend aus public/.
+   Die Quellen liegen jetzt in src/styles/ — url()-Pfade dort sind absolut
+   (/fonts/, /img/), weil Vite relative Pfade sonst gegen src/styles auflöst. */
+import '../styles/brand.css';
+import '../styles/register.css';
+
+interface Props {
+  titel: string;
+  beschreibung: string;
+  /** Pfad ohne führenden Slash, z. B. 'kulturbeutel'. Leer = Startseite. */
+  pfad?: string;
+  /** Für og:image — Dateiname in /img. */
+  bild?: string;
+  /** Kopfzeile auf hellem Grund (Rechtstexte) oder über einem Bild (Startseite) */
+  kopfHell?: boolean;
+  /** JSON-LD, fertig serialisiert */
+  strukturdaten?: string;
+  /** Preis in Euro. Nur auf bestellbaren Produktseiten setzen — schaltet
+   *  og:type=product und damit Pinterests „Rich Pins" frei: Preis und
+   *  Verfügbarkeit stehen dann direkt auf jedem Pin, ohne dass jemand klicken
+   *  muss. Auf allen anderen Seiten weglassen, sonst behauptet die Startseite
+   *  einen Preis. */
+  preis?: number;
+}
+
+const {
+  titel,
+  beschreibung,
+  pfad = '',
+  bild = 'hero.webp',
+  kopfHell = true,
+  strukturdaten,
+  preis,
+} = Astro.props;
+
+/* ⚠️ canonical und og:url müssen ABSOLUT sein, mit Domain. Relative Angaben
+   wurden von Netlify beim Ausliefern umgeschrieben und zeigten ins Leere. */
+const basis = 'https://ordvik.de';
+const url = pfad ? `${basis}/${pfad}` : basis;
+---
+
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <title>{titel}</title>
+  <meta name="description" content={beschreibung} />
+  <link rel="canonical" href={url} />
+
+  {/* og:type=product statt website, sobald ein Preis übergeben wird — das ist
+      der Schalter für Pinterests Rich Pins (Preis + Verfügbarkeit direkt auf
+      dem Pin) und für Facebooks Produktvorschau. */}
+  <meta property="og:type" content={preis ? 'product' : 'website'} />
+  <meta property="og:site_name" content="Ordvik" />
+  <meta property="og:title" content={titel} />
+  <meta property="og:description" content={beschreibung} />
+  <meta property="og:url" content={url} />
+  <meta property="og:image" content={`${basis}/img/${bild}`} />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  {preis && (
+    <>
+      {/* Rich-Pin-Angaben. Der Preis kommt aus produkte.ts — dieselbe Quelle
+          wie Anzeige und JSON-LD, kann also nicht auseinanderlaufen.
+          ⚠️ Der Punkt als Dezimaltrenner ist hier Pflicht (Maschinenformat),
+          NICHT das deutsche Komma. */}
+      <meta property="product:price:amount" content={preis.toFixed(2)} />
+      <meta property="product:price:currency" content="EUR" />
+      <meta property="og:price:amount" content={preis.toFixed(2)} />
+      <meta property="og:price:currency" content="EUR" />
+      <meta property="product:availability" content="in stock" />
+      {/* Kein „inkl. MwSt."-Feld und keine MwSt-Angabe: § 19 UStG, die
+          Preise sind Endpreise (siehe Fußzeile). */}
+    </>
+  )}
+
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <meta name="theme-color" content="#1c1a17" />
+
+  {/* Pinterest-Domainbestätigung (06.08.2026). Steht im LAYOUT, gilt also auf
+      allen Seiten — Pinterest prüft die aufgerufene URL, und so ist es egal,
+      welche das ist.
+      ⛔ Nicht entfernen und den Wert nicht ändern: Ohne bestätigte Domain
+      verlinken auto-veröffentlichte Pins auf den Instagram-Post statt auf
+      ordvik.de, und die Pinterest-Statistik bleibt leer. */}
+  <meta name="p:domain_verify" content="459b0e89a157114df01d16ca755376a8" />
+
+  {/* Google Search Console (06.08.2026). ⛔ Nicht entfernen und den Wert nicht
+      ändern: Google prüft die Bestätigung regelmäßig nach. Fällt das Tag weg,
+      verliert das Konto den Zugriff auf die Suchdaten.
+      Zur Sicherheit liegt zusätzlich die Datei
+      `public/googlece274cdb4e67d655.html` — Google akzeptiert beide Wege, und
+      wenn einer bricht, trägt der andere. */}
+  <meta name="google-site-verification" content="nsyKj9OMZ-ljBoioDIYDDKPTnv12zrfazdT7DK72bvI" />
+
+  {/* Schriften vorladen: der Browser entdeckt sie sonst erst nach dem Parsen
+      des CSS — auf Mobilfunk sichtbare Zeit in der Ersatzschrift, danach
+      springt das Layout um. crossorigin ist Pflicht, auch bei eigenen
+      Dateien: Schriften werden immer im CORS-Modus geholt. */}
+  <link rel="preload" href="/fonts/Figtree.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/fonts/Newsreader.woff2" as="font" type="font/woff2" crossorigin />
+
+  {/* CSS kommt gebündelt über die Imports oben — keine <link>-Tags mehr.
+      Reihenfolge der Imports = Kaskadenreihenfolge (brand vor register). */}
+
+  {/* Preconnect zu Umami: mess.js lädt das Skript von cloud.umami.is —
+      ohne Preconnect kostet der Verbindungsaufbau ~200 ms (Lighthouse). */}
+  <link rel="preconnect" href="https://cloud.umami.is" crossorigin />
+
+  {/* Setzt die js-Klasse, bevor der erste Pixel gezeichnet wird. Ohne sie
+      bleiben die .rv-Blöcke sichtbar — niemals ein leerer Bildschirm, wenn
+      JavaScript fehlt oder blockiert wird. */}
+  <script is:inline>document.documentElement.classList.add('js')</script>
+
+  {/* is:inline ausdrücklich: JSON-LD ist Daten, kein Modul — Astro soll es
+      unverändert durchreichen und nicht verarbeiten. */}
+  {strukturdaten && (
+    <script type="application/ld+json" is:inline set:html={strukturdaten} />
+  )}
+</head>
+
+<body>
+  <a href="#inhalt" class="skip">Zum Inhalt springen</a>
+
+  {/* ═══════════════════════════════════════════════════════════════════════
+      Band und Kopfzeile in EINEM klebenden Block.
+      ═══════════════════════════════════════════════════════════════════════
+      🔴 VORHER: Das Band klebte bei top:0, die Kopfzeile war position:fixed
+      und wurde per JavaScript über eine CSS-Variable `--bandH` darunter
+      geschoben. Gemessen am 06.08.2026 bei 375 px: `--bandH` stand auf 196 px,
+      obwohl das Band 62 px hoch war — der ResizeObserver hatte einen
+      Übergangszustand erwischt (Band dreizeilig, bevor die Schriften geladen
+      waren) und nie korrigiert. Die Kopfzeile hing 134 px zu tief.
+
+      ➡️ Jetzt liegen beide in einem Wrapper, der als Ganzes klebt. Die Höhe
+      ergibt sich aus dem Inhalt, es gibt nichts zu messen und keine Variable,
+      die veralten kann. Eine ganze Fehlerklasse fällt damit weg. */}
+  <div class="oben">
+    <Aktionsband />
+    <Kopf hell={kopfHell} />
+  </div>
+
+  <main id="inhalt">
+    <slot />
+  </main>
+
+  <Fuss />
+
+  {/* ───────── Weiches Auftauchen ─────────
+      ⚠️ DIE NOTBREMSE HÄNGT AN EINEM BEWEIS. In einem Entwurf lief
+      setTimeout(alleZeigen, 3000) UNBEDINGT — nach drei Sekunden war jede
+      Einblendung erledigt und die ganze Choreografie wirkungslos, ohne dass
+      es auffiel. Hier feuert sie nur, wenn der Beobachter nachweislich nie
+      gelaufen ist. */}
+  <script>
+    const stuecke = document.querySelectorAll<HTMLElement>('.rv');
+    const alleZeigen = () => stuecke.forEach((el) => el.classList.add('in'));
+
+    if (!('IntersectionObserver' in window)) {
+      alleZeigen();
+    } else {
+      let gelaufen = false;
+      const io = new IntersectionObserver(
+        (eintraege) => {
+          gelaufen = true;
+          for (const e of eintraege) {
+            if (!e.isIntersecting) continue;
+            const el = e.target as HTMLElement;
+            /* Gestaffelt innerhalb der Gruppe: 85 ms pro Geschwister, bei
+               fünf gedeckelt — sonst wartet man bei zehn Zeilen zu lang. */
+            const g = el.parentElement?.querySelectorAll(':scope > .rv');
+            const pos = g ? Array.prototype.indexOf.call(g, el) : 0;
+            el.style.transitionDelay = `${Math.min(Math.max(pos, 0), 5) * 85}ms`;
+            el.classList.add('in');
+            io.unobserve(el);
+          }
+        },
+        { rootMargin: '0px 0px -10% 0px', threshold: 0.08 }
+      );
+      stuecke.forEach((el) => io.observe(el));
+      setTimeout(() => { if (!gelaufen) alleZeigen(); }, 2500);
+    }
+  </script>
+
+  {/* Reihenfolge: siehe Kommentar oben. Nicht umsortieren. */}
+  <script is:inline src="/mess.js" defer></script>
+  <script is:inline src="/cart.js" defer></script>
+  <script is:inline src="/consent.js" defer></script>
+  <script is:inline src="/newsletter.js" defer></script>
+</body>
+</html>

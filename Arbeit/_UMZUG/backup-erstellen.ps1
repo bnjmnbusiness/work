@@ -52,6 +52,19 @@ if ($MitVerlaeufen) {
 $LoseDateien = Get-ChildItem "$H\Desktop" -File -Force -EA SilentlyContinue |
   Where-Object { $_.Extension -notmatch '^\.(lnk|url|ini)$' }
 
+# --- Dokumente aus Downloads --------------------------------------------------
+# Nachtrag 31.07.2026: Downloads waren zunaechst als "fast nur Installer"
+# abgehakt worden — 2,4 GB .exe, GTA-Dateien, Spiel-Archive. Das stimmte fuer
+# das VOLUMEN, aber nicht fuer den INHALT: dazwischen lagen zwei Angebote,
+# ein Quartalsdokument, eine Tabelle und der Lebenslauf.
+#
+# Die Lehre: Bei "was muss mit?" ist die Groessenverteilung das falsche Mass.
+# 14 MB Dokumente verschwinden neben 4 GB Installern, sind aber genau das,
+# was man nicht wiederbeschaffen kann. Deshalb hier nach TYP gefiltert,
+# nicht nach Groesse — und Installer-Endungen ausdruecklich ausgeschlossen.
+$DownloadDokumente = Get-ChildItem "$H\Downloads" -File -Force -EA SilentlyContinue |
+  Where-Object { $_.Extension -match '^\.(pdf|docx|doc|xlsx|xls|odt|rtf|eml|msg|pptx)$' -and $_.Length -gt 2KB }
+
 Write-Host ''
 Write-Host '  UMZUGS-BACKUP' -ForegroundColor Cyan
 Write-Host "  Ziel: $Ziel"
@@ -75,6 +88,8 @@ if ($NurPruefen) {
     Write-Host ("    {0,-20} {1,6:N0} Dateien {2,9:N1} MB   {3}" -f $p.Nr, $m.Count, ($m.Sum/1MB), $p.Zweck)
   }
   Write-Host ("    {0,-20} {1,6:N0} Dateien" -f '06_DESKTOP-LOSE', $LoseDateien.Count)
+  $dlSum = ($DownloadDokumente | Measure-Object Length -Sum).Sum
+  Write-Host ("    {0,-20} {1,6:N0} Dateien {2,9:N1} MB   Angebote, Quartalsdok., Lebenslauf u.a." -f '07_DOKUMENTE', $DownloadDokumente.Count, ($dlSum/1MB))
   Write-Host ''
   exit 0
 }
@@ -105,6 +120,12 @@ $loseZiel = Join-Path $Ziel '06_DESKTOP-LOSE'
 New-Item -ItemType Directory -Path $loseZiel -Force | Out-Null
 foreach ($f in $LoseDateien) { Copy-Item $f.FullName -Destination $loseZiel -Force -EA SilentlyContinue }
 Write-Host ("  kopiert: {0,-20} {1,6:N0} Dateien" -f '06_DESKTOP-LOSE', $LoseDateien.Count) -ForegroundColor Green
+
+$dokZiel = Join-Path $Ziel '07_DOKUMENTE'
+New-Item -ItemType Directory -Path $dokZiel -Force | Out-Null
+foreach ($f in $DownloadDokumente) { Copy-Item $f.FullName -Destination $dokZiel -Force -EA SilentlyContinue }
+$dlSum = ($DownloadDokumente | Measure-Object Length -Sum).Sum
+Write-Host ("  kopiert: {0,-20} {1,6:N0} Dateien {2,9:N1} MB" -f '07_DOKUMENTE', $DownloadDokumente.Count, ($dlSum/1MB)) -ForegroundColor Green
 
 # --- Manifest mit SHA-256 -----------------------------------------------------
 Write-Host ''

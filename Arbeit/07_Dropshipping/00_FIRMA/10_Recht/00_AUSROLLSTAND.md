@@ -16,14 +16,21 @@ AGB § 3 (1) ist jetzt der Standardtext statt der Alternative)
 
 ## Stand je Marke
 
-| Marke | Shopify-Richtlinien | eigene Rechtsseiten | Vom Nutzer freigegeben |
-|---|---|---|---|
-| Mysvik | 2026-07-23 | keine eigenen (verlinkt auf Shopify) | `[OFFEN]` |
-| Kvistra | 2026-07-23 | keine eigenen (verlinkt auf Shopify) | `[OFFEN]` |
-| Ordvik | 2026-07-23 | 2026-07-23 (`website/widerruf.html`) | `[OFFEN]` |
-| Sipra | 2026-07-23 | `[OFFEN: noch keine website/ geprüft]` | `[OFFEN]` |
-| Katana (Arbeitstitel) | — (kein Store) | 2026-07-23 (war von Anfang an korrekt) | `[OFFEN]` |
-| Fokuwa 🔒 | eigene Doku | eigene Doku | eigene Doku |
+**Seit 07.08.2026 gibt es nur noch eine Ausfertigung je Marke: die Shopify-Richtlinien.**
+Die Spalte „eigene Rechtsseiten" ist entfallen — die selbstgebauten Websites sind aufgegeben,
+Netlify ist gekündigt. Damit fällt auch die Doppelpflege weg, die bisher die häufigste Ursache
+für zwei verschiedene Fassungen desselben Textes war.
+
+| Marke | Shopify-Richtlinien | Vom Nutzer freigegeben |
+|---|---|---|
+| Ordvik | 2026-07-23 | `[OFFEN]` |
+| Sipra | 2026-07-23 | `[OFFEN]` |
+| Kelnora | 2026-07-23 (als Mysvik ausgerollt) | `[OFFEN]` |
+| Fokuwa 🔒 | eigene Doku | eigene Doku |
+| ~~Kvistra~~ | eingestellt 01.08.2026 | — |
+
+⬜ **Zu prüfen:** Ob in den Shopify-Richtlinien der Marken noch auf eigene Rechtsseiten der
+alten Domains verlinkt wird. Solche Links laufen jetzt ins Leere.
 
 *Lyftra ist am 22.07.2026 aufgelöst und in Ordvik aufgegangen — siehe `10_MARKEN/Ordvik/CLAUDE.md`.*
 
@@ -45,8 +52,14 @@ unbemerkt live. Bei jedem neuen Store: **hier eine Zeile anlegen**, sonst fällt
   vier Stores bereits die § 19-Fassung (23.07. geprüft).
 - **Shopifys AGB-Automatik nicht verwenden.** Die erzeugt US-Recht und ist für Deutschland untauglich.
 - **Datenschutzerklärung** steht bei allen Stores noch auf Shopifys Automatik. Eine eigene,
-  die die tatsächlich eingesetzten Dienste (Meta-Pixel, Netlify, Shopify) benennt, fehlt.
+  die die tatsächlich eingesetzten Dienste benennt, fehlt.
   → `[OFFEN]`, gehört ins TODO jeder Marke.
+  **Tatsächlich eingesetzt sind, Stand 07.08.2026: Shopify** (Shop, Warenkorb, Kasse, Hosting)
+  **und der Meta-Pixel.** `[OFFEN: vollständige Liste der Empfänger und Auftragsverarbeiter — erst prüfen, dann eintragen]`
+- 🔴 **Klaviyo und Netlify dürfen in keinem Rechtstext mehr auftauchen** (gekündigt, Konten
+  gelöscht am 07.08.2026). Eine Datenschutzerklärung, die einen Empfänger nennt, an den keine
+  Daten mehr fließen, ist unrichtig. **Netlify entfällt als Hoster ersatzlos — Shopify hostet.**
+  ⬜ Bei jedem Store und in jedem Rechtstext gegenprüfen, ob die beiden noch drinstehen.
 
 ## Hinweis zur Haftung
 Diese Texte sind sorgfältige Vorlagen, **keine Rechtsberatung**. Vor dem Livegang sollte ein

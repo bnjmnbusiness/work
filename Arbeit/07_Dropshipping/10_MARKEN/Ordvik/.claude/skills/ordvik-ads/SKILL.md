@@ -10,34 +10,52 @@ Recherche-Methode: Skill `ordvik-research`.
 
 ---
 
-## ⛔ Vor dem ersten Werbeeuro — beide Punkte prüfen
+## ⛔ Vor dem ersten Werbeeuro — vier Punkte prüfen
 
-**1. Purchase-Event.** Der Shopify↔Meta-Vertriebskanal ist für Ordvik **nicht verbunden**. Ohne Purchase-Event kann Meta nicht auf Käufe optimieren, und die Kill-/Scale-Regeln unten sind nicht auswertbar. Entweder verbinden oder bewusst auf `InitiateCheckout` optimieren und umrechnen (Faustwert: 15–25 % der IC werden Käufe).
+**1. Beschaffungsweg.** Es gibt zwei, und sie ergeben verschiedene Zahlen: **Weg A** (Supplier, DDP, Preis inkl. Versand, am 24.07. schriftlich bestätigt) und **Weg B** (AliExpress einzeln, DSers zeigt weiter dorthin). **Alle Zahlen unten sind Weg A.** Auf Weg B ist Werbung nicht finanzierbar — der Reise-Spender trägt dort 1,54 € Deckungsbeitrag, weniger als zwei Klicks kosten. `[OFFEN: welcher Weg gilt?]`
 
-**2. Facebook-Seite.** Ordvik hat keine eigene. Ohne Seite läuft keine Meta-Anzeige. Die einzige Seite im Konto heißt „Kvistra".
+**2. Purchase-Event.** ✅ **Der tote Pixel ist Geschichte** — am 01.08.2026 im eingeloggten Konto verifiziert: Im Portfolio `bnjmn.business0` liegt **genau ein** Datensatz, „Ordvik" `2475060593004232`, Meta meldet „Datensatz empfängt Events". Der alte `1695156551761856` ist nicht mehr vorhanden.
+⛔ **Kanal NICHT deinstallieren.** Eine ältere Fassung dieses Skills verlangte das — die Grundlage ist entfallen, und eine Deinstallation würde jetzt Schaden anrichten.
+⚠️ **Was hier offen bleibt:** Die **Conversions API steht auf „Connection pending"**, und im Datensatz sind bisher nur **3 `PageView`** angekommen — kein `Purchase`, kein `InitiateCheckout`. Bei null Bestellungen ist das plausibel, aber **unbewiesen**.
+➡️ **Die Testbestellung ist der Funktionsnachweis des Trackings.** Ohne sie startet keine Kampagne — sonst zahlt man für Klicks, deren Käufe niemand zuordnen kann.
 
-Solange eines von beidem offen ist, ist die Creative-Frage zweitrangig.
+**3. Werbekonto und Zahlungsmethode.** `bnjmn.business0` hat **null Werbekonten** und keine hinterlegte Zahlungsmethode.
+
+**4. USt-IdNr.** Ohne sie schlägt Meta 19 % auf und § 13b UStG schuldet man trotzdem → Doppelbelastung.
+
+✅ **Nicht mehr offen:** Die Facebook-Seite **existiert** (ID `1154690714401976`, gefunden 30.07.) — sie ist nur nicht im Portfolio. Die alte Notiz „Ordvik hat keine eigene Seite" war falsch. Ebenso ist die **Domain verifiziert** (Asset `1576021010798101`).
 
 ---
 
-## 🔴 Die Rechnung, bevor irgendjemand eine Kampagne baut (Marktrecherche 20.07.2026)
+## 🔴 Die Rechnung, bevor irgendjemand eine Kampagne baut
+
+*Zahlen aus `_Doku/unit-economics.md` (Stand 01.08.2026). Klickpreis aus `research/marktrecherche-2026-07-20.md` § 3.*
 
 | | |
 |---|---|
 | Klickpreis Deutschland, Median | **0,91 €** (Superads, >3 Mrd. $ Spend, Jul 2025–Jul 2026; Spanne 0,76–1,33 €) |
 | 20 €/Tag ergibt | **~22 Klicks/Tag**, ~154/Woche |
-| Nötige Kaufquote für CPA = 19,50 € (Tasche nach Zoll) | **4,7 %** |
+| Übliche Kaufquote bei kaltem Werbeverkehr | **0,5–2,1 %** |
 
-*(Korrigiert 20.07.: Die ursprünglich genannten 4,0 % waren mit dem alten Deckungsbeitrag von 22,50 € gerechnet — vor der Zollpauschale. Mit 19,50 € sind es 4,7 %. Rechenweg: 19,50 € ÷ 0,91 € = 21,4 erlaubte Klicks je Kauf → 1 ÷ 21,4 = 4,7 %.)*
-| Übliche Kaufquote bei kaltem Werbeverkehr | 0,5–2,1 % |
+**Die entscheidende Zahl ist, wie viel Prozent wir brauchen — und die hängt an der beworbenen Menge, nicht am Creative:**
 
-**Die 4 % liegen über dem Wert, den dieselbe Quelle für Newsletter-Empfänger ausweist** — also für Leute, die die Marke schon kennen. Selbst am optimistischsten Rand (2,1 %) kostet ein Verkauf ~43 €, mehr als das Doppelte des Ziels.
+| Beworbenes Angebot | DB | Nötige Kaufquote | |
+|---|---|---|---|
+| Reise-Spender einzeln | 12,74 € | **8,6 %** | ⛔ unerreichbar |
+| Kabel-Organizer einzeln | 18,16 € | 6,0 % | 🔴 |
+| Kulturbeutel einzeln | 19,39 € | 5,6 % | 🔴 |
+| Packwürfel einzeln | 22,01 € | 4,9 % | 🔴 |
+| Organizer-Tasche einzeln | 35,71 € | 3,0 % | 🟡 |
+| **Packwürfel 3×** | 60,00 € | **1,8 %** | 🟢 |
+| **Kulturbeutel 3×** | 55,53 € | **1,9 %** | 🟢 |
+| **Organizer-Tasche 2×** | 58,08 € | **1,9 %** | 🟢 |
+| **Kabel-Organizer 3×** | 51,76 € | **2,1 %** | 🟢 |
 
-➡️ **Realistische Erwartung: 3–8 Verkäufe/Monat, 70–180 € Deckungsbeitrag gegen 600 € Ausgaben — also rund 420–530 € Verlust im Monat.** Gerechnet mit dem *besten* Produkt.
+➡️ **Das ist die wichtigste Erkenntnis dieses Skills.** Einzelprodukte verlangen 3–8,6 % — mehr, als kalter Werbeverkehr je liefert. **Bundles landen bei 1,8–2,1 % und damit erstmals *innerhalb* des üblichen Bereichs.** Wer ein Einzelprodukt bewirbt, hat verloren, bevor das erste Creative geschrieben ist.
 
-**Das ist kein Argument gegen den Test, sondern gegen falsche Erwartungen.** 600 €/Monat sind ein **Lernbudget, kein Umsatzkanal**. Wenn dieser Verlust nicht eingeplant ist, darf die Kampagne nicht starten.
-⚠️ Und diese Zahlen sind das **optimistische** Szenario: Solange kein Purchase-Event feuert, kann Meta gar nicht auf Käufe optimieren — man zahlt für Klicks und rät.
-📄 Herleitung und Quellenkritik: `research/marktrecherche-2026-07-20.md`, Abschnitt 3.
+⚠️ **Trotzdem: Monat 1 bleibt ein Verlustmonat.** 714 € brutto (inkl. Reverse Charge) gegen realistisch 250–300 € Deckungsbeitrag. **600 €/Monat sind ein Lernbudget, kein Umsatzkanal.** Wenn dieser Verlust nicht eingeplant ist, darf die Kampagne nicht starten.
+
+✅ **Die Voraussetzung dafür ist bestätigt (01.08.2026):** Der Supplier verschickt **2–3 Stück in einem Paket**, der 3-€-Zoll fällt also je Bestellung nur einmal an. Frage 12 ist damit beantwortet, die Bundle-Zahlen gelten ohne Vorbehalt. **Ein Bundle-Creative ist jetzt der begründete Standardfall, nicht der Sonderfall.**
 
 ## Budget und Struktur
 
@@ -51,24 +69,25 @@ Solange eines von beidem offen ist, ist die Creative-Frage zweitrangig.
 
 ## Welches Produkt beworben wird
 
-**Stand nach der Zollreform vom 01.07.2026** (150-€-Freigrenze weg, 3 € Pauschale je Bestellung):
+**Stand 01.08.2026 — Weg A (Supplier), inkl. Reverse Charge.** Ziel-CPA netto = der Betrag, der bei Meta auf der Rechnung stehen darf.
 
-| Produkt | Ziel-CPA | BE-ROAS | Rolle |
+| Produkt | Ziel-CPA netto | BE-ROAS real | Rolle |
 |---|---|---|---|
-| **Organizer-Tasche** | **19,50 €** *(war 22,50)* | 2,82 | 🟢 **Einziger Startkandidat** — größter CPA-Spielraum |
-| Packwürfel-Set | 17,13 € *(war 20,13)* | 2,04 | 🟡 zweite Welle |
-| Kulturbeutel | 14,83 € *(war 17,83)* | 2,02 | 🟡 zweite Welle |
-| Kabel-Organizer | 7,87 € *(war 10,87)* | 3,81 | 🔴 **nicht bewerben** — siehe unten |
+| **Organizer-Tasche** | **30,01 €** | **1,83** | 🟢 einziges Produkt, das auch **einzeln** tragfähig ist |
+| Packwürfel-Set | 18,50 € | 1,89 | 🟡 nur als 2er/3er |
+| Kulturbeutel | 16,29 € | 1,84 | 🟡 nur als 2er/3er |
+| Kabel-Organizer | 15,26 € | 1,96 | 🟡 nur als 3er — **Marge gelöst, Markt nicht** |
+| Reise-Spender | 10,71 € | 2,33 | 🔴 schwächster im Sortiment, **nie einzeln bewerben** |
 
-⚠️ Alle vier haben **3 € verloren**. Die Rangfolge bleibt, der Spielraum ist überall enger.
+⚠️ **Kabel-Organizer — der Marge-Einwand ist erledigt, der Markt-Einwand nicht.** Sein DB stieg von 7,87 € auf **18,16 €**, die alte Sperre „nicht bewerbbar" ist damit **aufgehoben**. Aber `research/insights.md` § 4 bleibt gültig: **29,95 € liegen über dem gesamten Amazon-Feld** (tomtoc 16,99 € bei 4,8 ★ aus 3.221 Bewertungen). **Rechnerisch bewerbbar heißt nicht durchsetzbar.** Als 3er-Bundle führen, nie frontal gegen tomtoc. Wer ihn einzeln zu 29,95 € bewirbt, bezahlt Klicks von Leuten, die anschließend den Preisvergleich machen.
 
-**Start immer mit der Organizer-Tasche.** Nicht weil sie Bestseller heißt, sondern weil 22,50 € Spielraum in einer deutschen Kaltauktion das Minimum sind, mit dem man überhaupt eine Chance hat.
+⚠️ **Der Reise-Spender führt seit dem 30.07. die Startseite an** — und braucht einzeln 8,6 % Kaufquote. Das ist die schlechteste Kombination im Sortiment. Entweder als 3er bewerben oder die Startseite überdenken.
+
+**Start mit der Organizer-Tasche als 2er-Bundle.** Höchster DB (58,08 €), niedrigste nötige Kaufquote (1,9 %), und das Mengenargument ist bei ihr ehrlich (eine für dich, eine für die Reise deines Partners).
 
 ⚠️ **Bild-Engpass:** Von der Organizer-Tasche gibt es faktisch **ein brauchbares Foto**. Vier Creatives aus einem Bild sind vier Varianten desselben Reizes — der Test misst dann Text, nicht Creative. Vor dem Start entweder eigene Fotos machen (Ware ist bestellt) oder bewusst textlastige Formate wählen und das so dokumentieren.
 
 ⚠️ **Der Bild-Engpass ist seit 20.07. auch eine Preisfrage.** Unsere Fotos sind Lieferantenbilder, die unter anderen Markennamen bei Amazon stehen — eine Rückwärts-Bildersuche führt vom 54,95-€-Angebot zum 29-€-Angebot desselben Artikels. Wer eine Anzeige mit diesem Bild sieht und misstrauisch wird, findet den Vergleich in zwei Klicks. **Eigene Fotos sind damit kein Optik-, sondern ein Margen-Thema.** Details: `_Doku/unit-economics.md`, Abschnitt „Marktpreise".
-
-⛔ **Kabel-Organizer — Einstufung verschärft (20.07.).** Nicht nur der Deckungsbeitrag ist zu dünn: **29,95 € liegen über dem gesamten Amazon-Feld** (tomtoc 16,99 €, 4,8★ aus 3.221 Bewertungen). Der Artikel ist kein „Cross-Sell mit dünner Marge" mehr, sondern **preislich nicht durchsetzbar**. Bevor er in irgendeiner Anzeige auftaucht, muss der Einkauf günstiger oder der Preis niedriger werden.
 
 ---
 
@@ -114,24 +133,26 @@ Je Produkt **4 Angles × 3 Hooks**. Hooks werden aus `research/insights.md` gezo
 
 ## Kill-/Scale-Regeln (hart, nicht verhandelbar)
 
-- **Kill:** Creative ohne Kauf, sobald Ausgabe = **1,5 × Ziel-CPA** → aus. Bei der Tasche also bei 33,75 €.
-- **Scale:** ROAS über Ziel an **3 Tagen in Folge** → Budget +20 %/Tag. Nicht mehr, sonst startet die Lernphase neu.
-- **Stop-Loss gesamt:** Nach 4 Wochen (~560 €) ohne ein Creative mit Hook-Rate > 25 % und CPA unter dem Doppelten des Ziels → **Kampagne aus. Nicht nachlegen.**
+- **Kill:** Creative ohne Kauf, sobald Ausgabe = **1,5 × Ziel-CPA netto** → aus. Bei der Tasche einzeln also bei **45,02 €**, beim 2er-Bundle bei **73,21 €**.
+- **Scale:** ROAS über **BE-ROAS real** an **3 Tagen in Folge** → Budget +20 %/Tag. Nicht mehr, sonst startet die Lernphase neu.
+- **Stop-Loss gesamt:** Nach 4 Wochen (~670 € brutto inkl. Reverse Charge) ohne ein Creative mit Hook-Rate > 25 % und CPA unter dem Doppelten des Ziels → **Kampagne aus. Nicht nachlegen.**
+
+⚠️ **Immer gegen „BE-ROAS real" messen, nie gegen die alte Spalte.** Die alten Werte (2,82 / 3,81 …) stammen aus der AliExpress-Rechnung vor dem Supplier-Wechsel und stehen möglicherweise noch in älteren Notizen. Der Unterschied entscheidet zwischen „läuft" und „verliert Geld".
 
 Die Regeln stehen vorher fest, damit sie nicht mitten im Verlust neu verhandelt werden.
 
 ---
 
-## ⚠️ Der Ordvik-Sonderfall: Bündel bringen nichts
+## ⚠️ Der Ordvik-Sonderfall: nur Mengenstaffel, nie „Passt dazu"
 
-Unsere vier Produkte liegen bei **vier verschiedenen AliExpress-Verkäufern**. Jeder zusätzliche Artikel kostet **eigenen Versand** (~6,30 €).
+**Beworben wird immer dieselbe Sorte mehrfach, nie eine Kombination aus verschiedenen Produkten.** Zwei Gründe, beide unabhängig voneinander gültig:
 
-| Szenario | Zusätzlicher Deckungsbeitrag |
-|---|---|
-| Tasche + Kulturbeutel bewerben | **+0,30 €** |
-| 2× dasselbe Produkt | **+9,59 €** *(war 6,59 € — die Zollreform hat diesen Hebel verstärkt)* |
+1. **Technisch:** Shopifys kurzer Sammel-Link kann die Warenkorb-Eigenschaft `properties[Farbe]` nicht übertragen — bei gemischten Bündeln ging die Farbwahl verloren. Deshalb am 24.07. entfernt (Inhaber-Entscheidung).
+2. **Rechnerisch:** Zoll (3 €) und Grundgebühr (0,30 €) fallen je **Sendung** an, und der Supplier staffelt den Stückpreis. Beides wirkt nur bei derselben Sorte.
 
-➡️ **Keine „Passt dazu"-Bündel bewerben.** Wenn Mengenanreiz, dann **auf dasselbe Produkt** — das hebt den Deckungsbeitrag wirklich und der Kunde bekommt ein Paket statt zwei. Rechnung in `_Doku/unit-economics.md`.
+`BUNDLE20` (−20 % ab 2 Stück desselben Produkts) ist live und in `cart.js` verdrahtet. **Das ist der einzige Mengenhebel — und er ist der Grund, warum Werbung überhaupt rechenbar wird** (siehe Tabelle oben). Rechnung: `_Doku/unit-economics.md` § 2.
+
+⚠️ **Auf Weg B (AliExpress) gilt zusätzlich:** vier Produkte, vier Verkäufer, jeder Zusatzartikel eigener Versand → zwei verschiedene Artikel bringen dort nur **+0,30 €**. Auf Weg A entfällt das.
 
 ---
 

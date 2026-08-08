@@ -1,0 +1,120 @@
+---
+import Basis from '../layouts/Basis.astro';
+import { FIRMA } from '../data/produkte';
+/* ⚠️ Der Master (Abschnitt 6) sagt für die Datenschutzerklärung „Shopify
+   generiert das automatisch". Das reicht hier NICHT und darf hier nicht stehen:
+     1. Die sechs Rechtsseiten müssen LOKAL liegen. Bei Kelnora zeigten alle
+        sechs Links auf einen passwortgeschützten Shopify-Store — für Kunden
+        und Prüfer unerreichbar.
+     2. Der Master schreibt selbst: sobald Meta-/TikTok-Pixel dazukommen,
+        genügt die automatische Erklärung nicht mehr. consent.js ist eingebaut.
+
+   [OFFEN: Vor dem Livegang durch eine gepflegte Erklärung ersetzen
+    (IT-Recht Kanzlei oder eRecht24). Dieser Text nennt die Dienste
+    vollständig, wird aber nicht bei Gesetzesänderungen nachgeführt.] */
+const stand = 'August 2026';
+---
+
+<Basis titel="Datenschutzerklärung — Fokuwa" beschreibung="Welche Daten wir verarbeiten, wozu, und welche Rechte du hast." pfad="datenschutz">
+  <div class="wrap eng rechtstext">
+    <h1>Datenschutzerklärung</h1>
+
+    <h2>1. Verantwortlicher</h2>
+    <p>
+      {FIRMA.bezeichnung}<br />
+      {FIRMA.strasse}, {FIRMA.ort}, {FIRMA.land}<br />
+      E-Mail: <a href={`mailto:${FIRMA.mail}`}>{FIRMA.mail}</a>
+    </p>
+
+    <h2>2. Aufruf dieser Website (Hosting)</h2>
+    <p>
+      Diese Website wird bei Netlify (Netlify, Inc., USA) gehostet. Beim Aufruf
+      werden technisch notwendige Daten verarbeitet: IP-Adresse, Datum und
+      Uhrzeit, aufgerufene Seite, Browsertyp und Betriebssystem. Rechtsgrundlage
+      ist Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse an einem sicheren
+      und stabilen Betrieb). Die Übermittlung in die USA erfolgt auf Grundlage
+      von Standardvertragsklauseln.
+    </p>
+    <p>
+      Schriften werden von unserem eigenen Server ausgeliefert. Es findet
+      <strong>kein</strong> Aufruf von Google Fonts statt, deine IP-Adresse wird
+      dafür also nicht an Google übermittelt.
+    </p>
+
+    <h2>3. Bestellung und Zahlung (Shopify)</h2>
+    <p>
+      Warenkorb und Kasse laufen über Shopify (Shopify International Ltd.,
+      Irland). Sobald du zur Kasse gehst, verlässt du fokuwa.de. Dort werden die
+      für den Kaufvertrag erforderlichen Daten verarbeitet: Name, Lieferadresse,
+      E-Mail-Adresse und Zahlungsdaten. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b
+      DSGVO (Vertragserfüllung). Für die Zahlungsabwicklung gelten zusätzlich die
+      Hinweise des jeweiligen Zahlungsdienstleisters.
+    </p>
+    <p>
+      Die Bestellung wird an unseren Vorlieferanten weitergegeben, damit die Ware
+      an dich versendet werden kann. Übermittelt werden nur die dafür nötigen
+      Angaben (Name, Lieferadresse, Artikel).
+    </p>
+
+    <h2>4. Warenkorb im Browser</h2>
+    <p>
+      Dein Warenkorb wird im <em>localStorage</em> deines Browsers gespeichert,
+      damit er beim Seitenwechsel nicht verloren geht. Diese Speicherung ist für
+      den von dir gewünschten Dienst unbedingt erforderlich (§ 25 Abs. 2 Nr. 2
+      TDDDG) und benötigt daher keine Einwilligung. Es werden dabei keine
+      personenbezogenen Daten an uns übertragen; du kannst den Eintrag jederzeit
+      über die Einstellungen deines Browsers löschen.
+    </p>
+
+    <h2>5. Einwilligungsbanner und Marketing-Pixel</h2>
+    <p>
+      Beim ersten Besuch fragen wir dich, ob wir Marketing-Werkzeuge laden
+      dürfen. Erst nach deiner ausdrücklichen Einwilligung (Art. 6 Abs. 1 lit. a
+      DSGVO, § 25 Abs. 1 TDDDG) werden Meta-Pixel (Meta Platforms Ireland Ltd.)
+      und TikTok-Pixel (TikTok Technology Ltd., Irland) geladen. Diese Dienste
+      setzen Cookies und übermitteln Daten über deinen Seitenbesuch an ihre
+      Anbieter, auch in Drittländer.
+    </p>
+    <p class="small">
+      <strong>Aktueller Stand:</strong> Für Fokuwa sind derzeit
+      <strong>keine</strong> Pixel-Kennungen hinterlegt. Es wird also aktuell
+      auch nach einer Einwilligung kein Pixel geladen. Sobald das geschieht, wird
+      diese Erklärung vorher entsprechend ergänzt.
+    </p>
+    <p>
+      Deine Entscheidung wird lokal in deinem Browser gespeichert. Du kannst sie
+      jederzeit ändern, indem du die Websitedaten für fokuwa.de in deinem Browser
+      löschst.
+    </p>
+
+    <h2>6. Kontaktaufnahme per E-Mail</h2>
+    <p>
+      Wenn du uns schreibst, verarbeiten wir deine Angaben zur Bearbeitung der
+      Anfrage (Art. 6 Abs. 1 lit. b bzw. lit. f DSGVO). Wir löschen die Daten,
+      sobald sie nicht mehr erforderlich sind und keine gesetzlichen
+      Aufbewahrungsfristen entgegenstehen.
+    </p>
+
+    <h2>7. Speicherdauer</h2>
+    <p>
+      Bestelldaten bewahren wir auf, solange handels- und steuerrechtliche
+      Aufbewahrungsfristen gelten (in der Regel sechs bzw. zehn Jahre). Im
+      Übrigen löschen wir Daten, sobald der Zweck entfällt.
+    </p>
+
+    <h2>8. Deine Rechte</h2>
+    <p>
+      Du hast das Recht auf Auskunft (Art. 15), Berichtigung (Art. 16), Löschung
+      (Art. 17), Einschränkung der Verarbeitung (Art. 18), Datenübertragbarkeit
+      (Art. 20) und Widerspruch (Art. 21 DSGVO). Eine erteilte Einwilligung
+      kannst du jederzeit mit Wirkung für die Zukunft widerrufen. Wende dich
+      dafür an <a href={`mailto:${FIRMA.mail}`}>{FIRMA.mail}</a>.
+    </p>
+    <p>
+      Außerdem steht dir ein Beschwerderecht bei einer Aufsichtsbehörde zu, für
+      uns: Berliner Beauftragte für Datenschutz und Informationsfreiheit.
+    </p>
+
+    <p class="small">Stand: {stand}</p>
+  </div>
+</Basis>

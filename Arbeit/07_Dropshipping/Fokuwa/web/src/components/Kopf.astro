@@ -1,0 +1,26 @@
+---
+/* Kopfzeile. Steht im Layout, also auf jeder Seite genau einmal.
+
+   🔴 DIE KLASSE `site` IST PFLICHT, NICHT DEKORATION.
+   cart.js sucht die Kopfzeile mit `document.querySelector('header.site nav')`
+   und hängt den Warenkorb-Knopf dort selbst hinein. Ohne die Klasse findet es
+   das nav nicht — dann gibt es auf der ganzen Seite keinen Warenkorb-Knopf,
+   ohne jede Fehlermeldung. Genau diese Art stiller Fehler ist bei Ordvik am
+   05.08.2026 aufgefallen.
+   ➡️ Deshalb hier KEIN eigener Warenkorb-Knopf: cart.js erzeugt ihn. */
+---
+
+<header class="kopf site">
+  <div class="wrap">
+    <a href="/" class="marke" aria-label="Fokuwa — zur Startseite">
+      <img src="/img/zeichen-hell.svg" alt="" width="24" height="24" />
+      <span class="wort">Fokuwa</span>
+    </a>
+
+    <nav aria-label="Hauptnavigation">
+      <a href="/katana-regenschirm">Katana-Regenschirm</a>
+      <a href="/versand" class="verstecken-klein">Versand</a>
+      <a href="/kontakt" class="verstecken-klein">Kontakt</a>
+    </nav>
+  </div>
+</header>

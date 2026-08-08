@@ -41,13 +41,35 @@ function hauptbildSetzen(pfad) {
   var SHOP = 'https://ordvik-store.myshopify.com';
   var KEY = 'ordvik_cart_v1';
 
+  /* ⚠️ PREISE AM 05.08.2026 GESENKT — und zwar an DREI Orten gleichzeitig:
+     hier, in Shopify (per API) und in der Preisanzeige jeder Produktseite.
+     Wer nur einen davon ändert, erzeugt einen stillen Fehler: `lesen()` filtert
+     Positionen aus, deren Variante hier nicht mehr passt, und der Kaufknopf tut
+     dann scheinbar grundlos nichts.
+
+     `alt` ist der BEZUGSPREIS nach § 11 PAngV — der niedrigste Preis der letzten
+     30 Tage. Er war bei allen fünf Produkten der bisherige Normalpreis, weil auf
+     die Artikel nie ein Rabatt lief. Deshalb ist der Streichpreis zulässig.
+     ⛔ Der Sale endet am 31.08.2026. Danach `alt` auf null setzen und die
+     Streichpreise entfernen — ab dann ist der neue Preis der Normalpreis, und
+     ein weiterlaufender Streichpreis wäre ein Fake-Rabatt. */
+  var SALE_BIS = '2026-08-31';
+
   var PRODUKTE = {
-    '54012517089623': { name: 'Organizer-Tasche',  preis: 54.95, bild: 'img/organizer-tasche.jpg', url: 'organizer-tasche.html' },
-    '54019063710039': { name: 'Packwürfel-Set',    preis: 34.95, bild: 'img/packwuerfel.jpg',      url: 'packwuerfel.html' },
-    '54019075735895': { name: 'Kabel-Organizer',   preis: 29.95, bild: 'img/kabel-organizer.jpg',  url: 'kabel-organizer.html' },
-    '54019084714327': { name: 'Kulturbeutel',      preis: 29.95, bild: 'img/kulturbeutel.jpg',     url: 'kulturbeutel.html' },
-    '54111718015319': { name: 'Reise-Spender',     preis: 24.95, bild: 'img/reise-spender.jpg',    url: 'reise-spender.html' }
+    '54012517089623': { name: 'Organizer-Tasche',  preis: 44.95, alt: 54.95, bild: 'img/organizer-tasche.jpg', url: 'organizer-tasche.html' },
+    '54019063710039': { name: 'Packwürfel-Set',    preis: 32.95, alt: 34.95, bild: 'img/packwuerfel.jpg',      url: 'packwuerfel.html' },
+    '54019075735895': { name: 'Kabel-Organizer',   preis: 26.95, alt: 29.95, bild: 'img/kabel-organizer.jpg',  url: 'kabel-organizer.html' },
+    '54019084714327': { name: 'Kulturbeutel',      preis: 24.95, alt: 29.95, bild: 'img/kulturbeutel.jpg',     url: 'kulturbeutel.html' },
+    '54111718015319': { name: 'Reise-Spender',     preis: 19.95, alt: 24.95, bild: 'img/reise-spender.jpg',    url: 'reise-spender.html' }
   };
+
+  /* Läuft der Sale heute noch? Nach dem Enddatum verschwinden alle Streichpreise
+     von selbst — damit kann kein Fake-Rabatt stehen bleiben, nur weil niemand
+     daran gedacht hat. */
+  function saleLaeuft() {
+    try { return new Date().toISOString().slice(0, 10) <= SALE_BIS; }
+    catch (e) { return false; }
+  }
 
   /* Bild je Farbe. Ohne das zeigte der Warenkorb immer das Standardbild:
      Kunde wählt Mint, sieht auf der Produktseite Mint — und im Warenkorb liegt
@@ -151,14 +173,31 @@ function hauptbildSetzen(pfad) {
     if (vorhanden) vorhanden.q += n;
     else items.push({ v: variante, q: n, c: farbe || '' });
     schreiben(items);
+    /* Messung: DAS ist das wichtigste Ereignis der ganzen Seite. Es passiert
+       auf ordvik.de, nicht bei Shopify — Shopify sieht es also nie. Ohne diese
+       Zeile bleibt unbekannt, wie viele Besucher überhaupt bis hierher kommen. */
+    if (window.mess) window.mess('warenkorb-zugabe', {
+      produkt: PRODUKTE[variante].name,
+      farbe: farbe || '-',
+      menge: n
+    });
     oeffnen();
   }
 
   function menge(index, delta) {
     var items = lesen();
     if (!items[index]) return;
+    var vorher = items[index].q;
     items[index].q += delta;
-    if (items[index].q < 1) items.splice(index, 1);
+    /* Entfernen getrennt von Verringern messen: „rausgeworfen" ist ein
+       Ablehnungssignal, „von 3 auf 2" nur eine Korrektur. */
+    if (items[index].q < 1) {
+      if (window.mess) window.mess('warenkorb-entfernt', {
+        produkt: (PRODUKTE[items[index].v] || {}).name || items[index].v,
+        menge: vorher
+      });
+      items.splice(index, 1);
+    }
     schreiben(items);
   }
 
@@ -202,6 +241,20 @@ function hauptbildSetzen(pfad) {
     // Kauf-Signal an die Pixel, falls der Kunde eingewilligt hat
     try { if (window.fbq) fbq('track', 'InitiateCheckout'); } catch (e) {}
     try { if (window.ttq) ttq.track('InitiateCheckout'); } catch (e) {}
+    /* Messung: der letzte Punkt, den wir sehen. Ab hier ist der Besucher auf
+       der myshopify-Domain und für uns unsichtbar. Die Lücke zwischen diesem
+       Ereignis und einer Bestellung in Shopify ist der Checkout-Abbruch. */
+    if (window.mess) {
+      var it = lesen(), stk = 0;
+      for (var k = 0; k < it.length; k++) stk += it[k].q;
+      var rab = rabatt();
+      window.mess('zur-kasse', {
+        positionen: it.length,
+        stueck: stk,
+        summe: Math.round(summe()),
+        rabatt: rab ? rab.code : '-'
+      });
+    }
     location.href = url;
   }
 

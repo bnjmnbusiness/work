@@ -33,7 +33,7 @@ Die ursprüngliche Annahme „alle Marken haben es falsch" **stimmt nicht.** Tat
 | **Ordvik** | „Hersteller & Verantwortlicher (EU)" + Erklärsatz „Wir bringen dieses Produkt unter eigenem Namen in Verkehr und gelten damit als Hersteller im Sinne der EU-Produktsicherheitsverordnung (GPSR)." | ✅ **korrekt** — auf allen 11 Produktseiten. Der Erklärsatz ist die beste Fassung im ganzen Portfolio und sollte die Vorlage für alle anderen sein |
 | **Sipra** | „Hersteller im Sinne der Verordnung (EU) 2023/988" | ✅ korrigiert 23.07. |
 | **Fokuwa** | Website: „Hersteller und Verantwortlicher in der EU" · **Etikett: „EU-verantwortliche Person / Importeur"** | ⚠️ **Etikett falsch** — siehe unten |
-| **Kvistra / Mysvik** | hatten „Verantwortlicher (EU)" | ✅ **korrigiert 23.07.** auf die Ordvik-Formulierung — 3 Kvistra- + 5 Mysvik-Produktseiten. ⚠️ **Netlify-Redeploy nötig**, sonst steht live weiter die alte Fassung |
+| **Kvistra / Mysvik** | hatten „Verantwortlicher (EU)" | ✅ **korrigiert 23.07.** auf die Ordvik-Formulierung — 3 Kvistra- + 5 Mysvik-Produktseiten. *(Der frühere Hinweis „Redeploy nötig" ist gegenstandslos: beide Marken sind eingestellt, und es gibt seit 07.08.2026 überhaupt keinen Deploy mehr — Shopify ist das Frontend.)* |
 
 > **Korrektur einer eigenen Fehlmeldung:** Ich hatte zuerst notiert, Kvistra und Mysvik hätten
 > *gar keinen* GPSR-Block. Das war falsch — der Block war vorhanden, nur mit der falschen

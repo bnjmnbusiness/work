@@ -1,0 +1,28 @@
+# Sipra — Weiterleitungen für Netlify (1:1 nach dem Ordvik-Muster, 31.07.2026)
+
+# ─────────────────────────────────────────────────────────────────────────────
+# Die Netlify-Adresse auf die eigene Domain umleiten.
+# Am 31.07. geprüft: sipra.netlify.app UND sipra.shop liefern beide HTTP 200 —
+# für Google zwei Websites mit identischem Inhalt. Bei Ordvik hat genau das am
+# 30.07. die canonical-Signale zerlegt. Das "!" hinter 301 ist PFLICHT: ohne es
+# greift die Regel nur, wenn keine passende Datei existiert — und unsere
+# Dateien existieren alle.
+# ─────────────────────────────────────────────────────────────────────────────
+http://sipra.netlify.app/*   https://sipra.shop/:splat   301!
+https://sipra.netlify.app/*  https://sipra.shop/:splat   301!
+
+# ─────────────────────────────────────────────────────────────────────────────
+# Alte Seiten des Vorgänger-Layouts (bis 31.07. live). hilfe.html und
+# ueber-uns.html gibt es nicht mehr — ihre Inhalte stecken jetzt in
+# versand.html, kontakt.html und der Story auf der Startseite.
+# Beide Formen abdecken: Netlify liefert Seiten auch endungslos aus.
+# ─────────────────────────────────────────────────────────────────────────────
+/hilfe.html       /versand      301
+/hilfe            /versand      301
+/ueber-uns.html   /#story       301
+/ueber-uns        /#story       301
+
+# Hinweis: canonical, og:url und Sitemap nennen die ENDUNGSLOSE Form
+# (z. B. /trinkhalme) — Netlify schreibt interne Links beim Ausliefern
+# ohnehin endungslos um (bei Ordvik am 30.07. gemessen). Die .html-Fassungen
+# antworten weiter mit 200; das canonical führt sie zusammen.

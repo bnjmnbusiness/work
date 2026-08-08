@@ -3,8 +3,11 @@
 *Stand: JJJJ-MM-TT · Pixel-IDs stehen in `00_FAKTEN.md` §5, hier steht die Arbeit damit.*
 
 ## Tracking-Aufbau
-- **Consent zuerst:** `website/consent.js` lädt Pixel **erst** nach „Akzeptieren". Das ist keine
-  Kür — ohne Einwilligung geladene Marketing-Pixel sind ein DSGVO-Verstoß.
+- **Consent zuerst:** Marketing-Pixel dürfen **erst** nach „Akzeptieren" laden. Das ist keine
+  Kür — ohne Einwilligung geladene Marketing-Pixel sind ein DSGVO-Verstoß. Seit dem
+  07.08.2026 läuft das über Shopifys eigenes Cookie-Banner (Einstellungen → Kundendaten-
+  schutz), nicht mehr über ein selbstgebautes `consent.js`. **Nach dem Einrichten einmal im
+  privaten Fenster prüfen, dass vor der Zustimmung nichts an Meta geht.**
 - **Events:** PageView · InitiateCheckout (beim Klick auf „In den Warenkorb")
 - **Kauf-Tracking:** braucht die Verbindung Shopify↔Meta-Vertriebskanal → `[USER]`, OAuth
 

@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://fokuwa.de/sitemap.xml

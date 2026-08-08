@@ -1,6 +1,6 @@
 # BILDQUELLEN — <MARKE>
 
-*Stand: JJJJ-MM-TT · Jedes Bild, das auf der Website landet, steht hier mit seiner Herkunft.*
+*Stand: JJJJ-MM-TT · Jedes Bild, das im Shop landet, steht hier mit seiner Herkunft.*
 
 > **Warum:** Bei einer Abmahnung wegen Bildrechten musst du binnen Tagen nachweisen, woher ein
 > Bild kommt und dass du es kommerziell nutzen darfst. Wer das nicht dokumentiert, zahlt.
@@ -9,7 +9,7 @@
 
 | Datei | Quelle + ID | Lizenz | Kommerziell erlaubt? | Fremde Marken im Bild? |
 |---|---|---|---|---|
-| `website/img/<name>.jpg` | <Lieferant / Pexels-ID / eigen> | <Lieferantenbild / Pexels / eigen> | ja | nein |
+| `produktfotos/<name>.jpg` (in Shopify hochgeladen) | <Lieferant / Pexels-ID / eigen> | <Lieferantenbild / Pexels / eigen> | ja | nein |
 
 **Lizenztypen und was sie bedeuten:**
 - **Eigen** — selbst fotografiert. Unproblematisch, bester Fall.
@@ -29,8 +29,9 @@
 - `produktfotos/<produkt-slug>/` — eigene Aufnahmen
 - `creatives/` — Werbemotive
 
-**Web-fertige Bilder gehören nach `website/img/`**, nicht hierher. Rohmaterial bleibt in `assets/`
-und geht nie ins Netz.
+**Web-fertige Bilder werden aus `produktfotos/` direkt in Shopify hochgeladen** — es gibt keinen
+`website/img/`-Ordner mehr (Shopify ist seit 07.08.2026 das Frontend). Rohmaterial bleibt in
+`lieferantenbilder/` und wird nie hochgeladen.
 
 ## Aufbereitung fürs Web
 Max. 1200 × 1200 px · als `.webp` oder komprimiertes `.jpg` · Dateiname klein mit Bindestrich

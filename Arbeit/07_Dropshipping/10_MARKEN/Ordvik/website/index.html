@@ -44,6 +44,8 @@
 </head>
 <body>
 
+<div class="saleband"><b>Bis zu 20&nbsp;% günstiger</b> auf alle fünf Produkte – Aktion bis 31.&nbsp;August 2026.<small>Streichpreise beziehen sich auf den niedrigsten Preis der letzten 30 Tage.</small></div>
+
 <header class="site" id="header">
   <div class="wrap bar">
     <a class="brand" href="index.html"><svg class="bmark" viewBox="0 0 64 64" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M23 21v-5c0-5.2 4-9 9-9s9 3.8 9 9v5" stroke-width="2.6"/><rect x="8" y="21" width="48" height="35" rx="5" stroke-width="3.2"/><path d="M24 21v35M40 21v35" stroke-width="2.4" opacity=".45"/></g></svg><span>Ordvik</span></a>
@@ -74,17 +76,24 @@
   <div class="scrollcue">Scrollen</div>
 </section>
 
-<!-- Intro-Statement -->
-<section class="statement">
-  <div class="wrap">
-    <span class="eyebrow">Die Idee</span>
-    <p class="big">Ein Koffer mit einem großen Fach ist ein Versteck. <em>Deshalb schauen wir zuerst auf die Einteilung</em> – feste Fächer, Gummizüge, Netztaschen. Beim Packen entscheidest du einmal, wo etwas hingehört. Danach greifst du nur noch zu.</p>
-    <div class="kw"><span>Fest eingeteilt</span><span>Wieder auffindbar</span><span>Fürs Handgepäck</span></div>
-  </div>
-</section>
+<!-- Produkt-Raster — steht seit 02.08.2026 DIREKT hinter dem Hero.
 
-<!-- Produkt-Raster -->
-<section class="sec" id="shop" style="padding-top:0">
+     Vorher lag hier das Intro-Statement „Die Idee". Gemessen bei 375x812 (Handy,
+     also das Format, aus dem der Meta-Traffic kommt) hat es die Produkte auf
+     2,05 Bildschirme nach unten gedrueckt: Hero 812 px + Statement 684 px, erstes
+     Produkt erst bei 1668 px. Zwei volle Wischer bis zur ersten Ware — bei einer
+     Marke ohne Bekanntheit und mit bezahltem Kaltverkehr ist das die teuerste
+     Stelle der Seite.
+
+     Das Statement ist NICHT geloescht, sondern hinter das Raster gewandert. Es ist
+     inhaltlich das Beste auf der Seite und traegt den Preisaufschlag gegenueber
+     Amazon (siehe _Doku/unit-economics.md: „Bringschuld der Seite"). Hinter den
+     Produkten wirkt es besser, weil es den Preis begruendet, NACHDEM der Kunde ihn
+     gesehen hat — vorher begruendet es etwas, das noch niemand kennt.
+
+     Das inline `padding-top:0` ist mit weggefallen: Es existierte nur, weil das
+     Statement darueber schon Abstand brachte. -->
+<section class="sec" id="shop">
   <div class="wrap">
     <div class="sec-head rise">
       <h2>Jetzt bestellbar</h2>
@@ -104,7 +113,7 @@
         <div class="pcard-body">
           <h3>Reise-Spender 4-in-1</h3>
           <p class="pcard-sub">Auslaufsicher · nachfüllbar · 2 Farben</p>
-          <div class="pcard-foot"><span class="pcard-price">24,95&nbsp;€</span><span class="pcard-cta">Ansehen <span class="arw" aria-hidden="true"></span></span></div>
+          <div class="pcard-foot"><span class="pcard-price">19,95&nbsp;€<span class="pcard-was">24,95&nbsp;€</span></span><span class="pcard-cta">Ansehen <span class="arw" aria-hidden="true"></span></span></div>
         </div>
       </a>
 
@@ -115,7 +124,7 @@
         <div class="pcard-body">
           <h3>Kompressions-Packwürfel</h3>
           <p class="pcard-sub">4-teilig · Kompression · 2 Farben</p>
-          <div class="pcard-foot"><span class="pcard-price">34,95&nbsp;€</span><span class="pcard-cta">Ansehen <span class="arw" aria-hidden="true"></span></span></div>
+          <div class="pcard-foot"><span class="pcard-price">32,95&nbsp;€<span class="pcard-was">34,95&nbsp;€</span></span><span class="pcard-cta">Ansehen <span class="arw" aria-hidden="true"></span></span></div>
         </div>
       </a>
 
@@ -126,7 +135,7 @@
         <div class="pcard-body">
           <h3>Kabel- &amp; Tech-Organizer</h3>
           <p class="pcard-sub">Doppellagig · 3 Farben · kein Kabelsalat</p>
-          <div class="pcard-foot"><span class="pcard-price">29,95&nbsp;€</span><span class="pcard-cta">Ansehen <span class="arw" aria-hidden="true"></span></span></div>
+          <div class="pcard-foot"><span class="pcard-price">26,95&nbsp;€<span class="pcard-was">29,95&nbsp;€</span></span><span class="pcard-cta">Ansehen <span class="arw" aria-hidden="true"></span></span></div>
         </div>
       </a>
 
@@ -137,7 +146,7 @@
         <div class="pcard-body">
           <h3>Hängender Kulturbeutel</h3>
           <p class="pcard-sub">Wasserabweisend · mit Haken · 3 Farben</p>
-          <div class="pcard-foot"><span class="pcard-price">29,95&nbsp;€</span><span class="pcard-cta">Ansehen <span class="arw" aria-hidden="true"></span></span></div>
+          <div class="pcard-foot"><span class="pcard-price">24,95&nbsp;€<span class="pcard-was">29,95&nbsp;€</span></span><span class="pcard-cta">Ansehen <span class="arw" aria-hidden="true"></span></span></div>
         </div>
       </a>
 
@@ -148,7 +157,7 @@
         <div class="pcard-body">
           <h3>Organizer-Tasche</h3>
           <p class="pcard-sub">15 Fächer · 14″-Laptopfach</p>
-          <div class="pcard-foot"><span class="pcard-price">54,95&nbsp;€</span><span class="pcard-cta">Ansehen <span class="arw" aria-hidden="true"></span></span></div>
+          <div class="pcard-foot"><span class="pcard-price">44,95&nbsp;€<span class="pcard-was">54,95&nbsp;€</span></span><span class="pcard-cta">Ansehen <span class="arw" aria-hidden="true"></span></span></div>
         </div>
       </a>
 
@@ -195,6 +204,17 @@
       </a>
 
     </div>
+  </div>
+</section>
+
+<!-- Intro-Statement — am 02.08.2026 von OBERHALB des Produktrasters hierher verschoben.
+     Begruendung steht ausfuehrlich am Produktraster oben. Kurz: Es soll den Preis
+     rechtfertigen, nicht den Weg zur Ware verstellen. -->
+<section class="statement">
+  <div class="wrap">
+    <span class="eyebrow">Die Idee</span>
+    <p class="big">Ein Koffer mit einem großen Fach ist ein Versteck. <em>Deshalb schauen wir zuerst auf die Einteilung</em> – feste Fächer, Gummizüge, Netztaschen. Beim Packen entscheidest du einmal, wo etwas hingehört. Danach greifst du nur noch zu.</p>
+    <div class="kw"><span>Fest eingeteilt</span><span>Wieder auffindbar</span><span>Fürs Handgepäck</span></div>
   </div>
 </section>
 
@@ -340,7 +360,7 @@
       <span>Fragen? Schreib uns:</span>
       <a href="mailto:support@ordvik.de">support@ordvik.de</a>
       <span aria-hidden="true">·</span>
-      <a href="tel:+4915906809155">+49 1590 6809155</a>
+      <a href="tel:+4915906809144">+49 1590 6809144</a>
       <span class="fk-hint">Antwort in 24–48 Stunden, Mo–Fr</span>
     </div>    <div class="legal">© 2026 Ordvik · Benjamin Nino Zänker, Berlin · Gemäß § 19 UStG wird keine Umsatzsteuer erhoben und ausgewiesen. Preise sind Endpreise.</div>
   </div>
@@ -352,10 +372,9 @@ addEventListener('scroll',()=>header.classList.toggle('solid',scrollY>60),{passi
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.14});
 document.querySelectorAll('.rise').forEach(el=>io.observe(el));
 </script>
+<script src="mess.js" defer></script>
 <script src="cart.js" defer></script>
 <script src="consent.js" defer></script>
 <script src="newsletter.js" defer></script>
-<!-- Cloudflare Web Analytics — cookiefrei, misst ohne Einwilligung, keine Personenbezuege -->
-<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "b61f225d27da42d1b11258dd45b1e996"}'></script>
 </body>
 </html>

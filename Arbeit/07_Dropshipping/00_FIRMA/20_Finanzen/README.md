@@ -24,7 +24,7 @@
     ├── 00_JAHRESUEBERSICHT.md  Monat × Marke: Umsatz, Wareneinsatz, Werbung, Ergebnis
     └── 07/
         ├── wareneinkauf/       AliExpress-Bestellungen + Zahlungsbelege
-        ├── kosten/             Shopify, Netlify, Domains, Werbung
+        ├── kosten/             Shopify, Domains, Werbung
         └── exporte/            Shopify-Bestell- und Auszahlungs-CSV je Store
 ```
 

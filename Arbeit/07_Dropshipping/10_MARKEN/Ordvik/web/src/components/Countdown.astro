@@ -1,0 +1,127 @@
+---
+/* ═══════════════════════════════════════════════════════════════════════════
+   COUNTDOWN — auf einen ECHTEN Termin.
+   ═══════════════════════════════════════════════════════════════════════════
+
+   ✅ WARUM DAS HIER ZULÄSSIG IST:
+   Der Zähler läuft auf den 31.08.2026, und an diesem Tag endet die Aktion
+   tatsächlich: Die Streichpreise verschwinden, weil <Preis> das Datum prüft.
+   Er zeigt also eine wahre Tatsache an, keine erzeugte Knappheit.
+
+   ⛔ WAS IHN UNZULÄSSIG MACHEN WÜRDE — nicht tun:
+   · Ein Zähler, der bei 0 neu startet oder das Datum stillschweigend
+     verlängert. Das ist Anhang Nr. 7 UWG (Schwarze Liste): die unwahre Angabe,
+     etwas sei nur begrenzt verfügbar. Automatisch unlauter, ohne Abwägung.
+   · Ein Zähler ohne echten Anlass („Angebot endet in 10:00" auf jeder Seite).
+   · Stückzahlen wie „nur noch 4 verfügbar". Die Bestandsverfolgung ist bewusst
+     AUSGESCHALTET (tracked:false in Shopify) — wir kennen die Zahl gar nicht.
+     Jede Angabe wäre erfunden.
+
+   ➡️ WIRD DIE AKTION VERLÄNGERT: SALE_BIS in produkte.ts ändern ist NICHT
+   genug. Nach 30 Tagen ist der Bezugspreis hinfällig (§ 11 PAngV), die
+   Streichpreise müssen dann raus und der gesenkte Preis wird der Normalpreis.
+
+   Ohne JavaScript zeigt der Block die verbleibenden Tage aus dem Build —
+   also nie eine leere Stelle, nur eine gröbere Angabe.
+   ═══════════════════════════════════════════════════════════════════════════ */
+import { SALE_BIS, saleLaeuft } from '../data/produkte';
+
+interface Props {
+  /** 'band' = eine Zeile im Aktionsband · 'block' = neben dem Kaufknopf */
+  form?: 'band' | 'block';
+}
+const { form = 'block' } = Astro.props;
+
+const laeuft = saleLaeuft();
+
+/* Ende ist der letzte Aktionstag, also gilt der Preis bis 23:59:59 Ortszeit. */
+const ende = `${SALE_BIS}T23:59:59+02:00`;
+const endeText = new Date(SALE_BIS).toLocaleDateString('de-DE', {
+  day: 'numeric', month: 'long',
+});
+
+/* Rückfall für den Fall, dass JS nicht läuft: Tage aus der Bauzeit. */
+const tageBeimBauen = Math.max(
+  0,
+  Math.ceil((new Date(ende).getTime() - Date.now()) / 86_400_000)
+);
+---
+
+{laeuft && (
+  <div class:list={['cd', `cd--${form}`]} data-ende={ende}>
+    <span class="cd-label">Aktion endet am {endeText}</span>
+    {/* ⚠️ Als EIN Ausdruck zusammensetzen. Zwei benachbarte {…} verlieren den
+        Weißraum dazwischen — im Build stand „noch 27Tage". */}
+    <span class="cd-uhr" data-cd-uhr aria-live="off">
+      {`noch ${tageBeimBauen} ${tageBeimBauen === 1 ? 'Tag' : 'Tage'}`}
+    </span>
+  </div>
+)}
+
+<script>
+  /* Der Zähler rechnet gegen ein festes Datum aus dem Markup — er kann sich
+     also nicht selbst verlängern. Läuft er ab, verschwindet er, statt bei
+     einem neuen Wert weiterzulaufen. */
+  document.querySelectorAll<HTMLElement>('.cd').forEach((el) => {
+    const ziel = new Date(el.dataset.ende || '').getTime();
+    const uhr = el.querySelector<HTMLElement>('[data-cd-uhr]');
+    if (!uhr || Number.isNaN(ziel)) return;
+
+    const zeichnen = () => {
+      const rest = ziel - Date.now();
+      if (rest <= 0) {
+        /* Abgelaufen: Block entfernen. Kein Neustart, keine neue Frist. */
+        el.remove();
+        return false;
+      }
+      const t = Math.floor(rest / 86400000);
+      const s = Math.floor((rest % 86400000) / 3600000);
+      const m = Math.floor((rest % 3600000) / 60000);
+      const k = Math.floor((rest % 60000) / 1000);
+
+      /* Über einem Tag: Tage und Stunden. Das ist ehrlicher als eine
+         Sekundenanzeige, die Hektik erzeugt, wo drei Wochen Zeit sind. */
+      uhr.textContent =
+        t >= 1
+          ? `noch ${t} ${t === 1 ? 'Tag' : 'Tage'} ${s} Std.`
+          /* Text-Audit 06.08.: „05:12:40 Std." war falsch beschriftet (das
+             sind Std:Min:Sek). Sekunden weg — tickende Sekunden wären ohnehin
+             die Hektik, die die Komponente bewusst vermeidet. */
+          : `noch ${s} Std. ${String(m).padStart(2, '0')} Min.`;
+      return true;
+    };
+
+    if (!zeichnen()) return;
+    /* Am letzten Tag sekündlich, davor minütlich — kein Grund, einen Timer
+       drei Wochen lang jede Sekunde laufen zu lassen. */
+    const rest = ziel - Date.now();
+    const takt = rest < 86400000 ? 1000 : 60000;
+    const id = setInterval(() => { if (!zeichnen()) clearInterval(id); }, takt);
+  });
+</script>
+
+<style>
+  .cd {
+    display: inline-flex;
+    align-items: baseline;
+    gap: .5rem;
+    font-variant-numeric: tabular-nums;
+  }
+  .cd-label { color: var(--ink-3); font-size: .78rem }
+  .cd-uhr { font-weight: 600; font-size: .82rem; color: var(--camel-deep) }
+
+  /* Im Aktionsband steht alles auf dunklem Grund */
+  .cd--band { gap: .4rem }
+  .cd--band .cd-label { color: rgba(244, 239, 231, .6) }
+  .cd--band .cd-uhr { color: #e8bd82 }
+
+  /* Neben dem Kaufknopf: eine ruhige Zeile, kein Kasten, kein Rot */
+  .cd--block {
+    display: flex;
+    flex-direction: column;
+    gap: .05rem;
+    margin-top: .8rem;
+    padding-top: .8rem;
+    border-top: 1px solid var(--hair);
+  }
+</style>
