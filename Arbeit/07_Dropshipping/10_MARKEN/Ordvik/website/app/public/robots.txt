@@ -1,5 +1,0 @@
-# Ordvik — robots.txt
-User-agent: *
-Allow: /
-
-Sitemap: https://ordvik.de/sitemap.xml
