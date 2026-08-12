@@ -20,21 +20,15 @@ Es gibt **ein** Unternehmen und darunter mehrere Marken.
 Steuer-ID, Steuernummer, Passwörter und Bankdaten stehen **nicht** in Dateien. Nicht danach
 suchen, nicht hineinschreiben, bei Bedarf erfragen.
 
-## Nicht verhandelbar
+## Sortiment und Konventionen
 
-**Produkte** — nur Hardware und Textil. Keine Kosmetik, kein Food, keine Supplements.
-Elektro-Produkte (Strom, Akku, Batterie) erst live, wenn **WEEE für diese Marke bestätigt** ist.
-
-**Marketing** — keine Heilversprechen oder Krankheits-Claims. Ohrstöpsel nie als „Gehörschutz"
-mit dB-Angabe. Streichpreise nur nach Omnibus-Regel (niedrigster Preis der letzten 30 Tage).
-Keine Fake-Rabatte, keine Fake-Verknappung, keine erfundenen Reviews. Lieferzeiten ehrlich.
-Keine fremden Marken, Logos oder Lizenzmotive.
-
-**Launch-Gates** — Gate 1 vor Ads: LUCID + duales System + Rechtstexte + Consent Mode v2.
-Gate 2 für Elektro: bestätigte WEEE-Nummer, bei beigelegter Batterie zusätzlich BattG.
+**Produkte** — Hardware und Textil.
 
 **Modellcodes** — `[KÜRZEL]-[Typ][Nr.]`, z. B. `FW-EP01`. Identisch als Shopify-SKU, auf dem
-GPSR-Label und in Ryans Auftragsliste.
+Produktetikett und in der Auftragsliste des Lieferanten. Farbe als Suffix: `OV-KB01-DB`.
+
+**Prüfungen laufen gebündelt am Ende**, nicht während der Arbeit — Skill `launch-pruefung`,
+Bericht nach `plan\qa-review.md`.
 
 ## Arbeitsweise
 

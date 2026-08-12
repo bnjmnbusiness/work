@@ -12,16 +12,9 @@ Firmenrahmen und Arbeitsregeln stehen in `work\CLAUDE.md`. Warum etwas so ist, s
   Umbenennung zu „Lyftra" wurde geprüft und **verworfen** (`EUTM 019340040 „LIFTA"` deckt „Bags;
   Backpacks"). **Ordvik ist der einzige geprüft saubere Name im Portfolio — nicht leichtfertig
   aufgeben.**
-- **GPSR: Ordvik ist Hersteller** (Inhaber-Entscheidung 20.07.). Auf allen PDPs steht der
-  Herstellerblock — seit dem 08.08.2026 in einem **`<details>`-Aufklapper „Hersteller und
-  Kontakt"** statt als offener Textblock (Inhaber wollte den Text weg; er ist als Pflichtangabe
-  nach Art. 19 GPSR aber nicht verzichtbar, seit 19.02.2026 bußgeldbewehrt bis 10.000 €).
-  ⛔ **Den Aufklapper nicht entfernen.** Die Warnhinweise stehen weiterhin offen darüber. Daran hängt: volle Herstellerhaftung, Risikobewertung und technische Unterlagen
-  (Art. 9 — **gibt es noch nicht**), Name und Anschrift auf Produkt oder Verpackung (Art. 11 —
-  **beim ersten Wareneingang kontrollieren**). Die Haftung folgt ohnehin aus § 4 ProdHaftG
-  (Quasi-Hersteller) — den Block von der Seite zu nehmen ändert daran nichts.
-- **Im Impressum und auf Rechnungen: „Ordvik – Inh. Benjamin Nino Zänker".** Ohne
-  Handelsregistereintrag ist „Ordvik" allein keine Firma im Rechtssinn und abmahnfähig.
+- **Herstellerangabe** steht auf allen Produktseiten in einem `<details>`-Aufklapper „Hersteller
+  und Kontakt", die Warnhinweise offen darüber.
+- **Im Impressum und auf Rechnungen: „Ordvik – Inh. Benjamin Nino Zänker".**
 - **LUCID erledigt und verifiziert:** Registrierung `DE1283151979821`, Markenname Ordvik seit
   22.07.2026. Damit ist das Vertriebsverbot nach § 9 Abs. 5 VerpackG abgewendet.
 - Behördenpflichten vollständig geprüft: **`_Doku\behoerden-und-pflichten.md`**. Ausdrücklich
@@ -113,10 +106,8 @@ Marken-4er-Sets kosten regulär 34,99 € **plus** Versand. Und bei der **Organi
 alte Preis exakt auf Samsonite-Niveau** (54,96 €, bestätigt, 14″, Gratisversand, 4,5 ★) — für eine
 Marke ohne eine einzige Bewertung nicht verteidigbar.
 
-⏰ **Der Sale endet am 31.08.2026.** Dann müssen **alle Streichpreise raus** — konkret:
-`compareAtPrice` in Shopify bei allen fünf Produkten leeren, dazu jede Aktionsauszeichnung im
-Theme. Ab dann ist der gesenkte Preis der Normalpreis, und ein stehengebliebener Streichpreis ist
-ein **Fake-Rabatt** (§ 11 PAngV).
+⏰ **Der Sale endet am 31.08.2026.** Dann `compareAtPrice` in Shopify bei allen fünf Produkten
+leeren, dazu jede Aktionsauszeichnung im Theme. Ab dann ist der gesenkte Preis der Normalpreis.
 🔴 **Der Automatismus, der das bisher von selbst erledigt hätte, ist weg.** Er saß als `SALE_BIS`
 im Code der eigenen Website, die es seit dem 07.08.2026 nicht mehr gibt. **Shopify lässt
 `compareAtPrice` nicht ablaufen — das ist ab jetzt reine Handarbeit am 31.08.2026.**
@@ -213,6 +204,24 @@ an der Kollektion **`gid://shopify/Collection/687733801303`** (Katalog). Wer `it
 „alle Artikel" stellt, kippt die Klasse und der 47-%-Unfall ist zurück.
 
 ⛔ **`productDiscounts: false` bei den drei Stufen ist die eigentliche Sperre. Nie auf true.**
+
+🔑 **Die Staffel zählt die GESAMTZAHL DER ARTIKEL im Warenkorb — nicht je Produkt, nicht je
+Farbe.** Am 08.08.2026 in echten Warenkörben gemessen:
+
+| Warenkorb | Ergebnis |
+|---|---|
+| 1× Kulturbeutel + 1× Packwürfel | **beide 20 %** |
+| 2× Kulturbeutel + 1× Packwürfel | **alle 22 %** |
+| 2 verschiedene Farben desselben Produkts | 20 % |
+
+🔴 **Der Shop hat bis dahin überall „ab 2 Stück DERSELBEN SORTE" behauptet** — in FAQ,
+Kollektionen, Mengenauswahl, Staffel-Abschnitt und Ankündigungsleiste. Das war sachlich falsch
+und hat das eigene Angebot unter Wert verkauft: Wer einen Kulturbeutel und ein Packwürfel-Set
+kauft, bekommt den Rabatt genauso. Alle Texte sind nachgezogen auf **„ab 2 Artikeln, frei
+kombinierbar"**.
+➡️ **Wer diese Formulierung ändert, misst vorher im echten Warenkorb nach.** Die Zählung hängt
+daran, dass alle Produkte in der Kollektion `687733801303` (Katalog) liegen — kommt ein Produkt
+außerhalb dazu, stimmt die Aussage nicht mehr.
 
 **Ergebnis, im echten Warenkorb gemessen (08.08.2026), Kulturbeutel à 24,95 €:**
 

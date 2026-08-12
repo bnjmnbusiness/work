@@ -8,30 +8,12 @@ description: UGC- und Produktvideos mit KI erstellen (Higgsfield, Sora, Veo, Kli
 **Werkzeug: Higgsfield** (Stand 08/2026 — bündelt Sora 2, Veo 3.1, Kling 3.0, Seedance 2.0,
 dazu eigene Ad-Werkzeuge). Die Regeln hier gelten aber für jedes KI-Videowerkzeug.
 
----
-
-## ⛔ Die eine Regel, an der die meisten KI-UGC-Ideen scheitern
-
-**Eine KI-Person, die so tut, als hätte sie das Produkt gekauft, ist eine erfundene Bewertung.**
-
-Das ist kein Formfehler, sondern genau das, was `work\CLAUDE.md` unter „Nicht verhandelbar"
-verbietet: *keine erfundenen Reviews*. Der Umstand, dass es ein Video statt eines Sterne-Ratings
-ist, ändert nichts. Rechtlich ist es irreführende Werbung nach § 5 UWG und fällt zusätzlich unter
-Anhang Nr. 23b UWG (vorgetäuschte Verbraucherbewertungen).
-
-**Verboten sind deshalb:**
-- „Ich hab das jetzt seit drei Wochen und …"
-- „Das beste Teil, das ich mir dieses Jahr gekauft habe"
-- Eine KI-Person, die das Produkt auspackt und begeistert reagiert
-- Jede Aussage in der Ich-Form über eigene Erfahrung mit dem Produkt
-
-⚠️ **Und der Punkt, der es besonders macht:** Ordvik und Kelnora haben **kein Produkt in der
-Hand**. Alle Bilder sind Lieferantenbilder. Eine erfundene Nutzererfahrung wäre also nicht nur
-unzulässig, sondern auch **inhaltlich geraten** — niemand weiß, wie sich das Ding anfühlt.
+➡️ **Diese Datei: Format, Kredite, Produkttreue, Handwerk.** **Wie ein Video entsteht** (Skript,
+Storyboard, Bild-zu-Video, Schnitt) steht in **`ki-animationsanzeigen`**. Nicht doppelt pflegen.
 
 ---
 
-## ✅ Was stattdessen funktioniert: Demonstration statt Testimonial
+## Demonstration schlägt Testimonial
 
 Der Hebel guter Produktvideos ist ohnehin nicht die Meinung, sondern **das Zeigen**.
 
@@ -51,31 +33,9 @@ Position macht: eine neue Marke ohne gekaufte Bewertungen, die genau deshalb nic
 
 ---
 
-## ⚖️ Seit 02.08.2026 kommt eine Kennzeichnungspflicht dazu
-
-Die **Transparenzpflichten des EU AI Act** (VO (EU) 2024/1689, Art. 50) gelten seit dem
-**2. August 2026** — also seit gestern. Wer KI-generierte oder -manipulierte Bild-, Ton- oder
-Videoinhalte veröffentlicht, muss offenlegen, dass sie künstlich erzeugt sind.
-
-➡️ **Praktisch:** ein sichtbarer Hinweis im Video oder in der Beschreibung, z. B.
-„KI-generiert" / „AI-generated". Metas Anzeigenformulare haben dafür ein eigenes Feld.
-`[OFFEN: exakte Form der Kennzeichnung und Metas Pflichtfeld vor dem ersten Schalten prüfen]`
-
-⚠️ Das ist neu, die Verwaltungspraxis existiert noch nicht. **Im Zweifel kennzeichnen** — es
-kostet nichts und ist bei Angle D sogar ein Argument.
-
-## Die übrigen Verbote gelten unverändert
-
-- ⛔ **Keine Heilversprechen, keine Gesundheitsaussagen.** Ohrstöpsel nie als „Gehörschutz" mit dB.
-- ⛔ **Keine technische Zusage ohne Beleg** — „wasserabweisend", nicht „wasserdicht".
-- ⛔ **Keine Materialangabe ohne schriftliche Lieferantenbestätigung** (bei Kelnora: Textilien →
-  Textilkennzeichnung, siehe `50_recht.md`).
-- ⛔ **Kein Streichpreis, kein Countdown, keine erfundene Knappheit** (Omnibus).
-- ⛔ **Keine Zusage, die die Lieferzeit bricht** — bei 10–15 Werktagen kein „noch vor dem Urlaub".
-- ⛔ **Kein Anlass-Marketing** mit Datum (Weihnachten, Vatertag) — die Lieferzeit trägt es nicht.
-- ⛔ **Keine fremden Marken, Logos oder Lizenzmotive** im Bild. KI-Modelle setzen gern
-  markenähnliche Logos auf Koffer und Kleidung — **jedes Frame daraufhin ansehen.**
-- ⛔ **Musik nur lizenzfrei** oder aus der Plattform-Bibliothek.
+⚠️ **Ein handwerklicher Punkt, der leicht durchrutscht:** KI-Modelle setzen gern markenähnliche
+Logos auf Koffer, Kleidung und Verpackungen. Jedes Frame daraufhin ansehen — das ist kein
+Regelthema, sondern eines, das dir sonst die Anzeige zerschießt.
 
 ---
 

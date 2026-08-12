@@ -51,7 +51,7 @@
             "state": {
               "type": "search",
               "state": {
-                "query": "ordvik-neu.html",
+                "query": "recht",
                 "matchingCase": false,
                 "explainSearch": false,
                 "collapseAll": false,
@@ -75,7 +75,8 @@
               "title": "Lesezeichen"
             }
           }
-        ]
+        ],
+        "currentTab": 1
       }
     ],
     "direction": "horizontal",
@@ -165,7 +166,7 @@
       "bases:Neue Base erstellen": false
     }
   },
-  "active": "2fa8db7737610a79",
+  "active": "89f20ce7fc2d38c7",
   "lastOpenFiles": [
     "Arbeit/07_Dropshipping/10_MARKEN/Ordvik/assets/ads/hero-startseite-koffer.jpg",
     "Arbeit/07_Dropshipping/10_MARKEN/Ordvik/shopify-migration/blog/kofferpacken-checkliste.html",

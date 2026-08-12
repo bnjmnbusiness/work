@@ -1,5 +1,40 @@
 # ORDVIK — Projekt-Kontext (eigenständiges Projekt)
 
+## 08.08.2026 (Vollaudit) — Die Staffel gilt für ALLE Artikel, nicht je Produkt
+
+**Der teuerste Fund war ein Text, nicht ein Fehler.** In echten Warenkörben gemessen: Die
+Mengenstaffel zählt die Gesamtzahl der Artikel im Warenkorb. 1× Kulturbeutel + 1× Packwürfel
+bekommen beide 20 %. Der Shop behauptete aber an fünf Stellen „ab 2 Stück **derselben Sorte**"
+— in FAQ, zwei Kollektionen, Mengenauswahl und Staffel-Abschnitt. **Das Angebot wurde unter Wert
+verkauft und war zugleich sachlich falsch.** Alle Texte auf „ab 2 Artikeln, frei kombinierbar"
+nachgezogen.
+
+**Zwei tote Behauptungen in Kollektionstexten**, die niemandem aufgefallen waren: „Ab 2 Stück
+20 % **mit dem Code BUNDLE20**" — den Code hatte ich Stunden zuvor deaktiviert, ein Kunde hätte
+nichts bekommen. Und zweimal „Lieferzeit **10–15 Werktage**" statt 6–13, im Widerspruch zu AGB,
+Versandrichtlinie und jeder Produktseite.
+➡️ Beim Ändern einer Regel wandern die Nachbarn mit. Kollektionstexte werden dabei regelmäßig
+vergessen, weil sie im Admin an einer anderen Stelle liegen als Produkte und Richtlinien.
+
+**Weiter umgesetzt:** Alle 18 Varianten haben jetzt SKUs nach dem Hausschema
+(`OV-KB01-DB` usw.) — vorher 18× `null`, was auch Toms Auftragsliste und das GPSR-Etikett
+betrifft; sie erscheinen jetzt im JSON-LD. Menüpunkt „Alle Produkte" von `/collections/all` auf
+`/collections/katalog` umgehängt, weil nur Letztere gepflegten SEO-Text hat und vier URLs
+dieselben fünf Produkte ausliefern. Produktkarten auf **4 pro Reihe zu 285 px** (vorher 5 zu
+355 px) mit gedeckeltem Raster — ohne Deckel wären 4 Karten *größer* gewesen als 5.
+**Warenkorb-Fortschritt** gebaut: „20 % aktiv. Noch einen Artikel und du kommst auf 22 %",
+inklusive der real gesparten Summe. Mobile: Tap-Targets auf 44 px, Überlaufsperre,
+Geschenkknopf über die Kaufleiste statt mittig.
+
+⚠️ **Theme-Falle, die eine Stunde gekostet hätte:** Nach dem Veröffentlichen von v5 sperrt der
+Connector `themeFilesUpsert` auf dem Live-Theme. Weiterarbeiten geht nur über `themeDuplicate`.
+Dazu kam eine Fehldiagnose des Inhabers („das neue Logo ist weg"): Ein einmal geöffneter
+`?preview_theme_id=`-Link setzt ein Cookie und zeigt danach **dauerhaft** das alte Theme.
+Curl ohne Cookies lieferte die ganze Zeit das richtige.
+
+⬜ **Offen: Theme „Ordvik v6 – Audit-Optimierungen" veröffentlichen.** Alles Theme-seitige hängt
+daran. Rabatte, Texte, SKUs, Kollektionen und das Menü sind bereits live.
+
 ## 08.08.2026 (nachts) — Rabattarchitektur repariert, Suche entdeckelt, Startseite verschlankt
 
 **Der wichtigste Fund des Tages: der 47-%-Unfall vom Vormittag war kein `combinesWith`-Bug,

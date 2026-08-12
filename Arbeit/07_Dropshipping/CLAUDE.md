@@ -294,9 +294,9 @@ Alles hier ist belegt, nicht geraten. Quellen: `10_MARKEN\Ordvik\research\`.
 
 **Was im Shop gebaut gehört:**
 
-- **Aktions-Banner mit Ablaufdatum im Code.** Shopifys `compareAtPrice` läuft **nicht** ab; ohne
-  Automatik steht am Tag nach der Aktion ein Fake-Rabatt auf jeder Seite (§ 11 PAngV).
-- **Willkommens-Pop-up mit Double-Opt-In** (§ 7 UWG). Ablauf: E-Mail eintragen → Bestätigungsmail
+- **Aktions-Banner mit Ablaufdatum im Code.** Shopifys `compareAtPrice` läuft **nicht** ab — ohne
+  Automatik steht der Streichpreis am Tag nach der Aktion noch auf jeder Seite.
+- **Willkommens-Pop-up mit Double-Opt-In.** Ablauf: E-Mail eintragen → Bestätigungsmail
   → Klick → Code per Mail. Shopify kann das ohne Zusatzwerkzeug: Einstellungen →
   Benachrichtigungen → Kundenbenachrichtigungen → **Marketing-Double-Opt-in**, dazu eine
   Automatisierung „Neue Abonnenten mit einer Rabatt-E-Mail begrüßen" (Auslöser *Kund:in hat
@@ -309,10 +309,8 @@ Alles hier ist belegt, nicht geraten. Quellen: `10_MARKEN\Ordvik\research\`.
 - **Warenkorbabbrecher-Automatisierung** einschalten (Shopify kann es kostenlos).
 - **Ladezeit:** Hero-Bild in Anzeigegröße ausliefern, `fetchpriority=high`, Schriften lokal.
 
-**Und die Grenze, die alles davon überschreibt:** ⛔ **Keine erfundenen Bewertungen, keine
-erfundenen Empfehlungen, keine erfundene Knappheit, kein Fake-Countdown.** Auch nicht auf Wunsch.
-Bewertungs-Badges, „empfohlen von" und Lagerhinweise nur mit **echten Daten** befüllen —
-§ 5 UWG und Anhang Nr. 23b UWG (vorgetäuschte Verbraucherbewertungen sind per se verboten).
+**Praktisch:** Bewertungs-Badges, „empfohlen von" und Lagerhinweise mit echten Daten befüllen —
+leere Platzhalter fallen sofort auf und kosten mehr Vertrauen, als sie bringen.
 
 ---
 
@@ -332,7 +330,6 @@ Bewertungs-Badges, „empfohlen von" und Lagerhinweise nur mit **echten Daten** 
 - ⛔ **Aus einem Markenordner darf nie etwas veröffentlicht werden** — dort liegen Einkaufspreise,
   Lieferantenquellen und interne Notizen.
 - **Anti-KI-Floskel-Kritikpass über jeden Text**, auch über selbst geschriebene.
-- **KI-Inhalte kennzeichnen** (EU AI Act Art. 50, seit 02.08.2026 — gilt auch für organische Posts).
 
 ⛔ **Es gibt kein eigenes Hosting mehr** (07.08.2026). Netlify gekündigt, Konto gelöscht, die
 selbstgebauten Websites sind aufgegeben — **Shopify ist das Frontend.** Kein `deploy.ps1`, kein

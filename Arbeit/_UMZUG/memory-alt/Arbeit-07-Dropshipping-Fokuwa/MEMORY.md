@@ -1,1 +1,0 @@
-- [Fokuwa-Projekt](fokuwa-projekt.md) — aktives Hauptprojekt seit 19.07.2026; BRIEFING.md = Wahrheit, Session-Start mit TODO.md
