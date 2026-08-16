@@ -263,9 +263,8 @@ Produkt, das es nicht mehr gibt, wäre von jedem einlösbar gewesen, der den Cod
   ⚠️ **Der Ads-Skill `ordvik-ads` beschreibt damit einen Kanal, der nicht bespielt wird.** Er bleibt
   als Rechengrundlage gültig (Deckungsbeitrag, Zoll, Reverse Charge), aber seine Kampagnen-,
   Budget- und Kill-Regeln sind derzeit **nicht einschlägig**.
-- **Keine Elektronik im Sortiment** (23.07.). Kein Akku, keine Batterie, kein Display, kein USB,
-  kein Motor. Damit braucht der Launch keine WEEE-Registrierung. Gesperrte Artikel liegen in
-  `_spaeter-nach-WEEE\`. **Bei jedem neuen Produkt zuerst fragen: steckt Elektronik drin?**
+- **Keine Elektronik im Ordvik-Sortiment** (23.07.) — Sortimentsentscheidung für diese Marke.
+  Gesperrte Artikel liegen in `_spaeter-nach-WEEE\`. Gilt **nur für Ordvik**, nicht für neue Marken.
 - **Keine Bundles aus verschiedenen Produkten** (24.07.). Der Sammel-Link kann die
   Warenkorb-Eigenschaft nicht übertragen, die Farbe ging verloren. Mengenstaffel auf **dasselbe**
   Produkt hat das Problem nicht und trägt die bessere Marge.

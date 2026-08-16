@@ -1,12 +1,16 @@
 ---
 name: ugc-video
-description: UGC- und Produktvideos mit KI erstellen (Higgsfield, Sora, Veo, Kling) — Hooks, Formate, Prompts, Kreditplanung und die rechtlichen Grenzen. Enthält die Regel, an der die meisten KI-UGC-Ideen scheitern, und was stattdessen funktioniert. Laden bei allen Arbeiten an Videos, Reels, TikToks, Creatives, Werbespots oder UGC.
+description: UGC- und Produktvideos mit KI erstellen (Higgsfield, Sora, Veo, Kling) — Format, Modellwahl, Kreditplanung und Produkttreue. Enthält die Grenze zwischen generierter Szene und echtem Produkt sowie die Rechnung, welches Modell bei welcher Stückzahl trägt. Laden bei allen Arbeiten an Videos, Reels, TikToks, Creatives, Werbespots oder UGC.
 ---
 
 # UGC-Video mit KI
 
 **Werkzeug: Higgsfield** (Stand 08/2026 — bündelt Sora 2, Veo 3.1, Kling 3.0, Seedance 2.0,
 dazu eigene Ad-Werkzeuge). Die Regeln hier gelten aber für jedes KI-Videowerkzeug.
+
+🔑 **Ein Werkzeug deckt alle Clip-Arten ab** — B-Roll · Scroll-Stopper · UGC · Podcast-Optik ·
+Animation. **Für keinen Clip-Typ im Storyboard wird ein zweites Werkzeug oder zusätzliches Budget
+gebraucht.** Wer das nicht weiß, plant Clips weg, die eigentlich möglich sind.
 
 ➡️ **Diese Datei: Format, Kredite, Produkttreue, Handwerk.** **Wie ein Video entsteht** (Skript,
 Storyboard, Bild-zu-Video, Schnitt) steht in **`ki-animationsanzeigen`**. Nicht doppelt pflegen.
@@ -42,8 +46,8 @@ Regelthema, sondern eines, das dir sonst die Anzeige zerschießt.
 ## 🔑 Produkttreue — der wichtigste handwerkliche Punkt
 
 **Das Produkt im Video muss das Produkt sein, das ankommt.** Die Hausregel aus
-`bilder-freistellen` gilt für Video genauso: *am Produkt selbst wird nie etwas verändert* — sonst
-irreführende Werbung und Retouren.
+`bilder-freistellen` gilt für Video genauso: *am Produkt selbst wird nie etwas verändert* — was im
+Video anders aussieht als im Karton, kommt als Retoure zurück.
 
 KI-Video neigt genau dazu: Fächer werden erfunden, Reißverschlüsse wandern, Farben kippen,
 Proportionen ändern sich zwischen zwei Frames.
@@ -52,6 +56,11 @@ Proportionen ändern sich zwischen zwei Frames.
 1. **Immer vom echten Produktbild ausgehen** — Higgsfields *Product-to-Video* bzw.
    *Draw-to-Video* setzt ein reales Produkt in eine generierte Szene, statt es zu erfinden.
    **Text-to-Video ohne Produktbild ist für Produktaufnahmen unbrauchbar.**
+   🔑 **Die Grenze verläuft am Produkt, nicht am Verfahren.** Startbilder per Text-zu-Bild zu
+   erzeugen ist richtig und der Normalfall (`ki-animationsanzeigen`) — Szene, Raum, Licht, Hände,
+   Personen dürfen alle generiert sein. **Sobald das Produkt im Bild ist, muss das echte Foto als
+   Referenz mitlaufen.** Ohne diese Bedingung ist der Weg gesperrt: Beim Reise-Spender wurden aus
+   vier Drucklaschen eine glatte Schraubflasche — ein anderer Artikel als der gelieferte.
 2. **Jeden Clip Frame für Frame gegen das Produktfoto halten.** Zählt die Fächer. Prüft die Farbe.
 3. **Bei Abweichung: verwerfen, nicht ausbessern.** Ein Clip, in dem das Produkt „fast" stimmt,
    erzeugt genau die Retouren, die `research\insights.md` als Hauptproblem ausweist — sieben von
@@ -128,6 +137,19 @@ Länge und Qualität, die man tatsächlich postet. Immer selbst nachrechnen:
   für den Feed, und fünfzig mittelmäßige Versuche schlagen fünf perfekte.
 - **Bezahlt** lebt von **wenigen guten** Motiven. Dort lohnt das teure Modell.
 
+🔑 **Und innerhalb eines Videos noch einmal — die Regel, die am meisten Kredite spart: das teure
+Modell nur für den HOOK-Clip.** Alles nach den ersten Sekunden läuft auf dem günstigen. Begründung
+steht in `hook-und-copy`: Der Hook entscheidet praktisch allein darüber, ob der Rest überhaupt
+gesehen wird — dort ist Bildqualität ein Hebel, danach kaum noch.
+
+➡️ **Was das rechnerisch ausmacht:** Ein 30-Sekünder aus sechs Clips kostet komplett im teuren
+Modell ein Vielfaches von derselben Anzeige mit **einem** teuren Clip und fünf günstigen. Bei
+gleicher Wirkung.
+
+⚠️ **Das teuerste Modell ist nicht automatisch das mit den meisten Krediten je Generierung.**
+Wenn ein besseres Modell im ersten Versuch trifft und das billigere vier Anläufe braucht, ist das
+teure unterm Strich günstiger. **Gerechnet wird je brauchbarem Clip, nicht je Generierung.**
+
 **Arbeitsweise, unabhängig vom Tarif:**
 1. **Erst schreiben, dann generieren.** Hook, Bildfolge und Text stehen vorher fest.
 2. **Bildidee mit dem günstigen Modell testen**, nur der finale Take läuft teuer.
@@ -196,7 +218,7 @@ YouTube-Beschreibungen sagten „Link in Bio" bzw. „Link im Profil" und nannte
 |---|---|
 | Format | **9:16 vertikal**, 1080×1920 |
 | Länge | 8–15 Sekunden. Länger nur, wenn die Zuschauerbindung es trägt |
-| **Hook** | **Die ersten 1–2 Sekunden entscheiden alles.** Problem zeigen, nicht Produkt |
+| **Hook** | Problem zeigen, nicht Produkt. **Zeitfenster und Zutaten: `hook-und-copy`** — dort steht die eine gültige Fassung |
 | Untertitel | **immer** — der Großteil sieht ohne Ton |
 | Optik | bewusst **nicht** hochglänzend. Zu saubere KI-Optik liest sich als Werbung und wird weggewischt |
 | Erstes Bild | kein Logo, kein Markenname. Das kommt am Ende |

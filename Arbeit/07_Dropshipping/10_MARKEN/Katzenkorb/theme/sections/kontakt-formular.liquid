@@ -1,0 +1,269 @@
+{%- comment -%}
+  Kontaktseite mit Formular.
+
+  Warum ein Formular und keine Datenliste: die Anschrift gehoert ins Impressum,
+  nicht auf jede Seite. Hier soll jemand schreiben koennen, ohne erst eine
+  Adresse zu lesen, die er nicht braucht.
+
+  ⚠️ Wohin die Nachrichten laufen, entscheidet NICHT diese Datei, sondern
+  Shopify: Einstellungen → Shop-Details → Kundenkontakt-E-Mail. Steht dort die
+  falsche Adresse, kommt die Nachricht dort an — das Formular selbst hat kein
+  Empfaengerfeld.
+{%- endcomment -%}
+
+<section
+  class="kkkontakt"
+  style="--kk-paper: {{ section.settings.background_color }}; --kk-ink: {{ section.settings.text_color }}; --kk-accent: {{ section.settings.accent_color }};"
+>
+  <div class="kkkontakt__inner">
+    {%- if section.settings.eyebrow != blank -%}
+      <p class="kkkontakt__eyebrow">{{ section.settings.eyebrow }}</p>
+    {%- endif -%}
+
+    {%- if section.settings.heading != blank -%}
+      <h1 class="kkkontakt__head">{{ section.settings.heading }}</h1>
+    {%- endif -%}
+
+    {%- if section.settings.intro != blank -%}
+      <p class="kkkontakt__intro">{{ section.settings.intro }}</p>
+    {%- endif -%}
+
+    {%- form 'contact', class: 'kkkontakt__form' -%}
+      {%- if form.posted_successfully? -%}
+        <p class="kkkontakt__ok" role="status">{{ section.settings.danke }}</p>
+      {%- endif -%}
+
+      {%- if form.errors -%}
+        <p class="kkkontakt__fehler" role="alert">
+          {{ section.settings.fehler }}
+          {{ form.errors | default_errors }}
+        </p>
+      {%- endif -%}
+
+      <div class="kkkontakt__reihe">
+        <label class="kkkontakt__feld">
+          <span class="kkkontakt__label">{{ section.settings.l_name }}</span>
+          <input type="text" name="contact[name]" autocomplete="name" required value="{{ form.name }}">
+        </label>
+
+        <label class="kkkontakt__feld">
+          <span class="kkkontakt__label">{{ section.settings.l_mail }}</span>
+          <input type="email" name="contact[email]" autocomplete="email" required value="{{ form.email }}">
+        </label>
+      </div>
+
+      <label class="kkkontakt__feld">
+        <span class="kkkontakt__label">{{ section.settings.l_bestellung }}</span>
+        <input type="text" name="contact[Bestellnummer]" inputmode="numeric">
+      </label>
+
+      <label class="kkkontakt__feld">
+        <span class="kkkontakt__label">{{ section.settings.l_text }}</span>
+        <textarea name="contact[body]" rows="7" required>{{ form.body }}</textarea>
+      </label>
+
+      {%- if section.settings.hinweis != blank -%}
+        <p class="kkkontakt__hinweis">{{ section.settings.hinweis }}</p>
+      {%- endif -%}
+
+      <button type="submit" class="kkkontakt__senden">{{ section.settings.knopf }}</button>
+    {%- endform -%}
+
+    {%- if section.settings.fuss != blank -%}
+      <p class="kkkontakt__fuss">{{ section.settings.fuss }}</p>
+    {%- endif -%}
+  </div>
+</section>
+
+{% stylesheet %}
+  .kkkontakt {
+    background: var(--kk-paper, #ffffff);
+    color: var(--kk-ink, #22201d);
+    padding-block: clamp(2.5rem, 6vw, 4.5rem);
+  }
+
+  .kkkontakt__inner {
+    max-width: 44rem;
+    margin-inline: auto;
+    padding-inline: clamp(1.25rem, 4vw, 3rem);
+  }
+
+  .kkkontakt__eyebrow {
+    margin: 0 0 0.6rem;
+    font-size: 0.78125rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    opacity: 0.55;
+  }
+
+  .kkkontakt__head {
+    margin: 0 0 0.9rem;
+    font-size: clamp(1.75rem, 4.5vw, 2.75rem);
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+  }
+
+  .kkkontakt__intro {
+    margin: 0 0 clamp(1.5rem, 3vw, 2.25rem);
+    font-size: 1.0625rem;
+    line-height: 1.6;
+    opacity: 0.8;
+    max-width: 46ch;
+  }
+
+  .kkkontakt__form {
+    display: grid;
+    gap: 1rem;
+  }
+
+  .kkkontakt__reihe {
+    display: grid;
+    gap: 1rem;
+  }
+
+  .kkkontakt__feld {
+    display: grid;
+    gap: 0.35rem;
+  }
+
+  .kkkontakt__label {
+    font-size: 0.875rem;
+    font-weight: 600;
+  }
+
+  .kkkontakt__feld input,
+  .kkkontakt__feld textarea {
+    inline-size: 100%;
+    box-sizing: border-box;
+    padding: 0.75rem 0.85rem;
+    border: 1px solid #ded7c9;
+    border-radius: 8px;
+    background: #fffdf9;
+    color: inherit;
+    font: inherit;
+    font-size: 1rem;
+  }
+
+  .kkkontakt__feld input:focus,
+  .kkkontakt__feld textarea:focus {
+    outline: 2px solid var(--kk-accent, #a6763f);
+    outline-offset: 1px;
+    border-color: var(--kk-accent, #a6763f);
+  }
+
+  .kkkontakt__feld textarea {
+    resize: vertical;
+    min-block-size: 9rem;
+  }
+
+  .kkkontakt__hinweis {
+    margin: 0;
+    font-size: 0.8125rem;
+    line-height: 1.5;
+    opacity: 0.65;
+  }
+
+  .kkkontakt__senden {
+    justify-self: start;
+    margin-block-start: 0.3rem;
+    padding: 0.9rem 2rem;
+    border: 0;
+    border-radius: 8px;
+    background: #4f7d24;
+    color: #ffffff;
+    font: inherit;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.15s ease;
+  }
+
+  .kkkontakt__senden:hover {
+    background: #446c1f;
+  }
+
+  .kkkontakt__ok,
+  .kkkontakt__fehler {
+    margin: 0;
+    padding: 0.85rem 1rem;
+    border-radius: 8px;
+    font-size: 0.9375rem;
+    line-height: 1.5;
+  }
+
+  .kkkontakt__ok {
+    border: 1px solid #4f7d24;
+    background: #eef4e6;
+    color: #2f4d15;
+  }
+
+  .kkkontakt__fehler {
+    border: 1px solid #b3402c;
+    background: #fbeeeb;
+    color: #7d2c1e;
+  }
+
+  .kkkontakt__fehler ul {
+    margin: 0.4rem 0 0;
+    padding-inline-start: 1.1rem;
+  }
+
+  .kkkontakt__fuss {
+    margin: clamp(1.75rem, 4vw, 2.5rem) 0 0;
+    padding-block-start: 1.25rem;
+    border-block-start: 1px solid #ded7c9;
+    font-size: 0.875rem;
+    line-height: 1.6;
+    opacity: 0.7;
+  }
+
+  .kkkontakt__fuss a {
+    color: inherit;
+  }
+
+  @media screen and (min-width: 620px) {
+    .kkkontakt__reihe {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .kkkontakt__senden {
+      padding-inline: 2.6rem;
+    }
+  }
+
+  @media screen and (max-width: 619px) {
+    .kkkontakt__senden {
+      justify-self: stretch;
+      text-align: center;
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Kontaktformular",
+  "tag": "section",
+  "class": "section-kkkontakt",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Kicker", "default": "Kontakt" },
+    { "type": "text", "id": "heading", "label": "Ueberschrift", "default": "Schreib uns" },
+    { "type": "textarea", "id": "intro", "label": "Einleitung" },
+    { "type": "header", "content": "Felder" },
+    { "type": "text", "id": "l_name", "label": "Name", "default": "Name" },
+    { "type": "text", "id": "l_mail", "label": "E-Mail", "default": "E-Mail" },
+    { "type": "text", "id": "l_bestellung", "label": "Bestellnummer", "default": "Bestellnummer (falls vorhanden)" },
+    { "type": "text", "id": "l_text", "label": "Nachricht", "default": "Deine Nachricht" },
+    { "type": "text", "id": "knopf", "label": "Knopftext", "default": "Nachricht senden" },
+    { "type": "header", "content": "Meldungen" },
+    { "type": "textarea", "id": "danke", "label": "Nach dem Absenden", "default": "Danke — deine Nachricht ist angekommen. Wir antworten innerhalb von 24 Stunden (Mo–Fr)." },
+    { "type": "text", "id": "fehler", "label": "Bei Fehlern", "default": "Da fehlt noch etwas:" },
+    { "type": "textarea", "id": "hinweis", "label": "Hinweis unter den Feldern" },
+    { "type": "textarea", "id": "fuss", "label": "Fusszeile" },
+    { "type": "header", "content": "Farben" },
+    { "type": "color", "id": "background_color", "label": "Hintergrund", "default": "#ffffff" },
+    { "type": "color", "id": "text_color", "label": "Text", "default": "#22201d" },
+    { "type": "color", "id": "accent_color", "label": "Akzent", "default": "#a6763f" }
+  ],
+  "presets": [{ "name": "Kontaktformular" }]
+}
+{% endschema %}

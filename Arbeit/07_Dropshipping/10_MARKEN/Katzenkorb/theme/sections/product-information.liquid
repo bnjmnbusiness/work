@@ -1,0 +1,679 @@
+
+
+<script type="application/ld+json">
+  {{ closest.product | structured_data }}
+</script>
+
+{% capture media_gallery %}
+  {%- content_for 'block',
+    type: '_product-media-gallery',
+    id: 'media-gallery',
+    closest.product: closest.product
+  -%}
+{% endcapture %}
+
+{% capture product_details %}
+  {% content_for 'block',
+    type: '_product-details',
+    id: 'product-details',
+    closest.product: closest.product
+  %}
+{% endcapture %}
+
+{% capture additional_blocks %}
+  {% content_for 'blocks' %}
+{% endcapture %}
+
+{% render 'deferred-media-product-model-styles' %}
+{% render 'deferred-media-video-styles' %}
+
+{% if section.settings.enable_sticky_add_to_cart %}
+  {% render 'fly-to-cart-styles' %}
+
+  {% liquid
+    assign current_variant = product.selected_or_first_available_variant
+    # Get the initial quantity based on quantity rules
+    assign initial_quantity = current_variant.quantity_rule.min | default: 1
+  %}
+
+  <sticky-add-to-cart
+    class="sticky-add-to-cart"
+    data-variant-available="{{ current_variant.available }}"
+    data-product-id="{{ product.id }}"
+    data-current-variant-id="{{ current_variant.id }}"
+    data-initial-quantity="{{ initial_quantity }}"
+    data-default-variant-title="{{ 'products.product.default_title' | t }}"
+  >
+    <div
+      class="sticky-add-to-cart__bar color-custom-popover"
+      data-stuck="false"
+      ref="stickyBar"
+      role="region"
+      aria-label="{{ 'products.product.sticky_add_to_cart' | t }}"
+    >
+      {% liquid
+        assign image_to_show = current_variant.featured_image | default: product.featured_image
+      %}
+      {% if image_to_show %}
+        <div
+          class="sticky-add-to-cart__image"
+        >
+          {% assign image_alt = image_to_show.alt | default: product.title | escape %}
+          {{
+            image_to_show
+            | image_url: width: 120
+            | image_tag:
+              loading: 'lazy',
+              alt: image_alt,
+              class: 'sticky-add-to-cart__image-img',
+              data-testid: 'sticky-product-image',
+              srcset: null,
+              sizes: null,
+              ref: 'productImage'
+          }}
+        </div>
+      {% endif %}
+
+      {% liquid
+        assign has_single_option = false
+        if product.has_only_default_variant != true and product.options.size == 1
+          assign has_single_option = true
+        endif
+
+        if image_to_show == blank
+          assign has_image = false
+        else
+          assign has_image = true
+        endif
+      %}
+      <div
+        class="sticky-add-to-cart__info"
+        data-has-image="{{ has_image }}"
+        data-singleton="{{ product.has_only_default_variant }}"
+        data-single-option="{{ has_single_option }}"
+      >
+        <p
+          class="sticky-add-to-cart__title"
+          data-testid="sticky-product-title"
+        >
+          {{ product.title | escape }}
+        </p>
+        <div
+          class="sticky-add-to-cart__variant"
+          data-testid="sticky-variant-title"
+          {% if product.has_only_default_variant %}
+            style="display: none;"
+          {% endif %}
+        >
+          {% unless product.has_only_default_variant %}
+            {% if current_variant != blank %}
+              {% assign variant_title = current_variant.title | escape %}
+            {% endif %}
+            {{ variant_title }}
+          {% endunless %}
+        </div>
+      </div>
+
+      <div
+        class="sticky-add-to-cart__price"
+        data-testid="sticky-price-display"
+      >
+        {% render 'price', product_resource: product, show_sale_price_first: true %}
+      </div>
+
+      <button
+        type="button"
+        class="sticky-add-to-cart__button add-to-cart-button button"
+        ref="addToCartButton"
+        on:click="/handleAddToCartClick"
+        {% unless current_variant.available %}
+          disabled
+        {% endunless %}
+      >
+        <span
+          class="add-to-cart-text"
+        >
+          {% if current_variant.available %}
+            <span class="svg-wrapper">
+              {{- 'icon-add-to-cart.svg' | inline_asset_content -}}
+            </span>
+          {% endif %}
+          <span class="add-to-cart-text__content">
+            <span>
+              {%- if current_variant.available -%}
+                {{- 'products.product.add_to_cart' | t -}}
+              {%- elsif current_variant == blank -%}
+                {{- 'products.product.unavailable' | t -}}
+              {%- else -%}
+                {{- 'products.product.sold_out' | t -}}
+              {%- endif -%}
+            </span>
+            <span
+              ref="quantityDisplay"
+              {% if current_variant.available and initial_quantity > 1 %}
+                style="display: inline;"
+              {% else %}
+                style="display: none;"
+              {% endif %}
+            >
+              {{- ' (' -}}
+              <span ref="quantityNumber">{{- initial_quantity -}}</span>
+              {{- ')' -}}
+            </span>
+          </span>
+        </span>
+        <span class="add-to-cart__added">
+          <span class="svg-wrapper add-to-cart__added-icon">
+            {{- 'icon-checkmark-burst.svg' | inline_asset_content -}}
+          </span>
+        </span>
+      </button>
+    </div>
+  </sticky-add-to-cart>
+
+  {% render 'add-to-cart-button-styles' %}
+
+  <script>
+    // Farbwechsel: Galerie ins Bild holen.
+    //
+    // Wer unten bei den Farbknoepfen steht, sieht das Produkt nicht — die
+    // Galerie ist dann laengst nach oben aus dem Bild gelaufen. Beim Wechsel
+    // holt die Seite sie zurueck, statt den Kunden hochscrollen zu lassen.
+    // ⚠️ Nur wenn sie wirklich ausserhalb ist. Sonst springt die Seite bei
+    //    jedem Tippen, obwohl das Bild schon zu sehen war.
+    (() => {
+      const holen = () => {
+        // ⛔ AUF DEM HANDY NICHT. Vom Inhaber am 15.08.2026 abbestellt.
+        //    Dort steht die Galerie ueber der Kaufbox, also scrollt die Seite bei
+        //    jedem Farbtippen ein halbes Bild nach oben — und wirft den Kunden
+        //    genau aus der Auswahl heraus, die er gerade trifft. Auf dem Desktop
+        //    liegt die Galerie links und bleibt stehen, dort stoert es nicht.
+        if (window.matchMedia('(max-width: 749px)').matches) return;
+        // ⛔ NICHT, wenn die Aenderung aus Zeile #1 der Mengenstaffel kam.
+        //    Die schreibt in die Hauptauswahl, damit Galerie und Preis mitgehen —
+        //    dabei feuert `shopify:product:select`, und dann scrollte die Seite
+        //    beim Umstellen von Farbe oder Groesse im 2er-Bundle nach oben weg.
+        //    Vom Inhaber gemeldet. `vonZeileEins` setzt der Staffelblock selbst.
+        const staffel = document.querySelector('buybox-ladder');
+        if (staffel && staffel.vonZeileEins) return;
+        const galerie = document.querySelector('.product-information media-gallery');
+        if (!galerie) return;
+        const r = galerie.getBoundingClientRect();
+        if (r.bottom > 120) return;
+        const kopf = document.querySelector('.header-group, header')?.getBoundingClientRect().height || 56;
+        window.scrollTo({ top: r.top + window.scrollY - kopf - 8, behavior: 'smooth' });
+      };
+      // Shopify sendet beim Varianten-Klick 'shopify:product:select' — gemessen
+      // am 15.08.2026 durch Abhoeren von dispatchEvent. 'variant:update' gibt es
+      // in diesem Theme nicht.
+      document.addEventListener('shopify:product:select', () => requestAnimationFrame(holen));
+    })();
+
+    // Kaufleiste auf dem Handy frueh einblenden.
+    //
+    // Horizon zeigt sie erst, wenn der Hauptknopf oben aus dem Bild gelaufen ist.
+    // Auf 390 px liegt der Knopf bei rund 1.200 px — bis dahin ist der Kunde
+    // zwei Wischer weit unterwegs und sieht keinen einzigen Kaufknopf.
+    // Deshalb: sobald ueberhaupt gescrollt wurde UND der Hauptknopf nicht im
+    // Bild ist, faehrt die Leiste hoch. Ist der Hauptknopf sichtbar, bleibt sie
+    // unten — zwei Kaufknoepfe gleichzeitig wollen wir nicht.
+    //
+    // ⚠️ Bewusst kein data-stuck: das schreibt Horizons eigener Observer, und
+    //    zwei Schreiber auf demselben Attribut heben sich gegenseitig auf.
+    (() => {
+      const start = () => {
+        const leiste = document.querySelector('.sticky-add-to-cart__bar');
+        const knopf = document.querySelector('.product-details .buy-buttons-block, .product-details button[name="add"]');
+        const kaufbox = document.querySelector('.product-details .variant-picker') || knopf;
+        const leistenKnopf = leiste?.querySelector('.sticky-add-to-cart__button');
+        if (!leiste || !knopf || !leistenKnopf) return;
+
+        // ⚠️ EIGENER Knopf statt abgefangener Klick.
+        //    Horizons Knopf traegt `on:click="/handleAddToCartClick"`, und diese
+        //    Bindung laeuft ueber einen Listener weiter oben im Baum, der VOR
+        //    einem eigenen Listener am Knopf feuert. preventDefault kam zu spaet:
+        //    gemessen am 15.08.2026 — Klick auf „Jetzt kaufen" legte in den
+        //    Warenkorb, statt zu scrollen. Zwei Knoepfe, je einer sichtbar,
+        //    sind deterministisch.
+        const eigenerKnopf = document.createElement('button');
+        eigenerKnopf.type = 'button';
+        eigenerKnopf.className = 'sticky-add-to-cart__button button kk-leiste__eigen';
+        eigenerKnopf.textContent = 'Jetzt kaufen';
+        leistenKnopf.after(eigenerKnopf);
+
+        const handy = window.matchMedia('(max-width: 749px)');
+        let knopfSichtbar = true;
+
+        // 'scroll', solange die Kaufbox noch unter dem Kunden liegt — er hat
+        // Groesse, Farbe und Menge dann noch nicht gesehen und darf nicht blind
+        // den voreingestellten Korb kaufen. Ist er daran vorbei, kauft der Knopf.
+        const modus = () => (kaufbox.getBoundingClientRect().top > 0 ? 'scroll' : 'kauf');
+
+        const zeichnen = () => {
+          // Schwelle bewusst niedrig: die Leiste soll beim ERSTEN Wischen da
+          // sein, nicht erst nach einem halben Bildschirm. Nicht 0, weil sonst
+          // schon das Aufsetzen des Fingers sie hochfahren laesst.
+          const frueh = handy.matches && window.scrollY > 24 && !knopfSichtbar;
+          leiste.dataset.kkFrueh = frueh ? '1' : '0';
+          leiste.dataset.kkModus = modus();
+        };
+
+        eigenerKnopf.addEventListener('click', () => {
+          const kopf = document.querySelector('.header-group, header')?.getBoundingClientRect().height || 56;
+          window.scrollTo({
+            top: kaufbox.getBoundingClientRect().top + window.scrollY - kopf - 12,
+            behavior: 'smooth',
+          });
+        });
+
+        new IntersectionObserver(
+          ([eintrag]) => {
+            knopfSichtbar = eintrag.isIntersecting;
+            zeichnen();
+          },
+          { rootMargin: '-60px 0px -120px 0px' }
+        ).observe(knopf);
+
+        let warten = false;
+        addEventListener(
+          'scroll',
+          () => {
+            if (warten) return;
+            warten = true;
+            requestAnimationFrame(() => {
+              warten = false;
+              zeichnen();
+            });
+          },
+          { passive: true }
+        );
+
+        handy.addEventListener('change', zeichnen);
+        zeichnen();
+      };
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', start, { once: true });
+      } else {
+        start();
+      }
+    })();
+  </script>
+{% endif %}
+
+{% render 'product-information-content',
+  product: closest.product,
+  section_id: section.id,
+  settings: section.settings,
+  media_gallery: media_gallery,
+  product_details: product_details,
+  additional_blocks: additional_blocks
+%}
+
+{% stylesheet %}
+  .sticky-add-to-cart__bar {
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    opacity: 0;
+    transform: translateX(-50%) translateY(calc(100% + 40px));
+    z-index: calc(var(--layer-sticky) - 1); /* Below sticky header */
+    display: block;
+    width: 600px;
+    border-radius: calc(
+      var(--style-border-radius-buttons-primary) + min(var(--padding-sm), var(--style-border-radius-buttons-primary))
+    );
+    box-shadow: var(--shadow-popover);
+    padding: var(--padding-sm);
+    /* Layout styling */
+    display: flex;
+    align-items: center;
+    gap: var(--gap-md);
+
+    @starting-style {
+      opacity: 0;
+      transform: translateX(-50%) translateY(calc(100% + 40px));
+    }
+
+    &::before {
+      --border: 2px;
+      content: '';
+      position: absolute;
+      inset: calc(var(--border) * -1);
+      background: linear-gradient(var(--color-background) 0 100%), linear-gradient(hsl(0 0% 0% / 0.15) 0 100%);
+      background-clip: content-box, border-box;
+      border: var(--border) solid #0000;
+      border-radius: inherit;
+      z-index: -1;
+      backdrop-filter: blur(20px) saturate(180%) brightness(1.5);
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .sticky-add-to-cart__bar {
+      transition-property: transform, opacity, display;
+      transition-duration: 0.3s;
+      transition-timing-function: var(--ease-out-quad);
+      transition-behavior: allow-discrete;
+    }
+  }
+
+  .sticky-add-to-cart__bar[data-stuck='true'] {
+    transform: translateX(-50%) translateY(0%);
+    opacity: 1;
+  }
+
+  /* ⚠️ Hier steht !important, und zwar mit Grund: dieselbe Regel ohne den
+     Zusatz greift nicht, obwohl sie spezifischer ist als die Grundregel und
+     im kompilierten Stylesheet danach steht. Gemessen am 15.08.2026 auf 390 px:
+     Attribut gesetzt, Selektor trifft (`el.matches()` true), berechnete Deckkraft
+     trotzdem 0 — erst mit !important faehrt die Leiste hoch.
+     ➡️ Wer das aufraeumen will, misst danach im Bild, nicht im Stylesheet. */
+  .sticky-add-to-cart__bar[data-kk-frueh='1'] {
+    transform: translateX(-50%) translateY(0%) !important;
+    opacity: 1 !important;
+  }
+
+  /* Zwei Knoepfe, immer nur einer sichtbar: „Jetzt kaufen" fuehrt zur Auswahl,
+     „In den Warenkorb legen (n)" kauft. Welcher gilt, entscheidet data-kk-modus.
+     Solange die Kaufbox noch unter dem Kunden liegt, hat er Groesse, Farbe und
+     Menge nicht gesehen — dann darf der Knopf nichts kaufen. */
+  .kk-leiste__eigen {
+    display: none;
+    font-weight: 700;
+    background: #4f7d24;
+    border-color: #4f7d24;
+    color: #ffffff;
+    border-radius: 8px;
+  }
+
+  .kk-leiste__eigen:hover {
+    background: #446c1f;
+    border-color: #446c1f;
+  }
+
+  .sticky-add-to-cart__bar[data-kk-modus='scroll'] .kk-leiste__eigen {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: 1 1 auto;
+  }
+
+  .sticky-add-to-cart__bar[data-kk-modus='scroll'] .sticky-add-to-cart__button:not(.kk-leiste__eigen) {
+    display: none !important;
+  }
+
+  sticky-add-to-cart:not([data-variant-available='true']) .sticky-add-to-cart__bar {
+    opacity: 0;
+    transform: translateX(-50%) translateY(calc(100% + 40px));
+    display: none;
+  }
+
+  .sticky-add-to-cart__info[data-has-image='false'] {
+    padding-left: var(--padding-lg);
+  }
+
+  .sticky-add-to-cart__image {
+    flex-shrink: 0;
+    aspect-ratio: 1;
+    height: var(--height-buy-buttons);
+    overflow: hidden;
+    border-radius: var(--style-border-radius-buttons-primary);
+    background: var(--color-background-secondary);
+  }
+
+  .sticky-add-to-cart__image-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .sticky-add-to-cart__info {
+    flex: 1;
+    min-width: 0; /* Allow text truncation */
+  }
+
+  .sticky-add-to-cart__title {
+    font-size: var(--font-paragraph-medium--size);
+    font-weight: var(--font-weight-semibold);
+    line-height: var(--font-paragraph--line-height);
+    margin: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .sticky-add-to-cart__variant {
+    color: rgb(var(--color-foreground-rgb) / var(--opacity-subdued-text));
+    font-size: var(--font-paragraph-small--size);
+    margin-top: var(--margin-3xs);
+  }
+
+  .sticky-add-to-cart__price {
+    font-weight: var(--font-weight-semibold);
+  }
+
+  .sticky-add-to-cart__button {
+    height: var(--height-buy-buttons);
+    position: relative;
+  }
+
+  /* Dieselbe Handlung, dieselbe Farbe. Der Knopf der Leiste erbt Horizons
+     Schwarz und stand neben dem gruenen Hauptknopf wie ein anderer Knopf. */
+  .sticky-add-to-cart__bar .sticky-add-to-cart__button {
+    background: #4f7d24;
+    border-color: #4f7d24;
+    color: #ffffff;
+    border-radius: 8px;
+    font-weight: 700;
+  }
+
+  .sticky-add-to-cart__bar .sticky-add-to-cart__button:hover {
+    background: #446c1f;
+    border-color: #446c1f;
+  }
+
+  /* Mobile adjustments */
+  @media screen and (max-width: 749px) {
+    .sticky-add-to-cart__bar {
+      bottom: 0;
+      width: 100%;
+      max-width: none;
+      border-radius: 0;
+
+      &::before {
+        --border: 1px;
+      }
+    }
+
+    /* Horizon zeigt auf dem Handy nur das Warenkorb-Symbol. Ein nacktes Symbol
+       sagt nicht, was passiert, wenn man darauftippt — die Leiste ist aber der
+       kuerzeste Weg zum Kauf und muss beschriftet sein. Deshalb Text an,
+       Titel und Variante dafuer aus: sie stehen zwei Fingerbreit darueber. */
+    .sticky-add-to-cart__bar .add-to-cart-text__content {
+      display: inline;
+      font-weight: 700;
+    }
+
+    .sticky-add-to-cart__info {
+      display: none;
+    }
+
+    .sticky-add-to-cart__info[data-has-image='false'] {
+      padding-left: 0;
+    }
+
+    .sticky-add-to-cart__title {
+      font-size: var(--font-paragraph--size);
+    }
+
+    .sticky-add-to-cart__button {
+      padding: var(--padding-lg);
+    }
+
+    /* Der Preis in der Leiste ist der Stueckpreis. Solange die Staffel auf zwei
+       Koerben steht, steht dort 59,95 € neben einem Knopf, der 99,95 € ausloest.
+       Also raus — die Stueckzahl steht ohnehin im Knopf. */
+    .sticky-add-to-cart__price {
+      display: none;
+    }
+
+    .sticky-add-to-cart__button {
+      flex: 1 1 auto;
+      width: auto;
+    }
+
+    sticky-add-to-cart:not([data-variant-available='true']) .add-to-cart-text__content {
+      display: initial;
+    }
+
+    sticky-add-to-cart:not([data-variant-available='true']) .sticky-add-to-cart__button {
+      width: auto;
+    }
+  }
+
+  /* Small mobile - hide text content and compare price */
+  @media screen and (max-width: 389px) {
+    .sticky-add-to-cart__bar {
+      .compare-at-price {
+        display: none;
+      }
+    }
+
+    .sticky-add-to-cart__title {
+      display: none;
+    }
+
+    /* For product with only default variant show title */
+    .sticky-add-to-cart__info[data-singleton='true'] .sticky-add-to-cart__title {
+      display: block;
+    }
+
+    /* For single variant show title and variant, truncate both. variant should be identifiable with truncation */
+    .sticky-add-to-cart__info[data-single-option='true'] .sticky-add-to-cart__title {
+      display: block;
+    }
+
+    .sticky-add-to-cart__info[data-single-option='true'] .sticky-add-to-cart__variant {
+      display: block;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:names.product_information",
+  "blocks": [
+    {
+      "type": "@theme"
+    },
+    {
+      "type": "@app"
+    }
+  ],
+  "disabled_on": {
+    "groups": ["header", "footer"]
+  },
+  "settings": [
+    {
+      "type": "header",
+      "content": "t:content.layout"
+    },
+    {
+      "type": "select",
+      "id": "content_width",
+      "label": "t:settings.width",
+      "options": [
+        {
+          "value": "content-center-aligned",
+          "label": "t:options.page"
+        },
+        {
+          "value": "content-full-width",
+          "label": "t:options.full"
+        }
+      ],
+      "default": "content-center-aligned"
+    },
+    {
+      "type": "select",
+      "id": "desktop_media_position",
+      "label": "t:settings.media_position",
+      "options": [
+        {
+          "value": "left",
+          "label": "t:options.left"
+        },
+        {
+          "value": "right",
+          "label": "t:options.right"
+        }
+      ],
+      "default": "left"
+    },
+    {
+      "type": "checkbox",
+      "id": "equal_columns",
+      "label": "t:settings.equal_columns",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "limit_details_width",
+      "label": "t:settings.limit_product_details_width",
+      "default": false,
+      "visible_if": "{{ section.settings.equal_columns }}"
+    },
+    {
+      "type": "range",
+      "id": "gap",
+      "label": "t:settings.gap",
+      "min": 0,
+      "max": 48,
+      "step": 4,
+      "unit": "px",
+      "default": 16
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_sticky_add_to_cart",
+      "label": "t:settings.enable_sticky_add_to_cart",
+      "default": true
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "t:settings.background_color",
+      "placeholder": "t:settings.default"
+    },
+    {
+      "type": "header",
+      "content": "t:content.padding"
+    },
+    {
+      "type": "range",
+      "id": "padding-block-start",
+      "label": "t:settings.top",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "padding-block-end",
+      "label": "t:settings.bottom",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 0
+    }
+  ],
+  "presets": []
+}
+{% endschema %}

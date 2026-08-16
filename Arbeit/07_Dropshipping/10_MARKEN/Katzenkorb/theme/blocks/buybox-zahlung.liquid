@@ -1,0 +1,146 @@
+<div class="kkzahl" {{ block.shopify_attributes }}>
+  {%- if block.settings.show_icons -%}
+    <ul class="kkzahl__icons">
+      {%- for type in shop.enabled_payment_types -%}
+        <li>{{ type | payment_type_svg_tag: class: 'kkzahl__icon' }}</li>
+      {%- endfor -%}
+    </ul>
+  {%- endif -%}
+
+  {%- if block.settings.note != blank -%}
+    <p class="kkzahl__note">{{ block.settings.note }}</p>
+  {%- endif -%}
+
+  {%- assign schritte = block.settings.ablauf | split: '|' -%}
+  {%- if schritte.size > 1 -%}
+    <ol class="kkzahl__ablauf">
+      {%- for schritt in schritte -%}
+        {%- assign teile = schritt | split: '::' -%}
+        <li class="kkzahl__schritt">
+          <span class="kkzahl__punkt" aria-hidden="true"></span>
+          <span class="kkzahl__wann">{{ teile[0] | strip }}</span>
+          <span class="kkzahl__was">{{ teile[1] | strip }}</span>
+        </li>
+      {%- endfor -%}
+    </ol>
+  {%- endif -%}
+</div>
+
+{% stylesheet %}
+  .kkzahl {
+    display: block;
+    inline-size: 100%;
+    margin-block-start: 0.9rem;
+  }
+
+  .kkzahl__icons {
+    margin: 0;
+    padding: 0.75rem 0.9rem;
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem 0.5rem;
+    border: 1px solid rgb(34 32 29 / 12%);
+    border-radius: 6px;
+    background: #fffdf9;
+  }
+
+  .kkzahl__icons svg {
+    block-size: 1.5rem;
+    inline-size: auto;
+    display: block;
+  }
+
+  .kkzahl__note {
+    margin: 0.6rem 0 0;
+    font-size: 0.8125rem;
+    line-height: 1.45;
+    text-align: center;
+    opacity: 0.6;
+  }
+
+  /* Kompakter Lieferablauf direkt unter den Zahlungssymbolen. Die grosse
+     Fassung unten auf der Seite ist dafuer entfallen. */
+  .kkzahl__ablauf {
+    margin: 0.95rem 0 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    column-gap: 0.35rem;
+  }
+
+  .kkzahl__schritt {
+    position: relative;
+    padding-block-start: 0.85rem;
+    text-align: start;
+  }
+
+  /* Die Linie laeuft zwischen den Punkten, nicht ueber den Rand hinaus. */
+  .kkzahl__schritt::before {
+    content: "";
+    position: absolute;
+    inset-block-start: 0.24rem;
+    inset-inline-start: 0.3rem;
+    inline-size: calc(100% + 0.35rem);
+    block-size: 1px;
+    background: rgb(34 32 29 / 18%);
+  }
+
+  .kkzahl__schritt:last-child::before {
+    display: none;
+  }
+
+  .kkzahl__punkt {
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline-start: 0;
+    inline-size: 0.45rem;
+    block-size: 0.45rem;
+    border-radius: 50%;
+    background: #a6763f;
+  }
+
+  .kkzahl__wann {
+    display: block;
+    font-size: 0.625rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    opacity: 0.5;
+    line-height: 1.3;
+  }
+
+  .kkzahl__was {
+    display: block;
+    margin-block-start: 0.1rem;
+    font-size: 0.75rem;
+    line-height: 1.3;
+    opacity: 0.8;
+  }
+
+  @media screen and (max-width: 420px) {
+    .kkzahl__ablauf {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      row-gap: 0.7rem;
+    }
+
+    .kkzahl__schritt:nth-child(2)::before {
+      display: none;
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Zahlungssymbole",
+  "settings": [
+    { "type": "checkbox", "id": "show_icons", "label": "Symbole zeigen", "default": true },
+    { "type": "text", "id": "note", "label": "Zeile darunter" },
+    { "type": "paragraph", "content": "Lieferablauf: Schritte mit senkrechtem Strich trennen, Zeit und Ereignis mit zwei Doppelpunkten. Beispiel: Sofort::Bestaetigung | 1-2 Werktage::Versand" },
+    { "type": "textarea", "id": "ablauf", "label": "Lieferablauf" }
+  ],
+  "presets": [{ "name": "Zahlungssymbole" }]
+}
+{% endschema %}

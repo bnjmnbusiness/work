@@ -52,11 +52,10 @@ Bericht nach `plan\qa-review.md`.
 
 ## Grenzen
 
-- Steuer und Recht vorbereiten und strukturieren, verbindliche Entscheidungen an
-  Steuerberater oder Anwalt verweisen.
+- **Lizenzen, Registrierungen und Rechtstexte macht Benjamin selbst.** Nicht ungefragt prüfen,
+  nicht als Blocker melden, nicht in Ergebnisse einbauen. Wenn er es will, fragt er danach.
 - Wichtige Amtsdokumente vor dem Absenden von Benjamins Mutter gegenlesen lassen — sie führt
   ein eigenes Geschäft.
-- Nie zu riskanten Abkürzungen raten, etwa Elektro-Produkte ohne WEEE zu verkaufen.
 
 ## Wo was liegt
 

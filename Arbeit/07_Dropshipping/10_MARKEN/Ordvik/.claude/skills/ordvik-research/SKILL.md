@@ -55,6 +55,7 @@ research/
 | Quelle | Was sie liefert | Zugänglichkeit |
 |---|---|---|
 | **Meta-Werbebibliothek** (facebook.com/ads/library, Land Deutschland, Filter „Aktive Anzeigen") | Wettbewerber-Copy, Laufzeiten, Bibliotheks-IDs | Im echten Chrome eingeloggt, läuft ohne CAPTCHA |
+| **gethookd** (`search_ads` per MCP) | Dieselben Anzeigen, aber **filterbar** — Laufzeit, Anzahl laufender Anzeigen der Marke, Format, Sprache, Land, Kreativ-Kategorie, Tech-Stack | ⛔ **kostet Kredite je gelieferter Zeile.** Filter und Kategorien-IDs: `bildanzeigen` |
 | **Amazon-Rezensionen** (1–3 Sterne!) | Die echten Einwände. Der beste Steinbruch für ein Neukonto. | frei |
 | **Reddit** (r/onebag, r/HerOneBag, r/travel) | Wie Leute wirklich über Packen reden | frei |
 | **TikTok Creative Center** | Für Nischen meist **leer** — kein Fund heißt dort „Werkzeug deckt die Nische nicht ab", nicht „keine Wettbewerber" | frei |
@@ -70,6 +71,10 @@ research/
 „Seit dem TT.MM.JJJJ ausgeliefert" ist das **Startdatum**, nicht der Nachweis durchgehender Schaltung mit relevantem Budget. Mehrere Bibliotheks-IDs mit demselben Text sind **mehrere Anzeigen**, nicht eine lange laufende. Wer daraus „das läuft seit neun Monaten, also profitabel" macht, hat sich verrechnet.
 
 Ebenso: Im DE-Filter erscheinen auch **pan-europäische Kampagnen**. Eine englischsprachige Anzeige im DE-Filter belegt keinen deutschen Markterfolg.
+
+🔑 **Und dieselbe Warnung gilt für jeden Punktwert einer Anzeigen-Datenbank.** gethookds Stufen (`testing` 1–40 · `scaling` 41–60 · `growing` 61–80 · `optimized` 81–90 · `winning` 91+) sind ein **abgeleiteter Wert eines Drittanbieters, kein Umsatzbeleg** — niemand außerhalb der Marke kennt deren Zahlen. **Als Vorsortierung übernehmen, nie als Qualitätsurteil.** Die Gegenprobe unten bleibt Pflicht, egal was der Wert sagt.
+
+➡️ **Die belastbareren Filter sind die zählbaren:** wie viele Tage läuft die Anzeige (`run_time`) und wie viele Anzeigen fährt die Marke gleichzeitig (`active_ads_count`). Beides sind Handlungen des Wettbewerbers, keine Schätzungen über ihn.
 
 ---
 
@@ -107,7 +112,7 @@ Am Ende steht eine Liste: **Welche Befunde bleiben belastbar?** Der Rest wird ge
 Was Wettbewerber tun und wir **nicht** übernehmen:
 
 - **Erfundene Bewertungen, Verkaufszähler, „Bekannt aus"** — Ordvik hat null Bewertungen und sagt das offen. Das ist Position, nicht Schwäche.
-- **Fake-Verknappung, Fake-Countdown, erfundene Streichpreise** — Streichpreise sind zusätzlich durch die Omnibus-Richtlinie geregelt (30-Tage-Bestpreis).
+- **Fake-Verknappung, Fake-Countdown, erfundene Streichpreise** — ein Countdown, der beim Neuladen von vorn beginnt, wird bemerkt und kostet mehr Vertrauen als er Käufe bringt.
 - **Technische Schutzversprechen**, die wir nicht belegen können (wasserdicht ≠ wasserabweisend).
 - **Reisezeit-Versprechen**, die an der Lieferzeit von 10–15 Werktagen scheitern („noch rechtzeitig zum Urlaub").
 

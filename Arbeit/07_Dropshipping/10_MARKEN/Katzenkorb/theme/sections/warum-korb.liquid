@@ -1,0 +1,161 @@
+{%- comment -%}
+  Der Haken-Block nach dem Vorbild von Stimulicats „WHY INSTINCT BASKET?".
+
+  ⚠️ Dieselben fünf Argumente, eigene Formulierung — die Texte des
+  Wettbewerbers Wort für Wort zu übersetzen wäre eine Nachahmung seiner
+  Werbeaussagen (§ 4 Nr. 3 UWG) und würde Aussagen mitnehmen, die wir
+  ohnehin nicht führen wollen. Die Substanz ist dieselbe.
+{%- endcomment -%}
+
+<section
+  class="kkwarum"
+  style="--kk-paper: {{ section.settings.background_color }}; --kk-ink: {{ section.settings.text_color }}; --kk-haken: {{ section.settings.check_color }};"
+>
+  <div class="kkwarum__inner">
+    {%- if section.settings.eyebrow != blank -%}
+      <p class="kkwarum__eyebrow">{{ section.settings.eyebrow }}</p>
+    {%- endif -%}
+
+    {%- if section.settings.heading != blank -%}
+      <h2 class="kkwarum__head">{{ section.settings.heading }}</h2>
+    {%- endif -%}
+
+    {%- if section.settings.intro != blank -%}
+      <p class="kkwarum__intro">{{ section.settings.intro }}</p>
+    {%- endif -%}
+
+    <ul class="kkwarum__liste">
+      {%- for block in section.blocks -%}
+        <li class="kkwarum__punkt" {{ block.shopify_attributes }}>
+          <svg class="kkwarum__haken" viewBox="0 0 20 20" aria-hidden="true">
+            <path d="M4.5 10.6 8.3 14.4 15.6 6.2" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span class="kkwarum__text">
+            <strong class="kkwarum__titel">{{ block.settings.title }}</strong>
+            {%- if block.settings.text != blank -%}
+              <span class="kkwarum__zeile">{{ block.settings.text }}</span>
+            {%- endif -%}
+          </span>
+        </li>
+      {%- endfor -%}
+    </ul>
+  </div>
+</section>
+
+{% stylesheet %}
+  .kkwarum {
+    background: var(--kk-paper, #22201d);
+    color: var(--kk-ink, #f7f4ee);
+    padding-block: clamp(2.75rem, 7vw, 5rem);
+  }
+
+  .kkwarum__inner {
+    max-width: 58rem;
+    margin-inline: auto;
+    padding-inline: clamp(1.25rem, 4vw, 3rem);
+  }
+
+  .kkwarum__eyebrow {
+    margin: 0 0 0.7rem;
+    font-size: 0.78125rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    opacity: 0.6;
+  }
+
+  .kkwarum__head {
+    margin: 0 0 0.9rem;
+    max-width: 22ch;
+    font-size: clamp(1.7rem, 4.2vw, 2.9rem);
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+
+  .kkwarum__intro {
+    margin: 0 0 clamp(1.75rem, 4vw, 2.5rem);
+    max-width: 52ch;
+    font-size: 1.0625rem;
+    line-height: 1.6;
+    opacity: 0.82;
+  }
+
+  .kkwarum__liste {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    gap: 1.15rem;
+  }
+
+  .kkwarum__punkt {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 0.85rem;
+    align-items: start;
+  }
+
+  .kkwarum__haken {
+    inline-size: 1.5rem;
+    block-size: 1.5rem;
+    margin-block-start: 0.1rem;
+    color: var(--kk-haken, #7dc24a);
+    flex: 0 0 auto;
+  }
+
+  .kkwarum__text {
+    display: block;
+  }
+
+  .kkwarum__titel {
+    display: block;
+    font-size: 1.0625rem;
+    line-height: 1.35;
+  }
+
+  .kkwarum__zeile {
+    display: block;
+    margin-block-start: 0.2rem;
+    font-size: 0.9375rem;
+    line-height: 1.55;
+    opacity: 0.75;
+  }
+
+  @media screen and (min-width: 900px) {
+    .kkwarum__liste {
+      gap: 1.35rem;
+    }
+
+    .kkwarum__titel {
+      font-size: 1.125rem;
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Warum dieser Korb",
+  "tag": "section",
+  "class": "section-kkwarum",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Kicker", "default": "Warum dieser Korb" },
+    { "type": "text", "id": "heading", "label": "Ueberschrift" },
+    { "type": "textarea", "id": "intro", "label": "Einleitung" },
+    { "type": "header", "content": "Farben" },
+    { "type": "color", "id": "background_color", "label": "Hintergrund", "default": "#22201d" },
+    { "type": "color", "id": "text_color", "label": "Text", "default": "#f7f4ee" },
+    { "type": "color", "id": "check_color", "label": "Haken", "default": "#7dc24a" }
+  ],
+  "blocks": [
+    {
+      "type": "punkt",
+      "name": "Punkt",
+      "settings": [
+        { "type": "text", "id": "title", "label": "Fette Zeile" },
+        { "type": "textarea", "id": "text", "label": "Zeile darunter" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Warum dieser Korb" }]
+}
+{% endschema %}

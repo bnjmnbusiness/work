@@ -1,0 +1,158 @@
+<promo-code-banner
+  class="kkpromo"
+  data-key="kkpromo-{{ section.settings.storage_key }}"
+  style="--kk-bg: {{ section.settings.background_color }}; --kk-fg: {{ section.settings.text_color }};"
+>
+  <div class="kkpromo__inner">
+    <p class="kkpromo__text">
+      {{ section.settings.text }}
+      <button class="kkpromo__cta" type="button" data-oeffne-anmeldung>
+        {{ section.settings.cta_label }}
+      </button>
+    </p>
+
+    {%- if section.settings.dismissible -%}
+      <button class="kkpromo__close" type="button" data-close aria-label="{{ section.settings.close_label }}">
+        <span aria-hidden="true">&times;</span>
+      </button>
+    {%- endif -%}
+  </div>
+</promo-code-banner>
+
+{% javascript %}
+  class PromoCodeBanner extends HTMLElement {
+    connectedCallback() {
+      this.key = this.dataset.key || 'kkpromo';
+
+      let hidden = false;
+      try {
+        hidden = localStorage.getItem(this.key) === '1';
+      } catch (e) {}
+
+      if (hidden) {
+        this.remove();
+        return;
+      }
+
+      const cta = this.querySelector('[data-oeffne-anmeldung]');
+      if (cta) {
+        cta.addEventListener('click', () => {
+          document.dispatchEvent(new CustomEvent('kk:anmeldung-oeffnen'));
+        });
+      }
+
+      const closeButton = this.querySelector('[data-close]');
+      if (closeButton) {
+        closeButton.addEventListener('click', () => {
+          try {
+            localStorage.setItem(this.key, '1');
+          } catch (e) {}
+          this.remove();
+        });
+      }
+    }
+  }
+
+  if (!customElements.get('promo-code-banner')) {
+    customElements.define('promo-code-banner', PromoCodeBanner);
+  }
+{% endjavascript %}
+
+{% stylesheet %}
+  .kkpromo {
+    display: block;
+    background: var(--kk-bg, #22201d);
+    color: var(--kk-fg, #f7f4ee);
+  }
+
+  .kkpromo__inner {
+    position: relative;
+    max-width: 76rem;
+    margin-inline: auto;
+    padding: 0.7rem clamp(2.75rem, 6vw, 3.5rem);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 0.35rem 0.6rem;
+    text-align: center;
+  }
+
+  .kkpromo__text {
+    margin: 0;
+    font-size: 0.9375rem;
+    line-height: 1.4;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+  }
+
+  .kkpromo__cta {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: 2.25rem;
+    padding: 0.2rem 0.2rem;
+    border: 0;
+    border-block-end: 1px solid currentcolor;
+    border-radius: 0;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .kkpromo__cta:hover,
+  .kkpromo__cta:focus-visible {
+    opacity: 0.75;
+  }
+
+  .kkpromo__close {
+    position: absolute;
+    inset-block-start: 50%;
+    inset-inline-end: 0.15rem;
+    transform: translateY(-50%);
+    inline-size: 2.75rem;
+    block-size: 2.75rem;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    font-size: 1.25rem;
+    line-height: 1;
+    opacity: 0.65;
+    cursor: pointer;
+  }
+
+  .kkpromo__close:hover {
+    opacity: 1;
+  }
+
+  @media screen and (max-width: 749px) {
+    .kkpromo__text {
+      font-size: 0.875rem;
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Rabatt-Banner",
+  "tag": "aside",
+  "class": "section-kkpromo",
+  "enabled_on": { "groups": ["header"] },
+  "settings": [
+    { "type": "paragraph", "content": "Der Rabattcode wird hier bewusst NICHT genannt. Er kommt ausschliesslich per E-Mail, nachdem der Bestaetigungslink geklickt wurde." },
+    { "type": "text", "id": "text", "label": "Text", "default": "10 Euro auf deine erste Bestellung." },
+    { "type": "text", "id": "cta_label", "label": "Knopftext", "default": "Code per E-Mail holen" },
+    { "type": "text", "id": "close_label", "label": "Vorlesehilfe schliessen", "default": "Banner schliessen" },
+    { "type": "checkbox", "id": "dismissible", "label": "Schliessbar", "default": true },
+    { "type": "text", "id": "storage_key", "label": "Speicherschluessel", "default": "v1" },
+    { "type": "header", "content": "Farben" },
+    { "type": "color", "id": "background_color", "label": "Hintergrund", "default": "#22201d" },
+    { "type": "color", "id": "text_color", "label": "Text", "default": "#f7f4ee" }
+  ],
+  "presets": [{ "name": "Rabatt-Banner" }]
+}
+{% endschema %}

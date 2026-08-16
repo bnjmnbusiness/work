@@ -80,7 +80,7 @@ Ein Storyboard zerlegt das Skript in Clips. **Jeder Clip braucht vier Angaben pl
 
 | Feld | Inhalt |
 |---|---|
-| **Länge** | Sekunden für diese Generierung |
+| **Länge** | Sekunden für diese Generierung — **üblich 6–8, im Zweifel 7** |
 | **Sprechertext** | exakt der Satz, der in diesem Clip fällt |
 | **Bild-Prompt** | Text-zu-Bild, für das Startbild |
 | **Video-Prompt** | Bild-zu-Video, was sich bewegen soll |
@@ -88,6 +88,10 @@ Ein Storyboard zerlegt das Skript in Clips. **Jeder Clip braucht vier Angaben pl
 
 ⚠️ **Ein Clip = ein Gedanke.** Lieber viele kurze als wenige lange — mehr Schnitte machen die
 Anzeige dynamischer und jede einzelne Generierung billiger und treffsicherer.
+
+🔑 **Die Faustregel, die aus dem Prinzip eine nachrechenbare Zerlegung macht: ein Satz des Skripts
+= ein bis zwei Clips.** Damit steht die Clipzahl fest, sobald das Skript steht — und damit auch
+die Kreditschätzung. Ohne diese Zahl ist das Feld „Länge" beliebig und jede Vorabrechnung haltlos.
 
 ### 6 — Erzeugen: erst Bild, dann Video
 ⛔ **Nicht Text-zu-Video.** Der Umweg über ein Standbild ist kein Umweg, sondern die
@@ -99,6 +103,14 @@ Qualitätskontrolle:
 
 🔑 **Der Grund:** Ein misslungenes Bild wirfst du für einen Bruchteil der Kosten weg. Ein
 misslungenes Video ist teuer. Und du siehst *vorher*, ob Figur und Bildaufbau stimmen.
+
+⛔ **Das Startbild ist nur die halbe Miete — der Video-Prompt muss genauso sorgfältig sein wie der
+Bild-Prompt.** Der häufigste Fehler an dieser Stelle: ein perfektes Standbild mit einer
+hingeworfenen Bewegungsanweisung („Kamera fährt heran"). Ergebnis ist ein Clip, in dem sich das
+Falsche bewegt. **Schreib hin, was sich bewegt, was stillsteht und was die Kamera macht.**
+
+⚠️ **Sobald das Produkt im Bild ist, läuft das echte Produktfoto als Referenz mit** — die Grenze
+und der belegte Schadensfall stehen in `ugc-video`.
 
 Modellwahl und Kreditrechnung: **`ugc-video`**. Faustregel: das teuerste Videomodell lohnt bei
 Menge nicht — bei vielen Anzeigen entscheidet der Preis je Generierung, nicht die letzte

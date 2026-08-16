@@ -6,8 +6,9 @@ description: Meta Business einrichten — Portfolio, Werbekonto, Datensatz/Pixel
 # Meta einrichten — firmenweit
 
 **Kampagnenzahlen, Ziel-CPA und Kill-Regeln stehen im Ads-Skill der Marke** (z. B. `ordvik-ads`).
-Hier steht nur, was bei **jeder** Marke gleich ist — und was man **einmal falsch macht und dann
-behält**.
+**Wie Meta ausliefert** — Auktion, Wertgleichung, Zielgruppen, Lernphase — steht in
+**`meta-auslieferung`**. Hier steht nur, was bei **jeder** Marke gleich ist — und was man **einmal
+falsch macht und dann behält**.
 
 ---
 
@@ -22,9 +23,57 @@ Diese vier stehen vor allem anderen, weil ein Fehler hier ein **neues Werbekonto
 | **Werbekonto → Portfolio verschieben** | rein geht leicht, **raus praktisch nicht** | vorher sicher sein, dass dieses Portfolio das Dach bleibt |
 | **USt-IdNr.** | nachträglich korrigiert Meta **alte Rechnungen nicht** | **vor dem ersten Euro** eintragen |
 
-⚠️ Portfolio-Stand 08/2026: **„Zänker Brands"**, ID `1391439959572545`. Der Zugang läuft über ein
-Konto **ohne Adminrechte** in diesem Portfolio — das betrifft alle Marken, sobald ein
-Vertriebskanal oder ein Asset umgehängt werden muss. `[OFFEN: Adminrechte klären]`
+🔑 **Portfolio-Stand 15.08.2026, im Konto gemessen — nicht aus Notizen:**
+Das aktive Portfolio ist **`1760415518470831`** (Konto `bnjmn.business0`). Ein Aufruf mit der
+früher notierten ID `1391439959572545` („Zänker Brands") **leitet dorthin um.**
+⛔ **Die alte Notiz „Zugang über ein Konto ohne Adminrechte" gilt für dieses Portfolio nicht.**
+`bnjmn.business0` ist dort Eigentümer des Werbekontos Ordvik (`1059216810416062`), und die
+Einstellungsseite „MCP-Server für Werbung" wird angezeigt — Meta blendet sie ohne Zugriff aus.
+⚠️ Was daran stimmte: Beim **Umhängen des Shopify-Vertriebskanals** ist Ordvik am 30.07.2026 an
+fehlenden Rechten gescheitert. Das ist ein Rechte-Problem am *verknüpften Unternehmen*, nicht am
+Portfolio. Vor jeder Aussage über Rechte: nachsehen, nicht erinnern.
+
+---
+
+## 🔑 Meta hat einen eigenen MCP-Server für Werbung
+
+**Kein Drittanbieter, keine eigene App, kein System-User-Token, kein App Review.**
+Veröffentlicht 29.04.2026, seit 16.07.2026 für alle offen, kostenlos. **Claude Code ist
+offiziell unterstützt** (neben ChatGPT, Claude und Perplexity).
+
+```
+https://mcp.facebook.com/ads
+```
+
+Eintragen mit `claude mcp add --transport http meta-ads https://mcp.facebook.com/ads --scope user`,
+danach `/mcp` → authentifizieren. **Der Assistent bestätigt das OAuth nicht.**
+
+🔴 **Im Zustimmungsdialog drei Stufen — nimm die kleinste, die reicht:**
+nur lesen · lesen + schreiben · lesen + schreiben + finanziell.
+➡️ **Standard ist „nur lesen".** Der Assistent legt ohnehin keine Kampagne an und gibt kein Geld
+aus — ein Schreibrecht wäre eine Fähigkeit, die per Regel nie benutzt werden darf. Reines Risiko
+ohne Gegenwert.
+
+✅ **Warum der offizielle Weg sicherer ist als jeder Community-Server:** Es liegt **kein Token auf
+der Festplatte**. OAuth läuft zwischen Claude und Meta, verfällt nach rund 60 Tagen von selbst und
+ist bei Meta einzeln widerrufbar. Ein vergessener Zugang stirbt also von allein.
+⛔ **Zum Vergleich, warum die Community-Server ausscheiden:** Der meistgenutzte (`pipeboard`) läuft
+über einen **fremden gehosteten Dienst** mit eigenem Login, das Werbekonto bleibt dort dauerhaft
+verbunden, und das Token steht laut dessen eigener Anleitung **im Klartext in der URL**. Eine
+fremde Firma zwischen dir und dem Werbebudget.
+⛔ Und generell: Ein Token in `claude mcp add -e …` landet **im Klartext** in `~/.claude.json`
+**und in der PowerShell-Historie**. Geltungsbereich dann zwingend `local` oder `user`, **nie
+`project`** — das schreibt `.mcp.json` in den Markenordner, und der ist ein Git-Repo.
+
+**Was der Agent darf, wird bei Meta gesteuert, nicht im Client:**
+Business Suite → Einstellungen → **Integrationen → MCP-Server für Werbung** → Werbekonto wählen →
+Aktionen zulassen oder blockieren. Zwei eingebaute Bremsen:
+- **Erstellte Anzeigen sind standardmäßig pausiert**, bis der Inhaber sie live schaltet.
+- **Budgetänderungen lassen sich deckeln** („Ändere Budgets über diesem Betrag → Blockiert").
+
+⚠️ **Der MCP ist kein Startwerkzeug.** Er liest und schreibt Kampagnendaten — solange eine Marke
+kein Werbekonto, keinen Pixel und keine laufende Anzeige hat, liefert er nichts. Nutzen entsteht
+etwa **zwei bis drei Wochen nach dem Anzeigenstart**, wenn es Zahlen auszuwerten gibt.
 
 ---
 
@@ -81,27 +130,6 @@ gelesen. Es beweist nur, dass **`PageView`** ankommt.
 
 ⛔ **Conversions-API-Gateway nicht buchen.** Das ist ein selbst gehosteter AWS-Server auf eigene
 Kosten. Die CAPI ist beim Datensatz ohnehin aktiv, der Shopify-Kanal liefert serverseitig.
-
----
-
-## Vor dem ersten Werbeeuro — was Ads sichtbar machen
-
-🔑 **Werbung ist kein neutraler Kanal, sie erzeugt Prüfbarkeit.** Solange niemand die Seite
-besucht, findet auch niemand einen Verstoß. Ads erzeugen genau die Aufmerksamkeit, aus der
-Abmahnungen entstehen.
-
-**Deshalb erst schalten, wenn `launch-pruefung` grün ist** — insbesondere:
-- **LUCID:** die **Marke namentlich** eingetragen (§ 9 Abs. 5 VerpackG). Das Register ist
-  öffentlich, ein Mitbewerber sieht die Lücke ohne Testkauf.
-- **Rechtstexte lokal erreichbar** — nicht hinter einem Passwortschutz.
-- **Consent Mode v2**, Pixel lädt erst nach Einwilligung.
-
-## KI-Inhalte kennzeichnen
-
-Seit **02.08.2026** gelten die Transparenzpflichten des EU AI Act (VO (EU) 2024/1689, Art. 50).
-KI-generiertes Bild-, Ton- oder Videomaterial muss als solches offengelegt werden; Metas
-Anzeigenformulare haben dafür ein Feld. Details und die Grenze zur erfundenen Bewertung: Skill
-`ugc-video`.
 
 ---
 

@@ -1,0 +1,94 @@
+{%- liquid
+  assign texte = section.settings.texte | split: '|'
+  assign tempo = section.settings.tempo
+-%}
+
+<div class="kklauf" style="--kk-bg: {{ section.settings.background_color }}; --kk-fg: {{ section.settings.text_color }}; --kk-tempo: {{ tempo }}s;">
+  <div class="kklauf__spur" aria-hidden="true">
+    {%- for durchlauf in (1..2) -%}
+      <div class="kklauf__gruppe">
+        {%- for t in texte -%}
+          {%- assign sauber = t | strip -%}
+          {%- if sauber != blank -%}
+            <span class="kklauf__eintrag">{{ sauber }}</span>
+          {%- endif -%}
+        {%- endfor -%}
+      </div>
+    {%- endfor -%}
+  </div>
+  <p class="visually-hidden">
+    {%- for t in texte -%}{{ t | strip }}. {% endfor -%}
+  </p>
+</div>
+
+{% stylesheet %}
+  .kklauf {
+    display: block;
+    inline-size: 100%;
+    overflow: hidden;
+    background: var(--kk-bg, #22201d);
+    color: var(--kk-fg, #f7f4ee);
+    padding-block: 0.6rem;
+  }
+
+  .kklauf__spur {
+    display: flex;
+    inline-size: max-content;
+    animation: kklauf-zug var(--kk-tempo, 40s) linear infinite;
+  }
+
+  .kklauf:hover .kklauf__spur {
+    animation-play-state: paused;
+  }
+
+  .kklauf__gruppe {
+    display: flex;
+    flex: 0 0 auto;
+  }
+
+  .kklauf__eintrag {
+    display: inline-flex;
+    align-items: center;
+    padding-inline: 2.25rem;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  @keyframes kklauf-zug {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .kklauf__spur {
+      animation: none;
+      inline-size: 100%;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .kklauf__gruppe:last-child {
+      display: none;
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Laufband",
+  "tag": "aside",
+  "class": "section-kklauf",
+  "enabled_on": { "groups": ["header"] },
+  "settings": [
+    { "type": "paragraph", "content": "Eintraege durch einen senkrechten Strich trennen." },
+    { "type": "textarea", "id": "texte", "label": "Eintraege", "default": "Von Hand geflochten | Versand kostenlos | Lieferung 8 bis 14 Werktage | 30 Tage Widerrufsrecht" },
+    { "type": "range", "id": "tempo", "min": 15, "max": 90, "step": 5, "unit": "s", "label": "Dauer eines Durchlaufs", "default": 40 },
+    { "type": "color", "id": "background_color", "label": "Hintergrund", "default": "#22201d" },
+    { "type": "color", "id": "text_color", "label": "Text", "default": "#f7f4ee" }
+  ],
+  "presets": [{ "name": "Laufband" }]
+}
+{% endschema %}

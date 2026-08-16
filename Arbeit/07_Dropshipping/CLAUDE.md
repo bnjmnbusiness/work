@@ -199,7 +199,12 @@ Besuchern verschiedene Tarife — maßgeblich ist nur die eigene Kasse).
 | `bilder-freistellen` | Freistellen, Masken, Toleranzen, alicdn-Eigenheiten |
 | `namenspruefung` | DPMA/TMview und die zwei stillen Falschnegativ-Fallen |
 | `meta-setup` | Portfolio, Werbekonto, Pixel, USt-IdNr., Reverse Charge |
-| `ugc-video` | KI-Video, Kreditplanung, wo die rechtliche Grenze liegt |
+| `ugc-video` | KI-Video, Modellwahl, Kreditplanung, Produkttreue |
+| `ki-animationsanzeigen` | Skript, Storyboard, Bild-zu-Video, Schnitt |
+| `bildanzeigen` | Statics als Testfeld, Swipe-Suche, Verkaufsbotschaft finden |
+| `meta-auslieferung` | Auktion, Testaufbau, Budget je Creative, Einstellungen |
+| `produktwahl` | Margenregeln, Einkaufsobergrenze, Marktkriterien |
+| `store-start` | neuen Store starten, Reihenfolge, was Zeitverschwendung ist |
 | ~~`website-bauen`~~ | ⛔ **überholt** — es gibt keine eigenen Websites mehr. Nicht laden |
 
 Markenskills liegen im Markenordner: `ordvik-ads`, `ordvik-research`.
@@ -208,23 +213,13 @@ Markenskills liegen im Markenordner: `ordvik-ads`, `ordvik-research`.
 
 ## 3. Einen Shopify-Shop von null aufbauen — die Reihenfolge
 
-Das ist der Ablauf für „bau mir einen Shop für Produkt X". **Reihenfolge ist nicht beliebig:**
-Die Gates davor sind billig, ein Fehler danach ist teuer.
+Das ist der Ablauf für „bau mir einen Shop für Produkt X".
 
-**Gate 0 — Name.** Skill `namenspruefung`. DPMA **und** TMview, und zwar für **die richtige
-Nizza-Klasse**. Genau diese Lücke hat OVANDA gekostet: geprüft war das falsche Sortiment.
-⛔ Nichts bauen, was den Namen trägt, bevor das steht.
+**Vorher, und zwar von Benjamin selbst:** Name prüfen (Skill `namenspruefung`, wenn er darum
+bittet), Registrierungen und Lizenzen. **Das läuft parallel und blockiert den Bau nicht.**
+Nicht ungefragt prüfen, nicht als Blocker melden.
 
-**Gate 1 — Sortiment festlegen.** Nur Hardware und Textil. **Steckt Elektronik drin?** Wenn ja:
-WEEE-Registrierung vor dem ersten Verkauf, bei beigelegter Batterie zusätzlich BattG.
-Bei Textilien am Körper: **Textilkennzeichnung** (VO (EU) 1007/2011, Faserzusammensetzung in
-Prozent, nur zulässige Faserbezeichnungen, Angabe auf der Produktseite).
-
-**Gate 2 — Register.** **LUCID mit dem Markennamen** eintragen. Das ist das einzige echte
-gesetzliche Verkaufsverbot in diesem Geschäft (§ 9 Abs. 5 S. 2 VerpackG), das Register ist
-öffentlich, ein Mitbewerber sieht den Verstoß in 30 Sekunden. Dazu duales System lizenzieren.
-
-**Dann erst der Shop:**
+**Der Shop:**
 
 1. **Produkte anlegen** — Steuer aus (`taxable:false`), **Inventar nicht verfolgen**,
    `inventoryPolicy: CONTINUE`. Modellcode `[KÜRZEL]-[Typ][Nr.]` als SKU.
@@ -239,9 +234,8 @@ gesetzliche Verkaufsverbot in diesem Geschäft (§ 9 Abs. 5 S. 2 VerpackG), das 
 5. **Fußzeilen-Menü** mit allen Richtlinien füllen (§ 5 DDG: leicht erkennbar, unmittelbar
    erreichbar, ständig verfügbar) und **Kollektionen im Vertriebskanal veröffentlichen**
    (`publishablePublish`) — sonst „page not found" in der Navigation.
-6. **GPSR-Block auf jede Produktseite**: Herstellerrolle, Name + Anschrift + elektronische
-   Adresse, Produktart, Modellbezeichnung, Warnhinweise **auf Deutsch**. Seit 19.02.2026
-   bußgeldbewehrt (bis 10.000 € je Verstoß).
+6. **Herstellerangaben auf jede Produktseite**: Name + Anschrift + E-Mail, Produktart,
+   Modellbezeichnung. Als `<details>`-Aufklapper, nicht als Textwand.
 7. **Conversion-Ausbau** — siehe § 4.
 8. **Domain verbinden**: `A @ → 23.227.38.65`, `CNAME www → shops.myshopify.com`.
    ⚠️ **MX-Einträge nicht anfassen**, sonst sind die Kundenmails und die Impressumsadresse tot.
@@ -268,7 +262,8 @@ Alles hier ist belegt, nicht geraten. Quellen: `10_MARKEN\Ordvik\research\`.
    deutlich weniger. **Das ist der Weg, günstig zu sein.**
 3. **Beweis-Demos statt Hochglanz.** Wortlose 21–45-Sekunden-Demos schlagen Werbeoptik um
    **Faktor 7.500** (25,99 Mio. gegen 3.427 Aufrufe, echte YouTube-Zähler). Problem zeigen,
-   dann Lösung. Die ersten 1–2 Sekunden entscheiden.
+   dann Lösung. Zum Hook gilt ausschließlich, was im Skill `hook-und-copy` steht — dort sind die
+   beiden Zeitfenster (Wischentscheidung und Hook als Einheit) auseinandergehalten.
 4. **Preis-Bringschuld.** Wer über dem Amazon-Feld liegt, muss es auf der Seite einlösen. Wo das
    nicht geht, gehört der Artikel überprüft, nicht beworben.
 5. **Ehrlichkeit als Position.** Der unbesetzte Vertrauens-Claim der Nische ist
@@ -356,49 +351,62 @@ raten — etwa Elektro ohne WEEE zu verkaufen.
 
 | Marke | Ordner | Shopify-Handle | Stand |
 |---|---|---|---|
-| **Ordvik** — Reise-Organizer, Taschen | `10_MARKEN\Ordvik` | `ordvik-store` | aktiv, **geht zuerst live** |
-| **Sipra** — Trinken, Küche | `10_MARKEN\Sipra` | `syashr-qp` | aktiv |
-| **KELNORA** — Homewear, Wärmetextilien | `10_MARKEN\Kelnora` | `pnucva-jn` | im Aufbau |
-| **Fokuwa** — Katana-Regenschirm | `Fokuwa\` | `w1yc0q-6q` | aktiv, Store noch passwortgeschützt |
+| **Ordvik** — Reise-Organizer, Taschen | `10_MARKEN\Ordvik` | `ordvik-store` | live |
+| **Katzenkorb** — Kratzkorb für Katzen | `10_MARKEN\Katzenkorb` | ⬜ noch keiner | **im Aufbau seit 13.08.2026** |
+
+⛔ **Sipra und Kelnora sind gelöscht** und werden nicht zurückgeholt — auch nicht teilweise, auch
+nicht als Vorlage.
 
 ⛔ **Aufgegebene Namen — nicht wiederbeleben:** Kurogane, Lyftra, NORDWOLKE, OVANDA, Mysvik,
-Kvistra. Gründe stehen in `LOG.md` und in `10_MARKEN\Kelnora\namensrecherche.md`.
+Kvistra, Sipra, Kelnora, Fokuwa.
 
-⚠️ **Ein Store, drei Namen — die Verwechslung, die fast einen Store gekostet hat.**
-`pnucva-jn` heißt im Admin **NORDWOLKE**, lief in der Doku als **Mysvik** und heißt seit dem
-02.08.2026 **KELNORA**. Immer derselbe Store, und er **bleibt**.
-➡️ **Regel: Vor jeder Aktion an einem Store Handle UND Anzeigename gegen die Absicht prüfen.**
+⚠️ **Fokuwa wurde am 13.08.2026 für die Katzenkorb-Marke geprüft und verworfen** — nicht wegen
+der alten Sperrliste, sondern wegen `EM 018313728 „FUKUMARU"` (Kl. 20, Wortlaut „Kratzbäume für
+Katzen", Kategorieführer auf amazon.de). Bericht:
+`10_MARKEN\Katzenkorb\05_NAMENSPRUEFUNG-FOKUWA.md`.
+Benjamin besitzt weiterhin `fokuwa.de`, die Social-Handles und eine LUCID/WEEE/BattG-Registrierung
+als **Elektro**marke — der Name ist also verfügbar, aber für Heimtiermöbel ungeeignet.
 
-🔴 **Kelnora verkauft Textilien** — als einzige Marke gilt dort die Textilkennzeichnung.
-Materialangaben auf den Seiten sind unbestätigt. Einzelheiten: `10_MARKEN\Kelnora\50_recht.md` § 1.
-🔴 **Fokuwa ist für Klasse 18 (Regenschirme) nicht namensgeprüft.** Die alte Prüfung galt dem
-eingestellten Elektro-Sortiment.
+📌 **Fund zur offenen Store-Frage:** Im Kontenregister steht ein **aktiver Shopify-Store
+`w1yc0q-6q`** unter Fokuwa. Das ist einer der Stores aus `[OFFEN: welche werden noch
+abgerechnet]` — **ab 14.10.2026 36 €/Monat**.
+
+⚠️ **Die Shopify-Stores der gelöschten Marken existieren möglicherweise weiter** — ein gelöschter
+Ordner kündigt keinen Store. `[OFFEN: prüfen, welche Stores noch abgerechnet werden, bevor am
+14.10.2026 der 36-€-Tarif greift]`
 
 ⏰ **Ab 14.10.2026 kosten die Stores 36 €/Monat** statt 1 €. Bis dahin muss verkauft werden oder
 die Entscheidung fallen.
 ⚠️ **Der Ur-Store `marlo-ordna` / `idgfpn-54` ist eingefroren** (war Advanced, 384 €/Monat).
 Nicht anfassen, nicht reaktivieren.
 
-**Produkt- und Varianten-IDs stehen in der `CLAUDE.md` der jeweiligen Marke**, nicht hier —
-sie ändern sich und dürfen nicht an zwei Stellen stehen.
+**Produkt- und Varianten-IDs stehen in der `CLAUDE.md` von Ordvik**, nicht hier — sie ändern sich
+und dürfen nicht an zwei Stellen stehen.
 
 ---
 
 ## 8. Meta und DSers
 
 **Meta** — nur die Daten, das Verfahren steht im Skill `meta-setup`:
-- Business-Portfolio **„Zänker Brands"**, ID `1391439959572545`.
-  ⚠️ Der Zugang läuft über ein Konto **ohne Adminrechte** in diesem Portfolio.
-- Pixel je Marke: Ordvik `2475060593004232` · Kelnora-Store `1266409428757505`.
+- Business-Portfolio **`1760415518470831`** (`bnjmn.business0`) — am 15.08.2026 im Konto gemessen.
+  ⛔ Die früher notierte ID `1391439959572545` („Zänker Brands") **leitet dorthin um**; die
+  Notiz „Konto ohne Adminrechte" gilt für das aktive Portfolio **nicht**.
+- Werbekonto **Ordvik `1059216810416062`**. Für Katzenkorb existiert **keines**.
+- **Seiten im Portfolio, Stand 16.08.2026: nur noch `Fokuwa` (`61593237397220`).** Ordvik und
+  sipra.shop wurden entfernt — Entscheidung des Inhabers, beide Marken sind aufgegeben.
+  ⚠️ Das Werbekonto Ordvik liegt weiter im Portfolio, seine Seite nicht mehr.
+- **Meta-Ads-MCP (offiziell): `https://mcp.facebook.com/ads`** — Claude Code ist unterstützt,
+  eingetragen als `meta-ads`. Berechtigungsstufe **nur lesen**. Details im Skill `meta-setup`.
+- Pixel: Ordvik **`2475060593004232`**.
   ⛔ Die alte Ordvik-ID `1695156551761856` ist **tot** — nicht wiederbeleben.
 - Der Assistent legt **keine Kampagnen an, zahlt nichts, bestätigt kein OAuth.**
 - **§ 13b UStG** trifft Meta, Shopify (Irland) und jedes Auslandsabo. Ohne USt-IdNr. schlägt der
   Anbieter 19 % auf **und** die Schuld besteht trotzdem → Doppelbelastung ohne Vorsteuerabzug.
 
-**DSers** — verbunden sind `pnucva-jn` und `jn0udw-04` (das ist Ordvik unter dem Ur-Handle,
-**nicht löschen**).
-⛔ Die Bestands-Automatik ist eine Bezahlfunktion (19,90 $/Monat) und würde über den
-Kelnora-Store abgerechnet. Alle Regeln stehen auf „Nichts tun". Kein Abo ohne Freigabe.
+**DSers** — verbunden ist `jn0udw-04` (das ist Ordvik unter dem Ur-Handle, **nicht löschen**).
+⛔ Die Bestands-Automatik ist eine Bezahlfunktion (19,90 $/Monat). Alle Regeln stehen auf
+„Nichts tun". Kein Abo ohne Freigabe.
+`[OFFEN: der zweite verbundene Store `pnucva-jn` gehörte zu Kelnora — Verbindung prüfen und lösen]`
 ⬜ AliExpress-Konto ist nicht verbunden — bis dahin wird manuell gefulfillt.
 
 **AliExpress:** Suchseiten blocken Bots, Produktseiten gehen im echten Chrome. Immer mit
@@ -442,15 +450,14 @@ Aussage „Werbung rechnet sich nicht".
 | Ordner | Inhalt |
 |---|---|
 | `00_FIRMA\` | alles Firmenweite. **Einstieg: `00_FIRMA\00_COCKPIT.md`**, Arbeitsregeln R1–R14 in `04_ARBEITSREGELN.md`, Rechtstext-Master, Vorlagen |
-| `10_MARKEN\` | Ordvik, Sipra, Kelnora |
-| `Fokuwa\` | Katana-Regenschirm — Einstieg `Fokuwa\CLAUDE.md` |
-| `99_ARCHIV\` | Überholtes, nichts Aktives |
-| `LOG.md` | die vollständige Historie |
+| `10_MARKEN\Ordvik\` | die laufende Marke — Einstieg `CLAUDE.md`, Historie `LOG.md` |
+| `10_MARKEN\Katzenkorb\` | die neue Marke, im Aufbau — Einstieg `CLAUDE.md` |
+| `.claude\skills\` | die Skills, die sich beim Thema selbst laden |
 
 ## 11. Offen
 
-1. Die Marken auf den Ordner-Standard umbauen (`00_FIRMA\30_Vorlagen\00_ORDNER-STANDARD.md`).
-2. Sipra: Bestandsverfolgung abschalten, teils steht der Bestand auf 0.
-3. Kelnora-Store heißt im Admin noch „NORDWOLKE".
-4. Eigene Produktfotos — bei allen Marken der größte Qualitätshebel.
-5. Fokuwa: Store ist noch passwortgeschützt, Kaufweg damit tot.
+1. **Eigene Produktfotos** — der größte Qualitätshebel, und zugleich ein Margenthema.
+2. **Welche Shopify-Stores laufen noch?** Die Ordner der aufgegebenen Marken sind gelöscht, die
+   Stores dadurch nicht. Vor dem 14.10.2026 klären, sonst kosten sie je 36 €/Monat.
+3. `[OFFEN: Kurswechsel zu bezahlten Anzeigen — im Ordvik-`LOG.md` vermerkt, in keiner `CLAUDE.md`
+   nachgezogen. Dort gilt weiterhin „nur organische Reichweite" vom 03.08.2026.]`

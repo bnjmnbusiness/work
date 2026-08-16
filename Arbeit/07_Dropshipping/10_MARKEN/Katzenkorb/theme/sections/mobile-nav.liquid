@@ -1,0 +1,203 @@
+<mobile-nav-bar class="kknav" style="--kk-bg: {{ section.settings.background_color }}; --kk-fg: {{ section.settings.text_color }}; --kk-accent: {{ section.settings.accent_color }};">
+  <nav class="kknav__bar" aria-label="{{ section.settings.aria_label }}">
+    {%- for block in section.blocks -%}
+      {%- liquid
+        assign target = block.settings.link
+        if block.settings.anchor != blank
+          assign target = block.settings.anchor
+        endif
+      -%}
+      <a class="kknav__item" href="{{ target }}" {{ block.shopify_attributes }}>
+        <span class="kknav__icon" aria-hidden="true">
+          {%- case block.settings.icon -%}
+            {%- when 'home' -%}
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 10.5 12 3l9 7.5"/><path d="M5.5 9.5V20h13V9.5"/></svg>
+            {%- when 'info' -%}
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><path d="M12 7.6v.8"/></svg>
+            {%- when 'ruler' -%}
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2.5" y="8" width="19" height="8" rx="1"/><path d="M7 8v3M11 8v4M15 8v3M19 8v4"/></svg>
+            {%- when 'cart' -%}
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 4h2.2l2.3 11h10L20 7H6.2"/><circle cx="9.5" cy="19" r="1.4"/><circle cx="17" cy="19" r="1.4"/></svg>
+            {%- else -%}
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12h16"/><path d="M12 4v16"/></svg>
+          {%- endcase -%}
+        </span>
+        <span class="kknav__label">{{ block.settings.label }}</span>
+        {%- if block.settings.show_cart_count -%}
+          <span class="kknav__count" data-cart-count hidden>0</span>
+        {%- endif -%}
+      </a>
+    {%- endfor -%}
+  </nav>
+</mobile-nav-bar>
+
+{% javascript %}
+  class MobileNavBar extends HTMLElement {
+    connectedCallback() {
+      this.badges = this.querySelectorAll('[data-cart-count]');
+      if (!this.badges.length) return;
+
+      this.refresh();
+      this.onCartUpdate = () => this.refresh();
+      document.addEventListener('cart:update', this.onCartUpdate);
+      document.addEventListener('variant:update', this.onCartUpdate);
+      window.addEventListener('pageshow', this.onCartUpdate);
+    }
+
+    disconnectedCallback() {
+      document.removeEventListener('cart:update', this.onCartUpdate);
+      document.removeEventListener('variant:update', this.onCartUpdate);
+      window.removeEventListener('pageshow', this.onCartUpdate);
+    }
+
+    async refresh() {
+      let count = 0;
+      try {
+        const cart = await fetch(window.Shopify.routes.root + 'cart.js').then((r) => r.json());
+        count = cart.item_count || 0;
+      } catch (e) {
+        return;
+      }
+      this.badges.forEach((b) => {
+        b.textContent = String(count);
+        b.toggleAttribute('hidden', count === 0);
+      });
+    }
+  }
+
+  if (!customElements.get('mobile-nav-bar')) {
+    customElements.define('mobile-nav-bar', MobileNavBar);
+  }
+{% endjavascript %}
+
+{% stylesheet %}
+  .kknav {
+    display: none;
+  }
+
+  .kknav__bar {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: 1fr;
+    background: var(--kk-bg, #fffdf9);
+    color: var(--kk-fg, #22201d);
+    border-block-start: 1px solid rgb(34 32 29 / 14%);
+    box-shadow: 0 -6px 22px rgb(20 18 16 / 8%);
+  }
+
+  .kknav__item {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.2rem;
+    min-block-size: 3.5rem;
+    padding: 0.45rem 0.25rem;
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .kknav__icon svg {
+    inline-size: 1.375rem;
+    block-size: 1.375rem;
+    display: block;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .kknav__label {
+    font-size: 0.6875rem;
+    letter-spacing: 0.04em;
+    line-height: 1;
+  }
+
+  .kknav__count {
+    position: absolute;
+    inset-block-start: 0.35rem;
+    inset-inline-start: 50%;
+    margin-inline-start: 0.35rem;
+    min-inline-size: 1.1rem;
+    padding: 0 0.25rem;
+    border-radius: 999px;
+    background: var(--kk-accent, #a6763f);
+    color: #fffdf9;
+    font-size: 0.6875rem;
+    line-height: 1.1rem;
+    text-align: center;
+  }
+
+  .kknav__count[hidden] {
+    display: none;
+  }
+
+  @media screen and (max-width: 749px) {
+    :root {
+      --kk-nav-height: 3.5rem;
+    }
+
+    .kknav {
+      display: block;
+      position: fixed;
+      inset-inline: 0;
+      inset-block-end: 0;
+      z-index: 40;
+      padding-block-end: env(safe-area-inset-bottom);
+      background: var(--kk-bg, #fffdf9);
+    }
+
+    body {
+      padding-block-end: 3.5rem;
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Mobile Navigationsleiste",
+  "tag": "section",
+  "class": "section-kknav",
+  "settings": [
+    { "type": "text", "id": "aria_label", "label": "Vorlesehilfe", "default": "Schnellnavigation" },
+    { "type": "header", "content": "Farben" },
+    { "type": "color", "id": "background_color", "label": "Hintergrund", "default": "#fffdf9" },
+    { "type": "color", "id": "text_color", "label": "Text", "default": "#22201d" },
+    { "type": "color", "id": "accent_color", "label": "Akzent", "default": "#a6763f" }
+  ],
+  "blocks": [
+    {
+      "type": "item",
+      "name": "Eintrag",
+      "settings": [
+        { "type": "text", "id": "label", "label": "Beschriftung", "default": "Start" },
+        { "type": "url", "id": "link", "label": "Ziel" },
+        { "type": "text", "id": "anchor", "label": "Sprungmarke statt Ziel", "info": "Beispiel: #angebot" },
+        {
+          "type": "select",
+          "id": "icon",
+          "label": "Symbol",
+          "options": [
+            { "value": "home", "label": "Haus" },
+            { "value": "info", "label": "Info" },
+            { "value": "ruler", "label": "Massband" },
+            { "value": "cart", "label": "Warenkorb" }
+          ],
+          "default": "home"
+        },
+        { "type": "checkbox", "id": "show_cart_count", "label": "Warenkorbzaehler zeigen", "default": false }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Mobile Navigationsleiste",
+      "blocks": [
+        { "type": "item", "settings": { "label": "Start", "icon": "home", "anchor": "/" } },
+        { "type": "item", "settings": { "label": "Warum", "icon": "info", "anchor": "#warum" } },
+        { "type": "item", "settings": { "label": "Groessen", "icon": "ruler", "anchor": "#groessen" } },
+        { "type": "item", "settings": { "label": "Warenkorb", "icon": "cart", "anchor": "/cart", "show_cart_count": true } }
+      ]
+    }
+  ]
+}
+{% endschema %}

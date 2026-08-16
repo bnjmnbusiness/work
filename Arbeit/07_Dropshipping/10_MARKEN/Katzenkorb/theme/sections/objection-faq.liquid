@@ -1,0 +1,173 @@
+<section class="kkfaq" style="--kk-paper: {{ section.settings.background_color }}; --kk-ink: {{ section.settings.text_color }}; --kk-accent: {{ section.settings.accent_color }};">
+  <div class="kkfaq__inner">
+    <div class="kkfaq__head">
+      {%- if section.settings.eyebrow != blank -%}
+        <p class="kkfaq__eyebrow">{{ section.settings.eyebrow }}</p>
+      {%- endif -%}
+      <h2 class="kkfaq__title">{{ section.settings.heading }}</h2>
+    </div>
+
+    <div class="kkfaq__list">
+      {%- for block in section.blocks -%}
+        <details class="kkfaq__item" {% if forloop.first and section.settings.open_first %}open{% endif %} {{ block.shopify_attributes }}>
+          <summary class="kkfaq__q">
+            <span>{{ block.settings.question }}</span>
+            <span class="kkfaq__icon" aria-hidden="true"></span>
+          </summary>
+          <div class="kkfaq__a">{{ block.settings.answer }}</div>
+        </details>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% stylesheet %}
+  .kkfaq {
+    background: var(--kk-paper, #f7f4ee);
+    color: var(--kk-ink, #22201d);
+    padding-block: clamp(3.5rem, 9vw, 7rem);
+  }
+
+  .kkfaq__inner {
+    max-width: 62rem;
+    margin-inline: auto;
+    padding-inline: clamp(1.25rem, 4vw, 3rem);
+  }
+
+  .kkfaq__eyebrow {
+    margin: 0 0 1rem;
+    font-size: 0.78125rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    opacity: 0.55;
+  }
+
+  .kkfaq__title {
+    margin: 0 0 clamp(2rem, 5vw, 3.25rem);
+    font-size: clamp(1.8rem, 4.6vw, 3.1rem);
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+
+  .kkfaq__item {
+    border-block-end: 1px solid rgb(34 32 29 / 14%);
+  }
+
+  .kkfaq__item:first-child {
+    border-block-start: 1px solid rgb(34 32 29 / 14%);
+  }
+
+  .kkfaq__q {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1.5rem;
+    padding-block: 1.35rem;
+    cursor: pointer;
+    list-style: none;
+    font-size: clamp(1.0625rem, 2vw, 1.25rem);
+    font-weight: 600;
+    line-height: 1.35;
+  }
+
+  .kkfaq__q::-webkit-details-marker {
+    display: none;
+  }
+
+  .kkfaq__q:focus-visible {
+    outline: 3px solid var(--kk-accent, #a6763f);
+    outline-offset: 2px;
+  }
+
+  .kkfaq__icon {
+    position: relative;
+    flex: 0 0 auto;
+    inline-size: 1.125rem;
+    block-size: 1.125rem;
+  }
+
+  .kkfaq__icon::before,
+  .kkfaq__icon::after {
+    content: '';
+    position: absolute;
+    inset-block-start: 50%;
+    inset-inline: 0;
+    block-size: 1.5px;
+    background: var(--kk-accent, #a6763f);
+    transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .kkfaq__icon::after {
+    transform: rotate(90deg);
+  }
+
+  .kkfaq__item[open] .kkfaq__icon::after {
+    transform: rotate(0deg);
+  }
+
+  .kkfaq__a {
+    padding-block-end: 1.6rem;
+    max-width: 60ch;
+    font-size: 1.0625rem;
+    line-height: 1.62;
+    opacity: 0.82;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .kkfaq__item[open] .kkfaq__a {
+      animation: kkfaq-open 320ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+  }
+
+  @keyframes kkfaq-open {
+    from {
+      opacity: 0;
+      transform: translateY(-0.4rem);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Einwaende FAQ",
+  "tag": "section",
+  "class": "section-kkfaq",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Kicker", "default": "Bevor du fragst" },
+    { "type": "text", "id": "heading", "label": "Ueberschrift", "default": "Die Fragen, die wirklich kommen" },
+    { "type": "checkbox", "id": "open_first", "label": "Erste Frage offen zeigen", "default": true },
+    { "type": "header", "content": "Farben" },
+    { "type": "color", "id": "background_color", "label": "Hintergrund", "default": "#f7f4ee" },
+    { "type": "color", "id": "text_color", "label": "Text", "default": "#22201d" },
+    { "type": "color", "id": "accent_color", "label": "Akzent", "default": "#a6763f" }
+  ],
+  "blocks": [
+    {
+      "type": "qa",
+      "name": "Frage",
+      "settings": [
+        { "type": "text", "id": "question", "label": "Frage", "default": "Frage" },
+        { "type": "richtext", "id": "answer", "label": "Antwort", "default": "<p>Antwort</p>" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Einwaende FAQ",
+      "blocks": [
+        { "type": "qa", "settings": { "question": "Was, wenn sie ihn nicht anruehrt?", "answer": "<p>Das kommt vor. Manche Katzen gehen am ersten Tag hinein, manche brauchen zwei Wochen. Deshalb liegt eine Gewoehnungsanleitung bei - eine Seite, kein E-Book. Der haeufigste Grund ist der Standort: neben das Sofa, nicht in die Ecke. Und du hast 30 Tage Widerrufsrecht.</p>" } },
+        { "type": "qa", "settings": { "question": "Riecht er nach Fabrik?", "answer": "<p>Der meistgenannte Ablehnungsgrund in Foren ist der Geruch neuer Kratzmoebel. Unser Korb ist aus unbehandelter Naturfaser - keine Kunststoffbeschichtung, kein Klebstoffgeruch. Eine Katze riecht deutlich besser als du: was fuer dich neutral ist, kann fuer sie ein Grund sein, nicht ranzugehen.</p>" } },
+        { "type": "qa", "settings": { "question": "Ist er gross genug fuer meine Maine Coon?", "answer": "<p>Ehrlich gesagt: wahrscheinlich nicht. Unsere groesste Groesse misst 45 cm. Fuer Maine Coon und Ragdoll werden ab 55 cm empfohlen, damit die Katze sich vollstaendig strecken kann. Fuer normal grosse Katzen bis rund 10 kg passt L.</p>" } },
+        { "type": "qa", "settings": { "question": "Wir haben zwei Katzen - reicht einer?", "answer": "<p>Meistens nicht. Ein Platz laesst sich nicht teilen: wenn zwei Katzen einen Kratzplatz haben, weicht eine von beiden aus, und es ist immer dieselbe. Wenn du zwei nimmst, stell sie nicht nebeneinander, sondern in verschiedene Bereiche - sonst bleibt es ein Revier statt zwei.</p>" } },
+        { "type": "qa", "settings": { "question": "Wie lange dauert die Lieferung?", "answer": "<p>8 bis 14 Werktage nach Zahlungseingang, Versand innerhalb Deutschlands kostenlos. Du bekommst eine Sendungsverfolgung, sobald das Paket unterwegs ist.</p>" } },
+        { "type": "qa", "settings": { "question": "Wie pflege ich ihn?", "answer": "<p>Geflecht ausklopfen oder absaugen - keine Naesse, kein Reiniger, nicht in die Waschmaschine. Haare gehen mit einer Fusselrolle oder einem feuchten Gummihandschuh heraus. Lose Fasern in den ersten Wochen sind normal und hoeren auf.</p>" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

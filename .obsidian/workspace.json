@@ -11,10 +11,14 @@
             "id": "89f20ce7fc2d38c7",
             "type": "leaf",
             "state": {
-              "type": "empty",
-              "state": {},
+              "type": "markdown",
+              "state": {
+                "file": "Arbeit/07_Dropshipping/00_FIRMA/20_Finanzen/2026/00_JAHRESUEBERSICHT.md",
+                "mode": "source",
+                "source": false
+              },
               "icon": "lucide-file",
-              "title": "Neuer Tab"
+              "title": "00_JAHRESUEBERSICHT"
             }
           }
         ]
@@ -51,7 +55,7 @@
             "state": {
               "type": "search",
               "state": {
-                "query": "recht",
+                "query": "kvistra",
                 "matchingCase": false,
                 "explainSearch": false,
                 "collapseAll": false,
@@ -166,8 +170,14 @@
       "bases:Neue Base erstellen": false
     }
   },
-  "active": "89f20ce7fc2d38c7",
+  "active": "7c5527b9c89a32f2",
   "lastOpenFiles": [
+    "Arbeit/07_Dropshipping/10_MARKEN/Ordvik/00_LAUNCH-CHECKLISTE.md",
+    "Arbeit/07_Dropshipping/10_MARKEN/Ordvik/00_DEINE-KLICKS.md",
+    "blogs/ratgeber/fluessigkeiten-handgepaeck.md",
+    "blogs/ratgeber",
+    "blogs",
+    "Arbeit/07_Dropshipping/10_MARKEN/Katzenkorb/09_COPY-NEUBAU.md",
     "Arbeit/07_Dropshipping/10_MARKEN/Ordvik/assets/ads/hero-startseite-koffer.jpg",
     "Arbeit/07_Dropshipping/10_MARKEN/Ordvik/shopify-migration/blog/kofferpacken-checkliste.html",
     "Arbeit/07_Dropshipping/10_MARKEN/Ordvik/shopify-migration/blog/packwuerfel-was-sie-koennen.html",
@@ -177,8 +187,6 @@
     "Arbeit/07_Dropshipping/10_MARKEN/Ordvik/shopify-migration/blog",
     "Arbeit/07_Dropshipping/10_MARKEN/Ordvik/LOG.md.tmp.9372.abf60c566d48",
     "Arbeit/07_Dropshipping/10_MARKEN/Ordvik/LOG.md.tmp.9372.23512caaaf2f",
-    "Arbeit/07_Dropshipping/10_MARKEN/Ordvik/CLAUDE.md.tmp.9372.f62e75fc4dd4",
-    "Arbeit/07_Dropshipping/KIMI-UEBERGABE.md.tmp.5040.6c1de7a7a519",
     "Arbeit/07_Dropshipping/KIMI-UEBERGABE.md",
     "Arbeit/07_Dropshipping/99_ARCHIV/2026-08-03_aufraeumen/eingestellte-marken/Sipra/website/img/story.webp",
     "Arbeit/07_Dropshipping/99_ARCHIV/2026-08-03_aufraeumen/eingestellte-marken/Sipra/website/img/story.jpg",
@@ -189,7 +197,6 @@
     "Arbeit/07_Dropshipping/99_ARCHIV/2026-08-03_aufraeumen/eingestellte-marken/Sipra/website/img/riffelglas-gewellt.webp",
     "Arbeit/07_Dropshipping/99_ARCHIV/2026-08-03_aufraeumen/eingestellte-marken/Sipra/website/img/riffelglas-gewellt.jpg",
     "Arbeit/07_Dropshipping/99_ARCHIV/2026-08-03_aufraeumen/eingestellte-marken/Sipra/website/img/riffelglas-geriffelt.webp",
-    "Arbeit/07_Dropshipping/99_ARCHIV/2026-08-03_aufraeumen/eingestellte-marken/Sipra/website/img/riffelglas-geriffelt.jpg",
     "Arbeit/07_Dropshipping/99_ARCHIV/2026-08-03_aufraeumen/eingestellte-marken/Sipra/namensrecherche.md",
     "Arbeit/07_Dropshipping/99_ARCHIV/2026-08-03_aufraeumen/eingestellte-marken/Sipra/CLAUDE.md",
     "Arbeit/07_Dropshipping/99_ARCHIV/2026-08-03_aufraeumen/eingestellte-marken/Sipra/51_shopify-texte.md",
@@ -210,9 +217,6 @@
     "Arbeit/07_Dropshipping/99_ARCHIV/2026-08-03_aufraeumen/eingestellte-marken/Sipra/10_marke.md",
     "Arbeit/07_Dropshipping/99_ARCHIV/2026-08-03_aufraeumen/eingestellte-marken/Sipra/01_TODO.md",
     "Arbeit/07_Dropshipping/99_ARCHIV/2026-08-03_aufraeumen/eingestellte-marken/Sipra/00_FAKTEN.md",
-    "Arbeit/07_Dropshipping/99_ARCHIV/2026-08-03_aufraeumen/eingestellte-marken/Kvistra/CLAUDE.md",
-    "Arbeit/07_Dropshipping/99_ARCHIV/2026-08-03_aufraeumen/eingestellte-marken/Kvistra/50_recht.md",
-    "Arbeit/07_Dropshipping/99_ARCHIV/2026-08-03_aufraeumen/eingestellte-marken/Kvistra/30_shop.md",
-    "Arbeit/07_Dropshipping/99_ARCHIV/2026-08-03_aufraeumen/eingestellte-marken/Kvistra/02_LOG.md"
+    "Arbeit/07_Dropshipping/99_ARCHIV/2026-08-03_aufraeumen/eingestellte-marken/Kvistra/CLAUDE.md"
   ]
 }

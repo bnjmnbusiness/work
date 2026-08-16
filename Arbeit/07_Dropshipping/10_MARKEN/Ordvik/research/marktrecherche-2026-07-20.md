@@ -100,7 +100,7 @@ Die Rechtslage: GrundsÃ¤tzlich ist der Versender zustÃ¤ndig. Ist der Versend
 
 **Konkret zu tun:** Selbst bei LUCID registrieren (kostenlos, etwa 15 Minuten) und die Versandverpackung bei einem dualen System lizenzieren (Kleinstmenge, grob 18 bis 150 â‚¬ im Jahr). Das beseitigt das Problem unabhÃ¤ngig davon, wie die ZustÃ¤ndigkeitsfrage juristisch ausginge â€” und ist billiger als jede KlÃ¤rung. Eine formlose Anfrage bei der ZSVR ist danach optional zur Dokumentation, aber **kein Entlastungsbeweis**; verbindlich entscheidet die BehÃ¶rde nur auf fÃ¶rmlichen Antrag.
 
-Vor dem 12.08.2026 gegenprÃ¼fen, ob die neue EU-Verpackungsverordnung an dieser Konstellation etwas Ã¤ndert.
+Vor dem 15.08.2026 gegenprÃ¼fen, ob die neue EU-Verpackungsverordnung an dieser Konstellation etwas Ã¤ndert.
 
 ### c) Zoll â€” 3 â‚¬ je Warenkategorie, seit 01.07.2026
 

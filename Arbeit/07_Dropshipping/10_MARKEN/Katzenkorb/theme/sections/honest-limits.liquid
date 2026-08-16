@@ -1,0 +1,256 @@
+<section class="kklimits" style="--kk-paper: {{ section.settings.background_color }}; --kk-ink: {{ section.settings.text_color }}; --kk-accent: {{ section.settings.accent_color }};">
+  <div class="kklimits__inner">
+    <div class="kklimits__head">
+      {%- if section.settings.eyebrow != blank -%}
+        <p class="kklimits__eyebrow">{{ section.settings.eyebrow }}</p>
+      {%- endif -%}
+      <h2 class="kklimits__title">{{ section.settings.heading }}</h2>
+      {%- if section.settings.intro != blank -%}
+        <p class="kklimits__intro">{{ section.settings.intro }}</p>
+      {%- endif -%}
+    </div>
+
+    <div class="kklimits__cols">
+      <div class="kklimits__col kklimits__col--no">
+        <h3 class="kklimits__label">{{ section.settings.label_no }}</h3>
+        <ul class="kklimits__list">
+          {%- for block in section.blocks -%}
+            {%- if block.type == 'cannot' -%}
+              <li class="kklimits__item" {{ block.shopify_attributes }}>
+                <span class="kklimits__mark kklimits__mark--no" aria-hidden="true"></span>
+                {{ block.settings.text }}
+              </li>
+            {%- endif -%}
+          {%- endfor -%}
+        </ul>
+      </div>
+
+      <div class="kklimits__col kklimits__col--yes">
+        <h3 class="kklimits__label kklimits__label--accent">{{ section.settings.label_yes }}</h3>
+        <ul class="kklimits__list">
+          {%- for block in section.blocks -%}
+            {%- if block.type == 'can' -%}
+              <li class="kklimits__item" {{ block.shopify_attributes }}>
+                <span class="kklimits__mark kklimits__mark--yes" aria-hidden="true"></span>
+                {{ block.settings.text }}
+              </li>
+            {%- endif -%}
+          {%- endfor -%}
+        </ul>
+      </div>
+    </div>
+
+    {%- if section.settings.closer != blank -%}
+      <p class="kklimits__closer">{{ section.settings.closer }}</p>
+    {%- endif -%}
+  </div>
+</section>
+
+{% stylesheet %}
+  .kklimits {
+    background: var(--kk-paper, #22201d);
+    color: var(--kk-ink, #f7f4ee);
+    padding-block: clamp(3.5rem, 9vw, 7rem);
+  }
+
+  .kklimits__inner {
+    max-width: 68rem;
+    margin-inline: auto;
+    padding-inline: clamp(1.25rem, 4vw, 3rem);
+  }
+
+  .kklimits__head {
+    max-width: 46rem;
+    margin-block-end: clamp(2.5rem, 6vw, 4rem);
+  }
+
+  .kklimits__eyebrow {
+    margin: 0 0 1rem;
+    font-size: 0.78125rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    opacity: 0.6;
+  }
+
+  .kklimits__title {
+    margin: 0;
+    font-size: clamp(1.8rem, 4.6vw, 3.1rem);
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+
+  .kklimits__intro {
+    margin: 1.25rem 0 0;
+    font-size: clamp(1rem, 1.8vw, 1.1875rem);
+    line-height: 1.6;
+    opacity: 0.78;
+  }
+
+  .kklimits__cols {
+    display: grid;
+    gap: clamp(2rem, 5vw, 4rem);
+    grid-template-columns: 1fr;
+  }
+
+  .kklimits__label {
+    margin: 0 0 1.25rem;
+    padding-block-end: 0.75rem;
+    border-block-end: 1px solid currentcolor;
+    font-size: 0.875rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    opacity: 0.5;
+  }
+
+  .kklimits__label--accent {
+    color: var(--kk-accent, #d3a26a);
+    opacity: 1;
+  }
+
+  .kklimits__list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    gap: 0.9rem;
+  }
+
+  .kklimits__item {
+    display: grid;
+    grid-template-columns: 1.25rem 1fr;
+    gap: 0.75rem;
+    align-items: start;
+    font-size: 1.0625rem;
+    line-height: 1.5;
+  }
+
+  .kklimits__col--no .kklimits__item {
+    opacity: 0.55;
+  }
+
+  .kklimits__mark {
+    position: relative;
+    inline-size: 1rem;
+    block-size: 1rem;
+    margin-block-start: 0.3rem;
+    border-radius: 50%;
+  }
+
+  .kklimits__mark--no {
+    border: 1px solid currentcolor;
+  }
+
+  .kklimits__mark--no::before,
+  .kklimits__mark--no::after {
+    content: '';
+    position: absolute;
+    inset-block-start: 50%;
+    inset-inline: 22%;
+    block-size: 1px;
+    background: currentcolor;
+  }
+
+  .kklimits__mark--no::before {
+    transform: rotate(45deg);
+  }
+
+  .kklimits__mark--no::after {
+    transform: rotate(-45deg);
+  }
+
+  .kklimits__mark--yes {
+    background: var(--kk-accent, #d3a26a);
+  }
+
+  .kklimits__mark--yes::after {
+    content: '';
+    position: absolute;
+    inset-block-start: 26%;
+    inset-inline-start: 32%;
+    inline-size: 26%;
+    block-size: 46%;
+    border-inline-end: 2px solid #17150f;
+    border-block-end: 2px solid #17150f;
+    transform: rotate(45deg);
+  }
+
+  .kklimits__closer {
+    margin: clamp(2.5rem, 6vw, 4rem) 0 0;
+    padding-inline-start: clamp(1rem, 3vw, 2rem);
+    border-inline-start: 2px solid var(--kk-accent, #d3a26a);
+    max-width: 48rem;
+    font-size: clamp(1.05rem, 2vw, 1.35rem);
+    line-height: 1.5;
+  }
+
+  @media screen and (min-width: 750px) {
+    .kklimits__cols {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .kklimits__col {
+      opacity: 0;
+      transform: translateY(1.5rem);
+      animation: kklimits-in linear both;
+      animation-timeline: view();
+      animation-range: entry 12% cover 36%;
+    }
+  }
+
+  @keyframes kklimits-in {
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Was er nicht kann",
+  "tag": "section",
+  "class": "section-kklimits",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Kicker", "default": "Ehrlich gesagt" },
+    { "type": "text", "id": "heading", "label": "Ueberschrift", "default": "Was er nicht kann" },
+    { "type": "textarea", "id": "intro", "label": "Einleitung", "default": "Damit hier nichts steht, was spaeter nicht haelt. In dieser Kategorie stehen viele Saetze, die niemand belegt hat." },
+    { "type": "text", "id": "label_no", "label": "Label links", "default": "Behaupten wir nicht" },
+    { "type": "text", "id": "label_yes", "label": "Label rechts", "default": "Das kann er" },
+    { "type": "textarea", "id": "closer", "label": "Schlusssatz", "default": "Mehr behaupten wir nicht. Weniger braucht es auch nicht." },
+    { "type": "header", "content": "Farben" },
+    { "type": "color", "id": "background_color", "label": "Hintergrund", "default": "#22201d" },
+    { "type": "color", "id": "text_color", "label": "Text", "default": "#f7f4ee" },
+    { "type": "color", "id": "accent_color", "label": "Akzent", "default": "#d3a26a" }
+  ],
+  "blocks": [
+    {
+      "type": "cannot",
+      "name": "Behaupten wir nicht",
+      "settings": [{ "type": "text", "id": "text", "label": "Text", "default": "Feilt die Krallen ab" }]
+    },
+    {
+      "type": "can",
+      "name": "Das kann er",
+      "settings": [{ "type": "text", "id": "text", "label": "Text", "default": "Waagerechte Kratzflaeche aus unbehandelter Naturfaser" }]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Was er nicht kann",
+      "blocks": [
+        { "type": "cannot", "settings": { "text": "Feilt die Krallen ab" } },
+        { "type": "cannot", "settings": { "text": "Nimmt Pheromone auf" } },
+        { "type": "cannot", "settings": { "text": "Reduziert Stress" } },
+        { "type": "cannot", "settings": { "text": "Ersetzt den Tierarzt" } },
+        { "type": "can", "settings": { "text": "Waagerechte Kratzflaeche - die Richtung, in der die meisten Katzen kratzen" } },
+        { "type": "can", "settings": { "text": "Kratzen und Liegen am selben Ort, deshalb wird er nicht umgangen" } },
+        { "type": "can", "settings": { "text": "Unbehandelte Naturfaser - kein Fabrikgeruch, kein Kunststoff" } },
+        { "type": "can", "settings": { "text": "Echte Zentimeter, inklusive Hoehe" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

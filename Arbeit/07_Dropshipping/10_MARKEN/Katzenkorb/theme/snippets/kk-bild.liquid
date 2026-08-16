@@ -1,0 +1,73 @@
+{% doc %}
+  Rendert ein Bild aus einer rohen Shopify-CDN-URL mit srcset und Breitenbegrenzung.
+
+  Die eigenen Sections tragen ihre Bilder als Text-URL, weil die Bildwaehler-Einstellung
+  `shopify://` nie aufgeloest hat. Ein rohes `<img src>` liefert dann das Vollformat aus.
+  Dieser Snippet haengt `&width=` an und baut daraus ein srcset.
+
+  @param {string} url - Rohe Shopify-CDN-URL, mit oder ohne Query
+  @param {string} [alt] - Bildbeschreibung, leer lassen bei rein dekorativen Bildern
+  @param {string} [class] - CSS-Klasse
+  @param {string} [sizes] - sizes-Attribut, Vorgabe 100vw
+  @param {string} [widths] - Kommaliste der Breiten, Vorgabe 400,600,900,1200,1600,2000
+  @param {number} [max] - Groesste ausgelieferte Breite, Vorgabe 1600
+  @param {number} [width] - Breitenattribut fuer das Seitenverhaeltnis
+  @param {number} [height] - Hoehenattribut fuer das Seitenverhaeltnis
+  @param {number} [zuschnitt] - Hoehe geteilt durch Breite, z.B. 0.35 fuer ein flaches Band.
+    Gesetzt schneidet Shopify serverseitig zu, statt Pixel zu liefern die CSS wegschneidet.
+    Gemessen am 15.08.2026: ein 1920x1920-Quadrat in einem flachen Band kostet 431 KB ohne
+    und 185 KB mit Zuschnitt — bei gleicher Darstellung.
+  @param {boolean} [eager] - true laedt sofort und mit hoher Prioritaet, fuer das LCP-Bild
+
+  @example
+  {% render 'kk-bild', url: section.settings.image_url, alt: 'Katze im Korb', eager: true, width: 2400, height: 1340 %}
+  {% render 'kk-bild', url: section.settings.image_url, zuschnitt: 0.35, max: 1600 %}
+{% enddoc %}
+
+{%- liquid
+  assign quelle = url | split: '?' | first
+  assign anhang = ''
+  if url contains '?'
+    assign anhang = url | split: '?' | last | prepend: '&'
+  endif
+
+  assign breiten = widths | default: '400,600,900,1200,1600,2000' | split: ','
+  assign grenze = max | default: 1600
+
+  assign satz = ''
+  for b in breiten
+    assign zahl = b | strip | times: 1
+    if zahl <= grenze
+      assign eintrag = quelle | append: '?width=' | append: zahl
+      if zuschnitt
+        assign hoch = zahl | times: zuschnitt | round
+        assign eintrag = eintrag | append: '&height=' | append: hoch | append: '&crop=center'
+      endif
+      assign eintrag = eintrag | append: anhang | append: ' ' | append: zahl | append: 'w'
+      if satz == ''
+        assign satz = eintrag
+      else
+        assign satz = satz | append: ', ' | append: eintrag
+      endif
+    endif
+  endfor
+
+  assign standard = quelle | append: '?width=' | append: grenze
+  if zuschnitt
+    assign standard_hoch = grenze | times: zuschnitt | round
+    assign standard = standard | append: '&height=' | append: standard_hoch | append: '&crop=center'
+  endif
+  assign standard = standard | append: anhang
+-%}
+
+<img
+  {% if class != blank %}class="{{ class }}"{% endif %}
+  src="{{ standard }}"
+  {% if satz != blank %}srcset="{{ satz }}"{% endif %}
+  sizes="{{ sizes | default: '100vw' }}"
+  alt="{{ alt | default: '' | escape }}"
+  width="{{ width | default: 1200 }}"
+  height="{{ height | default: 1200 }}"
+  {% if eager %}loading="eager" fetchpriority="high"{% else %}loading="lazy" fetchpriority="low"{% endif %}
+  decoding="async"
+>

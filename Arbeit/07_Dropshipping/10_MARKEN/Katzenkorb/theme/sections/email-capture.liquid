@@ -1,0 +1,323 @@
+<email-capture-modal
+  class="kkpop"
+  data-delay="{{ section.settings.delay }}"
+  data-key="kkpop-{{ section.settings.storage_key }}"
+  data-days="{{ section.settings.suppress_days }}"
+  style="--kk-paper: {{ section.settings.background_color }}; --kk-ink: {{ section.settings.text_color }}; --kk-accent: {{ section.settings.accent_color }};"
+>
+  <dialog class="kkpop__dialog" aria-labelledby="kkpop-title">
+    <button class="kkpop__close" type="button" aria-label="{{ section.settings.close_label }}" data-close>
+      <span aria-hidden="true">&times;</span>
+    </button>
+
+    <div class="kkpop__grid">
+      {%- if section.settings.image_url != blank -%}
+        <div class="kkpop__media">
+          {% render 'kk-bild',
+            url: section.settings.image_url,
+            class: 'kkpop__img',
+            sizes: '(min-width: 750px) 22rem, 0px',
+            widths: '400,600,800',
+            max: 800,
+            width: 900,
+            height: 1100
+          %}
+        </div>
+      {%- endif -%}
+
+      <div class="kkpop__body">
+        {%- if section.settings.eyebrow != blank -%}
+          <p class="kkpop__eyebrow">{{ section.settings.eyebrow }}</p>
+        {%- endif -%}
+        <h2 class="kkpop__title" id="kkpop-title">{{ section.settings.heading }}</h2>
+        {%- if section.settings.text != blank -%}
+          <p class="kkpop__text">{{ section.settings.text }}</p>
+        {%- endif -%}
+
+        {%- form 'customer', class: 'kkpop__form' -%}
+          <input type="hidden" name="contact[tags]" value="newsletter">
+          <input type="hidden" name="customer[accepts_marketing]" value="true">
+          <label class="kkpop__label" for="kkpop-email">{{ section.settings.field_label }}</label>
+          <div class="kkpop__row">
+            <input
+              id="kkpop-email"
+              class="kkpop__input"
+              type="email"
+              name="contact[email]"
+              placeholder="{{ section.settings.placeholder }}"
+              autocomplete="email"
+              required
+            >
+            <button class="kkpop__submit" type="submit">{{ section.settings.button_label }}</button>
+          </div>
+          {%- if form.posted_successfully? -%}
+            <p class="kkpop__ok">{{ section.settings.success_text }}</p>
+          {%- endif -%}
+          {%- if form.errors -%}
+            <p class="kkpop__err">{{ form.errors | default_errors }}</p>
+          {%- endif -%}
+        {%- endform -%}
+
+        {%- if section.settings.legal != blank -%}
+          <p class="kkpop__legal">{{ section.settings.legal }}</p>
+        {%- endif -%}
+
+        <button class="kkpop__decline" type="button" data-close>{{ section.settings.decline_label }}</button>
+      </div>
+    </div>
+  </dialog>
+</email-capture-modal>
+
+{% javascript %}
+  class EmailCaptureModal extends HTMLElement {
+    connectedCallback() {
+      this.dialog = this.querySelector('dialog');
+      if (!this.dialog) return;
+      this.key = this.dataset.key || 'kkpop';
+      this.days = Number(this.dataset.days || 30);
+
+      this.querySelectorAll('[data-close]').forEach((b) =>
+        b.addEventListener('click', () => this.dismiss())
+      );
+      this.dialog.addEventListener('cancel', () => this.dismiss());
+      this.dialog.addEventListener('click', (e) => {
+        if (e.target === this.dialog) this.dismiss();
+      });
+
+      this.aufAnforderung = () => this.open(true);
+      document.addEventListener('kk:anmeldung-oeffnen', this.aufAnforderung);
+
+      if (this.suppressed()) return;
+
+      const delay = Number(this.dataset.delay || 8) * 1000;
+      this.timer = setTimeout(() => this.open(), delay);
+    }
+
+    disconnectedCallback() {
+      clearTimeout(this.timer);
+      document.removeEventListener('kk:anmeldung-oeffnen', this.aufAnforderung);
+    }
+
+    suppressed() {
+      try {
+        const until = Number(localStorage.getItem(this.key) || 0);
+        return until > Date.now();
+      } catch (e) {
+        return false;
+      }
+    }
+
+    open(angefordert) {
+      if (!angefordert && this.suppressed()) return;
+      if (this.dialog.open) return;
+      if (!angefordert && document.querySelector('dialog[open]')) return;
+      if (typeof this.dialog.showModal === 'function') this.dialog.showModal();
+    }
+
+    dismiss() {
+      try {
+        localStorage.setItem(this.key, String(Date.now() + this.days * 86400000));
+      } catch (e) {}
+      if (this.dialog.open) this.dialog.close();
+    }
+  }
+
+  if (!customElements.get('email-capture-modal')) {
+    customElements.define('email-capture-modal', EmailCaptureModal);
+  }
+{% endjavascript %}
+
+{% stylesheet %}
+  .kkpop__dialog {
+    padding: 0;
+    border: 0;
+    max-width: min(46rem, 92vw);
+    width: 100%;
+    background: var(--kk-paper, #f7f4ee);
+    color: var(--kk-ink, #22201d);
+    border-radius: 3px;
+    box-shadow: 0 24px 70px rgb(20 18 16 / 32%);
+  }
+
+  .kkpop__dialog::backdrop {
+    background: rgb(20 18 16 / 62%);
+  }
+
+  .kkpop__grid {
+    display: grid;
+    grid-template-columns: 1fr;
+  }
+
+  .kkpop__media {
+    display: none;
+  }
+
+  .kkpop__img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .kkpop__body {
+    padding: clamp(1.5rem, 4vw, 2.5rem);
+  }
+
+  .kkpop__close {
+    position: absolute;
+    inset-block-start: 0.35rem;
+    inset-inline-end: 0.35rem;
+    inline-size: 2.75rem;
+    block-size: 2.75rem;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    font-size: 1.6rem;
+    line-height: 1;
+    cursor: pointer;
+    z-index: 2;
+  }
+
+  .kkpop__eyebrow {
+    margin: 0 0 0.6rem;
+    font-size: 0.75rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    opacity: 0.55;
+  }
+
+  .kkpop__title {
+    margin: 0 0 0.75rem;
+    font-size: clamp(1.4rem, 3.4vw, 2rem);
+    line-height: 1.15;
+    letter-spacing: -0.015em;
+    text-wrap: balance;
+  }
+
+  .kkpop__text {
+    margin: 0 0 1.25rem;
+    font-size: 1rem;
+    line-height: 1.55;
+    opacity: 0.8;
+  }
+
+  .kkpop__label {
+    display: block;
+    font-size: 0.8125rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    opacity: 0.6;
+    margin-block-end: 0.4rem;
+  }
+
+  .kkpop__row {
+    display: grid;
+    gap: 0.5rem;
+    grid-template-columns: 1fr;
+  }
+
+  .kkpop__input {
+    min-block-size: 3rem;
+    padding: 0 0.9rem;
+    border: 1px solid rgb(34 32 29 / 26%);
+    border-radius: 2px;
+    background: #fffdf9;
+    color: inherit;
+    font-size: 1rem;
+  }
+
+  .kkpop__input:focus-visible {
+    outline: 3px solid var(--kk-accent, #a6763f);
+    outline-offset: 1px;
+  }
+
+  .kkpop__submit {
+    min-block-size: 3rem;
+    padding-inline: 1.5rem;
+    border: 0;
+    border-radius: 2px;
+    background: var(--kk-ink, #22201d);
+    color: var(--kk-paper, #f7f4ee);
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .kkpop__ok,
+  .kkpop__err {
+    margin: 0.8rem 0 0;
+    font-size: 0.9375rem;
+  }
+
+  .kkpop__ok {
+    color: #2f6b3f;
+  }
+
+  .kkpop__err {
+    color: #9b2c2c;
+  }
+
+  .kkpop__legal {
+    margin: 1rem 0 0;
+    font-size: 0.8125rem;
+    line-height: 1.5;
+    opacity: 0.6;
+  }
+
+  .kkpop__decline {
+    margin-block-start: 0.9rem;
+    padding: 0.5rem 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font-size: 0.875rem;
+    text-decoration: underline;
+    opacity: 0.6;
+    cursor: pointer;
+    min-block-size: 2.75rem;
+  }
+
+  @media screen and (min-width: 750px) {
+    .kkpop__grid {
+      grid-template-columns: 0.85fr 1fr;
+    }
+
+    .kkpop__media {
+      display: block;
+    }
+
+    .kkpop__row {
+      grid-template-columns: 1fr auto;
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "E-Mail Pop-up",
+  "tag": "section",
+  "class": "section-kkpop",
+  "settings": [
+    { "type": "text", "id": "image_url", "label": "Bild-URL" },
+    { "type": "text", "id": "eyebrow", "label": "Kicker", "default": "Nur fuer neue Kundinnen und Kunden" },
+    { "type": "text", "id": "heading", "label": "Ueberschrift", "default": "10 Euro auf deine erste Bestellung" },
+    { "type": "textarea", "id": "text", "label": "Text", "default": "Trag deine E-Mail ein, bestaetige den Link in der Mail, und wir schicken dir den Code. Wir schreiben selten und nur, wenn es etwas zu sagen gibt." },
+    { "type": "text", "id": "field_label", "label": "Feldbeschriftung", "default": "E-Mail" },
+    { "type": "text", "id": "placeholder", "label": "Platzhalter", "default": "deine@email.de" },
+    { "type": "text", "id": "button_label", "label": "Knopftext", "default": "Code anfordern" },
+    { "type": "text", "id": "success_text", "label": "Erfolgstext", "default": "Fast geschafft - bitte bestaetige den Link in der E-Mail, die wir dir geschickt haben." },
+    { "type": "text", "id": "decline_label", "label": "Ablehnen", "default": "Nein danke" },
+    { "type": "text", "id": "close_label", "label": "Schliessen (Vorlesehilfe)", "default": "Schliessen" },
+    { "type": "textarea", "id": "legal", "label": "Rechtshinweis", "default": "Du kannst dich jederzeit ueber den Abmeldelink austragen. Hinweise zur Verarbeitung stehen in der Datenschutzerklaerung." },
+    { "type": "header", "content": "Verhalten" },
+    { "type": "range", "id": "delay", "min": 3, "max": 30, "step": 1, "unit": "s", "label": "Verzoegerung", "default": 8 },
+    { "type": "range", "id": "suppress_days", "min": 1, "max": 90, "step": 1, "unit": "T", "label": "Danach ausblenden fuer", "default": 30 },
+    { "type": "text", "id": "storage_key", "label": "Speicherschluessel", "default": "v1" },
+    { "type": "header", "content": "Farben" },
+    { "type": "color", "id": "background_color", "label": "Hintergrund", "default": "#f7f4ee" },
+    { "type": "color", "id": "text_color", "label": "Text", "default": "#22201d" },
+    { "type": "color", "id": "accent_color", "label": "Akzent", "default": "#a6763f" }
+  ],
+  "presets": [{ "name": "E-Mail Pop-up" }]
+}
+{% endschema %}

@@ -347,7 +347,7 @@ https://ordvik.de/ratgeber/packwuerfel-was-sie-koennen?utm_source=pinterest
 
 **Als KI-modifiziert markieren: AUS** — Lieferantenfoto, keine KI.
 
-**Später veröffentlichen:** AN → 12.08.2026 · 09:00 Uhr *(deutsche Uhrzeit)*
+**Später veröffentlichen:** AN → 15.08.2026 · 09:00 Uhr *(deutsche Uhrzeit)*
 
 ---
 

@@ -1,0 +1,25 @@
+{
+  "sections": {
+    "kk_kontakt": {
+      "type": "kontakt-formular",
+      "settings": {
+        "eyebrow": "Kontakt",
+        "heading": "Schreib uns",
+        "intro": "Fragen zum Korb, zur Größe oder zu einer Bestellung? Schreib uns hier — wir antworten innerhalb von 24 Stunden, Montag bis Freitag.",
+        "l_name": "Name",
+        "l_mail": "E-Mail",
+        "l_bestellung": "Bestellnummer (falls vorhanden)",
+        "l_text": "Deine Nachricht",
+        "knopf": "Nachricht senden",
+        "danke": "Danke — deine Nachricht ist angekommen. Wir antworten innerhalb von 24 Stunden (Mo–Fr).",
+        "fehler": "Da fehlt noch etwas:",
+        "hinweis": "Wir verwenden deine Angaben nur, um deine Anfrage zu beantworten. Näheres steht in der <a href=\"/policies/privacy-policy\">Datenschutzerklärung</a>.",
+        "fuss": "Lieber direkt per E-Mail? <a href=\"mailto:support@fokuwa.de\">support@fokuwa.de</a> · Anschrift und Vertretungsberechtigter stehen im <a href=\"/policies/legal-notice\">Impressum</a>.",
+        "background_color": "#ffffff",
+        "text_color": "#22201d",
+        "accent_color": "#a6763f"
+      }
+    }
+  },
+  "order": ["kk_kontakt"]
+}

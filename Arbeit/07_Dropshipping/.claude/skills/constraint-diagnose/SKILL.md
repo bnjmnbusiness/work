@@ -32,6 +32,10 @@ höheres Budget bei kaputtem Trichter nur schneller Geld verbrennt.
 kaufen kann oder will. Günstig **und** qualifiziert — beides, sonst optimierst du auf eine Zahl,
 die dich ärmer macht.
 
+🔑 **Und die Ebenen hängen enger zusammen, als die Tabelle aussehen lässt:** Bei Meta gehen
+Klickrate (Ebene 1) **und** Conversion-Rate (Ebene 2) beide als Faktoren in die Auktion ein. Eine
+schwache Seite verteuert also den Verkehr, nicht nur die Verkäufe. → `meta-auslieferung`
+
 ---
 
 ## Der wichtigste Denkfehler: Indikator ≠ Engpass
@@ -101,6 +105,9 @@ Tendenzen, keine Wahrheit.
 
 🔑 **Die Hausregel dazu:** gemessen wird am Ort der Wirkung. Im echten Warenkorb, im
 ausgelieferten HTML, in der API-Antwort — nicht in der Oberfläche, die es behauptet.
+
+➡️ **Signalqualität (EMQ, Conversions API) verbessert die Datenlage, ersetzt aber keine zweite
+Quelle** — und ein hoher EMQ sagt nichts über Profitabilität. Einzelheiten: `meta-auslieferung`.
 
 ---
 

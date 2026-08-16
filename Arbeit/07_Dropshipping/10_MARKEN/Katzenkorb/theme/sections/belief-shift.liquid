@@ -1,0 +1,139 @@
+{%- liquid
+  assign panel_a = section.settings.image_vertical
+  assign panel_b = section.settings.image_horizontal
+-%}
+
+<section class="belief" style="--belief-bg: {{ section.settings.background_color }}; --belief-ink: {{ section.settings.text_color }}; --belief-accent: {{ section.settings.accent_color }};">
+  <div class="belief__inner">
+    {%- if section.settings.eyebrow != blank -%}
+      <p class="belief__eyebrow">{{ section.settings.eyebrow }}</p>
+    {%- endif -%}
+    <h2 class="belief__claim">
+      <span class="belief__line belief__line--muted">{{ section.settings.claim_a }}</span>
+      <span class="belief__line belief__line--strong">{{ section.settings.claim_b }}</span>
+    </h2>
+    <div class="belief__panels">
+      <figure class="belief__panel belief__panel--off">
+        <div class="belief__frame">
+          {%- if panel_a != blank -%}
+            {{ panel_a | image_url: width: 900 | image_tag: loading: 'lazy', sizes: '(min-width: 750px) 45vw, 90vw', widths: '400,600,900', class: 'belief__img' }}
+          {%- elsif section.settings.url_vertical != blank -%}
+            {% render 'kk-bild',
+              url: section.settings.url_vertical,
+              alt: section.settings.alt_vertical,
+              class: 'belief__img',
+              sizes: '(min-width: 750px) 45vw, 90vw',
+              widths: '400,600,900',
+              max: 900,
+              width: 928,
+              height: 1152
+            %}
+          {%- else -%}
+            {{ 'image' | placeholder_svg_tag: 'belief__img' }}
+          {%- endif -%}
+          <span class="belief__axis belief__axis--v" aria-hidden="true"></span>
+        </div>
+        <figcaption class="belief__caption">
+          <span class="belief__tag">{{ section.settings.label_vertical }}</span>
+          {{ section.settings.caption_vertical }}
+        </figcaption>
+      </figure>
+      <figure class="belief__panel belief__panel--on">
+        <div class="belief__frame">
+          {%- if panel_b != blank -%}
+            {{ panel_b | image_url: width: 900 | image_tag: loading: 'lazy', sizes: '(min-width: 750px) 45vw, 90vw', widths: '400,600,900', class: 'belief__img' }}
+          {%- elsif section.settings.url_horizontal != blank -%}
+            {% render 'kk-bild',
+              url: section.settings.url_horizontal,
+              alt: section.settings.alt_horizontal,
+              class: 'belief__img',
+              sizes: '(min-width: 750px) 45vw, 90vw',
+              widths: '400,600,900',
+              max: 900,
+              width: 1376,
+              height: 768
+            %}
+          {%- else -%}
+            {{ 'image' | placeholder_svg_tag: 'belief__img' }}
+          {%- endif -%}
+          <span class="belief__axis belief__axis--h" aria-hidden="true"></span>
+        </div>
+        <figcaption class="belief__caption">
+          <span class="belief__tag belief__tag--accent">{{ section.settings.label_horizontal }}</span>
+          {{ section.settings.caption_horizontal }}
+        </figcaption>
+      </figure>
+    </div>
+    {%- if section.settings.quote != blank -%}
+      <blockquote class="belief__quote">
+        <p>{{ section.settings.quote }}</p>
+        {%- if section.settings.quote_source != blank -%}
+          <cite>{{ section.settings.quote_source }}</cite>
+        {%- endif -%}
+      </blockquote>
+    {%- endif -%}
+  </div>
+</section>
+
+{% stylesheet %}
+.belief { background: var(--belief-bg, #22201d); color: var(--belief-ink, #f7f4ee); padding-block: clamp(2.75rem, 6vw, 4.5rem); overflow: clip; }
+.belief__inner { max-width: 78rem; margin-inline: auto; padding-inline: clamp(1.25rem, 4vw, 3rem); }
+.belief__eyebrow { margin: 0 0 1.25rem; font-size: 0.8125rem; letter-spacing: 0.18em; text-transform: uppercase; opacity: 0.65; }
+.belief__claim { margin: 0 0 clamp(1.75rem, 4vw, 2.75rem); font-size: clamp(1.7rem, 4.2vw, 3rem); line-height: 1.08; letter-spacing: -0.02em; text-wrap: balance; }
+.belief__line { display: block; }
+.belief__line--muted { opacity: 0.42; }
+.belief__line--strong { color: var(--belief-accent, #d3a26a); }
+.belief__panels { display: grid; gap: clamp(1.5rem, 4vw, 3rem); grid-template-columns: 1fr; }
+.belief__panel { margin: 0; }
+.belief__frame { position: relative; aspect-ratio: 4 / 3; overflow: hidden; border-radius: 2px; background: rgba(255,255,255,0.04); }
+.belief__img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.belief__panel--off .belief__img { filter: grayscale(1) contrast(0.86) brightness(0.72); }
+.belief__axis { position: absolute; background: var(--belief-accent, #d3a26a); opacity: 0.9; }
+.belief__axis--v { inset-block: 12%; inset-inline-start: 50%; width: 2px; transform: translateX(-50%) scaleY(0); transform-origin: top; }
+.belief__axis--h { inset-inline: 10%; inset-block-end: 16%; height: 2px; transform: scaleX(0); transform-origin: left; }
+.belief__caption { margin-block-start: 1rem; font-size: 1rem; line-height: 1.5; opacity: 0.8; max-width: 34ch; }
+.belief__tag { display: block; font-size: 0.75rem; letter-spacing: 0.16em; text-transform: uppercase; opacity: 0.55; margin-block-end: 0.4rem; }
+.belief__tag--accent { color: var(--belief-accent, #d3a26a); opacity: 1; }
+.belief__quote { margin: clamp(2rem, 4vw, 3rem) 0 0; padding-inline-start: clamp(1rem, 3vw, 2rem); border-inline-start: 2px solid var(--belief-accent, #d3a26a); max-width: 46rem; }
+.belief__quote p { margin: 0; font-size: clamp(1.15rem, 2.4vw, 1.6rem); line-height: 1.45; font-style: italic; }
+.belief__quote cite { display: block; margin-block-start: 0.9rem; font-size: 0.875rem; font-style: normal; opacity: 0.6; }
+@media screen and (min-width: 750px) { .belief__panels { grid-template-columns: 1fr 1fr; align-items: start; } .belief__panel--on { margin-block-start: 2.5rem; } }
+@media (prefers-reduced-motion: no-preference) { .belief__panel { transform: translateY(2rem); animation: belief-rise linear both; animation-timeline: view(); animation-range: entry 10% cover 34%; } .belief__axis--v { animation: belief-grow-v linear both; animation-timeline: view(); animation-range: entry 20% cover 42%; } .belief__axis--h { animation: belief-grow-h linear both; animation-timeline: view(); animation-range: entry 24% cover 48%; } }
+@media (prefers-reduced-motion: reduce) { .belief__axis--v { transform: translateX(-50%) scaleY(1); } .belief__axis--h { transform: scaleX(1); } }
+@keyframes belief-rise { to { transform: translateY(0); } }
+@keyframes belief-grow-v { to { transform: translateX(-50%) scaleY(1); } }
+@keyframes belief-grow-h { to { transform: scaleX(1); } }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Ueberzeugung kippen",
+  "tag": "section",
+  "class": "section-belief",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Kicker", "default": "Der Unterschied" },
+    { "type": "text", "id": "claim_a", "label": "Zeile 1 gedaempft", "default": "Dein Kratzbrett haengt senkrecht." },
+    { "type": "text", "id": "claim_b", "label": "Zeile 2 betont", "default": "Deine Katze kratzt waagerecht." },
+    { "type": "header", "content": "Linke Seite" },
+    { "type": "image_picker", "id": "image_vertical", "label": "Bild senkrecht" },
+    { "type": "text", "id": "url_vertical", "label": "Bild-URL senkrecht" },
+    { "type": "text", "id": "alt_vertical", "label": "Alt senkrecht", "default": "Kratzbrett haengt unbenutzt an der Wand" },
+    { "type": "text", "id": "label_vertical", "label": "Label", "default": "Senkrecht" },
+    { "type": "textarea", "id": "caption_vertical", "label": "Bildtext", "default": "Ein Brett an der Wand nimmt keinen Quadratmeter weg. Das ist eine Entscheidung fuer deine Wohnung." },
+    { "type": "header", "content": "Rechte Seite" },
+    { "type": "image_picker", "id": "image_horizontal", "label": "Bild waagerecht" },
+    { "type": "text", "id": "url_horizontal", "label": "Bild-URL waagerecht" },
+    { "type": "text", "id": "alt_horizontal", "label": "Alt waagerecht", "default": "Katze liegt im Korb auf dem Boden" },
+    { "type": "text", "id": "label_horizontal", "label": "Label", "default": "Waagerecht" },
+    { "type": "textarea", "id": "caption_horizontal", "label": "Bildtext", "default": "Sie sucht die groesste waagerechte Flaeche mit Widerstand im Raum. Meistens ist das dein Sofa." },
+    { "type": "header", "content": "Zitat" },
+    { "type": "textarea", "id": "quote", "label": "Zitat", "default": "sonst kratzen sie lieber horizontal" },
+    { "type": "text", "id": "quote_source", "label": "Quelle", "default": "Halter in einem deutschen Katzenforum" },
+    { "type": "header", "content": "Farben" },
+    { "type": "color", "id": "background_color", "label": "Hintergrund", "default": "#22201d" },
+    { "type": "color", "id": "text_color", "label": "Text", "default": "#f7f4ee" },
+    { "type": "color", "id": "accent_color", "label": "Akzent", "default": "#d3a26a" }
+  ],
+  "presets": [{ "name": "Ueberzeugung kippen" }]
+}
+{% endschema %}

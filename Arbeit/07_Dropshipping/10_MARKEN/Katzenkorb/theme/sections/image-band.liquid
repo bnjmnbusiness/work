@@ -1,0 +1,145 @@
+<section class="kkband" style="--kk-ink: {{ section.settings.text_color }}; --kk-accent: {{ section.settings.accent_color }}; --kk-veil: {{ section.settings.overlay_opacity }}%; --kk-min: {{ section.settings.height }}svh;">
+  <div class="kkband__media">
+    {%- if section.settings.image != blank -%}
+      {{ section.settings.image | image_url: width: 2400 | image_tag: loading: 'lazy', sizes: '100vw', widths: '600,900,1200,1600,2000,2400', class: 'kkband__img' }}
+    {%- elsif section.settings.image_url != blank -%}
+      {%- comment -%} Quelle ist 1376 px breit — hoeher anfragen liefert dieselbe Datei. {%- endcomment -%}
+      {% render 'kk-bild',
+        url: section.settings.image_url,
+        alt: section.settings.image_alt,
+        class: 'kkband__img',
+        sizes: '100vw',
+        max: 1376,
+        widths: '400,600,900,1200,1376',
+        zuschnitt: 0.35,
+        width: 1376,
+        height: 482
+      %}
+    {%- else -%}
+      {{ 'lifestyle-2' | placeholder_svg_tag: 'kkband__img' }}
+    {%- endif -%}
+    <span class="kkband__veil" aria-hidden="true"></span>
+  </div>
+
+  <div class="kkband__body">
+    <div class="kkband__inner">
+      {%- if section.settings.eyebrow != blank -%}
+        <p class="kkband__eyebrow">{{ section.settings.eyebrow }}</p>
+      {%- endif -%}
+      {%- if section.settings.statement != blank -%}
+        <p class="kkband__statement">{{ section.settings.statement }}</p>
+      {%- endif -%}
+      {%- if section.settings.footnote != blank -%}
+        <p class="kkband__footnote">{{ section.settings.footnote }}</p>
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% stylesheet %}
+  .kkband {
+    position: relative;
+    min-height: var(--kk-min, 62svh);
+    display: grid;
+    align-items: center;
+    color: var(--kk-ink, #f7f4ee);
+    overflow: clip;
+  }
+
+  .kkband__media {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+  }
+
+  .kkband__img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 58%;
+    display: block;
+  }
+
+  .kkband__veil {
+    position: absolute;
+    inset: 0;
+    background: rgb(20 18 16 / var(--kk-veil, 45%));
+  }
+
+  .kkband__body {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    padding-block: clamp(3rem, 8vw, 6rem);
+  }
+
+  .kkband__inner {
+    max-width: 62rem;
+    margin-inline: auto;
+    padding-inline: clamp(1.25rem, 4vw, 3rem);
+  }
+
+  .kkband__eyebrow {
+    margin: 0 0 1rem;
+    font-size: 0.78125rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    opacity: 0.75;
+  }
+
+  .kkband__statement {
+    margin: 0;
+    max-width: 24ch;
+    font-size: clamp(1.7rem, 4.6vw, 3.3rem);
+    line-height: 1.12;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+
+  .kkband__footnote {
+    margin: 1.4rem 0 0;
+    max-width: 46ch;
+    font-size: clamp(0.9375rem, 1.7vw, 1.0625rem);
+    line-height: 1.55;
+    opacity: 0.82;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .kkband__img {
+      animation: kkband-drift linear both;
+      animation-timeline: view();
+      animation-range: cover 0% cover 100%;
+    }
+  }
+
+  @keyframes kkband-drift {
+    from {
+      transform: scale(1.1) translateY(-2%);
+    }
+    to {
+      transform: scale(1.1) translateY(2%);
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Bildband",
+  "tag": "section",
+  "class": "section-kkband",
+  "settings": [
+    { "type": "image_picker", "id": "image", "label": "Bild" },
+    { "type": "text", "id": "image_url", "label": "Bild-URL Rueckfall" },
+    { "type": "text", "id": "image_alt", "label": "Alt-Text", "default": "Katzenkorb im Wohnzimmer" },
+    { "type": "text", "id": "eyebrow", "label": "Kicker", "default": "Im Alltag" },
+    { "type": "textarea", "id": "statement", "label": "Aussage", "default": "Er steht dort, wo du dich aufhaeltst. Nicht dort, wo er nicht stoert." },
+    { "type": "textarea", "id": "footnote", "label": "Fussnote", "default": "Der haeufigste Grund, warum ein Kratzmoebel ignoriert wird, ist der Standort. Nicht das Material." },
+    { "type": "header", "content": "Darstellung" },
+    { "type": "range", "id": "height", "min": 40, "max": 90, "step": 5, "unit": "vh", "label": "Hoehe", "default": 60 },
+    { "type": "range", "id": "overlay_opacity", "min": 0, "max": 80, "step": 5, "unit": "%", "label": "Abdunklung", "default": 45 },
+    { "type": "color", "id": "text_color", "label": "Text", "default": "#f7f4ee" },
+    { "type": "color", "id": "accent_color", "label": "Akzent", "default": "#d3a26a" }
+  ],
+  "presets": [{ "name": "Bildband" }]
+}
+{% endschema %}

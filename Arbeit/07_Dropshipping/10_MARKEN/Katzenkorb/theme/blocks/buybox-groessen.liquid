@@ -1,0 +1,90 @@
+{%- comment -%}
+  Größenhilfe direkt unter der Größenwahl.
+
+  Warum es den Block gibt: „36 × 13 cm" beantwortet nicht, WAS gemessen wurde —
+  Umfang, Länge, Breite? Und wer eine Katze hat, denkt in Kilo, nicht in
+  Zentimetern. Beides steht jetzt eine Zeile unter den Knöpfen.
+
+  ⚠️ Die drei Spalten liegen in der Reihenfolge der Größenknöpfe (S, M, L).
+     Wer die Reihenfolge der Varianten ändert, ändert sie hier mit.
+{%- endcomment -%}
+
+<div class="kkgr" {{ block.shopify_attributes }}>
+  {%- if block.settings.hinweis != blank -%}
+    <p class="kkgr__hinweis">{{ block.settings.hinweis }}</p>
+  {%- endif -%}
+
+  {%- assign spalten = block.settings.spalten | split: '|' -%}
+  {%- if spalten.size > 1 -%}
+    <ul class="kkgr__reihe">
+      {%- for spalte in spalten -%}
+        {%- assign teile = spalte | split: '::' -%}
+        <li class="kkgr__zelle">
+          <span class="kkgr__kopf">{{ teile[0] | strip }}</span>
+          <span class="kkgr__wert">{{ teile[1] | strip }}</span>
+        </li>
+      {%- endfor -%}
+    </ul>
+  {%- endif -%}
+</div>
+
+{% stylesheet %}
+  .kkgr {
+    display: block;
+    inline-size: 100%;
+    margin-block-start: -0.35rem;
+  }
+
+  .kkgr__hinweis {
+    margin: 0 0 0.5rem;
+    font-size: 0.8125rem;
+    line-height: 1.45;
+    opacity: 0.7;
+  }
+
+  /* Gleiches Raster wie die Größenknöpfe, damit jede Angabe unter ihrem
+     Knopf steht statt daneben. */
+  .kkgr__reihe {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.5rem;
+  }
+
+  .kkgr__zelle {
+    display: flex;
+    flex-direction: column;
+    gap: 0.1rem;
+    padding: 0.45rem 0.5rem;
+    border-radius: 6px;
+    background: #f4f1ea;
+    text-align: center;
+  }
+
+  .kkgr__kopf {
+    font-size: 0.6875rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    opacity: 0.55;
+  }
+
+  .kkgr__wert {
+    font-size: 0.8125rem;
+    font-weight: 700;
+    line-height: 1.25;
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Groessenhilfe",
+  "settings": [
+    { "type": "textarea", "id": "hinweis", "label": "Zeile ueber der Reihe" },
+    { "type": "paragraph", "content": "Spalten mit senkrechtem Strich trennen, Kopf und Wert mit zwei Doppelpunkten. Beispiel: S::bis 3,5 kg | M::3,5-6 kg" },
+    { "type": "textarea", "id": "spalten", "label": "Spalten" }
+  ],
+  "presets": [{ "name": "Groessenhilfe" }]
+}
+{% endschema %}

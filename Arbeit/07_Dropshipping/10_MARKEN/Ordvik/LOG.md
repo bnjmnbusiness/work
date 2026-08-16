@@ -3300,3 +3300,67 @@ korrigiert**, nicht ergänzt.
   ⚠️ Was bleibt: **Das Innenleben des geöffneten Gehäuses zeigt kein Referenzfoto** — drücken und spenden ja, aufschrauben und hineinschauen nein.
   ➡️ **Lehre:** Ich habe die Funktion aus Standbildern erschlossen statt aus einem Bewegtbild. **Ein 40-Sekunden-Produktvideo des Artikels beantwortet die Mechanik in zwei Minuten** — vor dem Schreiben von Produktprompts eines suchen.
 - **„Netz-Oberseite“ beim Packwürfel entfernt** (Inhaber bestätigt: „es gibt keine netzseite auf den packwürfeln“) — aus `produkte.ts` (merkmale + Datenblatt), Pin-CSV, `00-PIN-TEXTE.md` und dem neu erzeugten Abtippblatt; Downloads-Kopie nachgezogen. Ersatztext: der Kompressions-Reißverschluß, der belegt ist.
+
+## 15.08.2026 — Skill-Ausbau aus Marketing-Transkripten, und zwei Rechenfehler in den eigenen Regeln
+
+- **Zwei neue Skills:** `meta-auslieferung` (wie Meta ausliefert: vier Filterstufen, Wertgleichung
+  der Auktion, Andromeda, CBO-Testaufbau, Budgetuntergrenze, Einstellungen, Lernphase, EMQ) und
+  `bildanzeigen` (Statics als billiges Testfeld für die Verkaufsbotschaft, Swipe-Filter der
+  angebundenen Datenbank, Erzeugung mit Produktreferenz). Bestehende Skills nur ergänzt und
+  verwiesen, nichts doppelt angelegt.
+- 🔴 **`ordvik-ads` sagte „EINE Anzeigengruppe, 5–6 Creatives" — bei 20 €/Tag sind das 4 €/Tag je
+  Anzeige und rund 270 Impressionen täglich.** Daraus lässt sich nichts ablesen. Korrigiert auf
+  **höchstens zwei Creatives gleichzeitig**; die 4×3-Creative-Matrix ist ab jetzt ausdrücklich der
+  *Vorrat*, nicht der Startaufbau. Die Angles laufen bei diesem Budget nacheinander, je zwei Hooks,
+  je mindestens sieben Tage — rund vier Wochen für alle vier.
+  🔑 Die eigene Zeile „zweite Anzeigengruppe lohnt erst ab ~50 €/Tag" stand seit Wochen daneben und
+  widerlegte den eigenen Plan bereits — nur wurde die Logik nie auf **Anzeigen** angewendet.
+- 🔴 **Die Kill-Regel war zu grob.** Bei deutschem Klickpreis 0,91 € kostet ein Kauf real 41–91 €;
+  ein Creative bei 45 € Ausgabe ohne Kauf ist damit nicht widerlegt. Aussortiert wird bei kleinem
+  Budget nach **Klickrate, Hook-Rate und Kosten je Seitenaufruf**, Kaufdaten werden über die ganze
+  Kampagne gezählt. Die 1,5×-Regel gilt erst oberhalb des durchschnittlichen Kaufpreises.
+- ✅ **Die Bundle-These ist auf einem zweiten Weg bestätigt:** erwarteter CPA 41–91 € gegen 14,60–
+  26,07 € Deckungsbeitrag je Einzelverkauf. Zwei unabhängige Rechenwege, dasselbe Ergebnis —
+  Einzelverkäufe tragen keine bezahlte Werbung, beworben wird die Mengenstaffel.
+- ⚠️ **Widerspruch aufgelöst, der schon vorher in den Dateien stand:** `hook-und-copy` sagte 3–5
+  Sekunden Hook, `ugc-video` und die Marken-`CLAUDE.md` 1–2 Sekunden. Beides stimmt, es sind zwei
+  Fenster (Wischentscheidung / Hook als Einheit). Steht jetzt nur noch in `hook-und-copy`.
+- ⚠️ **Namensfalle festgehalten:** Advantage+ **Platzierungen** bleiben an, Advantage+
+  **Creative-Verbesserungen** müssen alle aus — sonst verändert Meta das Creative und damit die
+  Zielgruppe. Dazu „Website-Ziel optimieren" abwählen, sonst läuft bezahlter Verkehr auf fremde
+  Adressen.
+- `[OFFEN: Kurswechsel zu bezahlten Ads ist im LOG vermerkt, steht aber in KEINER CLAUDE.md — dort
+  gilt weiterhin „nur organische Reichweite, 03.08.2026". Vor dem ersten Werbeeuro entscheiden und
+  überall nachziehen.]`
+
+## 15.08.2026 — Vorbereitung neuer Store: Ordvik besteht die Margenregeln nicht
+
+- **Zwei neue Skills:** `produktwahl` (die Entscheidung VOR dem Einkauf — zwei Margenregeln mit
+  Einkaufsobergrenze, Problemtiefe, Leidenschaftsmarkt, Schuhkarton, Kundenwert, Zwei-Stunden-Deckel
+  für Recherche) und `store-start` (Startreihenfolge, kritischer Pfad, echte Testbestellung,
+  gnadenloses Aussortieren, und wogegen ausdrücklich nicht gearbeitet wird).
+- 🔴 **Ordvik gegen die zwei Margenregeln durchgerechnet: KEIN Produkt besteht beide im
+  Einzelverkauf.** Regel „VK ≥ 3× Wareneinsatz" reißen alle fünf (2,02× bis 2,77×). Regel
+  „≥ 25 $ ≈ 21,90 € Rohmarge" besteht nur die Organizer-Tasche (27,17 €). Die nötigen Preise
+  (+8 % bis +49 %) wurden am 05.08.2026 bereits geprüft und als am Markt nicht durchsetzbar
+  verworfen. **Das ist kein knapper Fall, sondern strukturell.**
+- ✅ **Die Mengenstaffel repariert es** — Kulturbeutel 3× = 4,02×, Kabel-Organizer 3× = 3,45×,
+  Kulturbeutel 5× = 4,77×. **Zwei Bündel reißen Regel (b) trotzdem:** Organizer-Tasche 2× (2,60×)
+  und Reise-Spender 3× (2,70×). Bestätigt zum dritten Mal auf einem neuen Weg: **beworben wird nie
+  der Einzelverkauf.**
+- 🔑 **Zielvorgabe für den neuen Store, aus den Regeln abgeleitet:** Wareneinsatz DDP ≤ VK ÷ 3 − 3 €,
+  und **Verkaufspreis nie unter 40 €**. Konkret: 40 € VK → max. 10,30 € EK · 50 € → 13,65 € ·
+  60 € → 17,00 €. **Unter 33 € VK ist ein Produkt für bezahlte Werbung rechnerisch tot** — genau
+  das Preisband, in dem Ordvik vier von fünf Artikeln führt.
+- ⚠️ **`unit-economics.md` führte den Reise-Spender noch mit 19,95 € und 7,94 € DB** — der Preis
+  wurde am 08.08.2026 auf 22,95 € erhöht (DB 10,88 €). Vier Tage überholt, korrigiert. Derselbe
+  Fehlertyp wie am 01.08.2026.
+- 🔴 **`meta-auslieferung` korrigiert:** Ein Anzeigensatz ist **ein Konzept in EINEM Format** — die
+  Regel galt bisher nur für Bild gegen Video, gilt aber auch für Animation gegen Founder gegen
+  Podcast. Dazu: **Variation heißt nicht Hook-Tausch** (zu ähnliche Anzeigen behandelt Meta als
+  eine), die 99/1-Budgetverteilung ist **zwischen** Anzeigensätzen ein Ergebnis und **innerhalb**
+  ein Artefakt, und Audience Network wird auf **Kontoebene** ausgeschlossen.
+- ⚠️ **Bot-Traffic-Behauptung geprüft: nur teilweise belegt.** Metas dokumentierte Crawler führen
+  kein JavaScript aus und erzeugen damit vermutlich gar keine Shopify-Sitzung. **Shopify weist
+  Bot-Sitzungen seit 07.10.2025 selbst aus** (Analytics → Dimension „Human or bot session"). Also
+  messen statt einen Aufschlag schätzen.

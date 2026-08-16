@@ -40,14 +40,18 @@ Die 150-€-Zollfreigrenze ist seit 01.07.2026 weg; Ersatz sind 3 € je Warenka
 | **Packwürfel-Set** | 32,95 € | 8,91 € | 3,00 € | 0,88 € | **20,16 €** | 61 % |
 | **Kabel-Organizer** | 26,95 € | 7,86 € | 3,00 € | 0,76 € | **15,33 €** | 57 % |
 | **Kulturbeutel** | 24,95 € | 6,63 € | 3,00 € | 0,72 € | **14,60 €** | 59 % |
-| **Reise-Spender** | 19,95 € | 8,38 € | 3,00 € | 0,63 € | **7,94 €** | 40 % |
+| **Reise-Spender** | **22,95 €** | 8,38 € | 3,00 € | 0,69 € | **10,88 €** | 47 % |
 
 ⚠️ **Der Fixkostenboden (3,00 € + 0,25 € + 1,9 %) schrumpft nicht mit dem Preis.** Deshalb wirkt
 jede Preissenkung überproportional — und deshalb liegt die Untergrenze für Einzelpreise bei
 **rund 15 €**: Bei 19,95 € sind die Fixkosten schon 18 % vom Umsatz.
 
-⚠️ **Der Reise-Spender bleibt strukturell die schwächste Position** (schlechtestes
-EK-Verhältnis, 7,94 € DB). Im Bündel führen, nicht einzeln weiter verbilligen.
+⚠️ **Der Reise-Spender bleibt strukturell die schwächste Position** — schlechtestes EK-Verhältnis,
+**Multiplikator nur 2,02×** (VK ÷ EK inkl. Zoll), der niedrigste Wert im Sortiment. Preis am
+08.08.2026 von 19,95 € auf 22,95 € angehoben, der DB stieg damit von 7,94 € auf **10,88 €**
+(+37 %). Im Bündel führen, nie einzeln weiter verbilligen.
+⚠️ **Diese Zeile stand vier Tage mit dem alten Preis hier** (korrigiert 15.08.2026) — genau der
+Fehler, vor dem diese Datei selbst warnt.
 
 ---
 

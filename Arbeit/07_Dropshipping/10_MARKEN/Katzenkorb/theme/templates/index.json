@@ -1,0 +1,128 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "kk_hero": {
+      "type": "hero-signature",
+      "settings": {
+        "image_url": "https://cdn.shopify.com/s/files/1/1063/3058/7473/files/hero-katze-im-korb.png?v=1786742092",
+        "image_alt": "Katze liegt im handgeflochtenen Naturfaserkorb im Wohnzimmer",
+        "eyebrow": "Handgeflochtener Katzenkorb",
+        "headline": "Sie schläft im Karton. Das teure Bett daneben ist leer.",
+        "subline": "Wir haben den Karton nachgebaut — aus geflochtenem Baumwollseil. Flach, Rand ringsum, rau genug für die Krallen. Nur krümelt er nicht.",
+        "cta_label": "Größe aussuchen",
+        "cta_zusatz": "ab 64,95 € · Versand kostenlos",
+        "cta_link": "/products/katzenkorb-naturgeflecht",
+        "note": "Versand kostenlos · Lieferung 8–14 Werktage · 30 Tage Widerrufsrecht",
+        "overlay_opacity": 60,
+        "text_color": "#f7f4ee",
+        "accent_color": "#d3a26a"
+      }
+    },
+    "kk_belief": {
+      "type": "belief-shift",
+      "settings": {
+        "eyebrow": "Der Vergleich",
+        "claim_a": "Den Platz hat sie sich längst selbst ausgesucht.",
+        "claim_b": "Er hält nur nichts aus.",
+        "url_vertical": "https://cdn.shopify.com/s/files/1/1063/3058/7473/files/karton-statt-bett.png?v=1786782149",
+        "alt_vertical": "Katze schläft in einem ramponierten Pappkarton, das gekaufte Plüschbett daneben bleibt leer",
+        "label_vertical": "Der Karton",
+        "caption_vertical": "Flach, Rand ringsum, mitten im Raum. Drei Dinge, die er kann — und deshalb liegt sie darin und nicht im Bett daneben. Nach ein paar Wochen sieht er aus wie Müll.",
+        "url_horizontal": "https://cdn.shopify.com/s/files/1/1063/3058/7473/files/wohnzimmer-katze-im-korb.jpg?v=1786795799",
+        "alt_horizontal": "Getigerte Katze liegt zusammengerollt im Katzenkorb aus gewickeltem Baumwollseil neben dem Sofa (KI-generierte Abbildung)",
+        "label_horizontal": "Der Korb",
+        "caption_horizontal": "Dieselbe Form, aus gewickeltem Naturseil. Er krümelt nicht, er fällt nicht zusammen, und du kannst ihn abends im Wohnzimmer stehen lassen.",
+        "quote": "Am tollsten finden sie meistens die Kartons, in die die Sachen eingepackt sind :-(",
+        "quote_source": "aus einem deutschen Katzenforum, Thread über nicht angenommene Kratzbäume und Bettchen",
+        "background_color": "#22201d",
+        "text_color": "#f7f4ee",
+        "accent_color": "#d3a26a"
+      }
+    },
+    "kk_band": {
+      "type": "image-band",
+      "settings": {
+        "image_url": "https://cdn.shopify.com/s/files/1/1063/3058/7473/files/hero-katze-neben-sofa.png",
+        "image_alt": "Katzenkorb steht neben dem Sofa im Wohnzimmer, Katze liegt darin",
+        "eyebrow": "Im Alltag",
+        "statement": "Er steht dort, wo du dich aufhältst. Nicht dort, wo er nicht stört.",
+        "footnote": "Der häufigste Grund, warum ein Kratzmöbel ignoriert wird, ist der Standort — nicht das Material.",
+        "height": 60,
+        "overlay_opacity": 45,
+        "text_color": "#f7f4ee",
+        "accent_color": "#d3a26a"
+      }
+    },
+    "kk_sticky": {
+      "type": "sticky-buy",
+      "settings": {
+        "product": "",
+        "product_handle": "katzenkorb-naturgeflecht",
+        "label": "Katzenkorb aus Naturgeflecht",
+        "price_prefix": "ab",
+        "cta_label": "Zum Korb",
+        "cta_target": "/products/katzenkorb-naturgeflecht",
+        "trigger_selector": ".kkhero",
+        "suppress_selector": ".kkoffer",
+        "background_color": "#22201d",
+        "text_color": "#f7f4ee",
+        "accent_color": "#d3a26a"
+      }
+    },
+    "kk_popup": {
+      "type": "email-capture",
+      "settings": {
+        "image_url": "https://cdn.shopify.com/s/files/1/1063/3058/7473/files/hero-katze-im-korb.png?v=1786742092",
+        "eyebrow": "Nur für neue Kundinnen und Kunden",
+        "heading": "10 Euro auf deine erste Bestellung",
+        "text": "Trag deine E-Mail ein, bestätige den Link in der Mail, und wir schicken dir den Code. Wir schreiben selten und nur, wenn es etwas zu sagen gibt.",
+        "field_label": "E-Mail",
+        "placeholder": "deine@email.de",
+        "button_label": "Code anfordern",
+        "success_text": "Fast geschafft — bitte bestätige den Link in der E-Mail, die wir dir geschickt haben.",
+        "decline_label": "Nein danke",
+        "close_label": "Schliessen",
+        "legal": "Du kannst dich jederzeit über den Abmeldelink austragen. Hinweise zur Verarbeitung stehen in der Datenschutzerklärung.",
+        "delay": 12,
+        "suppress_days": 30,
+        "storage_key": "v1",
+        "background_color": "#f7f4ee",
+        "text_color": "#22201d",
+        "accent_color": "#a6763f"
+      }
+    },
+    "kk_shop": {
+      "type": "shop-raster",
+      "settings": {
+        "eyebrow": "Der Shop",
+        "heading": "Das gibt es bei uns",
+        "limit": 6,
+        "zeile": "Gewickeltes Baumwollseil, drei Größen, drei Farben. Flach, mit Rand — die Form, die sie sich selbst aussucht.",
+        "ab_label": "ab",
+        "angebot": "Zwei Körbe −25 % — ab 97,44 €, je 48,72 €",
+        "cta_label": "Ansehen",
+        "hover_bild": true,
+        "fussnote": "Versand kostenlos innerhalb Deutschlands · Lieferung 8 bis 14 Werktage · 30 Tage Rückgabe",
+        "background_color": "#ffffff",
+        "text_color": "#22201d",
+        "accent_color": "#4f7d24"
+      }
+    }
+  },
+  "order": [
+    "kk_hero",
+    "kk_shop",
+    "kk_belief",
+    "kk_band",
+    "kk_sticky",
+    "kk_popup"
+  ]
+}

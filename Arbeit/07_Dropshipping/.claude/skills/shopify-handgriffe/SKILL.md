@@ -319,6 +319,91 @@ fetch('/cart.js') → items[].discounts lesen (dort steht Ebene UND Betrag)
 ⚠️ Am selben Tag stand ein Code als „stillgelegt" in der Doku und war in Shopify `ACTIVE`.
 **Rabattstatus wird abgefragt, nicht gelesen.**
 
+## 🔴 Mengenstaffeln mit festem Eurobetrag laufen ab der letzten Stufe RÜCKWÄRTS
+
+**Gefunden am 15.08.2026 vom Inhaber, nicht von mir.** Eine Staffel aus zwei automatischen
+Rabatten mit festen Beträgen (ab 2 Stück −19,95 €, ab 3 Stück −44,90 €) rechnete sauber — bis
+jemand vier kaufte. Shopify zieht oberhalb der letzten Stufe **weiterhin nur deren Festbetrag**
+ab, der Rest ist unrabattiert:
+
+| Menge | Abzug | je Stück |
+|---|---|---|
+| 3× | 44,90 € | 44,98 € |
+| 4× | 44,90 € | **48,73 €** ⬅ teurer |
+| 5× | 44,90 € | **50,97 €** ⬅ noch teurer |
+
+**Wer mehr kauft, zahlt mehr je Stück.** Das ist kein Schönheitsfehler, sondern kippt das
+Mengenargument der ganzen Seite um.
+
+➡️ **Die oberste Stufe einer Staffel muss prozentual sein.** Nur ein Prozentsatz skaliert mit.
+Untere Stufen dürfen fest bleiben, wenn ein beworbener Endpreis auf den Cent stimmen muss.
+
+⚠️ **Prozente rundet Shopify je Stück, nicht auf die Zeile.** 25,02 % auf 59,95 € ergibt 15,00 €
+je Stück, mal drei also 134,88 € — **nicht** die 134,95 €, die man aus 179,85 € × 0,7498 erwartet.
+Wer einen runden Endpreis bewirbt, prüft ihn nach und schreibt die Seite auf die gemessene Zahl.
+
+🔑 **Die eigentliche Lehre: eine Staffel wird ÜBER ihre Stufen hinaus gemessen, nicht auf ihnen.**
+Alle bisherigen Prüfungen liefen 1, 2, 3 — also genau die Mengen aus der Angebotsleiter. Der
+Fehler beginnt bei 4.
+
+```js
+// Pflichtlauf nach JEDER Rabattänderung — bis mindestens 10, nicht bis 3
+for (const q of [1,2,3,4,5,6,10]) {
+  await fetch('/cart/clear.js',{method:'POST'});
+  await fetch('/cart/add.js',{method:'POST',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({items:[{id:VARIANTE,quantity:q}]})});
+  const c = await fetch('/cart.js').then(r=>r.json());
+  console.log(q, (c.total_price/100/q).toFixed(2));   // muss monoton FALLEN oder gleich bleiben
+}
+```
+
+## 🖼️ Shopify-CDN: was die Bildgröße wirklich steuert — dreimal falsch geraten
+
+Am 15.08.2026 an einem Bild durchgemessen (`brett-senkrecht-ignoriert.png`, 928 × 1152, 1,6 MB):
+
+| Anfrage | Ergebnis |
+|---|---|
+| Original ohne Parameter | 1.631 KB PNG |
+| `?width=600` **ohne** Accept-Kopf | 742 KB **PNG** |
+| `?width=600` **mit** `Accept: image/webp` | **52 KB WebP** |
+| `?width=600&format=webp` | 742 KB PNG — **`format` wird ignoriert** |
+
+🔑 **Die Formatumwandlung läuft ausschließlich über den `Accept`-Kopf.** Echte Browser senden ihn
+bei `<img>` automatisch, also ist die Auslieferung im Shop längst WebP. **`fetch()` sendet ihn
+nicht** — wer mit `fetch` misst, sieht das PNG und hält die Seite für zehnmal schwerer als sie ist.
+➡️ **Beim Nachmessen immer `{headers:{'Accept':'image/avif,image/webp,image/*'}}` mitgeben**,
+sonst misst man ein Bild, das kein Besucher je bekommt.
+
+⚠️ **`?width=` allein ist wirkungslos, wenn die angeforderte Breite ≈ der Originalbreite ist.**
+900 von einem 928-px-Bild anzufordern spart 8 KB von 1.631 — das sieht aus wie ein kaputter
+Transformer und ist nur ein sinnloser Auftrag. **Vor der Diagnose die Originalmaße nachsehen.**
+
+🔑 **Der größere Hebel ist `crop`, nicht `width`.** Ein quadratisches Bild in einem flachen Band
+überträgt Pixel, die CSS anschließend wegschneidet:
+
+| Anfrage an ein 1920 × 1920-Bild für ein 1910 × 524-Band | Größe |
+|---|---|
+| `?width=1600` | 431 KB |
+| `?width=1600&height=560&crop=center` | **185 KB** |
+
+➡️ **Bei `object-fit: cover` gehört das Seitenverhältnis in die URL**, nicht nur die Breite.
+Fertiger Snippet mit `zuschnitt`-Parameter: `theme/snippets/kk-bild.liquid` (Katzenkorb).
+
+⚠️ **Und der Grund, warum das überhaupt nötig war:** Eigene Sections mit einer **Text-URL** statt
+einer Bildwähler-Einstellung erzeugen ein nacktes `<img src>` — ohne `srcset`, ohne Breite. Der
+Liquid-Filter `image_url` greift dort nicht, weil er ein Bildobjekt braucht. **Wer auf Text-URLs
+ausweicht, verliert die gesamte Bildoptimierung des Themes und muss sie von Hand nachbauen.**
+
+## ⚠️ Wer den Zustand zum Messen erzwingt, misst danach den erzwungenen Zustand
+
+Am 15.08.2026 zweimal eine Überlappung zweier fixierter Leisten als Befund gemeldet, die es nicht
+gab — sie stammte aus der eigenen Test-Injektion (`<style>` mit `!important`), die im Lauf davor
+gesetzt und am Ende wieder entfernt worden war. Die Messung lief gegen den Mischzustand.
+
+➡️ **Injektion und Messung gehören in denselben Lauf**, und am Ende wird gegengeprüft, dass der
+Ausgangszustand wieder da ist. Bei jedem Widerspruch zwischen Geometrie und Regel zuerst
+`getComputedStyle(el).<eigenschaft>` lesen — die aufgelöste Zahl schlägt jede Vermutung.
+
 ## 🔴 Eigenes JavaScript im Horizon-Theme — zwei stille Killer
 
 Beide am 08.08.2026 an den Farbpunkten der Variantenauswahl gemessen. Beide melden **keinen

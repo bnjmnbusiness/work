@@ -8,6 +8,9 @@ description: Ordvik Ads-System — Creative-Matrix, Namenskonvention, Kill-/Scal
 **Zahlen kommen aus `_Doku/unit-economics.md`. Hooks aus `research/insights.md`. Nie aus dem Bauch.**
 Recherche-Methode: Skill `ordvik-research`.
 
+**Wie Meta überhaupt entscheidet, wer die Anzeige sieht** — Auktion, Wertgleichung, Andromeda,
+Lernphase, Gebotsstrategien — steht in **`meta-auslieferung`**. Hier stehen nur die Ordvik-Zahlen.
+
 ---
 
 ## ⛔ Vor dem ersten Werbeeuro — vier Punkte prüfen
@@ -53,6 +56,10 @@ Recherche-Methode: Skill `ordvik-research`.
 
 ➡️ **Das ist die wichtigste Erkenntnis dieses Skills.** Einzelprodukte verlangen 3–8,6 % — mehr, als kalter Werbeverkehr je liefert. **Bundles landen bei 1,8–2,1 % und damit erstmals *innerhalb* des üblichen Bereichs.** Wer ein Einzelprodukt bewirbt, hat verloren, bevor das erste Creative geschrieben ist.
 
+✅ **Am 15.08.2026 auf einem zweiten, unabhängigen Weg bestätigt** — über den CPA statt über die Kaufquote: Bei deutschem Klickpreis von **0,91 €** (Median Aug 2025–Aug 2026) und 1,0–2,2 % Kaufquote kostet ein Kauf **41–91 €**. Der Deckungsbeitrag eines Einzelverkaufs liegt bei **14,60–26,07 €**. Die Lücke ist nicht knapp, sondern Faktor 2–6.
+🔑 **Zwei Rechenwege, dasselbe Ergebnis: Einzelverkäufe tragen keine bezahlte Werbung.** Beworben wird die Mengenstaffel — 3× Kulturbeutel ≈ 45 € DB, 3× Packwürfel ≈ 55 € DB. **Jede Anzeige muss auf Mehrstückkauf zielen, nicht auf den Einzelkauf.**
+⚠️ Die 1,0–2,2 % sind eine begründete Annahme für einen neuen Shop ohne Bewertungen, keine gemessene Zahl. Der Klickpreis dagegen ist belegt (superads.ai, Panel >3 Mrd. $ Spend).
+
 ⚠️ **Trotzdem: Monat 1 bleibt ein Verlustmonat.** 714 € brutto (inkl. Reverse Charge) gegen realistisch 250–300 € Deckungsbeitrag. **600 €/Monat sind ein Lernbudget, kein Umsatzkanal.** Wenn dieser Verlust nicht eingeplant ist, darf die Kampagne nicht starten.
 
 ✅ **Die Voraussetzung dafür ist bestätigt (01.08.2026):** Der Supplier verschickt **2–3 Stück in einem Paket**, der 3-€-Zoll fällt also je Bestellung nur einmal an. Frage 12 ist damit beantwortet, die Bundle-Zahlen gelten ohne Vorbehalt. **Ein Bundle-Creative ist jetzt der begründete Standardfall, nicht der Sonderfall.**
@@ -60,9 +67,11 @@ Recherche-Methode: Skill `ordvik-research`.
 ## Budget und Struktur
 
 - **20 €/Tag ≈ 600 €/Monat** (Vorgabe des Inhabers). Erhöhen erst bei stabilem ROAS über ~1,8–2, dann in 20-%-Schritten.
-- **EINE Kampagne, EINE Anzeigengruppe, 5–6 Creatives.** Eine zweite Anzeigengruppe lohnt erst ab ~50 €/Tag.
-- **Breit targeten.** Bei diesem Budget ist Zielgruppen-Segmentierung strukturell falsch — das Budget zerfasert, bevor irgendeine Gruppe Signal liefert.
-- **Die Lernphase wird nicht erreicht** (50 Conversions/Woche; wir liegen bei ~26 Käufen im *Monat*). Ergebnisse sind ein **Creative-Test**, kein Optimierungssignal. Wer das verwechselt, dreht an Stellschrauben, die keine sind.
+- 🔴 **EINE Kampagne, EINE Anzeigengruppe, HÖCHSTENS ZWEI Creatives gleichzeitig.** ⚠️ Hier stand bis zum 15.08.2026 „5–6 Creatives" — das war zu viel und ist korrigiert. **Rechnung:** 20 €/Tag auf 5 Creatives sind 4 €/Tag je Anzeige, bei deutschem CPM von 14,80 € rund **270 Impressionen am Tag**. Daraus lässt sich nichts ablesen; man sortiert Gewinner per Münzwurf aus. Zwei Creatives bekommen je 10 €/Tag und damit ein belastbares Signal. Herleitung: `meta-auslieferung`, Abschnitt Budgetuntergrenze.
+- ✅ **Die eigene Schwelle bestätigt das unabhängig:** „Eine zweite Anzeigengruppe lohnt erst ab ~50 €/Tag" steht seit Wochen in dieser Datei — dieselbe Größenordnung, die auch als absolute Kampagnen-Untergrenze gilt, und aus demselben Grund: **jede Ausspielungseinheit braucht ein Mindestbudget, sonst entsteht kein Signal.** Was bisher fehlte: Diese Logik gilt für **Anzeigen** genauso wie für Anzeigengruppen.
+- ⚠️ **Bilder und Videos nie in derselben Anzeigengruppe** — ein Format frisst das Budget des anderen, meist gewinnen die Videos.
+- **Breit targeten.** Zwei voneinander unabhängige Gründe: Bei diesem Budget zerfasert jede Segmentierung, bevor eine Gruppe Signal liefert — **und** Meta zieht die Zielgruppe seit Andromeda ohnehin aus dem Creative (`meta-auslieferung`). Zielgruppenarbeit wäre hier doppelt vergeblich.
+- **Die Lernphase wird nicht erreicht** (50 Conversions/Woche; wir liegen bei ~26 Käufen im *Monat*). Ergebnisse sind ein **Creative-Test**, kein Optimierungssignal. Wer das verwechselt, dreht an Stellschrauben, die keine sind. ➡️ Bei diesem Ausgabenniveau sind Schwankungen von Tag zu Tag der Normalfall — **nie unter sieben Tagen beurteilen.**
 - **Verlust in Monat 1 ist der Normalfall.**
 
 ---
@@ -95,6 +104,12 @@ Recherche-Methode: Skill `ordvik-research`.
 
 Je Produkt **4 Angles × 3 Hooks**. Hooks werden aus `research/insights.md` gezogen, nicht erfunden.
 
+🔑 **Die Matrix ist der Vorrat, nicht der Startaufbau.** 4 Angles × 3 Hooks = 12 Creatives, die gebaut werden — **nicht zwölf, die gleichzeitig laufen.** Was gleichzeitig läuft, bestimmt das Budget (siehe oben: bei 20 €/Tag **zwei**).
+
+➡️ **Daraus folgt der Ablauf bei diesem Budget: ein Angle nach dem anderen, je zwei Hooks, je mindestens sieben Tage.** Vier Angles brauchen so rund vier Wochen — das ist der ehrliche Preis des Deckels, keine Schwäche des Plans.
+⛔ **Ein Angle gilt nie nach einer einzigen Ausführung als tot** — meist trug der Hook nicht, nicht der Angle. Deshalb immer zwei Hooks je Angle, nie einer.
+⚠️ **Sobald mehr Budget fließt, kippt die Struktur:** Dann laufen die Angles **parallel als eigene Anzeigengruppen** in einer CBO-Kampagne, statt nacheinander. Aufbau und Grenzen: `meta-auslieferung`.
+
 | Angle | Kern | Passt zu Ordvik weil |
 |---|---|---|
 | **A — Das Wühlen** | Man sucht ständig etwas in der Tasche | Kernproblem, das das Produkt löst |
@@ -107,6 +122,8 @@ Je Produkt **4 Angles × 3 Hooks**. Hooks werden aus `research/insights.md` gezo
 
 ⚠️ **Bildsprache — vor dem ersten Creative lesen:** Alle relevanten Wettbewerber zeigen **Menschen oder Hände in echten Räumen** im ersten Bild. Ordvik hat freigestellte Produktfotos auf Creme. Ob das im Feed Nachteil oder Aufmerksamkeitsvorteil ist, ist **nicht belegt** — also als erster A/B-Test aufsetzen, nicht vorab entscheiden. Belege: `research/swipes/swipe-2026-07-20c-creatives.md`.
 
+🔴 **Und ein zweiter Grund, der beim Aufschreiben dieses Skills dazugekommen ist:** Meta liest die Zielgruppe aus dem Creative — **wer im Bild ist, bestimmt, wem ausgespielt wird** (`meta-auslieferung`). Ein freigestelltes Produkt auf Creme liefert dafür **kein Signal**: kein Alter, kein Geschlecht, keine Lebenslage. Das ist keine Geschmacksfrage mehr, sondern ein Auslieferungsproblem. **Mindestens ein Creative je Test muss einen Menschen oder Hände in einer erkennbaren Situation zeigen** — Koffer auf dem Bett, Hotelbad, Handgepäckfach.
+
 ⛔ **Kein Anlass-Marketing** (Vatertag, Weihnachten, Muttertag). ONYX macht es, wir können es nicht: Ein Anlass hat ein Datum, unsere Lieferzeit sind 10–15 Werktage. Gleiche Sperre wie Zeitbezüge.
 
 **Für jede Anzeige gilt das 10-Punkte-Raster** (siehe `ordvik-research`) — auch für die eigene, vor dem Schalten.
@@ -114,9 +131,11 @@ Je Produkt **4 Angles × 3 Hooks**. Hooks werden aus `research/insights.md` gezo
 **Der tragende Satz, aus dem alle Angles abgeleitet werden** (hergeleitet in `research/insights.md` § 1):
 > **„Eine Tasche, in der jedes Ding seinen Platz hat — und die nach zwei Jahren noch zumacht."**
 
+🔑 **Und das ist auch das eigentliche Testobjekt.** Getestet wird nicht „welche Anzeige gewinnt", sondern **welche Verkaufsbotschaft zündet**. Eine Anzeige ist ein Einzelstück; eine bestätigte Botschaft wird zu Video, UGC, Shortform, Produktseiten-Überschrift, Betreffzeile und Pin. **Der billigste Weg, sie zu finden, sind Bildanzeigen** — Verfahren und Suchfilter: `bildanzeigen`. Erst wenn die Botschaft steht, lohnt Videoproduktion.
+
 ⛔ **Einwände gehören NICHT ins Creative.** Sieben von acht belegten Kundeneinwänden (Geruch, Farbabweichung, Knicke, fehlende Teile, gerissene Reißverschlüsse) sind Waren- und Logistikprobleme. Sie gehören in **FAQ, Fotos und Erwartungssteuerung** — dort stehen sie inzwischen. Eine Anzeige, die Einwände vorwegnimmt, wird defensiv und verkauft weniger.
 
-⛔ **Kompression nicht mit Prozentzahlen bewerben.** „Bis zu X % mehr Platz" ist doppelt riskant: unbelegt (Omnibus/UWG), und es bewirbt ausgerechnet die Belastung, an der der Reißverschluss als Erstes reißt (belegt, ASIN B0B9BLG683).
+⛔ **Kompression nicht mit Prozentzahlen bewerben.** „Bis zu X % mehr Platz" ist im Which?-Test widerlegt worden — und es bewirbt ausgerechnet die Belastung, an der der Reißverschluss als Erstes reißt (belegt, ASIN B0B9BLG683). Man wirbt damit für den eigenen häufigsten Reklamationsgrund.
 
 ---
 
@@ -134,6 +153,8 @@ Je Produkt **4 Angles × 3 Hooks**. Hooks werden aus `research/insights.md` gezo
 ## Kill-/Scale-Regeln (hart, nicht verhandelbar)
 
 - **Kill:** Creative ohne Kauf, sobald Ausgabe = **1,5 × Ziel-CPA netto** → aus. Bei der Tasche einzeln also bei **45,02 €**, beim 2er-Bundle bei **73,21 €**.
+  🔴 **Diese Regel ist bei 20 €/Tag zu grob — nachgerechnet am 15.08.2026.** Bei deutschem Klickpreis von 0,91 € und 1,0–2,2 % Kaufquote kostet ein Kauf real **41–91 €**. Ein Creative, das bei 45 € Ausgabe null Käufe zeigt, ist damit **nicht widerlegt** — es hatte statistisch kaum eine Chance. Wer so killt, wirft Gewinner weg.
+  ➡️ **Deshalb bei kleinem Budget zweistufig:** aussortiert wird nach **Klickrate, Hook-Rate und Kosten je Seitenaufruf**. **Kaufdaten werden über die ganze Kampagne gezählt, nie je Creative.** Die 1,5×-Regel gilt erst, wenn ein Creative allein mehr ausgibt, als ein Kauf im Schnitt kostet.
 - **Scale:** ROAS über **BE-ROAS real** an **3 Tagen in Folge** → Budget +20 %/Tag. Nicht mehr, sonst startet die Lernphase neu.
 - **Stop-Loss gesamt:** Nach 4 Wochen (~670 € brutto inkl. Reverse Charge) ohne ein Creative mit Hook-Rate > 25 % und CPA unter dem Doppelten des Ziels → **Kampagne aus. Nicht nachlegen.**
 
@@ -165,10 +186,6 @@ Die Regeln stehen vorher fest, damit sie nicht mitten im Verlust neu verhandelt 
 
 ---
 
-## Ethik — gilt für Anzeigen wie für die Website
+## Wer was macht
 
-- **Keine erfundenen Bewertungen, keine Verkaufszähler, kein „Bekannt aus".** Ordvik hat null Bewertungen und sagt das offen.
-- **Keine Fake-Verknappung, kein Fake-Countdown.** Streichpreise nur mit echtem 30-Tage-Bestpreis (Omnibus).
-- **Keine Versprechen, die die Lieferzeit bricht** — bei 10–15 Werktagen kein „rechtzeitig zum Urlaub".
-- **Keine technischen Zusagen ohne Beleg** — „wasserabweisend", nicht „wasserdicht".
-- **Anzeigen schalten und Geld ausgeben macht der Mensch.** Ich bereite bis zum letzten Klick vor.
+**Anzeigen schalten und Geld ausgeben macht der Inhaber.** Ich bereite bis zum letzten Klick vor.

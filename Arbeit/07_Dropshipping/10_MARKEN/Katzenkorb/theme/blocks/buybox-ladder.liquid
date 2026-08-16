@@ -1,0 +1,1054 @@
+{%- liquid
+  assign p = closest.product
+  assign v = p.selected_or_first_available_variant
+  assign basis = v.price
+-%}
+
+<div class="kkbb" id="kk-staffel" {{ block.shopify_attributes }}>
+  {%- if block.settings.punkte != blank -%}
+    <ul class="kkbb__punkte">
+      {%- assign zeilen = block.settings.punkte | newline_to_br | split: '<br />' -%}
+      {%- for zeile in zeilen -%}
+        {%- assign sauber = zeile | strip -%}
+        {%- if sauber != blank -%}
+          <li>
+            <svg class="kkbb__haken" viewBox="0 0 20 20" aria-hidden="true">
+              <circle cx="10" cy="10" r="10" fill="currentColor"/>
+              <path d="M5.8 10.3 8.6 13.1 14.2 7" fill="none" stroke="#fffdf9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span>{{ sauber }}</span>
+          </li>
+        {%- endif -%}
+      {%- endfor -%}
+    </ul>
+  {%- endif -%}
+
+  {%- if block.settings.heading != blank -%}
+    <p class="kkbb__head"><span>{{ block.settings.heading }}</span></p>
+  {%- endif -%}
+
+  <buybox-ladder
+    class="kkbb__wrap"
+    data-basis="{{ basis }}"
+    data-p2="{{ block.settings.tier2_prozent }}"
+    data-p3="{{ block.settings.tier3_prozent }}"
+    data-je="{{ block.settings.each_label }}"
+    data-sparen="{{ block.settings.save_label }}"
+  >
+    {%- for i in (1..3) -%}
+      {%- liquid
+        case i
+          when 1
+            assign titel = block.settings.tier1_title
+            assign notiz = block.settings.tier1_note
+            assign badge = blank
+          when 2
+            assign titel = block.settings.tier2_title
+            assign notiz = block.settings.tier2_note
+            assign badge = block.settings.tier2_badge
+          when 3
+            assign titel = block.settings.tier3_title
+            assign notiz = block.settings.tier3_note
+            assign badge = blank
+        endcase
+        assign ist_vor = false
+        if i == block.settings.preselect
+          assign ist_vor = true
+        endif
+      -%}
+      <label class="kkbb__stufe">
+        <input
+          class="kkbb__radio"
+          type="radio"
+          name="kkbb-menge"
+          value="{{ i }}"
+          {% if ist_vor %}checked{% endif %}
+        >
+        <span class="kkbb__box">
+          {%- if badge != blank -%}
+            <span class="kkbb__badge">{{ badge }}</span>
+          {%- endif -%}
+          <span class="kkbb__kreis" aria-hidden="true"></span>
+          <span class="kkbb__mitte">
+            <span class="kkbb__titel">{{ titel }}</span>
+            <span class="kkbb__je" data-je></span>
+            {%- if notiz != blank -%}
+              <span class="kkbb__notiz">{{ notiz }}</span>
+            {%- endif -%}
+          </span>
+          <span class="kkbb__rechts">
+            <span class="kkbb__summe" data-summe></span>
+            <span class="kkbb__sparen" data-sparen></span>
+          </span>
+        </span>
+      </label>
+
+      {%- comment -%}
+        Ab zwei Körben je Korb eine eigene Zeile. Wer zwei Katzen hat, will
+        selten zweimal dieselbe Farbe — und es kostet uns nichts, weil alle
+        neun Varianten denselben Einkaufspreis haben.
+      {%- endcomment -%}
+      {%- if i > 1 -%}
+        <div class="kkbb__auswahl" data-auswahl="{{ i }}" hidden>
+          {%- if block.settings.auswahl_kopf != blank -%}
+            <p class="kkbb__auswahl-kopf">{{ block.settings.auswahl_kopf }}</p>
+          {%- endif -%}
+          {%- for n in (1..i) -%}
+            <div class="kkbb__zeile">
+              <span class="kkbb__nr">#{{ n }}</span>
+              <label class="kkbb__feld">
+                <span class="visually-hidden">{{ p.options[1] }} {{ n }}</span>
+                <select data-teil="farbe" data-zeile="{{ n }}">
+                  {%- for wert in p.options_with_values[1].values -%}
+                    <option value="{{ wert | escape }}">{{ wert }}</option>
+                  {%- endfor -%}
+                </select>
+              </label>
+              <label class="kkbb__feld kkbb__feld--breit">
+                <span class="visually-hidden">{{ p.options[0] }} {{ n }}</span>
+                <select data-teil="groesse" data-zeile="{{ n }}">
+                  {%- for wert in p.options_with_values[0].values -%}
+                    <option value="{{ wert | escape }}">{{ wert }}</option>
+                  {%- endfor -%}
+                </select>
+              </label>
+            </div>
+          {%- endfor -%}
+        </div>
+      {%- endif -%}
+    {%- endfor -%}
+  </buybox-ladder>
+
+  {%- comment -%}
+    Nachschlagewerk Größe + Farbe → Varianten-ID. Ohne das müsste jede Zeile
+    einzeln über die Storefront-API aufgelöst werden.
+  {%- endcomment -%}
+  <script type="application/json" data-kk-varianten>
+    {
+      {%- for var in p.variants -%}
+        "{{ var.option1 | escape }}||{{ var.option2 | escape }}": {{ var.id }}{% unless forloop.last %},{% endunless %}
+      {%- endfor -%}
+    }
+  </script>
+
+  {%- comment -%}
+    Varianten-ID → Preis in Cent. Seit die Größen unterschiedlich kosten
+    (S 59,95 · M 64,95 · L 69,95) muss die Staffel den Preis der GEWÄHLTEN
+    Variante rechnen — ein fester Startwert stimmt dann nur noch für S.
+  {%- endcomment -%}
+  <script type="application/json" data-kk-preise>
+    {
+      {%- for var in p.variants -%}
+        "{{ var.id }}": {{ var.price }}{% unless forloop.last %},{% endunless %}
+      {%- endfor -%}
+    }
+  </script>
+
+  {%- if block.settings.footnote != blank -%}
+    <p class="kkbb__fuss">{{ block.settings.footnote }}</p>
+  {%- endif -%}
+</div>
+
+<script>
+  (function () {
+    if (customElements.get('buybox-ladder')) return;
+
+    class BuyboxLadder extends HTMLElement {
+      connectedCallback() {
+        this.basis = Number(this.dataset.basis || 0);
+        this.prozent = { 1: 0, 2: Number(this.dataset.p2 || 0), 3: Number(this.dataset.p3 || 0) };
+        this.radios = this.querySelectorAll('.kkbb__radio');
+
+        this.karte = {};
+        try {
+          const skript = this.closest('.kkbb')?.querySelector('[data-kk-varianten]');
+          if (skript) this.karte = JSON.parse(skript.textContent);
+        } catch (e) {}
+
+        // Preis je Varianten-ID. Wird gebraucht, sobald die Zeilen eines Bundles
+        // verschiedene Groessen tragen — dann ist `basis` nur noch der Preis von
+        // Zeile #1 und taugt nicht mehr fuer die Summe.
+        this.preise = {};
+        try {
+          const ps = document.querySelector('[type="application/json"][data-kk-preise]');
+          if (ps) this.preise = JSON.parse(ps.textContent);
+        } catch (e) {}
+
+        this.radios.forEach((r) =>
+          r.addEventListener('change', () => {
+            this.mengeSetzen(Number(r.value));
+            this.zeichnen();
+            this.auswahlZeigen();
+          })
+        );
+
+        // Zeile #1 folgt der Hauptauswahl und umgekehrt — sonst stehen zwei
+        // Stellen fuer dieselbe Entscheidung nebeneinander und widersprechen sich.
+        this.querySelectorAll('.kkbb__auswahl select').forEach((s) =>
+          s.addEventListener('change', () => {
+            if (s.dataset.zeile === '1') this.hauptAusZeileEins();
+            // 🔴 JEDE Zeile aendert die Summe, nicht nur die erste. Ohne diesen
+            //    Ruf blieb der Preis auf dem Wert von Zeile #1 stehen: S + L
+            //    zeigte 97,44 €, die Kasse nahm 104,94 €. Vom Inhaber gefunden.
+            this.zeichnen();
+          })
+        );
+
+        // Ausgangsstand der Hauptauswahl merken. Ohne den kann spaeter nicht
+        // unterschieden werden, WELCHE Dimension sich geaendert hat.
+        this.letzteHaupt = this.hauptFelder();
+
+        // 🔑 Ein echter Griff an die Hauptauswahl hebt die Sperre sofort auf.
+        //    Ohne das haengt die Weitergabe an einem Zeitfenster: Wer Zeile #1
+        //    aendert und gleich danach oben die Groesse antippt, bekaeme die
+        //    Aenderung sonst nicht in alle Zeilen. Am Dokument lauschen, weil
+        //    Horizon die Kaufbox bei jedem Wechsel neu einhaengt.
+        this.beiHauptKlick = (ev) => {
+          // ⛔ NICHT beim eigenen Klick. `hauptAusZeileEins()` tippt die
+          //    Hauptauswahl selbst an — wuerde der als „echter Griff" zaehlen,
+          //    haette die Sperre nie eine Wirkung.
+          if (this.selbstKlick) return;
+          if (!ev.target || !ev.target.closest) return;
+          if (ev.target.closest('.kkbb')) return;
+          if (ev.target.closest('.product-details variant-picker, .product-details .variant-option')) {
+            this.vonZeileEins = false;
+            clearTimeout(this.zeileEinsFrei);
+          }
+        };
+        document.addEventListener('click', this.beiHauptKlick, { capture: true });
+
+        this.auswahlZeigen();
+
+        this.preisNeuLesen();
+        this.zeichnen();
+        this.anwenden();
+
+        // Horizon rendert die Kaufbox nach jedem Variantenwechsel neu. Ein einmal
+        // geschriebener Preis verschwindet dabei — deshalb beobachten statt hoffen.
+        // ⚠️ setTimeout(…, 30) statt requestAnimationFrame: rAF feuert, bevor
+        //    Horizon das ersetzte HTML eingehaengt hat, und schreibt ins alte DOM.
+        // ⛔ KEIN takeRecords(). Es sollte die eigenen Schreibvorgaenge aus der
+        //    Schlange werfen, hat aber genau die Meldung verschluckt, die den
+        //    Nachzug ausloesen musste: `basis` stand auf 6995, die Anzeige auf
+        //    den S-Werten. Gegen die Endlosschleife hilft stattdessen, dass
+        //    `zeichnen()` nur bei echter Aenderung schreibt.
+        // ⛔ NICHT `.product-details` beobachten. Gemessen am 15.08.2026: Horizon
+        //    ersetzt diesen Teilbaum beim Variantenwechsel, der beobachtete Knoten
+        //    haengt danach im Nichts und meldet nichts mehr. Der Preis blieb auf
+        //    5995 stehen, obwohl das Formular schon die M-Variante trug.
+        //    `document.body` ueberlebt jeden Austausch.
+        if ('MutationObserver' in window) {
+          this.beobachter = new MutationObserver(() => {
+            clearTimeout(this.nachzug);
+            this.nachzug = setTimeout(() => this.nachziehen(), 30);
+          });
+          this.beobachter.observe(document.body, { childList: true, subtree: true });
+        }
+
+        // Horizons quantity-selector initialisiert spaeter und setzt das Feld zurueck.
+        // Deshalb mehrfach nachziehen und zusaetzlich unmittelbar vor dem Absenden.
+        [0, 120, 400, 1200].forEach((ms) => setTimeout(() => this.anwenden(), ms));
+
+        // Am Dokument lauschen statt am Formular: Horizon tauscht das Formular beim
+        // Variantenwechsel gegen frisch gerendertes HTML aus, dabei gingen Listener
+        // am alten Element verloren.
+        this.beiSubmit = (ev) => {
+          // ⚠️ Waehrend des zweiten, selbst ausgeloesten Klicks NICHT nachziehen.
+          //    Sonst setzt anwenden() die Menge wieder auf die Stufe, und die
+          //    erste Zeile landet n-mal im Warenkorb statt einmal — gemessen:
+          //    2x Kaffeebraun + 1x Gruen statt 1 + 1.
+          if (this.laeuft) return;
+          const ziel = ev.target;
+          if (!ziel || !ziel.closest) return;
+          if (ev.type === 'submit') {
+            if (!ziel.matches('form[action*="/cart/add"]')) return;
+          } else if (!ziel.closest('[name="add"], .add-to-cart-button, button[type="submit"]')) {
+            return;
+          }
+          this.anwenden();
+        };
+        document.addEventListener('submit', this.beiSubmit, { capture: true });
+        document.addEventListener('click', this.beiSubmit, { capture: true });
+
+        // ⚠️ Klick auf den Kaufknopf: ab zwei Koerben kann jede Zeile eine andere
+        //    Variante tragen. Das Produktformular kann nur EINE — deshalb werden
+        //    die Zeilen 2..n vorab per /cart/add.js gelegt, danach laeuft der
+        //    normale Formularweg fuer Zeile 1. So bleibt Horizons Warenkorb-
+        //    Schublade und ihre Fehlerbehandlung unangetastet.
+        this.beiKauf = async (ev) => {
+          if (this.laeuft) return;
+          const ziel = ev.target;
+          if (!ziel || !ziel.closest) return;
+          if (!ziel.closest('[name="add"], .add-to-cart-button')) return;
+          if (ziel.closest('.kk-leiste__eigen')) return;
+
+          const n = Number(this.querySelector('.kkbb__radio:checked')?.value || 1);
+          if (n < 2) return;
+
+          const ids = this.zeilenIds(n);
+          if (ids.length < 2) return;
+
+          ev.preventDefault();
+          ev.stopImmediatePropagation();
+
+          const extras = ids.slice(1).map((id) => ({ id: id, quantity: 1 }));
+          try {
+            await fetch('/cart/add.js', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+              body: JSON.stringify({ items: extras }),
+            });
+          } catch (e) {}
+
+          const f = this.formular();
+          const idFeld = f && f.querySelector('input[name="id"], select[name="id"]');
+          if (idFeld) idFeld.value = String(ids[0]);
+          this.mengeSetzen(1);
+
+          this.laeuft = true;
+          const knopf = ziel.closest('[name="add"], .add-to-cart-button');
+          knopf.click();
+          setTimeout(() => {
+            this.laeuft = false;
+            this.mengeSetzen(n);
+          }, 40);
+        };
+        document.addEventListener('click', this.beiKauf, { capture: true });
+
+        // ⚠️ Verzoegert: `shopify:product:select` feuert beim Klick, das Formular
+        //    traegt die neue Varianten-ID aber erst nach der Antwort. Sofort
+        //    gelesen ergaebe der alte Preis.
+        this.beiVariante = () => {
+          // Gestaffelt statt einmalig: Horizon haengt das neue HTML je nach
+          // Netzlaufzeit unterschiedlich spaet ein. Ein einzelner Schuss trifft
+          // mal und mal nicht — gemessen: L gewaehlt, Anzeige blieb bei S.
+          [30, 150, 400, 900].forEach((ms) => setTimeout(() => this.nachziehen(), ms));
+          this.anwenden();
+          this.hauptAufAlleZeilen();
+        };
+        // ⛔ 'variant:update' gibt es in diesem Theme nicht — der Listener war
+        //    toter Code. Gemessen am 15.08.2026 durch Abhoeren von
+        //    dispatchEvent beim Farbklick: Shopify sendet 'shopify:product:select'.
+        //    Folgenlos war das nur, weil heute alle neun Varianten gleich viel
+        //    kosten. Bei einem Aufpreis je Groesse haette die Staffel still
+        //    mit dem alten Preis weitergerechnet.
+        this.ereignisse = ['shopify:product:select', 'variant:update'];
+        this.ereignisse.forEach((n) => document.addEventListener(n, this.beiVariante));
+      }
+
+      disconnectedCallback() {
+        if (this.beobachter) this.beobachter.disconnect();
+        if (this.beiHauptKlick) document.removeEventListener('click', this.beiHauptKlick, { capture: true });
+        clearTimeout(this.zeileEinsFrei);
+        clearTimeout(this.nachzug);
+        (this.ereignisse || []).forEach((n) => document.removeEventListener(n, this.beiVariante));
+        if (this.beiSubmit) {
+          document.removeEventListener('submit', this.beiSubmit, { capture: true });
+          document.removeEventListener('click', this.beiSubmit, { capture: true });
+        }
+      }
+
+      anwenden() {
+        const gewaehlt = this.querySelector('.kkbb__radio:checked');
+        if (gewaehlt) this.mengeSetzen(Number(gewaehlt.value));
+      }
+
+      /* --- Auswahl je Korb ------------------------------------------------ */
+
+      auswahlZeigen() {
+        const n = Number(this.querySelector('.kkbb__radio:checked')?.value || 1);
+        this.gefuellt = this.gefuellt || {};
+        this.querySelectorAll('.kkbb__auswahl').forEach((el) => {
+          const stufe = Number(el.dataset.auswahl);
+          el.hidden = stufe !== n;
+          // Eine Stufe wird genau EINMAL aus der Hauptauswahl vorbelegt, naemlich
+          // wenn sie zum ersten Mal sichtbar wird. Danach gehoert sie dem Kunden.
+          if (!el.hidden && !this.gefuellt[stufe]) {
+            this.gefuellt[stufe] = true;
+            this.zeilenAusHaupt(el);
+          }
+        });
+      }
+
+      hauptFelder() {
+        const wurzel = document.querySelector('.product-details');
+        if (!wurzel) return {};
+        const an = [...wurzel.querySelectorAll('input[type="radio"]:checked')];
+        const treffer = {};
+        an.forEach((r) => {
+          if (r.dataset.optionName) treffer[r.dataset.optionName] = r.value;
+        });
+        return treffer;
+      }
+
+      // Hauptauswahl -> Zeilen.
+      //
+      // ⛔ Ohne Bereich schreibt das in ALLE Zeilen. Genau das war der Fehler:
+      //    Zeile #1 aendern -> Hauptauswahl folgt -> shopify:product:select ->
+      //    und die Rueckschreibung setzte Zeile #2 gleich mit. Wer zwei Koerbe
+      //    in zwei Farben will, konnte die zweite nicht behalten.
+      // ➡️ `bereich` gesetzt = einmalige Vorbelegung einer ganzen Stufe.
+      //    `bereich` weggelassen = nur Zeile #1 zieht nach.
+      zeilenAusHaupt(bereich) {
+        const h = this.hauptFelder();
+        const namen = Object.keys(h);
+        if (!namen.length) return;
+        const groesse = h[namen.find((x) => /gewicht|gr/i.test(x))];
+        const farbe = h[namen.find((x) => /farbe/i.test(x))];
+        const felder = bereich
+          ? bereich.querySelectorAll('select')
+          : this.querySelectorAll('.kkbb__auswahl select[data-zeile="1"]');
+        felder.forEach((s) => {
+          const wert = s.dataset.teil === 'farbe' ? farbe : groesse;
+          if (wert && [...s.options].some((o) => o.value === wert)) s.value = wert;
+        });
+      }
+
+      // Hauptauswahl -> ALLE Zeilen. Wunsch des Inhabers vom 15.08.2026:
+      // „wenn ich oben bei Katzengewicht & Korbgröße auswähle, sollen erstmal
+      //  alle 3 bzw. 2 Varianten auf der Größe sein, nicht nur #1."
+      //
+      // 🔑 Uebertragen wird nur die Dimension, die sich WIRKLICH geaendert hat.
+      //    Wer oben die Groesse wechselt, soll nicht nebenbei die Farbe von
+      //    Zeile #2 zurueckdrehen, die er gerade auf Gruen gestellt hat.
+      //
+      // ⛔ Und der Grund fuer die Sperre `vonZeileEins`: Zeile #1 schreibt in die
+      //    Hauptauswahl (damit Galerie und Preis mitgehen), die Hauptauswahl
+      //    feuert `shopify:product:select` — ohne Sperre landete die Aenderung
+      //    von Zeile #1 also postwendend in ALLEN Zeilen. Genau das war der
+      //    Fehler, den der Inhaber vorher gemeldet hatte: zwei Koerbe in zwei
+      //    Farben liessen sich nicht einstellen.
+      hauptAufAlleZeilen() {
+        const jetzt = this.hauptFelder();
+        const vorher = this.letzteHaupt || {};
+        this.letzteHaupt = jetzt;
+        if (!Object.keys(vorher).length) return;
+        // ⛔ Die Sperre wird hier NICHT verbraucht. Gemessen am 15.08.2026:
+        //    Horizon feuert pro Klick MEHR ALS EIN `shopify:product:select`.
+        //    Wer sie beim ersten Ereignis aufhebt, laesst das zweite durch —
+        //    und genau das zog Zeile #2 doch wieder mit Zeile #1 mit.
+        //    Aufgehoben wird sie nur durch einen echten Griff an die
+        //    Hauptauswahl (`beiHauptKlick`) oder durch den Zeitablauf.
+        if (this.vonZeileEins) return;
+
+        let geaendert = false;
+        Object.keys(jetzt).forEach((name) => {
+          if (jetzt[name] === vorher[name]) return;
+          const teil = /farbe/i.test(name) ? 'farbe' : 'groesse';
+          this.querySelectorAll('.kkbb__auswahl select[data-teil="' + teil + '"]').forEach((s) => {
+            if ([...s.options].some((o) => o.value === jetzt[name])) {
+              s.value = jetzt[name];
+              geaendert = true;
+            }
+          });
+        });
+        if (geaendert) this.zeichnen();
+      }
+
+      // Zeile #1 -> Hauptauswahl, damit Galerie und Preis mitgehen.
+      hauptAusZeileEins() {
+        const wurzel = document.querySelector('.product-details');
+        if (!wurzel) return;
+        // Sperre setzen, BEVOR der Klick die Hauptauswahl aendert.
+        this.vonZeileEins = true;
+        clearTimeout(this.zeileEinsFrei);
+        this.zeileEinsFrei = setTimeout(() => {
+          this.vonZeileEins = false;
+        }, 2000);
+        // Eigener Klick — markieren, damit `beiHauptKlick` ihn nicht fuer den
+        // Griff eines Kunden haelt und die Sperre sofort wieder aufhebt.
+        this.selbstKlick = true;
+
+        // 🔴 Scrollposition festhalten. Ein Klick auf ein Radio-Label gibt dem
+        //    Feld den Fokus, und der Browser holt es dabei ins Bild — die Seite
+        //    sprang beim Umstellen von Farbe oder Groesse in Zeile #1 ein Stueck
+        //    nach oben. Vom Inhaber gemeldet.
+        const standX = window.scrollX;
+        const standY = window.scrollY;
+        const zurueck = () => window.scrollTo(standX, standY);
+
+        this.querySelectorAll('.kkbb__auswahl:not([hidden]) select[data-zeile="1"]').forEach((s) => {
+          const treffer = [...wurzel.querySelectorAll('input[type="radio"]')].find(
+            (r) => r.value === s.value && !r.checked
+          );
+          if (treffer) (treffer.closest('label') || treffer).click();
+        });
+
+        // Mehrfach zuruecksetzen: Horizon baut die Kaufbox nach der Antwort neu
+        // ein, und dabei kann die Seite ein zweites Mal springen.
+        zurueck();
+        [0, 30, 120, 400].forEach((ms) => setTimeout(zurueck, ms));
+
+        setTimeout(() => {
+          this.selbstKlick = false;
+        }, 0);
+      }
+
+      zeilenIds(n) {
+        const panel = this.querySelector('.kkbb__auswahl[data-auswahl="' + n + '"]');
+        if (!panel) return [];
+        const ids = [];
+        for (let z = 1; z <= n; z++) {
+          const farbe = panel.querySelector('select[data-teil="farbe"][data-zeile="' + z + '"]')?.value;
+          const groesse = panel.querySelector('select[data-teil="groesse"][data-zeile="' + z + '"]')?.value;
+          const id = this.karte[groesse + '||' + farbe];
+          if (id) ids.push(id);
+        }
+        return ids;
+      }
+
+      formular() {
+        return this.closest('form[action*="/cart/add"]') || document.querySelector('form[action*="/cart/add"]');
+      }
+
+      // Preis der gewaehlten Variante lesen und neu zeichnen. Die eigenen
+      // Schreibvorgaenge werden danach aus der Beobachterschlange geworfen,
+      // sonst weckt sich der Beobachter endlos selbst.
+      nachziehen() {
+        this.preisNeuLesen();
+        this.zeichnen();
+      }
+
+      preisNeuLesen() {
+        const f = this.formular();
+        if (!f) return;
+        const id = f.querySelector('input[name="id"], select[name="id"]');
+        if (!id) return;
+        const skript = document.querySelector('[type="application/json"][data-kk-preise]');
+        if (!skript) return;
+        try {
+          const karte = JSON.parse(skript.textContent);
+          const neu = karte[String(id.value)];
+          if (neu) {
+            this.basis = neu;
+            this.zeichnen();
+          }
+        } catch (e) {}
+      }
+
+      mengeSetzen(n) {
+        const f = this.formular();
+        if (!f) return;
+
+        // Der Mengenblock ist in product.json abgeschaltet, deshalb rendert Horizon
+        // gar kein input[name="quantity"]. Ohne dieses Feld traegt new FormData(form)
+        // keine Menge und Shopify legt still ein einziges Stueck an.
+        let feld = f.querySelector('input[name="quantity"]');
+        if (!feld) {
+          feld = document.createElement('input');
+          feld.type = 'hidden';
+          feld.name = 'quantity';
+          f.appendChild(feld);
+        }
+        feld.value = String(n);
+        feld.dispatchEvent(new Event('input', { bubbles: true }));
+        feld.dispatchEvent(new Event('change', { bubbles: true }));
+
+        // Zweiter Weg fuer den Fall, dass beim Klick noch ein Variantenwechsel
+        // aussteht: dann liest Horizon die Menge nicht aus dem Formular, sondern
+        // aus data-quantity-default am product-form-component.
+        const pfc = f.closest('product-form-component') || document.querySelector('product-form-component');
+        if (pfc) pfc.dataset.quantityDefault = String(n);
+
+        // Die Kaufleiste am unteren Rand kauft ueber denselben Knopf, zeigt ihre
+        // Stueckzahl aber aus einem eigenen Zaehler. Der haengt an diesem Ereignis.
+        // Ohne den Ruf steht dort "In den Warenkorb", waehrend zwei Koerbe gewaehlt sind.
+        const ev = new Event('quantity-selector:update', { bubbles: true });
+        ev.detail = { quantity: n };
+        document.dispatchEvent(ev);
+      }
+
+      geld(cent) {
+        return (cent / 100).toLocaleString('de-DE', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' €';
+      }
+
+      zeichnen() {
+        // 🔴 Der grosse rote Preis im Block kk_kopf wird von Horizons Morph NICHT
+        //    mitgefrischt. Gemessen am 15.08.2026: Klick auf M -> Abruf
+        //    ?option_values=… liefert 200, das Formular wechselt korrekt auf
+        //    54573063274833, die Staffel springt auf 69,95 € — und
+        //    `.kkkopf__jetzt` steht weiter auf 64,95 €. Der Kunde sieht dann den
+        //    Preis der kleinen Groesse ueber einer Kaufbox, die die grosse legt.
+        // ➡️ Deshalb schreibt die Staffel ihn mit. Sie kennt den Preis der
+        //    gewaehlten Variante ohnehin als `this.basis`.
+        const gross = document.querySelector('.kkkopf__jetzt');
+        if (gross) {
+          const txt = this.geld(this.basis);
+          if (gross.textContent !== txt) gross.textContent = txt;
+        }
+
+        this.querySelectorAll('.kkbb__stufe').forEach((stufe, i) => {
+          const n = i + 1;
+          // 🔴 Die Summe wird aus den TATSAECHLICH gewaehlten Zeilen gerechnet,
+          //    nicht aus `basis × n`. Ab zwei Koerben darf jede Zeile eine eigene
+          //    Groesse tragen, und die Groessen kosten seit 15.08.2026
+          //    verschieden viel. Vorher bestimmte Zeile #1 allein den Preis:
+          //    S in Zeile 1 und L in Zeile 2 zeigten 97,44 €, waehrend der
+          //    Warenkorb 104,94 € nahm — die Anzeige war 7,50 € zu billig.
+          // ⚠️ Nur fuer Stufen, die schon einmal sichtbar waren (`gefuellt`).
+          //    Vorher stehen die Auswahlfelder auf ihrem ersten Eintrag und nicht
+          //    auf dem, was der Kunde oben gewaehlt hat — die unausgewaehlten
+          //    Karten zeigten sonst S-Preise, obwohl oben L steht.
+          let einzel = null;
+          if (n > 1 && this.gefuellt && this.gefuellt[n]) {
+            const ids = this.zeilenIds(n);
+            if (ids.length === n) {
+              const werte = ids.map((id) => this.preise[String(id)]);
+              if (werte.every((w) => typeof w === 'number' && w > 0)) einzel = werte;
+            }
+          }
+          if (!einzel) {
+            einzel = [];
+            for (let k = 0; k < n; k++) einzel.push(this.basis);
+          }
+
+          const voll = einzel.reduce((a, b) => a + b, 0);
+
+          // 🔴 GENAU SO RECHNET SHOPIFY, gemessen am 15.08.2026 im echten
+          //    Warenkorb fuer alle drei Groessen und 1/2/3 Stueck:
+          //    Rabatt JE STUECK, und dabei ABGERUNDET — nicht kaufmaennisch.
+          //      S ×2: 5995 × 25 % = 1498,75 → 1498 je Stueck → 29,96 € Rabatt
+          //    Wer stattdessen die Summe rundet (11990 × 0,75 = 8992,5 → 8993),
+          //    zeigt 89,93 €, waehrend die Kasse 89,94 € nimmt. Ein Cent, aber
+          //    genau die Sorte Abweichung, wegen der ein Kunde den Warenkorb
+          //    wieder zumacht — und § 11 PAngV kennt keine Bagatellgrenze.
+          const satz = this.prozent[n] || 0;
+          const summe = einzel.reduce((s, preis) => s + preis - Math.floor((preis * satz) / 100), 0);
+          // Bei gemischten Groessen ist der Stueckpreis ein Mittelwert — anders
+          // geht es nicht, wenn zwei Koerbe verschieden viel kosten.
+          const je = Math.round(summe / n);
+          const sparen = voll - summe;
+
+          // 🔑 Nur schreiben, wenn sich der Text wirklich aendert. Damit erzeugt
+          //    ein Neuzeichnen mit unveraenderten Werten KEINE Mutation — und der
+          //    Beobachter kommt von selbst zur Ruhe, ohne takeRecords().
+          //    Mit takeRecords() wurde genau die Meldung verschluckt, die den
+          //    Nachzug haette ausloesen muessen: `basis` stand auf 6995, die
+          //    Anzeige auf den S-Werten.
+          const setz = (el, txt) => {
+            if (el && el.textContent !== txt) el.textContent = txt;
+          };
+          setz(stufe.querySelector('[data-summe]'), this.geld(summe));
+          setz(stufe.querySelector('[data-je]'), n > 1 ? this.geld(je) + ' ' + (this.dataset.je || '') : '');
+          setz(
+            stufe.querySelector('[data-sparen]'),
+            sparen > 0 ? (this.dataset.sparen || '') + ' ' + this.geld(sparen) : ''
+          );
+        });
+      }
+    }
+
+    customElements.define('buybox-ladder', BuyboxLadder);
+  })();
+</script>
+
+<script type="application/json" data-kk-preise>
+  {
+    {%- for variante in closest.product.variants -%}
+      "{{ variante.id }}": {{ variante.price }}{% unless forloop.last %},{% endunless %}
+    {%- endfor -%}
+  }
+</script>
+
+{% stylesheet %}
+  .kkbb {
+    display: block;
+    inline-size: 100%;
+    margin-block: 0.25rem;
+  }
+
+  .kkbb__punkte {
+    margin: 0 0 1.4rem;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    gap: 0.6rem;
+  }
+
+  .kkbb__punkte li {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.6rem;
+    font-size: 0.9375rem;
+    line-height: 1.45;
+  }
+
+  .kkbb__haken {
+    flex: 0 0 auto;
+    inline-size: 1.15rem;
+    block-size: 1.15rem;
+    margin-block-start: 0.12rem;
+    color: #22201d;
+  }
+
+  .kkbb__head {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin: 0 0 0.75rem;
+    font-size: 0.75rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    opacity: 0.55;
+  }
+
+  .kkbb__head::before,
+  .kkbb__head::after {
+    content: "";
+    flex: 1 1 auto;
+    block-size: 1px;
+    background: rgb(34 32 29 / 18%);
+  }
+
+  .kkbb__wrap {
+    display: grid;
+    gap: 0.6rem;
+    inline-size: 100%;
+  }
+
+  .kkbb__stufe {
+    display: block;
+    inline-size: 100%;
+    cursor: pointer;
+  }
+
+  .kkbb__radio {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .kkbb__box {
+    position: relative;
+    display: flex;
+    align-items: flex-start;
+    gap: 0.8rem;
+    inline-size: 100%;
+    box-sizing: border-box;
+    padding: 1rem 1.1rem;
+    border: 1px solid rgb(34 32 29 / 10%);
+    border-radius: 8px;
+    background: #f2f2f0;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+  }
+
+  .kkbb__stufe:hover .kkbb__box {
+    border-color: rgb(34 32 29 / 45%);
+  }
+
+  .kkbb__radio:checked + .kkbb__box {
+    background: #ffffff;
+    border-color: #1a1a1a;
+    border-width: 2px;
+    padding: calc(1rem - 1px) calc(1.1rem - 1px);
+    box-shadow: 0 2px 12px rgb(20 18 16 / 10%);
+  }
+
+  .kkbb__radio:focus-visible + .kkbb__box {
+    outline: 3px solid #a6763f;
+    outline-offset: 2px;
+  }
+
+  .kkbb__kreis {
+    flex: 0 0 auto;
+    inline-size: 1.25rem;
+    block-size: 1.25rem;
+    margin-block-start: 0.1rem;
+    border: 1.5px solid rgb(34 32 29 / 35%);
+    border-radius: 50%;
+    background: transparent;
+  }
+
+  .kkbb__radio:checked + .kkbb__box .kkbb__kreis {
+    border-color: #22201d;
+    border-width: 6px;
+  }
+
+  .kkbb__mitte {
+    flex: 1 1 auto;
+    min-inline-size: 0;
+    display: block;
+  }
+
+  .kkbb__rechts {
+    flex: 0 0 auto;
+    display: block;
+    text-align: end;
+  }
+
+  .kkbb__titel {
+    display: block;
+    font-size: 1.0625rem;
+    font-weight: 700;
+    line-height: 1.25;
+  }
+
+  .kkbb__summe {
+    display: block;
+    font-size: 1.125rem;
+    font-weight: 700;
+    line-height: 1.25;
+    white-space: nowrap;
+  }
+
+  .kkbb__je {
+    display: block;
+    margin-block-start: 0.15rem;
+    font-size: 0.875rem;
+    opacity: 0.65;
+  }
+
+  .kkbb__je:empty {
+    display: none;
+  }
+
+  .kkbb__sparen {
+    display: block;
+    margin-block-start: 0.15rem;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: #2f6b3f;
+    white-space: nowrap;
+  }
+
+  .kkbb__sparen:empty {
+    display: none;
+  }
+
+  .kkbb__notiz {
+    display: block;
+    margin-block-start: 0.4rem;
+    font-size: 0.8125rem;
+    line-height: 1.45;
+    opacity: 0.7;
+  }
+
+  .kkbb__badge {
+    position: absolute;
+    inset-block-start: -0.62rem;
+    inset-inline-end: 0.8rem;
+    padding: 0.15rem 0.55rem;
+    border-radius: 3px;
+    background: #4f7d24;
+    color: #ffffff;
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  /* Auswahl je Korb — nur unter der gewaehlten Stufe sichtbar. */
+  .kkbb__auswahl {
+    margin: -0.15rem 0 0.2rem;
+    padding: 0.7rem 0.85rem 0.8rem;
+    border: 1px solid rgb(34 32 29 / 12%);
+    border-block-start: 0;
+    border-radius: 0 0 8px 8px;
+    background: #fffdf9;
+    display: grid;
+    gap: 0.5rem;
+  }
+
+  .kkbb__auswahl[hidden] {
+    display: none;
+  }
+
+  .kkbb__auswahl-kopf {
+    margin: 0;
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    opacity: 0.55;
+  }
+
+  .kkbb__zeile {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) minmax(0, 1.25fr);
+    align-items: center;
+    gap: 0.4rem;
+  }
+
+  .kkbb__nr {
+    font-size: 0.8125rem;
+    font-weight: 700;
+    opacity: 0.5;
+  }
+
+  .kkbb__feld select {
+    inline-size: 100%;
+    box-sizing: border-box;
+    padding: 0.45rem 0.5rem;
+    border: 1px solid #ded7c9;
+    border-radius: 6px;
+    background: #ffffff;
+    color: inherit;
+    font: inherit;
+    font-size: 0.8125rem;
+  }
+
+  .kkbb__fuss {
+    margin: 0.85rem 0 0;
+    font-size: 0.8125rem;
+    line-height: 1.5;
+    opacity: 0.65;
+  }
+
+  /* Handy: die Staffel steht zwischen Farbwahl und Kaufknopf und schob den
+     Knopf mit 360 px am weitesten nach unten. Enger gesetzt, nichts entfernt. */
+  @media screen and (max-width: 749px) {
+    .kkbb__head { margin-block-end: 0.5rem; }
+    .kkbb__wrap { gap: 0.45rem; }
+    .kkbb__fuss { margin-block-start: 0.6rem; font-size: 0.75rem; line-height: 1.4; }
+  }
+
+  @media screen and (max-width: 480px) {
+    .kkbb__notiz { display: none; }
+    .kkbb__box { padding: 0.7rem 0.85rem; }
+    .kkbb__radio:checked + .kkbb__box { padding: calc(0.7rem - 1px) calc(0.85rem - 1px); }
+  }
+  .product-details .add-to-cart-button,
+  .product-details button[name="add"] {
+    background: #4f7d24;
+    border-color: #4f7d24;
+    color: #ffffff;
+    border-radius: 8px;
+    font-weight: 700;
+  }
+
+  .product-details .add-to-cart-button:hover,
+  .product-details button[name="add"]:hover {
+    background: #446c1f;
+    border-color: #446c1f;
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Mengenstaffel Kaufbox",
+  "settings": [
+    {
+      "type": "textarea",
+      "id": "punkte",
+      "label": "Vertrauenspunkte, eine je Zeile"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Ueberschrift ueber der Staffel",
+      "default": "Mengenrabatt"
+    },
+    {
+      "type": "range",
+      "id": "preselect",
+      "min": 1,
+      "max": 3,
+      "step": 1,
+      "label": "Vorausgewaehlt",
+      "default": 2
+    },
+    {
+      "type": "header",
+      "content": "Stufe 1"
+    },
+    {
+      "type": "text",
+      "id": "tier1_title",
+      "label": "Titel",
+      "default": "Ein Korb"
+    },
+    {
+      "type": "text",
+      "id": "tier1_note",
+      "label": "Notiz"
+    },
+    {
+      "type": "header",
+      "content": "Stufe 2"
+    },
+    {
+      "type": "text",
+      "id": "tier2_title",
+      "label": "Titel",
+      "default": "Zwei Koerbe"
+    },
+    {
+      "type": "text",
+      "id": "tier2_badge",
+      "label": "Badge"
+    },
+    {
+      "type": "range",
+      "id": "tier2_prozent",
+      "label": "Rabatt ab 2 Stueck (%)",
+      "min": 0,
+      "max": 60,
+      "step": 1,
+      "unit": "%",
+      "default": 25
+    },
+    {
+      "type": "text",
+      "id": "tier2_note",
+      "label": "Notiz"
+    },
+    {
+      "type": "header",
+      "content": "Stufe 3"
+    },
+    {
+      "type": "text",
+      "id": "tier3_title",
+      "label": "Titel",
+      "default": "Drei Koerbe"
+    },
+    {
+      "type": "range",
+      "id": "tier3_prozent",
+      "label": "Rabatt ab 3 Stueck (%)",
+      "min": 0,
+      "max": 60,
+      "step": 1,
+      "unit": "%",
+      "default": 33
+    },
+    {
+      "type": "text",
+      "id": "tier3_note",
+      "label": "Notiz"
+    },
+    {
+      "type": "header",
+      "content": "Beschriftungen"
+    },
+    {
+      "type": "text",
+      "id": "each_label",
+      "label": "je Stueck",
+      "default": "je Korb"
+    },
+    {
+      "type": "text",
+      "id": "save_label",
+      "label": "Ersparnis",
+      "default": "du sparst"
+    },
+    {
+      "type": "textarea",
+      "id": "footnote",
+      "label": "Fussnote"
+    },
+    {
+      "type": "text",
+      "id": "auswahl_kopf",
+      "label": "Ueberschrift Auswahl je Korb",
+      "default": "Farbe und Groesse je Korb"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Mengenstaffel Kaufbox"
+    }
+  ]
+}
+{% endschema %}

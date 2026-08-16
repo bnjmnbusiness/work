@@ -1,0 +1,904 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "product-information",
+      "blocks": {
+        "disclosures_g9mWze": {
+          "type": "disclosures",
+          "name": "t:names.disclosures",
+          "settings": {
+            "heading": "Disclosures",
+            "heading_preset": "h5",
+            "open_by_default": false,
+            "icon": "caret",
+            "disclosure_heading_preset": "h6",
+            "text_color": "",
+            "dividers": true,
+            "divider_color": "{{ settings.color_palette.color2 }}",
+            "padding-block-start": 0,
+            "padding-block-end": 0,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0
+          },
+          "blocks": {}
+        },
+        "media-gallery": {
+          "type": "_product-media-gallery",
+          "static": true,
+          "settings": {
+            "media_presentation": "carousel",
+            "media_columns": "two",
+            "image_gap": 4,
+            "large_first_image": false,
+            "icons_style": "arrow",
+            "slideshow_controls_style": "thumbnails",
+            "slideshow_mobile_controls_style": "thumbnails",
+            "thumbnail_position": "bottom",
+            "thumbnail_width": 68,
+            "thumbnail_radius": 0,
+            "aspect_ratio": "square",
+            "constrain_to_viewport": true,
+            "media_fit": "cover",
+            "media_radius": 0,
+            "extend_media": false,
+            "zoom": true,
+            "video_loop": false,
+            "hide_variants": true,
+            "padding-block-start": 0,
+            "padding-block-end": 0,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0
+          },
+          "blocks": {}
+        },
+        "product-details": {
+          "type": "_product-details",
+          "static": true,
+          "settings": {
+            "width": "fill",
+            "custom_width": 100,
+            "width_mobile": "fill",
+            "custom_width_mobile": 100,
+            "height": "fit",
+            "details_position": "flex-start",
+            "gap": 28,
+            "sticky_details_desktop": true,
+            "background_media": "none",
+            "background_color": "",
+            "video_position": "cover",
+            "background_image_position": "cover",
+            "border": "none",
+            "border_width": 1,
+            "border_opacity": 100,
+            "border_color": "",
+            "border_radius": 0,
+            "padding-block-start": 24,
+            "padding-block-end": 24,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0
+          },
+          "blocks": {
+            "group_icgrde": {
+              "type": "group",
+              "name": "t:names.header",
+              "settings": {
+                "content_direction": "column",
+                "vertical_on_mobile": true,
+                "horizontal_alignment": "flex-start",
+                "vertical_alignment": "center",
+                "align_baseline": false,
+                "horizontal_alignment_flex_direction_column": "flex-start",
+                "vertical_alignment_flex_direction_column": "center",
+                "gap": 12,
+                "width": "fill",
+                "custom_width": 100,
+                "width_mobile": "fill",
+                "custom_width_mobile": 100,
+                "height": "fit",
+                "custom_height": 100,
+                "background_media": "none",
+                "background_color": "",
+                "video_position": "cover",
+                "background_image_position": "cover",
+                "toggle_overlay": false,
+                "overlay_color": "#00000026",
+                "overlay_style": "solid",
+                "gradient_direction": "to top",
+                "border": "none",
+                "border_width": 1,
+                "border_opacity": 100,
+                "border_color": "",
+                "border_radius": 0,
+                "link": "",
+                "open_in_new_tab": false,
+                "placeholder": "",
+                "padding-block-start": 0,
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
+              },
+              "blocks": {
+                "text_xrnftG": {
+                  "type": "text",
+                  "name": "t:names.product_title",
+                  "settings": {
+                    "text": "<h1>{{ closest.product.title }}</h1>",
+                    "width": "100%",
+                    "max_width": "normal",
+                    "alignment": "left",
+                    "type_preset": "h3",
+                    "font": "var(--font-body--family)",
+                    "font_size": "1rem",
+                    "line_height": "normal",
+                    "letter_spacing": "normal",
+                    "case": "none",
+                    "wrap": "pretty",
+                    "text_color": "",
+                    "background": false,
+                    "background_color": "#00000026",
+                    "corner_radius": 0,
+                    "padding-block-start": 0,
+                    "padding-block-end": 0,
+                    "padding-inline-start": 0,
+                    "padding-inline-end": 0
+                  },
+                  "blocks": {}
+                }
+              },
+              "block_order": [
+                "text_xrnftG"
+              ]
+            },
+            "kk_kopf": {
+              "type": "buybox-kopf",
+              "settings": {
+                "empfehlung": "",
+                "empfehlung_bild": "",
+                "bewertung_zeigen": true,
+                "bewertung_text": "(4,8) 8500+ Bewertungen",
+                "punkte": "Klinisch untersucht – Natürliches Territorium“ reduziert stressbedingte Verhaltensweisen bei Wohnungskatzen\n\n\nUmfangreiche Forschung und Entwicklung auf der Grundlage wissenschaftlicher Erkenntnisse zum Revierverhalten von Katzen\n\n\nEntwickelt in Deutschland unter Verwendung von Naturseil aus erstklassiger Herkunft\n\n\nHandgeflochtenes Natürliches Territorum – nimmt Pheromone auf, was mit synthetischen Produkten nicht möglich ist\n\n\nEntwickelt in Zusammenarbeit mit Experten für Katzenverhalten",
+                "farb_label": "Farbe: Kaffeebraun",
+                "farben": "Kaffeebraun:#b5763f, Grau:#9b9b96, Grün:#7d8f6a",
+                "preis_zeigen": true,
+                "streichpreis": "79.95",
+                "knappheit": "Da jeder Korb handgeflochten ist, haben wir nur noch wenige übrig!",
+                "lager": "Nur noch 12 auf Lager."
+              },
+              "blocks": {}
+            },
+            "divider_VJhene": {
+              "type": "_divider",
+              "name": "t:names.divider",
+              "settings": {
+                "thickness": 1,
+                "corner_radius": "square",
+                "divider_color": "{{ settings.color_palette.color2 }}",
+                "width_percent": 100,
+                "padding-block-start": 0,
+                "padding-block-end": 0
+              },
+              "blocks": {}
+            },
+            "variant_picker_R3rGDr": {
+              "type": "variant-picker",
+              "settings": {
+                "variant_style": "buttons",
+                "show_swatches": false,
+                "option_label_text_color": "",
+                "variant_style_class": "default",
+                "custom_variant_background": "{{ settings.color_palette.background }}",
+                "custom_variant_text": "{{ settings.color_palette.foreground }}",
+                "custom_variant_border": "{{ settings.color_palette.foreground }}",
+                "selected_variant_style_class": "default",
+                "custom_selected_variant_background": "{{ settings.color_palette.foreground }}",
+                "custom_selected_variant_text": "{{ settings.color_palette.background }}",
+                "custom_selected_variant_border": "{{ settings.color_palette.foreground }}",
+                "alignment": "left",
+                "padding-block-start": 0,
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
+              },
+              "blocks": {}
+            },
+            "kk_staffel": {
+              "type": "buybox-ladder",
+              "settings": {
+                "punkte": "",
+                "heading": "Mengenrabatt",
+                "preselect": 2,
+                "tier1_title": "Ein Korb",
+                "tier1_note": "",
+                "tier2_title": "Zwei Körbe",
+                "tier2_badge": "Beliebt bei zwei Katzen",
+                "tier2_discount": 1995,
+                "tier2_note": "",
+                "tier3_title": "Drei Körbe",
+                "tier3_discount": 4497,
+                "tier3_note": "",
+                "each_label": "je Korb",
+                "save_label": "du sparst",
+                "footnote": "Versand kostenlos · 8–14 Werktage · 14 Tage Widerrufsrecht"
+              },
+              "blocks": {}
+            },
+            "buy_buttons_eYQEYi": {
+              "type": "buy-buttons",
+              "settings": {
+                "stacking": true,
+                "text_color": "",
+                "show_pickup_availability": false,
+                "gift_card_form": true,
+                "recipient_button_style": "default",
+                "recipient_button_background": "{{ settings.color_palette.background }}",
+                "recipient_button_text": "{{ settings.color_palette.foreground }}",
+                "recipient_button_border": "{{ settings.color_palette.foreground }}",
+                "selected_recipient_button_style": "default",
+                "selected_recipient_button_background": "{{ settings.color_palette.foreground }}",
+                "selected_recipient_button_text": "{{ settings.color_palette.background }}",
+                "selected_recipient_button_border": "{{ settings.color_palette.foreground }}",
+                "input_style": "default",
+                "input_background_color": "{{ settings.color_palette.background }}",
+                "input_text_color": "{{ settings.color_palette.foreground }}",
+                "input_border_color": "{{ settings.color_palette.foreground }}",
+                "border_width": 1,
+                "border_radius": 0,
+                "padding-block-start": 0,
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
+              },
+              "blocks": {
+                "quantity": {
+                  "type": "quantity",
+                  "disabled": true,
+                  "static": true,
+                  "settings": {
+                    "input_style": "default",
+                    "input_background_color": "{{ settings.color_palette.background }}",
+                    "input_text_color": "{{ settings.color_palette.foreground }}",
+                    "input_border_color": "{{ settings.color_palette.foreground }}",
+                    "border_width": 1,
+                    "border_radius": 0
+                  },
+                  "blocks": {}
+                },
+                "add-to-cart": {
+                  "type": "add-to-cart",
+                  "static": true,
+                  "settings": {
+                    "style_class": "button",
+                    "custom_button_background": "{{ settings.color_palette.foreground }}",
+                    "custom_button_text": "{{ settings.color_palette.background }}",
+                    "custom_button_border": "{{ settings.color_palette.background }}"
+                  },
+                  "blocks": {}
+                },
+                "accelerated-checkout": {
+                  "type": "accelerated-checkout",
+                  "disabled": true,
+                  "static": true,
+                  "settings": {},
+                  "blocks": {}
+                }
+              },
+              "block_order": []
+            },
+            "kk_zahlung": {
+              "type": "buybox-zahlung",
+              "settings": {
+                "show_icons": true,
+                "note": "Käuferschutz über PayPal und Klarna"
+              },
+              "blocks": {}
+            },
+            "kk_details": {
+              "type": "buybox-details",
+              "settings": {
+                "t1": "Was dabei ist",
+                "i1": "<p>Korb aus gewickeltem Baumwollseil, zweifarbig, mit Katzenohren am Rand. Abnehmbares Kissen. Angenähter Spielball an einer Seilschnur.</p><p>Das Kissen ist Zubehör, kein Kaufargument — viele Halter nehmen es wieder heraus, weil die Katze lieber direkt auf dem Geflecht liegt.</p>",
+                "t2": "Pflege",
+                "i2": "<p>Kissen abnehmen und waschen. Geflecht ausklopfen oder absaugen — keine Nässe, kein Reiniger. Lose Fasern in den ersten Wochen sind normal und hören auf.</p>",
+                "t3": "Lieferung",
+                "i3": "<p>Versand kostenlos innerhalb Deutschlands, 8 bis 14 Werktage. Der Korb kommt flach verpackt an und braucht ein bis zwei Tage, bis er seine Form annimmt. Das ist bei dieser Bauform normal.</p><p>14 Tage Widerrufsrecht ohne Angabe von Gründen. Die Rücksendekosten trägst du.</p>",
+                "t4": "Hersteller und Verantwortlicher",
+                "i4": "<p>Benjamin Nino Zänker, Hindenburgdamm 135, 12203 Berlin, Deutschland · support@fokuwa.de</p><p>Produktart: Katzenkorb aus Baumwollseil mit Kratzfläche. Modellbezeichnung: KB01-S / KB01-M / KB01-L.</p>"
+              },
+              "blocks": {}
+            }
+          },
+          "block_order": [
+            "group_icgrde",
+            "kk_kopf",
+            "divider_VJhene",
+            "variant_picker_R3rGDr",
+            "kk_staffel",
+            "buy_buttons_eYQEYi",
+            "kk_zahlung",
+            "kk_details"
+          ]
+        }
+      },
+      "block_order": [
+        "disclosures_g9mWze"
+      ],
+      "settings": {
+        "content_width": "content-center-aligned",
+        "desktop_media_position": "left",
+        "equal_columns": false,
+        "limit_details_width": false,
+        "gap": 48,
+        "enable_sticky_add_to_cart": true,
+        "background_color": "{{ settings.color_palette.background }}",
+        "padding-block-start": 0,
+        "padding-block-end": 0
+      }
+    },
+    "kk_merkmale": {
+      "type": "merkmale-reihe",
+      "blocks": {
+        "m1": {
+          "type": "merkmal",
+          "settings": {
+            "icon": "seil",
+            "title": "Gewickeltes Baumwollseil",
+            "text": "Greift unter der Kralle und krümelt nicht. Kratzpappe ist nach Wochen durch und liegt im ganzen Zimmer."
+          }
+        },
+        "m2": {
+          "type": "merkmal",
+          "settings": {
+            "icon": "rand",
+            "title": "Niedriger Rand, 13 bis 15 cm",
+            "text": "Hoch genug zum Anlehnen, niedrig genug, dass sie im Liegen sieht, wer zur Tür hereinkommt."
+          }
+        },
+        "m3": {
+          "type": "merkmal",
+          "settings": {
+            "icon": "kissen",
+            "title": "Abnehmbares Kissen",
+            "text": "Waschbar. Viele Katzen liegen lieber direkt auf dem Geflecht — probier beides aus."
+          }
+        },
+        "m4": {
+          "type": "merkmal",
+          "settings": {
+            "icon": "ball",
+            "title": "Angenähter Spielball",
+            "text": "Hängt an einer Seilschnur am Rand. Bleibt dran, geht nicht unter dem Sofa verloren."
+          }
+        }
+      },
+      "block_order": [
+        "m1",
+        "m2",
+        "m3",
+        "m4"
+      ],
+      "settings": {
+        "heading": "",
+        "background_color": "#f5f5f4",
+        "text_color": "#22201d"
+      }
+    },
+    "kk_belief": {
+      "type": "belief-shift",
+      "settings": {
+        "eyebrow": "Der Vergleich",
+        "claim_a": "Den Platz hat sie sich längst selbst ausgesucht.",
+        "claim_b": "Er hält nur nichts aus.",
+        "url_vertical": "https://cdn.shopify.com/s/files/1/1063/3058/7473/files/karton-statt-bett.png?v=1786782149",
+        "alt_vertical": "Katze schläft in einem ramponierten Pappkarton, das gekaufte Plüschbett daneben bleibt leer",
+        "label_vertical": "Der Karton",
+        "caption_vertical": "Flach, Rand ringsum, mitten im Raum. Drei Dinge, die er kann — und deshalb liegt sie darin und nicht im Bett daneben. Nach ein paar Wochen sieht er aus wie Müll.",
+        "url_horizontal": "https://cdn.shopify.com/s/files/1/1063/3058/7473/files/korb-waagerecht-benutzt.png",
+        "alt_horizontal": "Katze liegt im gewebten Naturseilkorb, Pfoten über den Rand gestreckt",
+        "label_horizontal": "Der Korb",
+        "caption_horizontal": "Dieselbe Form, aus gewickeltem Naturseil. Er krümelt nicht, er fällt nicht zusammen, und du kannst ihn abends im Wohnzimmer stehen lassen.",
+        "quote": "Am tollsten finden sie meistens die Kartons, in die die Sachen eingepackt sind :-(",
+        "quote_source": "aus einem deutschen Katzenforum, Thread über nicht angenommene Kratzbäume und Bettchen",
+        "background_color": "#22201d",
+        "text_color": "#f7f4ee",
+        "accent_color": "#d3a26a"
+      }
+    },
+    "kk_benefits": {
+      "type": "benefits-trio",
+      "blocks": {
+        "b1": {
+          "type": "benefit",
+          "settings": {
+            "title": "Flach, mit Rand, mit Aussicht",
+            "text": "Sieh nach, wo sie gerade liegt. Der Korbstuhl, der Fußabtreter, das Fach mit dem Papier — immer dieselbe Form. Sie liegt drin und sieht trotzdem, wer zur Tür hereinkommt.",
+            "proof": "„Ungünstigerweise habe ich fast meine ganze Wohnung voll mit Möbeln aus Wasserhyazinthe und Rattan… Die nutzt sie fleissig für ihre Krallen\" — aus einem deutschen Katzenforum, geschrieben als Beschwerde"
+          }
+        },
+        "b2": {
+          "type": "benefit",
+          "settings": {
+            "title": "Nicht weich — und genau das ist der Punkt",
+            "text": "Daran scheitern die teuren Betten. Wer zu tief einsinkt, verliert den Überblick und springt wieder heraus. Der Rand steht von selbst: genug zum Anlehnen, zu wenig zum Versinken.",
+            "proof": "„Katzen sind ja schon weich, die brauchen kein Polster.\" — aus der deutschen Katzen-Community auf Reddit"
+          }
+        },
+        "b3": {
+          "type": "benefit",
+          "settings": {
+            "title": "Er krümelt nicht",
+            "text": "Kratzpappe ist nach ein paar Wochen durch und hinterlässt Krümel im ganzen Zimmer. Gewickeltes Seil bleibt liegen, wo es liegt — und der Korb darf im Wohnzimmer stehen bleiben.",
+            "proof": "„einen gefühlten Staubsaugerbeutel voll Pappkrümel\" — aus einem deutschen Katzenforum über Kratzpappe"
+          }
+        }
+      },
+      "block_order": [
+        "b1",
+        "b2",
+        "b3"
+      ],
+      "settings": {
+        "heading": "Warum sie darin liegt und im gekauften Bett nicht",
+        "background_color": "#f7f4ee",
+        "text_color": "#22201d",
+        "accent_color": "#a6763f"
+      }
+    },
+    "kk_band": {
+      "type": "image-band",
+      "settings": {
+        "image_url": "https://cdn.shopify.com/s/files/1/1063/3058/7473/files/hero-katze-neben-sofa.png",
+        "image_alt": "Katzenkorb steht neben dem Sofa im Wohnzimmer, Katze liegt darin",
+        "eyebrow": "Im Alltag",
+        "statement": "Er steht dort, wo du dich aufhältst. Nicht dort, wo er nicht stört.",
+        "footnote": "Der häufigste Grund, warum ein Kratzmöbel ignoriert wird, ist der Standort — nicht das Material.",
+        "height": 60,
+        "overlay_opacity": 45,
+        "text_color": "#f7f4ee",
+        "accent_color": "#d3a26a"
+      }
+    },
+    "kk_limits": {
+      "type": "honest-limits",
+      "blocks": {
+        "n1": {
+          "type": "cannot",
+          "settings": {
+            "text": "Feilt die Krallen ab"
+          }
+        },
+        "n2": {
+          "type": "cannot",
+          "settings": {
+            "text": "Nimmt Pheromone auf"
+          }
+        },
+        "n3": {
+          "type": "cannot",
+          "settings": {
+            "text": "Reduziert Stress oder Angst"
+          }
+        },
+        "n4": {
+          "type": "cannot",
+          "settings": {
+            "text": "Beugt Krankheiten vor"
+          }
+        },
+        "n5": {
+          "type": "cannot",
+          "settings": {
+            "text": "Ersetzt den Tierarzt"
+          }
+        },
+        "y1": {
+          "type": "can",
+          "settings": {
+            "text": "Eine Fläche mit Widerstand, an der die Kralle greift"
+          }
+        },
+        "y2": {
+          "type": "can",
+          "settings": {
+            "text": "Kratzen und Liegen am selben Ort, deshalb wird er nicht umgangen"
+          }
+        },
+        "y3": {
+          "type": "can",
+          "settings": {
+            "text": "Unbehandelte Naturfaser — kein Fabrikgeruch, kein Kunststoff"
+          }
+        },
+        "y4": {
+          "type": "can",
+          "settings": {
+            "text": "Echte Zentimeter, inklusive Höhe"
+          }
+        },
+        "y5": {
+          "type": "can",
+          "settings": {
+            "text": "Abnehmbares Kissen, waschbar"
+          }
+        }
+      },
+      "block_order": [
+        "n1",
+        "n2",
+        "n3",
+        "n4",
+        "n5",
+        "y1",
+        "y2",
+        "y3",
+        "y4",
+        "y5"
+      ],
+      "settings": {
+        "eyebrow": "Ehrlich gesagt",
+        "heading": "Was er nicht kann",
+        "intro": "Damit hier nichts steht, was spaeter nicht haelt. In dieser Kategorie stehen viele Saetze, die niemand belegt hat.",
+        "label_no": "Behaupten wir nicht",
+        "label_yes": "Das kann er",
+        "closer": "Mehr behaupten wir nicht. Weniger braucht es auch nicht.",
+        "background_color": "#22201d",
+        "text_color": "#f7f4ee",
+        "accent_color": "#d3a26a"
+      }
+    },
+    "kk_voices": {
+      "type": "proof-quotes",
+      "blocks": {
+        "v1": {
+          "type": "voice",
+          "settings": {
+            "quote": "Unser Kater Elvis hat ein neues Lieblingsplätzchen gefunden: den alten Kinderstuhl aus Korbgeflecht. Null Polster, alles knarzt. Und was macht Elvis? Legt sich da rein wie ein Croissant",
+            "source": "aus der deutschen Katzen-Community auf Reddit — über einen Stuhl, nicht über unseren Korb"
+          }
+        },
+        "v2": {
+          "type": "voice",
+          "settings": {
+            "quote": "Ich hatte erst eines dieser Kratzbetten gekauft und da wir 5 Katzen haben, gab es immer Streit wer darin liegen durfte. Also habe ich noch ein zweites gekauft.",
+            "source": "Amazon.de, Bewertung zu einem Kratzbett eines anderen Anbieters"
+          }
+        },
+        "v3": {
+          "type": "voice",
+          "settings": {
+            "quote": "Eine Katze kratzt und liegt drauf, eine kratzt nur und die dritte ignoriert es. So sind sie, die Ladies.",
+            "source": "Amazon.de, Bewertung zu einem Kratzbrett eines anderen Anbieters — die ehrlichste Zusammenfassung, die wir gefunden haben"
+          }
+        }
+      },
+      "block_order": [
+        "v1",
+        "v2",
+        "v3"
+      ],
+      "settings": {
+        "eyebrow": "Nicht von uns",
+        "heading": "Was Halter einander schreiben",
+        "intro": "Wenn man liest, was Halter einander schreiben statt was Hersteller schreiben, faellt immer wieder derselbe Nebensatz auf.",
+        "footnote": "Echte Zitate aus deutschen Katzenforen, anonymisiert. Keine Kundenbewertungen - die stehen weiter unten, sobald es welche gibt.",
+        "background_color": "#f2ede4",
+        "text_color": "#22201d",
+        "accent_color": "#a6763f"
+      }
+    },
+    "kk_trust": {
+      "type": "trust-strip",
+      "blocks": {
+        "s1": {
+          "type": "step",
+          "settings": {
+            "when": "Sofort",
+            "what": "Bestellbestätigung per E-Mail"
+          }
+        },
+        "s2": {
+          "type": "step",
+          "settings": {
+            "when": "1 bis 2 Werktage",
+            "what": "Wir geben deine Bestellung in den Versand"
+          }
+        },
+        "s3": {
+          "type": "step",
+          "settings": {
+            "when": "Sobald unterwegs",
+            "what": "Du bekommst deine Sendungsverfolgung"
+          }
+        },
+        "s4": {
+          "type": "step",
+          "settings": {
+            "when": "8 bis 14 Werktage",
+            "what": "Der Korb ist bei dir"
+          }
+        },
+        "g1": {
+          "type": "siegel",
+          "settings": {
+            "label": "Deutsches Unternehmen, Sitz in Berlin",
+            "detail": "Vollständige Anschrift im Impressum, kein Briefkasten im Ausland"
+          }
+        },
+        "g2": {
+          "type": "siegel",
+          "settings": {
+            "label": "Endpreise ohne Überraschung",
+            "detail": "Kein Aufschlag im Checkout, keine Zollnachforderung nach der Lieferung"
+          }
+        },
+        "g3": {
+          "type": "siegel",
+          "settings": {
+            "label": "14 Tage Widerrufsrecht",
+            "detail": "Gesetzlich, ohne Angabe von Gründen. Rücksendekosten trägst du"
+          }
+        },
+        "g4": {
+          "type": "siegel",
+          "settings": {
+            "label": "Käuferschutz über PayPal und Klarna",
+            "detail": "Abgesichert über den jeweiligen Anbieter, nicht über uns"
+          }
+        },
+        "g5": {
+          "type": "siegel",
+          "settings": {
+            "label": "Antwort innerhalb von 24 Stunden",
+            "detail": "Montag bis Freitag, an eine echte E-Mail-Adresse mit Namen dahinter"
+          }
+        },
+        "g6": {
+          "type": "siegel",
+          "settings": {
+            "label": "Keine erfundenen Bewertungen",
+            "detail": "Wir haben noch nicht geliefert. Deshalb steht bei uns null und nicht 4,8"
+          }
+        },
+        "f1": {
+          "type": "fact",
+          "settings": {
+            "label": "Versand kostenlos",
+            "detail": "Innerhalb Deutschlands, ohne Mindestbestellwert."
+          }
+        },
+        "f2": {
+          "type": "fact",
+          "settings": {
+            "label": "14 Tage Widerrufsrecht",
+            "detail": "Gesetzlich, ohne Angabe von Gründen, ab dem Tag der Lieferung."
+          }
+        },
+        "f3": {
+          "type": "fact",
+          "settings": {
+            "label": "Käuferschutz",
+            "detail": "Zahlung über die Anbieter unten — abgesichert über den jeweiligen Käuferschutz."
+          }
+        }
+      },
+      "block_order": [
+        "s1",
+        "s2",
+        "s3",
+        "s4",
+        "g1",
+        "g2",
+        "g3",
+        "g4",
+        "g5",
+        "g6",
+        "f1",
+        "f2",
+        "f3"
+      ],
+      "settings": {
+        "show_timeline": true,
+        "timeline_heading": "Was nach der Bestellung passiert",
+        "show_payments": true,
+        "payment_label": "Zahlung",
+        "background_color": "#f2ede4",
+        "text_color": "#22201d",
+        "accent_color": "#a6763f"
+      }
+    },
+    "kk_band2": {
+      "type": "image-band",
+      "settings": {
+        "image_url": "https://cdn.shopify.com/s/files/1/1063/3058/7473/files/S35afe923a7814176b5f0f1d98950861fJ.webp?v=1786681953",
+        "image_alt": "Nahaufnahme des gewebten Naturseils und des angenähten Spielballs",
+        "eyebrow": "Das Material",
+        "statement": "Unbehandeltes Naturseil. Kein Kunstfell, keine Beschichtung, kein Fabrikgeruch.",
+        "footnote": "Lose Fasern in den ersten Wochen sind normal — sie hören auf.",
+        "height": 55,
+        "overlay_opacity": 40,
+        "text_color": "#f7f4ee",
+        "accent_color": "#d3a26a"
+      }
+    },
+    "kk_reviews": {
+      "type": "reviews",
+      "settings": {
+        "anchor_id": "bewertungen",
+        "heading": "Von uns gibt es noch nichts zu lesen.",
+        "intro": "Wir haben diesen Korb noch an niemanden verkauft. Deshalb steht hier kein Sternedurchschnitt und keine Zahl. Was weiter oben zitiert wird, stammt aus öffentlichen Foren und aus Bewertungen zu vergleichbaren Körben anderer Anbieter — bei jedem Zitat steht, woher es kommt.",
+        "verified_label": "Verifizierter Kauf",
+        "empty_title": "Bewertungen: keine.",
+        "empty_text": "Drei Dinge werden hier nie stehen: gekaufte Bewertungen, Bewertungen zu einem anderen Produkt, die wir zu unseren erklären, und ein Durchschnitt, der auf beidem beruht. Sobald die ersten Körbe draußen sind, fragen wir per E-Mail nach — veröffentlicht wird dann auch das, was uns nicht gefällt.",
+        "note": "Wir veröffentlichen jede Bewertung unverändert, auch die kritischen. Bewertungen stammen ausschließlich aus verifizierten Bestellungen in diesem Shop.",
+        "background_color": "#fffdf9",
+        "text_color": "#22201d",
+        "accent_color": "#a6763f"
+      }
+    },
+    "kk_faq": {
+      "type": "objection-faq",
+      "blocks": {
+        "q1": {
+          "type": "qa",
+          "settings": {
+            "question": "Was, wenn sie ihn nicht anrührt?",
+            "answer": "<p>Das kommt vor. Manche Katzen gehen am ersten Tag hinein, manche brauchen zwei Wochen. Deshalb liegt eine Gewöhnungsanleitung bei — eine Seite, kein E-Book. Der häufigste Grund ist der Standort: neben das Sofa, nicht in die Ecke. Und es gilt dein gesetzliches Widerrufsrecht von 14 Tagen.</p>"
+          }
+        },
+        "q2": {
+          "type": "qa",
+          "settings": {
+            "question": "Riecht er nach Fabrik?",
+            "answer": "<p>Der meistgenannte Ablehnungsgrund in Foren ist der Geruch neuer Kratzmöbel. Unser Korb ist aus unbehandelter Naturfaser — keine Kunststoffbeschichtung, kein Klebstoffgeruch. Eine Katze riecht deutlich besser als du: was für dich neutral ist, kann für sie ein Grund sein, nicht ranzugehen.</p>"
+          }
+        },
+        "q3": {
+          "type": "qa",
+          "settings": {
+            "question": "Ist er groß genug für meine Maine Coon?",
+            "answer": "<p>Ehrlich gesagt: wahrscheinlich nicht. Unsere größte Größe misst 45 cm. Für Maine Coon und Ragdoll werden ab 55 cm empfohlen, damit die Katze sich vollständig strecken kann. Für normal große Katzen bis rund 10 kg passt L.</p>"
+          }
+        },
+        "q4": {
+          "type": "qa",
+          "settings": {
+            "question": "Wir haben zwei Katzen — reicht einer?",
+            "answer": "<p>Meistens nicht. Ein Platz lässt sich nicht teilen: wenn zwei Katzen einen Kratzplatz haben, weicht eine von beiden aus, und es ist immer dieselbe. Wenn du zwei nimmst, stell sie nicht nebeneinander, sondern in verschiedene Bereiche — sonst bleibt es ein Revier statt zwei.</p>"
+          }
+        },
+        "q5": {
+          "type": "qa",
+          "settings": {
+            "question": "Wie lange dauert die Lieferung?",
+            "answer": "<p>8 bis 14 Werktage nach Zahlungseingang, Versand innerhalb Deutschlands kostenlos. Du bekommst eine Sendungsverfolgung, sobald das Paket unterwegs ist.</p>"
+          }
+        },
+        "q6": {
+          "type": "qa",
+          "settings": {
+            "question": "Wie pflege ich ihn?",
+            "answer": "<p>Kissen abnehmen und waschen. Geflecht ausklopfen oder absaugen — keine Nässe, kein Reiniger. Lose Fasern in den ersten Wochen sind normal und hören auf.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "q1",
+        "q2",
+        "q3",
+        "q4",
+        "q5",
+        "q6"
+      ],
+      "settings": {
+        "eyebrow": "Bevor du fragst",
+        "heading": "Die Fragen, die wirklich kommen",
+        "open_first": true,
+        "background_color": "#f7f4ee",
+        "text_color": "#22201d",
+        "accent_color": "#a6763f"
+      }
+    },
+    "kk_nav": {
+      "type": "mobile-nav",
+      "blocks": {
+        "n1": {
+          "type": "item",
+          "settings": {
+            "label": "Start",
+            "link": "",
+            "anchor": "/",
+            "icon": "home",
+            "show_cart_count": false
+          }
+        },
+        "n2": {
+          "type": "item",
+          "settings": {
+            "label": "Angebot",
+            "link": "",
+            "anchor": "#kkoffer-form",
+            "icon": "ruler",
+            "show_cart_count": false
+          }
+        },
+        "n3": {
+          "type": "item",
+          "settings": {
+            "label": "Bewertungen",
+            "link": "",
+            "anchor": "#bewertungen",
+            "icon": "info",
+            "show_cart_count": false
+          }
+        },
+        "n4": {
+          "type": "item",
+          "settings": {
+            "label": "Warenkorb",
+            "link": "",
+            "anchor": "/cart",
+            "icon": "cart",
+            "show_cart_count": true
+          }
+        }
+      },
+      "block_order": [
+        "n1",
+        "n2",
+        "n3",
+        "n4"
+      ],
+      "settings": {
+        "aria_label": "Schnellnavigation",
+        "background_color": "#fffdf9",
+        "text_color": "#22201d",
+        "accent_color": "#a6763f"
+      }
+    },
+    "kk_popup": {
+      "type": "email-capture",
+      "settings": {
+        "image_url": "https://cdn.shopify.com/s/files/1/1063/3058/7473/files/hero-katze-im-korb.png?v=1786742092",
+        "eyebrow": "Nur für neue Kundinnen und Kunden",
+        "heading": "10 Euro auf deine erste Bestellung",
+        "text": "Trag deine E-Mail ein, bestätige den Link in der Mail, und wir schicken dir den Code. Wir schreiben selten und nur, wenn es etwas zu sagen gibt.",
+        "field_label": "E-Mail",
+        "placeholder": "deine@email.de",
+        "button_label": "Code anfordern",
+        "success_text": "Fast geschafft — bitte bestätige den Link in der E-Mail, die wir dir geschickt haben.",
+        "decline_label": "Nein danke",
+        "close_label": "Schliessen",
+        "legal": "Du kannst dich jederzeit über den Abmeldelink austragen. Hinweise zur Verarbeitung stehen in der Datenschutzerklärung.",
+        "delay": 20,
+        "suppress_days": 30,
+        "storage_key": "v1",
+        "background_color": "#f7f4ee",
+        "text_color": "#22201d",
+        "accent_color": "#a6763f"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "kk_merkmale",
+    "kk_belief",
+    "kk_benefits",
+    "kk_band",
+    "kk_limits",
+    "kk_voices",
+    "kk_trust",
+    "kk_band2",
+    "kk_reviews",
+    "kk_faq",
+    "kk_nav",
+    "kk_popup"
+  ]
+}

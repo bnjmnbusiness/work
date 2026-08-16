@@ -1,0 +1,69 @@
+{%- comment -%}
+  Die Haekchenliste, die UNTER dem Kaufknopf steht.
+
+  Warum es diesen Block ueberhaupt gibt: auf dem Handy lagen alle fuenf Punkte
+  ueber dem Knopf und schoben ihn allein um 350 px nach unten. Zwei Punkte
+  bleiben oben (in "Kaufbox-Kopf"), der Rest steht hier — gleicher Aufbau,
+  gleiche Klassen, nur eine Etage tiefer.
+
+  ⚠️ Der Text steht deshalb in ZWEI Feldern. Wer die Punkte aendert, sieht in
+  beiden nach: "Kaufbox-Kopf" fuer oben, dieser Block fuer unten.
+{%- endcomment -%}
+
+{%- if block.settings.punkte != blank -%}
+  <div class="kkkopf kkpunkte" {{ block.shopify_attributes }}>
+    {%- if block.settings.ueberschrift != blank -%}
+      <p class="kkpunkte__kopf">{{ block.settings.ueberschrift }}</p>
+    {%- endif -%}
+
+    <ul class="kkkopf__punkte">
+      {%- assign zeilen = block.settings.punkte | newline_to_br | split: '<br />' -%}
+      {%- for zeile in zeilen -%}
+        {%- assign sauber = zeile | strip -%}
+        {%- if sauber != blank -%}
+          {%- assign teile = sauber | split: '|' -%}
+          <li>
+            <svg class="kkkopf__haken" viewBox="0 0 20 20" aria-hidden="true">
+              <circle cx="10" cy="10" r="10" fill="currentColor"/>
+              <path d="M5.8 10.3 8.6 13.1 14.2 7" fill="none" stroke="#fffdf9" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span>
+              <strong>{{ teile[0] | strip }}</strong>
+              {%- if teile.size > 1 %} {{ teile[1] | strip }}{% endif -%}
+            </span>
+          </li>
+        {%- endif -%}
+      {%- endfor -%}
+    </ul>
+  </div>
+{%- endif -%}
+
+{% stylesheet %}
+  .kkpunkte {
+    margin-block-start: 0.2rem;
+  }
+
+  .kkpunkte__kopf {
+    margin: 0 0 0.6rem;
+    font-size: 0.75rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    opacity: 0.5;
+  }
+
+  .kkpunkte .kkkopf__punkte {
+    margin-block-end: 0;
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Punkte unter dem Knopf",
+  "settings": [
+    { "type": "paragraph", "content": "Haekchenpunkte unterhalb des Kaufknopfes. Eine je Zeile. Senkrechter Strich trennt fetten Anfang vom Rest." },
+    { "type": "text", "id": "ueberschrift", "label": "Kleine Zeile darueber" },
+    { "type": "textarea", "id": "punkte", "label": "Punkte" }
+  ],
+  "presets": [{ "name": "Punkte unter dem Knopf" }]
+}
+{% endschema %}

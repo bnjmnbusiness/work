@@ -1,0 +1,120 @@
+{%- liquid
+  assign hero = section.settings.image
+  assign target = section.settings.cta_link
+-%}
+
+<section class="kkhero" style="--kk-ink: {{ section.settings.text_color }}; --kk-accent: {{ section.settings.accent_color }}; --kk-veil: {{ section.settings.overlay_opacity }}%;">
+  <div class="kkhero__media">
+    {%- if hero != blank -%}
+      {{ hero | image_url: width: 2400 | image_tag: loading: 'eager', fetchpriority: 'high', decoding: 'async', sizes: '100vw', widths: '600,900,1200,1600,2000,2400', class: 'kkhero__img' }}
+    {%- elsif section.settings.image_url != blank -%}
+      {%- comment -%}
+        ⚠️ Die Datei ist nur 1376 × 768 px gross. Shopify skaliert nicht hoch:
+        ?width=1600 und ?width=2000 liefern beide bitidentisch dieselben 1376 px
+        und je 1,65 MB. Zwei srcset-Stufen waren damit Attrappen, unter denen der
+        Browser das groesste Bild waehlte, ohne mehr Bild zu bekommen.
+        ⛔ Diese Grenze bleibt bei 1376, bis eine groessere Aufnahme vorliegt.
+      {%- endcomment -%}
+      {% render 'kk-bild',
+        url: section.settings.image_url,
+        alt: section.settings.image_alt,
+        class: 'kkhero__img',
+        sizes: '100vw',
+        max: 1376,
+        widths: '400,600,900,1200,1376',
+        width: 1376,
+        height: 768,
+        eager: true
+      %}
+    {%- else -%}
+      {{ 'lifestyle-1' | placeholder_svg_tag: 'kkhero__img' }}
+    {%- endif -%}
+    <span class="kkhero__veil" aria-hidden="true"></span>
+  </div>
+  <div class="kkhero__body">
+    <div class="kkhero__inner">
+      {%- if section.settings.eyebrow != blank -%}
+        <p class="kkhero__eyebrow">{{ section.settings.eyebrow }}</p>
+      {%- endif -%}
+      <h1 class="kkhero__title">{{ section.settings.headline }}</h1>
+      <span class="kkhero__rule" aria-hidden="true"></span>
+      {%- if section.settings.subline != blank -%}
+        <p class="kkhero__sub">{{ section.settings.subline }}</p>
+      {%- endif -%}
+      {%- if section.settings.cta_label != blank -%}
+        <a class="kkhero__cta" {% if target != blank %}href="{{ target }}"{% else %}href="#"{% endif %}>
+          <span>{{ section.settings.cta_label }}</span>
+          {%- if section.settings.cta_zusatz != blank -%}
+            <span class="kkhero__cta-zusatz">{{ section.settings.cta_zusatz }}</span>
+          {%- endif -%}
+        </a>
+      {%- endif -%}
+      {%- if section.settings.note != blank -%}
+        <p class="kkhero__note">{{ section.settings.note }}</p>
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% stylesheet %}
+.kkhero { position: relative; min-height: clamp(30rem, 82svh, 52rem); display: grid; align-items: end; color: var(--kk-ink, #f7f4ee); overflow: clip; }
+.kkhero__media { position: absolute; inset: 0; z-index: 0; }
+.kkhero__img { width: 100%; height: 100%; object-fit: cover; object-position: center 60%; display: block; }
+.kkhero__veil { position: absolute; inset: 0; background: linear-gradient(to top, rgb(20 18 16 / var(--kk-veil, 60%)) 0%, rgb(20 18 16 / calc(var(--kk-veil, 60%) * 0.55)) 42%, rgb(20 18 16 / 0%) 78%); }
+.kkhero__body {
+    position: relative;
+    z-index: 1; padding-block: clamp(2.5rem, 8vw, 6rem); width: 100%; }
+.kkhero__inner { max-width: 78rem; margin-inline: auto; padding-inline: clamp(1.25rem, 4vw, 3rem); }
+.kkhero__eyebrow { margin: 0 0 1rem; font-size: 0.78125rem; letter-spacing: 0.2em; text-transform: uppercase; opacity: 0.8; }
+.kkhero__title { margin: 0; max-width: 20ch; font-size: clamp(2.1rem, 6.2vw, 4.6rem); line-height: 1.03; letter-spacing: -0.025em; text-wrap: balance; }
+.kkhero__rule { display: block; height: 2px; width: min(18rem, 60%); margin-block: clamp(1.25rem, 3vw, 2rem); background: var(--kk-accent, #d3a26a); transform: scaleX(0); transform-origin: left; animation: kkhero-rule 900ms cubic-bezier(0.22, 1, 0.36, 1) 260ms forwards; }
+.kkhero__sub { margin: 0 0 clamp(1.5rem, 3vw, 2.25rem); max-width: 44ch; font-size: clamp(1rem, 1.9vw, 1.25rem); line-height: 1.55; opacity: 0.9; }
+/* Der Knopf ist die einzige Handlung im ersten Bild und traegt deshalb die
+   Handlungsfarbe des Shops (dasselbe Gruen wie "In den Warenkorb"), nicht die
+   Sandfarbe, die im warmen Foto untergeht. Auf dem Handy volle Breite mit
+   eigener Zeile fuer den Preis, damit nichts mehr mitten im Wort umbricht. */
+.kkhero__cta { display: inline-flex; flex-direction: column; align-items: center; gap: 0.15rem; padding: 1rem 2.6rem; background: #4f7d24; color: #ffffff; text-decoration: none; font-size: 1.125rem; font-weight: 700; letter-spacing: 0.01em; border-radius: 10px; box-shadow: 0 10px 26px rgb(0 0 0 / 34%); transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1), background 220ms ease, box-shadow 220ms ease; }
+.kkhero__cta-zusatz { font-size: 0.875rem; font-weight: 500; opacity: 0.88; }
+.kkhero__cta:hover { transform: translateY(-2px); background: #446c1f; box-shadow: 0 14px 32px rgb(0 0 0 / 40%); }
+@media screen and (max-width: 749px) { .kkhero__cta { display: flex; width: 100%; padding-inline: 1rem; } }
+.kkhero__cta:focus-visible { outline: 3px solid var(--kk-ink, #f7f4ee); outline-offset: 3px; }
+.kkhero__note { margin: 1rem 0 0; font-size: 0.9375rem; opacity: 0.72; }
+@media screen and (min-width: 750px) { .kkhero__img { object-position: center 55%; } }
+@media (prefers-reduced-motion: no-preference) {
+  .kkhero__img { animation: kkhero-drift linear both; animation-timeline: view(); animation-range: cover 0% cover 100%; }
+  .kkhero__eyebrow, .kkhero__title, .kkhero__sub, .kkhero__cta, .kkhero__note { animation: kkhero-in 700ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+  .kkhero__title { animation-delay: 90ms; }
+  .kkhero__sub { animation-delay: 320ms; }
+  .kkhero__cta { animation-delay: 400ms; }
+  .kkhero__note { animation-delay: 470ms; }
+}
+@media (prefers-reduced-motion: reduce) { .kkhero__rule { animation: none; transform: scaleX(1); } }
+@keyframes kkhero-rule { to { transform: scaleX(1); } }
+@keyframes kkhero-in { from { opacity: 0; transform: translateY(1.1rem); } to { opacity: 1; transform: translateY(0); } }
+@keyframes kkhero-drift { from { transform: scale(1.08) translateY(-1.5%); } to { transform: scale(1.08) translateY(1.5%); } }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Hero Signatur",
+  "tag": "section",
+  "class": "section-kkhero",
+  "settings": [
+    { "type": "image_picker", "id": "image", "label": "Hintergrundbild" },
+    { "type": "text", "id": "image_url", "label": "Bild-URL Rueckfall" },
+    { "type": "text", "id": "image_alt", "label": "Alt-Text", "default": "Katze liegt im handgeflochtenen Naturfaserkorb im Wohnzimmer" },
+    { "type": "text", "id": "eyebrow", "label": "Kicker", "default": "Handgeflochtener Katzenkorb" },
+    { "type": "textarea", "id": "headline", "label": "Ueberschrift", "default": "Das Bett fuer achtzig Euro steht leer. Sie schlaeft im Karton." },
+    { "type": "textarea", "id": "subline", "label": "Unterzeile", "default": "Flach, Rand ringsum, rau statt weich - die Form, die sie sich im Karton laengst selbst gesucht hat." },
+    { "type": "text", "id": "cta_label", "label": "Knopftext", "default": "Korb ansehen" },
+    { "type": "text", "id": "cta_zusatz", "label": "Zweite Zeile im Knopf" },
+    { "type": "url", "id": "cta_link", "label": "Knopfziel" },
+    { "type": "text", "id": "note", "label": "Notiz unter dem Knopf", "default": "Versand kostenlos - Lieferzeit 8 bis 14 Werktage" },
+    { "type": "header", "content": "Darstellung" },
+    { "type": "range", "id": "overlay_opacity", "min": 0, "max": 90, "step": 5, "unit": "%", "label": "Abdunklung", "default": 60 },
+    { "type": "color", "id": "text_color", "label": "Text", "default": "#f7f4ee" },
+    { "type": "color", "id": "accent_color", "label": "Akzent", "default": "#d3a26a" }
+  ],
+  "presets": [{ "name": "Hero Signatur" }]
+}
+{% endschema %}

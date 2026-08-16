@@ -173,8 +173,9 @@ magick out.jpg -quality 82 -define webp:method=6 out.webp
 
 ## ⛔ Nicht verhandelbar
 
-- **Am Produkt selbst wird nie etwas verändert** — Farbe, Form, Retusche. Sonst irreführende
-  Werbung und Retouren. Das gilt auch für globale Farbkorrekturen, die das Produkt mitverschieben.
+- **Am Produkt selbst wird nie etwas verändert** — Farbe, Form, Retusche. Was im Bild anders
+  aussieht als im Karton, kommt als Retoure zurück. Das gilt auch für globale Farbkorrekturen,
+  die das Produkt mitverschieben.
 - **Canvas' KI-Designgenerator ersetzt das Produktfoto durch ein erfundenes.** Getestet. Nur für
   Layout-Ideen, nie für ein Produktbild.
 - **Backup vor jedem Eingriff** nach `_backup_bilder\<name>_vor-<was>_<datum>\` — Original-JPEG
@@ -284,6 +285,14 @@ Prompt: *„EXACTLY FOUR items … Do not duplicate, mirror, ghost or repeat."*
 `upscale_image` auf das Originalbild.** Beim Packwürfel-Mint hat das die Schärfe **verdoppelt
 (5,0 → 10,0)**, den weißen Fleck entfernt — und **nichts erfunden**, weil kein Modell etwas
 dazudichtet.
+
+⚠️ **Der zweite typische Bildfehler: verdrehter oder falsch geschriebener Text im Bild.** Das ist
+**kein Modellfehler, sondern ein zu dünner Prompt.** Ein Sprachmodell liest nicht alles aus einer
+Vorlage aus — es kommt nah heran, aber welcher Text genau, in welcher Zeile, Größe und Farbe, muss
+**ausgeschrieben** werden. Wo die Angabe fehlt, rät das Modell, und Raten sieht aus wie ein
+verdrehter Buchstabe.
+➡️ **Nicht das Modell wechseln, sondern die fehlende Stelle nachtragen** — jedes Textelement
+wörtlich in Anführungszeichen, mit Position und Größe.
 
 🔑 **Für echte Deckungsgleichheit die FERTIGE erste Farbe als Vorlage der übrigen nehmen**, nicht
 jede Farbe einzeln aus dem Original ableiten. Der Kabel-Organizer wurde erst so pixelgleich:

@@ -5,11 +5,15 @@ description: Verkaufs- und Produktseiten bauen, die konvertieren — Bildkarusse
 
 # Verkaufsseite bauen
 
-Destilliert aus Mark Bells Landingpage-Video (2026). Ergänzt um deutsches Recht, weil der Rat
-US-Direktmarketing ist und mehrere Punkte hier so nicht zulässig sind.
+Destilliert aus Mark Bells Landingpage-Video (2026).
 
 Für Formulierung und Recherche gilt **`hook-und-copy`**, für Zahlen und Engpassfindung
 **`constraint-diagnose`**. Hier steht nur der Seitenaufbau.
+
+🔑 **Warum diese Seite mehr wert ist, als die Verkaufszahlen zeigen:** Bei Meta geht die
+Klick-zu-Kauf-Rate als Faktor in die Auktion ein. Eine bessere Seite senkt also **den Preis, den
+du für jeden weiteren Besucher zahlst** — nicht nur die Zahl der verlorenen Käufe.
+→ `meta-auslieferung`
 
 ---
 
@@ -71,6 +75,10 @@ Verkehr her.
 🔑 **Das Ziel oben ist nicht der Verkauf. Das Ziel ist, dass weitergescrollt wird.** Jeder weitere
 Abschnitt, der konsumiert wird, bringt näher an den Kauf. Oben verkaufen zu wollen ist der Grund,
 warum viele Seiten oben schon zu viel wollen.
+
+➡️ **Die Seite trägt den emotionalen Bogen aus `hook-und-copy`:** oben abholen, im Erklärteil
+anheben, an der Handlungsaufforderung wieder absetzen. Der Kaufknopf steht nicht auf dem
+Hochpunkt, sondern danach.
 
 Mobil passt hinein: Bild, Überschrift, Unterzeile, zwei bis drei Stichpunkte. Mehr nicht.
 

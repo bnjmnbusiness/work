@@ -1,0 +1,376 @@
+<section class="kktrust" style="--kk-paper: {{ section.settings.background_color }}; --kk-ink: {{ section.settings.text_color }}; --kk-accent: {{ section.settings.accent_color }};">
+  <div class="kktrust__inner">
+
+    {%- if section.settings.show_timeline -%}
+      <div class="kktrust__timeline">
+        <h2 class="kktrust__head">{{ section.settings.timeline_heading }}</h2>
+        <ol class="kktrust__steps">
+          {%- for block in section.blocks -%}
+            {%- if block.type == 'step' -%}
+              <li class="kktrust__step" {{ block.shopify_attributes }}>
+                <span class="kktrust__dot" aria-hidden="true"></span>
+                <span class="kktrust__when">{{ block.settings.when }}</span>
+                <span class="kktrust__what">{{ block.settings.what }}</span>
+              </li>
+            {%- endif -%}
+          {%- endfor -%}
+        </ol>
+      </div>
+    {%- endif -%}
+
+    {%- liquid
+      assign siegel_zahl = 0
+      for block in section.blocks
+        if block.type == 'siegel'
+          assign siegel_zahl = siegel_zahl | plus: 1
+        endif
+      endfor
+    -%}
+    {%- if siegel_zahl > 0 -%}
+      <ul class="kktrust__siegel">
+        {%- for block in section.blocks -%}
+          {%- if block.type == 'siegel' -%}
+            <li class="kktrust__siegel-item" {{ block.shopify_attributes }}>
+              <svg class="kktrust__haken" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <circle cx="12" cy="12" r="10" fill="currentColor" opacity="0.12"/>
+                <path d="M7.5 12.4 10.6 15.5 16.5 9" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <span class="kktrust__siegel-text">
+                <strong>{{ block.settings.label }}</strong>
+                {%- if block.settings.detail != blank -%}
+                  <span>{{ block.settings.detail }}</span>
+                {%- endif -%}
+              </span>
+            </li>
+          {%- endif -%}
+        {%- endfor -%}
+      </ul>
+    {%- endif -%}
+
+    <ul class="kktrust__facts">
+      {%- for block in section.blocks -%}
+        {%- if block.type == 'fact' -%}
+          <li class="kktrust__fact" {{ block.shopify_attributes }}>
+            <strong>{{ block.settings.label }}</strong>
+            <span>{{ block.settings.detail }}</span>
+          </li>
+        {%- endif -%}
+      {%- endfor -%}
+    </ul>
+
+    {%- for block in section.blocks -%}
+      {%- if block.type == 'hersteller' -%}
+        <div class="kktrust__gpsr" {{ block.shopify_attributes }}>
+          <h3 class="kktrust__gpsr-head">{{ block.settings.titel }}</h3>
+          <div class="kktrust__gpsr-text">{{ block.settings.inhalt }}</div>
+        </div>
+      {%- endif -%}
+    {%- endfor -%}
+
+    {%- if section.settings.show_payments -%}
+      <div class="kktrust__pay">
+        <span class="kktrust__pay-label">{{ section.settings.payment_label }}</span>
+        <ul class="kktrust__icons">
+          {%- for type in shop.enabled_payment_types -%}
+            <li>{{ type | payment_type_svg_tag: class: 'kktrust__icon' }}</li>
+          {%- endfor -%}
+        </ul>
+      </div>
+    {%- endif -%}
+
+  </div>
+</section>
+
+{% stylesheet %}
+  .kktrust {
+    background: var(--kk-paper, #f2ede4);
+    color: var(--kk-ink, #22201d);
+    padding-block: clamp(2.5rem, 6vw, 4.5rem);
+  }
+
+  .kktrust__inner {
+    max-width: 72rem;
+    margin-inline: auto;
+    padding-inline: clamp(1.25rem, 4vw, 3rem);
+    display: grid;
+    gap: clamp(2rem, 5vw, 3.25rem);
+  }
+
+  .kktrust__head {
+    margin: 0 0 1.5rem;
+    font-size: clamp(1.35rem, 2.8vw, 1.9rem);
+    line-height: 1.2;
+    letter-spacing: -0.015em;
+  }
+
+  .kktrust__steps {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    gap: 0;
+    grid-template-columns: 1fr;
+  }
+
+  .kktrust__step {
+    position: relative;
+    padding-inline-start: 1.75rem;
+    padding-block-end: 1.5rem;
+    border-inline-start: 1px solid rgb(34 32 29 / 20%);
+  }
+
+  .kktrust__step:last-child {
+    border-inline-start-color: transparent;
+    padding-block-end: 0;
+  }
+
+  .kktrust__dot {
+    position: absolute;
+    inset-inline-start: -0.3rem;
+    inset-block-start: 0.35rem;
+    inline-size: 0.55rem;
+    block-size: 0.55rem;
+    border-radius: 50%;
+    background: var(--kk-accent, #a6763f);
+  }
+
+  .kktrust__when {
+    display: block;
+    font-size: 0.8125rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    opacity: 0.55;
+    margin-block-end: 0.2rem;
+  }
+
+  .kktrust__what {
+    display: block;
+    font-size: 1.0625rem;
+    line-height: 1.5;
+  }
+
+  .kktrust__siegel {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    gap: 0.85rem 1.5rem;
+    grid-template-columns: 1fr;
+  }
+
+  .kktrust__siegel-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.6rem;
+  }
+
+  .kktrust__haken {
+    flex: 0 0 auto;
+    inline-size: 1.35rem;
+    block-size: 1.35rem;
+    color: #2f6b3f;
+    margin-block-start: 0.1rem;
+  }
+
+  .kktrust__siegel-text strong {
+    display: block;
+    font-size: 0.9375rem;
+    line-height: 1.35;
+  }
+
+  .kktrust__siegel-text span {
+    display: block;
+    font-size: 0.8125rem;
+    line-height: 1.45;
+    opacity: 0.65;
+    margin-block-start: 0.1rem;
+  }
+
+  .kktrust__facts {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    gap: 1rem;
+    grid-template-columns: 1fr;
+  }
+
+  .kktrust__fact {
+    padding: 1rem 1.15rem;
+    background: #fffdf9;
+    border: 1px solid rgb(34 32 29 / 10%);
+    border-radius: 2px;
+  }
+
+  .kktrust__fact strong {
+    display: block;
+    font-size: 1rem;
+    margin-block-end: 0.25rem;
+  }
+
+  .kktrust__fact span {
+    font-size: 0.9375rem;
+    line-height: 1.5;
+    opacity: 0.7;
+  }
+
+  .kktrust__pay {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem 1.25rem;
+    padding-block-start: 1.25rem;
+    border-block-start: 1px solid rgb(34 32 29 / 12%);
+  }
+
+  .kktrust__pay-label {
+    font-size: 0.8125rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    opacity: 0.55;
+  }
+
+  .kktrust__icons {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .kktrust__icons svg {
+    block-size: 1.6rem;
+    inline-size: auto;
+    display: block;
+  }
+
+  .kktrust__gpsr {
+    padding-block-start: 1.25rem;
+    border-block-start: 1px solid rgb(34 32 29 / 12%);
+  }
+
+  .kktrust__gpsr-head {
+    margin: 0 0 0.5rem;
+    font-size: 0.8125rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    opacity: 0.55;
+  }
+
+  .kktrust__gpsr-text {
+    max-width: 62ch;
+    font-size: 0.8125rem;
+    line-height: 1.55;
+    opacity: 0.7;
+  }
+
+  .kktrust__gpsr-text p {
+    margin: 0 0 0.5rem;
+  }
+
+  .kktrust__gpsr-text p:last-child {
+    margin-block-end: 0;
+  }
+
+  @media screen and (min-width: 750px) {
+    .kktrust__steps {
+      grid-template-columns: repeat(4, 1fr);
+    }
+
+    .kktrust__step {
+      padding-inline-start: 0;
+      padding-block-start: 1.4rem;
+      padding-inline-end: 1.5rem;
+      border-inline-start: 0;
+      border-block-start: 1px solid rgb(34 32 29 / 20%);
+    }
+
+    .kktrust__step:last-child {
+      border-block-start-color: rgb(34 32 29 / 20%);
+    }
+
+    .kktrust__dot {
+      inset-inline-start: 0;
+      inset-block-start: -0.3rem;
+    }
+
+    .kktrust__facts {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    .kktrust__siegel {
+      grid-template-columns: repeat(4, 1fr);
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Vertrauen und Lieferung",
+  "tag": "section",
+  "class": "section-kktrust",
+  "settings": [
+    { "type": "checkbox", "id": "show_timeline", "label": "Lieferablauf zeigen", "default": true },
+    { "type": "text", "id": "timeline_heading", "label": "Ueberschrift Ablauf", "default": "Was nach der Bestellung passiert" },
+    { "type": "checkbox", "id": "show_payments", "label": "Zahlungssymbole zeigen", "default": true },
+    { "type": "text", "id": "payment_label", "label": "Label Zahlung", "default": "Zahlung" },
+    { "type": "header", "content": "Farben" },
+    { "type": "color", "id": "background_color", "label": "Hintergrund", "default": "#f2ede4" },
+    { "type": "color", "id": "text_color", "label": "Text", "default": "#22201d" },
+    { "type": "color", "id": "accent_color", "label": "Akzent", "default": "#a6763f" }
+  ],
+  "blocks": [
+    {
+      "type": "step",
+      "name": "Schritt",
+      "settings": [
+        { "type": "text", "id": "when", "label": "Wann", "default": "Tag 1" },
+        { "type": "text", "id": "what", "label": "Was", "default": "Beschreibung" }
+      ]
+    },
+    {
+      "type": "fact",
+      "name": "Fakt",
+      "settings": [
+        { "type": "text", "id": "label", "label": "Titel", "default": "Titel" },
+        { "type": "text", "id": "detail", "label": "Detail", "default": "Detail" }
+      ]
+    },
+    {
+      "type": "siegel",
+      "name": "Vertrauenspunkt mit Haken",
+      "settings": [
+        { "type": "paragraph", "content": "Nur nachpruefbare Tatsachen eintragen. Ein Haken neben einer Behauptung, die niemand geprueft hat, ist eine Taeuschung." },
+        { "type": "text", "id": "label", "label": "Aussage", "default": "Aussage" },
+        { "type": "text", "id": "detail", "label": "Beleg oder Zusatz" }
+      ]
+    },
+    {
+      "type": "hersteller",
+      "name": "Hersteller (GPSR)",
+      "limit": 1,
+      "settings": [
+        { "type": "paragraph", "content": "Pflichtangaben nach Art. 19 GPSR. Sie muessen im Angebot selbst stehen — ein Link auf Impressum oder Unterseite genuegt nicht. Nicht leeren, nicht entfernen, solange dies der einzige Ort auf der Produktseite ist." },
+        { "type": "text", "id": "titel", "label": "Ueberschrift", "default": "Hersteller und Produktsicherheit" },
+        { "type": "richtext", "id": "inhalt", "label": "Pflichtangaben" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Vertrauen und Lieferung",
+      "blocks": [
+        { "type": "step", "settings": { "when": "Sofort", "what": "Bestellbestaetigung per E-Mail" } },
+        { "type": "step", "settings": { "when": "1 bis 2 Werktage", "what": "Wir geben deine Bestellung in den Versand" } },
+        { "type": "step", "settings": { "when": "Sobald unterwegs", "what": "Du bekommst deine Sendungsverfolgung" } },
+        { "type": "step", "settings": { "when": "8 bis 14 Werktage", "what": "Der Korb ist bei dir" } },
+        { "type": "fact", "settings": { "label": "Versand kostenlos", "detail": "Innerhalb Deutschlands, ohne Mindestbestellwert." } },
+        { "type": "fact", "settings": { "label": "30 Tage Widerrufsrecht", "detail": "Gesetzlich, ohne Angabe von Gruenden, ab dem Tag der Lieferung." } },
+        { "type": "fact", "settings": { "label": "Kaeuferschutz", "detail": "Zahlung ueber Shopify Payments, PayPal oder Klarna - abgesichert ueber den jeweiligen Anbieter." } }
+      ]
+    }
+  ]
+}
+{% endschema %}
