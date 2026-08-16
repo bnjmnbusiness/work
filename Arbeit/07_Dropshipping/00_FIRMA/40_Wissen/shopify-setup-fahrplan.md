@@ -1,13 +1,13 @@
 # Shopify-Setup & Launch-Fahrplan
 
-Stand: 12.07.2026 · Gilt für alle 3 Landingpages (NORDWOLKE, MARLO·ORDNA, LUNALOCKS)
+*Stand: 2026-08-16 · Gilt für jeden neuen Store. Die Reihenfolge, nicht die Menüpfade, ist der Wert.*
 
-> 🔴 **Überholt seit dem 07.08.2026: es gibt keine extern gehostete Landingpage mehr.**
+> 🔴 **Seit 07.08.2026 gibt es keine extern gehostete Landingpage mehr.**
 > Netlify ist gekündigt und das Konto gelöscht, die selbstgebauten Websites sind aufgegeben —
-> **Shopify ist das Frontend.** Damit entfallen aus diesem Fahrplan der externe Hosting-Schritt,
-> die Cart-Permalinks von einer fremden Domain und jede Verdrahtung von Varianten-IDs in HTML.
-> Der Rest (Produkte, Zahlungen, Recht, Muster, Marketing) gilt weiter.
-> Die Produkt- und Markennamen unten sind ohnehin Historie.
+> **Shopify ist das Frontend.** Damit entfallen der externe Hosting-Schritt, Cart-Permalinks von
+> einer fremden Domain und jede Verdrahtung von Varianten-IDs in HTML.
+> ⚠️ Der Skill `store-start` sagt, **womit man anfängt und was Zeitverschwendung ist** — diese
+> Datei sagt nur, in welcher Reihenfolge die Klicks kommen. Bei Widerspruch gilt der Skill.
 
 ## Wie alles zusammenhängt
 
@@ -17,135 +17,113 @@ Shopify-Storefront (Produktseite im Shop selbst)
       ▼
 Shopify-Checkout  ──►  Bestellung geht in Shopify ein
       ▼
-DSers (App) ──►  bestellt halbautomatisch beim AliExpress-Lieferanten
+Bestellung beim Lieferanten auslösen (DSers oder CSV-Ablauf)
       ▼
-Lieferant versendet direkt an den Kunden (10–15 Werktage)
+Lieferant versendet direkt an den Kunden
       ▼
-Tracking-Nummer läuft über DSers zurück nach Shopify → Kunde bekommt Mail
+Tracking-Nummer zurück in Shopify eintragen → Kunde bekommt die Versandmail
 ```
 
-## Die 3 recherchierten Produkte (12.07.2026)
-
-| Produkt | Lieferant (AliExpress) | EK gesamt | VK | Rohmarge |
-|---|---|---|---|---|
-| NORDWOLKE Blanket Hoodie | [1005007938112431](https://de.aliexpress.com/item/1005007938112431.html) – 4,9★, 500+ Verkäufe, 5 Farben, One Size | ~16,89 € | 44,95 € | ~28 € |
-| ORDNA 15-Fächer-Tasche | [1005011812226310](https://de.aliexpress.com/item/1005011812226310.html) – Bagsac Store, 4,7★, 1.000+ verkauft | ~24,70 € (12,59 + 12,09 Versand) | 54,95 € | ~30 € |
-| LUNALOCKS Heatless-Set | [1005010653434379](https://de.aliexpress.com/item/1005010653434379.html) – 4,9★, 289 Bewertungen · Variante **„Brown with cap"** nehmen (= mit Schlafhaube) | ~4–6 € | 34,95 € | ~29 € |
-
-Details (Maße, Varianten, Lieferzeiten) stehen als Kommentar im `<head>` jeder Landingpage.
+🔑 **Der letzte Schritt ist der, der vergessen wird** — ohne ihn wartet der Kunde ohne Nachricht
+und fragt nach. Details im CSV-Ablauf (`fulfillment-csv-ablauf.md`).
 
 ---
 
-## Schritt 1: Shopify-Store anlegen (ca. 30 Min)
+## Schritt 1: Store anlegen (ca. 30 Min)
 
-1. Auf [shopify.com/de](https://www.shopify.com/de) registrieren (Testphase, danach reicht der **Basic-Plan**).
+1. Auf [shopify.com/de](https://www.shopify.com/de) registrieren (Basic-Plan reicht).
 2. **Einstellungen → Allgemein**: Firmenname, Adresse, Währung **EUR**, Standard-Land Deutschland.
-3. **Einstellungen → Sprachen**: Deutsch als Store-Sprache (damit der Checkout deutsch ist).
-4. **Einstellungen → Märkte**: Deutschland (ggf. Österreich dazu).
+3. **Einstellungen → Sprachen**: Deutsch als Store-Sprache — sonst droht ein englischer
+   „Pay now"-Button gegenüber deutschen Verbrauchern, und das ist ein Fehlerfall nach § 312j BGB.
+4. **Einstellungen → Märkte**: nur Deutschland. EU-weit zöge OSS und GPSR/EPR je Land nach sich.
 
-Du brauchst für Shopify Payments später ein **Gewerbe** (siehe Schritt 6) – anlegen und einrichten kannst du den Store aber sofort.
+## Schritt 2: Produkte anlegen (ca. 1 Std)
 
-## Schritt 2: Produkte per DSers importieren (ca. 1 Std)
+1. Produkte anlegen — **Steuer aus** (`taxable:false`), **Inventar nicht verfolgen**,
+   `inventoryPolicy: CONTINUE`. Modellcode `[KÜRZEL]-[Typ][Nr.]` als SKU.
+2. Titel und Beschreibung auf Deutsch, im Wording der Marke.
+3. **Farben als echte Shopify-Varianten**, nicht als Warenkorb-Eigenschaft. Jeder Variante ihr
+   Bild zuordnen — sonst sieht der Kunde Grau und im Warenkorb liegt Schwarz.
+4. **Versandprofil**: nur Deutschland, kostenlos, ehrliche Lieferzeit. ⚠️ Die Standardzone
+   „Deutschland" enthält bei Shopify 26 EU-Länder — Zone auf `DE` beschränken.
+5. **Kollektionen im Vertriebskanal veröffentlichen** (`publishablePublish`), sonst „page not
+   found" in der Navigation.
 
-1. Im Shopify App Store die App **„DSers‑AliExpress Dropshipping"** installieren (Free-Plan reicht für 3 Produkte).
-2. In DSers: **Setting → Account → Link AliExpress** → mit deinem AliExpress-Konto verbinden.
-3. Die 3 Produkt-URLs aus der Tabelle oben in die DSers **Import List** einfügen.
-4. Vor dem Push zu Shopify jedes Produkt bearbeiten:
-   - **Titel & Beschreibung auf Deutsch** und im Marken-Wording der Landingpage (NORDWOLKE, ORDNA, LUNALOCKS).
-   - Nur die Varianten behalten, die du verkaufst (LUNALOCKS: **„Brown with cap"**; Hoodie: die 5 Farben; Tasche: Schwarz).
-   - Preise setzen: 44,95 € / 54,95 € / 34,95 €.
-   - Die besten Lieferantenbilder übernehmen (werden dabei auf die Shopify-CDN kopiert).
-5. **Push to Shopify** → Produkte erscheinen im Shopify-Admin.
-6. **Einstellungen → Versand**: Ein Versandprofil „Kostenloser Versand" (0 €) für alle 3 Produkte.
-7. In DSers unter **Setting → Shipping** eine Standard-Versandmethode wählen (AliExpress Standard Shipping – mit Tracking).
+⛔ **In DSers niemals „Push to Shopify"** — der Push setzt Preise auf Einkaufspreise zurück und
+vergibt alle Varianten-IDs neu. Die Preisautomatik steht auf „Nichts tun". Details in
+`dsers-betrieb.md`.
 
-Wenn später eine Bestellung eingeht: In DSers auf **Order → Place Order** – DSers füllt die AliExpress-Bestellung mit der Kundenadresse aus, du bestätigst nur die Zahlung.
+## Schritt 3: Shop live stellen
 
-## Schritt 3: Buy-Buttons der Landingpages verbinden (ca. 15 Min)
+1. Eigene Domain beim Registrar kaufen und in Shopify unter **Einstellungen → Domains**
+   verbinden (`A @ → 23.227.38.65`, `CNAME www → shops.myshopify.com`). SSL kommt von Shopify.
+   ⚠️ **MX-Einträge nicht anfassen** — ein gelöschter MX kostet den gesamten Mailempfang und
+   damit die Adresse aus dem Impressum.
+2. Impressum, Datenschutz, AGB und Widerruf müssen im **Fußzeilen-Menü** verlinkt sein
+   (§ 5 DDG: leicht erkennbar, unmittelbar erreichbar, ständig verfügbar).
+3. Passwortschutz aus, sobald alles steht → **[USER]**.
 
-Die Kauf-Buttons in den 3 HTML-Dateien enthalten Platzhalter-Links:
+## Schritt 4: Zahlungen aktivieren (ca. 30 Min + Wartezeit)
 
-```
-https://DEIN-SHOP.myshopify.com/cart/VARIANTEN-ID:1
-```
+1. **Einstellungen → Zahlungen → Shopify Payments**: Identitätsnachweis, Gewerbedaten, Bankkonto.
+   Damit gibt es Kreditkarte, Apple Pay, Google Pay, Klarna.
+2. **PayPal** zusätzlich verbinden — in Deutschland kaufen viele nur damit.
+3. Checkout-Test über den Testmodus oder einen 100-%-Rabattcode.
 
-So füllst du sie:
+## Schritt 5: Rechtliches für Deutschland (nicht überspringen)
 
-1. `DEIN-SHOP` = deine echte myshopify-Subdomain (steht im Admin oben links, z. B. `nordwolke-store.myshopify.com`). Sie steht in den HTML-Dateien an mehreren Stellen (Buttons, Sticky-Leiste **und** in der `SHOP`-Konstante im `<script>` am Seitenende) – am besten dateiweit Suchen & Ersetzen.
-2. Varianten-ID finden: **Shopify Admin → Produkte → Produkt öffnen → Variante anklicken** – die lange Zahl am Ende der Browser-URL ist die Varianten-ID. (Alternative: `https://DEIN-SHOP.myshopify.com/products/PRODUKT-HANDLE.json` aufrufen und die `variants[].id` ablesen.)
-3. Pro Seite:
-   - **NORDWOLKE (Hoodie):** Es gibt eine Farbauswahl mit 5 Platzhaltern (`VARIANTEN-ID-COFFEE`, `-SCHWARZ`, `-NAVY`, `-GRAU`, `-WEINROT`) im Kauf-Block – jede durch die Shopify-Varianten-ID der jeweiligen Farbe ersetzen.
-   - **ORDNA (Tasche):** `VARIANTEN-ID` an 2 Stellen ersetzen (Kauf-Button + Sticky-Leiste).
-   - **LUNALOCKS (Set):** `VARIANTEN-ID` im Kauf-Button **und** in der `VARIANTE`-Konstante im Script ersetzen (Variante „Brown with cap").
-4. **Rabattcodes für die 2er-Bundles anlegen** (Shopify Admin → Rabatte → Rabatt erstellen → „Betrag von Produkten"):
-   - `KUSCHELDUO`: 10 € Rabatt, gilt nur für den Blanket Hoodie, Mindestanzahl an Artikeln: 2.
-   - `LUNADUO`: 14 € Rabatt, gilt nur für das LUNALOCKS-Set, Mindestanzahl an Artikeln: 2.
-   Die 2er-Buttons auf den Seiten hängen `?discount=CODE` an den Checkout-Link – der Code wird dann automatisch angewendet. Wichtig: Die angezeigten Bundle-Preise (79,90 € / 55,90 €) müssen mit dem Rabatt exakt zusammenpassen.
-5. Test: Jede Option durchklicken (beim Hoodie auch Farben wechseln) → du musst im Shopify-Checkout mit richtiger Variante, Menge und Rabatt landen.
+1. **Gewerbe anmelden**, Fragebogen zur steuerlichen Erfassung, **§ 19 UStG** prüfen.
+2. **Rechtstexte** aus `00_FIRMA\10_Recht\10_master-rechtstexte.md` ausrollen — **alle sechs**,
+   Firmenbezeichnung immer „<Marke> – Inh. Benjamin Nino Zänker".
+   ⛔ Nie aus einem anderen Store kopieren, sonst wandert der alte Markenname mit.
+3. **Lieferzeit angeben** — dieselbe Zahl überall. Keine „sofort lieferbar"-Aussagen.
+4. **LUCID / Verpackungsgesetz**: Registrierung plus Lizenzierung der Mengen. Gilt praktisch
+   immer auch für Dropshipper. **Die Marke muss in der Registrierung einzeln eingetragen sein.**
+5. **GPSR**: Herstellerangaben auf **jeder** Produktseite — Name, Anschrift, E-Mail, Produktart,
+   Modellbezeichnung, Warnhinweise auf Deutsch. Ein Link auf das Impressum genügt nicht.
+   Musterformulierung in `recht-onlineshop-pflichten-2026.md`.
+6. **Platzhalter raus — Pflicht vor dem Livegang:**
+   - ⛔ Erfundene Bewertungen, „4,8/5 aus 2.400+", Kundenzitate mit erfundenen Namen und
+     „Bekannt aus"-Logos sind irreführende Werbung (§ 5b UWG). Eine Fußnote „Platzhalter"
+     rettet das **nicht**.
+   - ⛔ Streichpreise ohne echte 30-Tage-Preishistorie (§ 11 PAngV).
+   - ⛔ „Nur noch X auf Lager", solange der Bestand nicht verfolgt wird — es gibt dann keine
+     Knappheit, und die Aussage ist § 5 UWG.
+7. **Produktbilder**: Lieferantenfotos sind rechtlich Grauzone und ein Margenthema — eine
+   Rückwärtssuche führt vom eigenen Preis zum Originalangebot. **Jedes Lieferantenbild einzeln
+   ansehen**, nicht zählen: gefunden wurden eingebrannter englischer Text, Wasserzeichen und
+   fremde Markenlogos.
 
-## Schritt 4: Shop live stellen (ca. 30 Min)
+## Schritt 6: Muster bestellen & Testlauf (1–2 Wochen parallel)
 
-> **Dieser Schritt hieß bis 07.08.2026 „Landingpages extern hosten" und ist gestrichen.**
-> Der externe Hoster (Netlify) ist gekündigt und das Konto gelöscht, die selbstgebauten
-> HTML-Seiten werden nicht weitergeführt. Es gibt keinen Upload-Schritt mehr.
+1. Von jedem Produkt **1 Stück selbst bestellen**: Qualität prüfen, echte Lieferzeit messen,
+   Verpackung sehen.
+2. Damit eigene Fotos und kurze Videos drehen — die braucht man für Anzeigen ohnehin.
+3. Den kompletten Bestellfluss einmal durchspielen: Produktseite → Checkout → Bestellung beim
+   Lieferanten → Tracking-Mail.
 
-1. Die Marke bekommt **kein eigenes Frontend** — verkauft wird über die Shopify-Storefront
-   (Produktseiten, Sammlungen, Theme).
-2. Eigene Domain beim Registrar kaufen und in Shopify unter **Einstellungen → Domains**
-   verbinden. SSL kommt von Shopify.
-3. Passwortschutz aus, sobald der Shop steht → **[USER]**.
-4. **Wichtig:** Impressum, Datenschutz, AGB und Widerruf müssen im Footer-Menü des Themes
-   verlinkt sein (siehe Schritt 6).
+## Schritt 7: Marketing starten
 
-## Schritt 5: Zahlungen aktivieren (ca. 30 Min + Wartezeit)
+- **Meta Ads**: eine Kampagne, breites Targeting, das Creative entscheidet →
+  `meta-ads-playbook.md` und die Skills `meta-auslieferung` und `bildanzeigen`.
+- **Organisch**: kurze Videos, die besten bewerben.
+- **E-Mail**: Shopify Messaging — Willkommensmail mit Double-Opt-In, Warenkorbabbrecher,
+  Nachkauf-Mail. Kostet nichts extra.
+  🔴 **Automatisierung aktiv und E-Mail im Entwurf sieht in der Liste grün aus und verschickt
+  trotzdem nichts.** Immer beide Ebenen prüfen.
 
-1. **Einstellungen → Zahlungen → Shopify Payments** aktivieren: Identitätsnachweis + Gewerbedaten + Bankkonto. Damit hast du Kreditkarte, Apple Pay, Google Pay, Klarna.
-2. **PayPal** zusätzlich verbinden (PayPal-Business-Konto) – in Deutschland kaufen viele nur mit PayPal.
-3. Checkout-Test: **Einstellungen → Zahlungen → Testmodus (Bogus Gateway)** oder ein 100 %-Rabattcode für eine echte Testbestellung.
+## Checkliste vor dem Livegang
 
-## Schritt 6: Rechtliches für Deutschland (nicht überspringen!)
-
-Ohne diese Punkte riskierst du Abmahnungen – das ist der Teil, den die meisten Anfänger unterschätzen:
-
-1. **Gewerbe anmelden** (Gewerbeamt deiner Stadt, 20–60 €). Danach kommt automatisch der Fragebogen vom Finanzamt → Steuernummer. **Kleinunternehmerregelung (§ 19 UStG)** prüfen: weniger Bürokratie am Anfang, aber keine Vorsteuer-Erstattung.
-2. **Rechtstexte erstellen**: Impressum, Datenschutzerklärung, AGB, Widerrufsbelehrung. Am sichersten über einen Generator mit Haftungsübernahme (z. B. IT-Recht Kanzlei ~10–15 €/Monat oder eRecht24). In Shopify unter **Einstellungen → Richtlinien** hinterlegen und als Seiten ins Footer-Menü. Landingpage-Footer darauf verlinken.
-3. **Lieferzeit angeben**: „10–15 Werktage" steht bereits auf den Landingpages – muss auch auf der Shopify-Produktseite stehen. „Sofort lieferbar"-Aussagen vermeiden.
-4. **Verpackungsgesetz / LUCID**: Registrierung bei der [Zentralen Stelle Verpackungsregister](https://www.verpackungsregister.org) + Lizenzierung der Verpackungsmengen (z. B. über Lizenzero). Gilt praktisch immer auch für Dropshipper, weil die Ware aus China ohne deutsche Lizenzierung kommt.
-5. **GPSR (EU-Produktsicherheitsverordnung)**: Für Produkte aus Nicht-EU-Ländern brauchst du eine **verantwortliche Person in der EU** und deren Anschrift in der Produktinfo. Bei AliExpress-Listings auf den Abschnitt „Produktkonformität" achten; sonst einen EU-Responsible-Person-Service buchen.
-6. **Platzhalter entfernen/ersetzen – Pflicht vor Livegang:**
-   - Erfundene Bewertungen („4,8/5 aus 2.400+", „1.800+ Kundinnen", Kundenzitate mit Namen) sind **irreführende Werbung** → entweder rausnehmen oder durch echte, verifizierte Bewertungen ersetzen (nach den ersten Verkäufen z. B. mit Judge.me sammeln). Die Seiten markieren sie aktuell als Platzhalter (*-Fußnote) – das reicht für den Livegang NICHT.
-   - „Bekannt aus: [Logos]" auf der ORDNA-Seite entfernen, solange es keine echte Presse gibt.
-   - „30 Tage Rückgabe" nur versprechen, wenn du es wirklich anbietest (gesetzlich sind 14 Tage Widerruf Pflicht; 30 Tage sind Marketing-Kür und du trägst die Rücksendekosten-Regelung, die du in den AGB festlegst).
-7. **Produktbilder**: Aktuell sind Lieferantenfotos von AliExpress eingebunden (im Dropshipping üblich, rechtlich aber Grauzone). Bestes Vorgehen: je 1 Muster bestellen (sowieso nötig, siehe Schritt 7) und **eigene Fotos/Videos** machen – die brauchst du für Ads ohnehin. Mindestens: nach dem DSers-Import die Bild-URLs in den Landingpages durch die Shopify-CDN-URLs ersetzen (Produkt → Bild → URL kopieren), damit du nicht von alicdn.com abhängst.
-
-## Schritt 7: Muster bestellen & Testlauf (1–2 Wochen parallel)
-
-1. Von jedem Produkt **1 Stück selbst bestellen**: Qualität prüfen, echte Lieferzeit messen, Verpackung sehen.
-2. Damit: eigene Fotos + kurze Videos drehen (Content für TikTok/Meta).
-3. Kompletten Bestellfluss einmal durchspielen: Landingpage → Checkout → Bestellung in DSers → Tracking-Mail.
-
-## Schritt 8: Marketing starten
-
-- **Reihenfolge-Empfehlung**: Mit **LUNALOCKS** starten – beste Marge (~29 € bei nur ~5 € EK), niedrigster Testpreis, und Vorher/Nachher-Locken sind perfekter TikTok-Content. Hoodie ist saisonal (ab September pushen), die Tasche läuft ganzjährig.
-- **TikTok**: 3–5 organische Videos pro Woche (UGC-Stil, Vorher/Nachher, „POV"-Format), die besten als Spark Ads boosten.
-- **Meta Ads**: 1 Kampagne, 3 Ad-Sets à 10–20 €/Tag, breites Targeting, Creative entscheidet.
-- **E-Mail**: Klaviyo gibt es nicht mehr (gekündigt 07.08.2026, Konto gelöscht). Shopify hat
-  eine eigene E-Mail-Funktion — `[OFFEN: ob Shopify Email eingerichtet wird, ist nicht
-  entschieden]`. Der Warenkorbabbrecher läuft bei Ordvik bereits über die
-  **Shopify-Automatisierung**; wo die aktiv ist, braucht es keinen zweiten Flow.
-- Preistest: 34,95 € vs. 39,95 € beim Curler-Set – bei der Marge lohnt jeder Euro.
-
-## Checkliste vor Livegang
-
-- [ ] 3 Produkte via DSers importiert, Preise & Varianten korrekt (LUNALOCKS: „Brown with cap")
-- [ ] Versand „kostenlos" im Versandprofil, Lieferzeit 10–15 Werktage überall angegeben
-- [ ] Varianten und Farben im Shopify-Produkt korrekt, Kaufweg einmal durchgeklickt
-- [ ] Rabattcodes `KUSCHELDUO` (10 € ab 2) und `LUNADUO` (14 € ab 2) angelegt und getestet
+- [ ] Produkte angelegt, Steuer aus, Inventar nicht verfolgt, SKUs nach Schema
+- [ ] Versand kostenlos, Zone nur DE, Lieferzeit überall dieselbe
+- [ ] Varianten und Farben korrekt, Kaufweg einmal komplett durchgeklickt
+- [ ] Mengenstaffel angelegt **und im echten Warenkorb gegen `/cart.js` nachgerechnet**
 - [ ] Shop am Handy geprüft: Produktseite lesbar, Kaufknopf und Auswahl bedienbar
-- [ ] Domain in Shopify verbunden, SSL aktiv, Passwortschutz aus
+- [ ] Domain verbunden, SSL aktiv, MX unverändert, Passwortschutz aus
 - [ ] Shopify Payments + PayPal aktiv, Testbestellung erfolgreich
-- [ ] Impressum / Datenschutz / AGB / Widerruf als Richtlinien hinterlegt und im Theme-Footer verlinkt
-- [ ] Gewerbe angemeldet, LUCID-Registrierung erledigt, GPSR-Verantwortlicher geklärt
-- [ ] Erfundene Bewertungen & „Bekannt aus" entfernt oder durch echte ersetzt
-- [ ] Muster bestellt, eigene Fotos/Videos gemacht
-- [ ] Bild-URLs von alicdn auf Shopify-CDN (oder eigene Fotos) umgestellt
+- [ ] Alle sechs Rechtstexte hinterlegt und im Fußzeilen-Menü verlinkt
+- [ ] GPSR-Angaben auf jeder Produktseite
+- [ ] Gewerbe angemeldet, LUCID erledigt und die Marke darin eingetragen
+- [ ] Erfundene Bewertungen, „Bekannt aus" und Knappheitsbehauptungen entfernt
+- [ ] Muster bestellt, eigene Fotos gemacht
+- [ ] Ampel-Prüfbericht nach Skill `launch-pruefung` grün

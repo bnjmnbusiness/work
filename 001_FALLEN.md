@@ -35,7 +35,8 @@ darunter die Sperrmarke, die den Namen NORDWOLKE getötet hat.
 
 ⚠️ **Und die Falle in der Falle:** Ein Kontrolltest mit einem beliebigen Wort beweist nichts.
 `Nordwind*` lieferte 46 Treffer und täuschte damit vor, das Sternchen funktioniere.
-➡️ **Immer mit einem bekannten Positivtreffer gegentesten**, z. B. `ordvik` (25 Treffer in TMview).
+➡️ **Immer mit einem Wort gegentesten, von dem die Treffer bekannt sind.** Ohne diese Kalibrierung
+ist „0 Treffer" kein Befund, sondern nur ein leeres Feld.
 
 ### Der DPMA-Trefferlisten-Deep-Link führt seine Suche nicht aus
 `…/trefferliste?queryString=…` meldet ohne Sitzung „Session abgelaufen" — **mit** Sitzung liefert
@@ -60,11 +61,11 @@ Freibrief. Dazu: **Unternehmenskennzeichen** (§ 5 MarkenG) entstehen durch blo�
 Register — kein Registerauszug findet sie.
 
 ### LUCID: das Suchfeld „Markenname" liefert falsche Negative
-Suche nach Markenname „Ordvik" → **keine Daten**. Über den **Unternehmensnamen** gefunden:
-Registrierung vorhanden, Marke Ordvik seit 22.07.2026 eingetragen.
+Suche über den **Markennamen** → **keine Daten**. Über den **Unternehmensnamen** gefunden:
+Registrierung vorhanden, die Marke war die ganze Zeit eingetragen.
 ➡️ **Immer über den Unternehmensnamen suchen.**
 
-📄 Quelle: [[Arbeit/07_Dropshipping/10_MARKEN/Kelnora/namensrecherche|namensrecherche.md]] §8, §11 · [[Arbeit/07_Dropshipping/CLAUDE|Dropshipping-CLAUDE.md]]
+📄 Quelle: [[Arbeit/07_Dropshipping/CLAUDE|Dropshipping-CLAUDE.md]] · Skill `namenspruefung`
 
 ---
 
@@ -76,7 +77,7 @@ Varianten-IDs neu vergeben**. Neue IDs heißt: Jeder Kaufknopf auf der eigenen W
 eine tote ID. **Niemand kann mehr kaufen, und die Seite sieht dabei normal aus.**
 
 ### Eine zweite Preisquelle neben Shopify ist ein Preisangaben-Problem
-Bis zum 07.08.2026 war `ordvik.de` eine eigengebaute statische Seite auf Netlify: Preise, Namen,
+Bis zum 07.08.2026 lief das Frontend als eigengebaute statische Seite auf Netlify: Preise, Namen,
 Bilder und Varianten-IDs standen **von Hand** in der Seite, Shopify machte nur Warenkorb und
 Kasse. Eine Preisänderung in Shopify hieß, die Website zeigte weiter den alten Preis — nicht nur
 Vertrauensverlust, sondern ein Verstoß gegen die Preisangabenpflicht.
@@ -96,7 +97,7 @@ Mit Verfolgung schaltet Shopify nach dem gesetzten Bestand still auf „ausverka
 beliebig nachbestellt werden kann. **Neue Produkte sofort ohne Verfolgung anlegen.**
 
 ### 🔴 Gastzugang: „alles abwählen" wählt die Apps NICHT ab
-Ein Supplier fragte Zugriff auf `ordvik-store` an — angefragt war **praktisch Vollzugriff**:
+Ein Supplier fragte Zugriff auf einen Store an — angefragt war **praktisch Vollzugriff**:
 Produkte 11/11, Kunden 15/15, Einstellungen 12/14, Finanzen, App-Entwicklung, dazu **„Apps
 verwalten und installieren"** und **„App-Gebühren genehmigen"** mit allen sechs Apps, DSers dabei.
 
@@ -110,8 +111,9 @@ Zwei Fallen dabei, beide belegt:
 
 ➡️ Nötig ist: **Bestellungen anzeigen + ausführen. 2 von 20 Rechten.** Die Lieferadresse steckt in
 der Bestellung; „Kunden" ist die **Datenbank** zum Durchsuchen und Exportieren und wird nicht
-gebraucht. **Produkte** wären bei einer statischen Website fatal — Preise und Varianten-IDs stehen
-dort von Hand in `cart.js`.
+gebraucht. **Produkte** wären zu Zeiten der eigengebauten Website fatal gewesen — dort standen
+Preise und Varianten-IDs von Hand in `cart.js`. Auch ohne sie gilt: Wer Produktrechte hat, kann
+Preise und Varianten ändern.
 
 ⚠️ Und zwei Dinge, die keine Einstellung löst: **AV-Vertrag** (Bestelldaten ins Ausland = Art. 28
 DSGVO + Drittlandtransfer) und **Identität** — der Firmenname des Suppliers stand in keiner Datei,
@@ -119,7 +121,7 @@ die Anfrage war deshalb niemandem zuzuordnen.
 
 ### Weitere Bedienfallen
 - **Duplizieren erbt den SEO-Eintrag.** Am 24.07. trugen vier duplizierte Produkte den
-  Suchmaschinentitel der Organizer-Tasche samt altem Markennamen „ORDNA".
+  Suchmaschinentitel des Ausgangsprodukts — samt eines Markennamens, der längst abgelöst war.
 - **Preisfeld:** dreifach klicken → tippen → **Tab**. Sonst greift Save den alten Wert.
 - **Richtlinien-Editor** speichert den Stand des letzten **Tastatur**-Events, nicht das DOM.
   Reihenfolge: DOM ändern → in den Editor klicken → ein Zeichen tippen → BackSpace → speichern.
@@ -127,14 +129,14 @@ die Anfrage war deshalb niemandem zuzuordnen.
 - **Der Knopf oben rechts ist nicht immer „Speichern"** — ohne Änderungen sitzt dort „Ansicht als",
   und ein Klick verwirft.
 
-📄 Quelle: [[Arbeit/07_Dropshipping/10_MARKEN/Ordvik/CLAUDE|Ordvik CLAUDE.md]] · [[Arbeit/07_Dropshipping/10_MARKEN/Ordvik/LOG|Ordvik LOG.md]]
+📄 Quelle: Skill `shopify-handgriffe`
 
 ---
 
 ## 📣 Meta
 
 ### Ein Pixel im fremden Konto ist wertlos
-Die alte Ordvik-Pixel-ID entstand unter einem anderen Facebook-Konto. Vom heutigen Konto aus war
+Eine ältere Pixel-ID entstand unter einem anderen Facebook-Konto. Vom heutigen Konto aus war
 der Datensatz **nicht erreichbar** — Events unbrauchbar, Asset nicht herausübertragbar.
 ⚠️ Ein Datensatz braucht ein **Business-Portfolio** als Eigentümer. Im Events Manager mit
 `?act=<Werbekonto>` schluckt Meta den „Weiter"-Klick **ohne Fehlermeldung**.
@@ -158,21 +160,21 @@ Ein Klick auf den Textteil tut nichts. Nur der **Pfeil rechts** klappt das Menü
 Solange er offen ist, lässt sich die Seite weder scrollen noch auslesen.
 ➡️ **Umweg:** dieselben Werte im **Events Manager** prüfen — dort steht mehr und niemand blockiert.
 
-📄 Quelle: [[Arbeit/07_Dropshipping/10_MARKEN/Ordvik/_Doku/ads-startplan|ads-startplan.md]] · [[Arbeit/07_Dropshipping/10_MARKEN/Ordvik/LOG|Ordvik LOG.md]]
+📄 Quelle: Skill `meta-setup` · [[Arbeit/07_Dropshipping/CLAUDE|Dropshipping-CLAUDE.md]] § 8
 
 ---
 
 ## 🖼 Bilder
 
 ### Freistellen scheitert, sobald Hände im Bild sind
-Beim Kulturbeutel-Foto (Hände halten die Tasche, Schattenverlauf im Hintergrund, Gewebe mit
-hellen Fäden) sind **drei Verfahren gescheitert**, jedes anders:
+Bei einem Produktfoto mit Händen im Bild (Schattenverlauf im Hintergrund, Gewebe mit hellen
+Fäden) sind **drei Verfahren gescheitert**, jedes anders:
 
 | Versuch | Ergebnis |
 |---|---|
 | Flood-Fill, Toleranz 12 % | **Hände zerfressen** — helle Haut liegt zu nah am Hintergrund |
 | Sättigungs-/Helligkeitsmaske | **fleckig** — Schattenzonen unter dem Schwellwert blieben grau |
-| Flood-Fill, dichte Saat, 8 % | **Tasche zerstört** — die Füllung lief durch helle Gewebefasern |
+| Flood-Fill, dichte Saat, 8 % | **Produkt zerstört** — die Füllung lief durch helle Gewebefasern |
 
 ➡️ **Lehre:** Die Hausmethode (Flood-Fill von den Ecken, Toleranz 12 bei dunklem Produkt) setzt
 voraus, dass **nur** Produkt und Hintergrund im Bild sind. Mit Haut im Bild gibt es keine
@@ -209,7 +211,7 @@ Und: Screenshot und Viewport haben Faktor **0,817** (1568/1920), Y-Koordinaten u
 Das Verhalten kennen andere DNS-Oberflächen genauso.)*
 
 ### Ein Prüfskript, das gültige Vorgänge blockiert, wird umgangen
-`deploy.ps1` hat einen gültigen Ordvik-Upload gestoppt, weil `.ttf` und `.mp4` nicht auf der
+`deploy.ps1` hat einen gültigen Upload gestoppt, weil `.ttf` und `.mp4` nicht auf der
 Erlaubt-Liste standen — obwohl beide auf der Seite eingebunden waren.
 ➡️ **Die Liste korrigieren, nicht die Warnung wegklicken.** Ein Skript, das jeden gültigen Vorgang
 blockiert, fängt irgendwann auch die echten Funde nicht mehr ab.
@@ -223,14 +225,14 @@ aufgegeben wurde und Shopify das Frontend ist.)*
 Diese sind die unangenehmsten, weil sie aussehen wie Wissen.
 
 ### Eine Leitdatei kann veralten, ohne dass es auffällt
-`unit-economics.md` war als **„einzige Quelle, nie schätzen"** deklariert — und vier Tage lang
+Die Unit-Economics-Datei war als **„einzige Quelle, nie schätzen"** deklariert — und vier Tage lang
 überholt. Der Supplier hatte am 24.07. bessere Preise bestätigt, die nie zurückgeflossen sind.
-Folge: Der Deckungsbeitrag der Tasche stand mit 19,50 € statt 35,71 € da, und daraus folgte die
+Folge: Der Deckungsbeitrag stand mit 19,50 € statt 35,71 € da, und daraus folgte die
 falsche Aussage „Werbung rechnet sich nicht".
 ➡️ **Wer eine Zahl woanders bestätigt, zieht sie am selben Tag in die Leitdatei nach.**
 
 ### Ein veralteter Skill ist gefährlicher als eine veraltete Notiz
-Der Skill `ordvik-ads` behauptete, es gäbe keine Facebook-Seite und der Meta-Kanal sei nicht
+Ein Markenskill behauptete, es gäbe keine Facebook-Seite und der Meta-Kanal sei nicht
 verbunden — beides war widerlegt. **Ein Skill lädt sich selbst und verteilt seinen Stand aktiv weiter.**
 
 ### „Steht seit Tagen in der Doku" ist noch kein Problem

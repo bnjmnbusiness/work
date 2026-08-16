@@ -5,8 +5,8 @@ description: Ampel-Prüfbericht vor dem Launch einer Marke — Recht, Register, 
 
 # Launch-Prüfung — der Ampel-Bericht
 
-`work\CLAUDE.md` verlangt vor jedem Launch einen vollständigen Prüfbericht. **Ergebnis nach
-`plan\qa-review.md` im Markenordner. Erst wenn alles grün ist, Freigabe.**
+`work\CLAUDE.md` verlangt vor jedem Launch einen vollständigen Prüfbericht. **Ergebnis als
+`qa-review.md` in den Markenordner. Erst wenn alles grün ist, Freigabe.**
 
 🔑 **Das Grundprinzip: prüfen, nicht glauben.** Jeder Punkt unten ist schon einmal als „erledigt"
 in einer Doku gestanden und war es nicht. Wo ein Befehl dabeisteht, wird der Befehl ausgeführt.
@@ -17,19 +17,19 @@ in einer Doku gestanden und war es nicht. Wo ein Befehl dabeisteht, wird der Bef
 Single-Page-Apps — Pinterest, Instagram, TikTok, Shopify-Admin, Meta — liefert der Server seine
 Hülle für **jeden** Pfad aus und entscheidet erst im Browser, ob es den Inhalt gibt.
 
-**Gemessen am 06.08.2026 an Ordviks Pinterest-Konto**, nachdem in der `CLAUDE.md` vier Wochen
+**Gemessen am 06.08.2026 an einem Pinterest-Konto**, nachdem in der `CLAUDE.md` vier Wochen
 „4 Pinnwände angelegt, per HTTP-Abfrage gegengeprüft, alle 200" gestanden hatte:
 
 | Abfrage | Status | Wirklichkeit |
 |---|---|---|
-| `/ordvikde/diese-pinnwand-gibt-es-garantiert-nicht-xyz123/` | **200** | gibt es nicht |
-| `/ordvikde/kulturbeutel-bad-unterwegs/` | **200** | gibt es nicht |
-| `/ordvikde/koffer-packen-packwürfel/` | **400** | **gibt es** |
+| `/<konto>/diese-pinnwand-gibt-es-garantiert-nicht-xyz123/` | **200** | gibt es nicht |
+| `/<konto>/eine-nie-angelegte-pinnwand/` | **200** | gibt es nicht |
+| `/<konto>/pinnwand-mit-umlaut-körbe/` | **400** | **gibt es** |
 
 Der Status war also nicht bloß nichtssagend, sondern **gegenläufig**: Er meldete die zwei
 fehlenden Pinnwände als vorhanden und die zwei vorhandenen als kaputt (400 wegen des rohen Umlauts
-in der URL). Auf `ordvik.de` dagegen liefert eine fehlende Datei ehrlich 404 — dort bleibt `curl`
-der richtige Beleg.
+in der URL). Auf einer normalen Website dagegen liefert eine fehlende Datei ehrlich 404 — dort
+bleibt `curl` der richtige Beleg.
 
 ➡️ **Regel für den Bericht:** Existenz von Konten, Pinnwänden, Produkten, Kampagnen, Rabattcodes
 wird **in der Anwendung** geprüft (eingeloggte Übersicht, oder das Auswahlfeld, das die App selbst
@@ -53,7 +53,7 @@ for f in impressum agb widerruf datenschutz versand kontakt; do [ -f "$f.html" ]
 # Zeigen die Fußzeilen-Links irgendwohin nach draußen?
 grep -rho 'href="[^"]*"' *.html | grep -iE "policies|myshopify" | sort -u
 ```
-🔴 **Der Fund vom 03.08.2026 bei Kelnora:** Alle sechs Links zeigten auf
+🔴 **Ein Fund vom 03.08.2026:** Alle sechs Links zeigten auf
 `<store>.myshopify.com/policies/…` — und der Store ist **passwortgeschützt**. Impressum, AGB und
 Widerruf waren für Besucher **nicht erreichbar.** § 5 DDG verlangt „leicht erkennbar, unmittelbar
 erreichbar und ständig verfügbar".
@@ -80,7 +80,8 @@ for f in <produktseiten>; do grep -q "Hersteller" "$f" || echo "GPSR fehlt: $f";
 ```
 
 ### Textilkennzeichnung — nur bei Textilien am Körper
-**Trifft Kelnora, nicht Ordvik** (Reiseartikel sind nach Anhang V Nr. 16 ausgenommen).
+**Trifft Bekleidung und Heimtextilien** — Reiseartikel sind z. B. nach Anhang V Nr. 16
+ausgenommen. Vor der Prüfung klären, ob das Sortiment überhaupt darunter fällt.
 VO (EU) 1007/2011: **Faserzusammensetzung in Prozent**, nur zulässige Faserbezeichnungen aus
 Anhang I, Angabe **vor Vertragsschluss** auf der Produktseite.
 ```bash
@@ -88,7 +89,7 @@ grep -rhoE "<td>Material</td><td>[^<]*" *.html
 ```
 ⛔ **„Korallfleece", „Plüsch", „Satin", „Chenille", „Fleece" sind keine Fasern**, sondern Waren-
 oder Webartbezeichnungen. Und **keine Angabe ohne schriftliche Lieferantenbestätigung** — bei
-Kelnora waren am 03.08. sieben von sieben unbestätigt.
+einer Prüfung am 03.08. waren sieben von sieben Angaben unbestätigt.
 
 ### Die Verbote, die keine Prüfsoftware findet
 - ⛔ erfundene Bewertungen, „Bekannt aus", Verkaufszähler
@@ -107,8 +108,10 @@ Kelnora waren am 03.08. sieben von sieben unbestätigt.
 **LUCID:** Ist die **Marke namentlich** in der Registrierung eingetragen? Nicht nur: existiert
 eine Registrierung.
 ⚠️ **Immer über den Unternehmensnamen suchen** — das Suchfeld „Markenname" liefert nachweislich
-falsche Negative (belegt für „Ordvik" am 01.08.2026).
-Stand 03.08.2026 eingetragen: **Fokuwa · Ordvik · Sipra**. Registrierung `DE1283151979821`.
+falsche Negative (am 01.08.2026 an einem eingetragenen Namen belegt).
+Registrierung `DE1283151979821`. Stand 03.08.2026 eingetragen: **Fokuwa** — dazu zwei Namen
+aufgegebener Marken, die in der Registrierung stehen bleiben. Die Registrierung ist eine
+Aufzeichnung und wird nicht bereinigt.
 
 ⛔ Fehlt die Marke, greift **§ 9 Abs. 5 S. 2 VerpackG** — das einzige echte gesetzliche
 Verkaufsverbot in diesem Geschäft. Das Register ist öffentlich; ein Mitbewerber sieht den Verstoß
@@ -145,12 +148,13 @@ einen Ordner, den niemand mehr veröffentlicht, beweist nichts.
 
 ## 4. Zahlen
 
-- **`unit-economics.md` aktuell?** Datum prüfen und gegen die Beschaffungslage halten.
-  🔴 Am 01.08.2026 war die Datei **vier Tage überholt**, obwohl sie „einzige Quelle" heißt — der
-  Deckungsbeitrag stand um 16 € zu niedrig, und daraus folgte die falsche Aussage „Werbung
+- **Die Unit-Economics-Datei der Marke aktuell?** (Katzenkorb: `13_UNIT-ECONOMICS.md`.)
+  Datum prüfen und gegen die Beschaffungslage halten.
+  🔴 Am 01.08.2026 war so eine Datei **vier Tage überholt**, obwohl sie „einzige Quelle" heißt —
+  der Deckungsbeitrag stand um 16 € zu niedrig, und daraus folgte die falsche Aussage „Werbung
   rechnet sich nicht".
 - **Deckungsbeitrag je Produkt positiv?** Und trägt er eine Retoure?
-  Bei Weg B lag der Reise-Spender bei **1,54 €** — das ist kein Geschäft.
+  Ein Artikel lag auf einem der geprüften Beschaffungswege bei **1,54 €** — das ist kein Geschäft.
 - **Reverse Charge eingerechnet?** § 13b UStG gilt für Kleinunternehmer ausdrücklich mit.
   ⚠️ Und nicht nur für Meta: **Shopify rechnet ebenfalls aus Irland ab.**
 - **Fixkosten gedeckt?** Shopify ab 14.10.2026 **36 €/Monat** je Store.
@@ -159,7 +163,7 @@ einen Ordner, den niemand mehr veröffentlicht, beweist nichts.
 
 ## 5. Der Bericht
 
-Nach `plan\qa-review.md`, Ampel je Bereich, **jede Produktseite einzeln**.
+Nach `qa-review.md` im Markenordner, Ampel je Bereich, **jede Produktseite einzeln**.
 
 | Ampel | Bedeutung |
 |---|---|
@@ -171,17 +175,17 @@ Nach `plan\qa-review.md`, Ampel je Bereich, **jede Produktseite einzeln**.
 ⚠️ **„Steht so in der Doku" ist kein 🟢.** Der Eintrag „PDP-Kopfblock am Handy" stand vier Tage
 als offener Punkt und war beim Nachmessen keiner — die H1 lag über der Falz und es gab eine feste
 Kaufleiste. Zwei Minuten Messen haben eine Stunde Umbau erspart. **Umgekehrt gilt dasselbe:** Die
-fehlenden Rechtstexte bei Kelnora standen in **keiner** Datei als offener Punkt.
+fehlenden Rechtstexte aus dem Fund oben standen in **keiner** Datei als offener Punkt.
 
 **Am Ende die Gegenprobe:** Was habe ich für grün erklärt, ohne es gesehen zu haben?
 
 ---
 
-## 🔴 Der Prüfbefehl, der bei Kelnora gefehlt hat
+## 🔴 Der Prüfbefehl, der einmal gefehlt hat
 
 **Ist der Shopify-Store noch passwortgeschützt?** Solange er es ist, laufen
 `/cart/clear`, `/cart/add` und `/checkout` auf die Passwortseite — der gesamte Kaufweg ist
-tot, und alle Links auf Shopify-Inhalte gehen ins Leere. Bei Kelnora zeigten deshalb alle
+tot, und alle Links auf Shopify-Inhalte gehen ins Leere. In einem Store zeigten deshalb alle
 sechs Rechtstext-Links auf eine Wand. Bei Fokuwa am 06.08.2026 vor dem Livegang gefunden.
 
 ```bash

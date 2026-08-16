@@ -37,5 +37,7 @@ Die Farben werden im **Shopify-Theme** gesetzt (Theme-Editor → Farben) — **d
 (fremde Marken/Logos auf Stockfotos!)>
 
 ## Modellcode-Schema
-`<KÜRZEL>-<TYP><NR>` — Beispiel: `ORD-TA01` für Ordvik Tasche 01.
-Zweck: eindeutige Referenz in Support, Bestellungen und Lieferantenkommunikation.
+`<KÜRZEL>-<TYP><NR>` — das Kürzel ist die Marke, dahinter Produkttyp und laufende Nummer,
+Farbe als Suffix (`<KÜRZEL>-KB01-DB`).
+Zweck: eindeutige Referenz in Support, Bestellungen und Lieferantenkommunikation. Derselbe Code
+steht als Shopify-SKU, auf dem Produktetikett und in der Auftragsliste des Lieferanten.

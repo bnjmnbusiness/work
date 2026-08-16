@@ -55,7 +55,7 @@
             "state": {
               "type": "search",
               "state": {
-                "query": "kvistra",
+                "query": "",
                 "matchingCase": false,
                 "explainSearch": false,
                 "collapseAll": false,
@@ -170,23 +170,26 @@
       "bases:Neue Base erstellen": false
     }
   },
-  "active": "7c5527b9c89a32f2",
+  "active": "89f20ce7fc2d38c7",
   "lastOpenFiles": [
+    "Arbeit/07_Dropshipping/00_FIRMA/10_Recht/behoerden-und-pflichten.md.tmp.15820.b1d8bedc32a3",
+    "Arbeit/07_Dropshipping/00_FIRMA/10_Recht/behoerden-und-pflichten.md.tmp.15820.32f3d56e75ba",
+    "Arbeit/07_Dropshipping/00_FIRMA/10_Recht/behoerden-und-pflichten.md.tmp.15820.8a5e11327234",
+    "Arbeit/07_Dropshipping/00_FIRMA/10_Recht/behoerden-und-pflichten.md.tmp.15820.f5f91b7a335d",
+    "Arbeit/07_Dropshipping/00_FIRMA/10_Recht/behoerden-und-pflichten.md.tmp.15820.b13c88795633",
+    "Arbeit/07_Dropshipping/00_FIRMA/10_Recht/behoerden-und-pflichten.md.tmp.15820.9740f0091a89",
+    "Arbeit/07_Dropshipping/00_FIRMA/10_Recht/behoerden-und-pflichten.md.tmp.15820.79c6f4ae4a7f",
+    "Arbeit/07_Dropshipping/00_FIRMA/10_Recht/behoerden-und-pflichten.md.tmp.15820.3c9b238ef942",
+    "Arbeit/07_Dropshipping/00_FIRMA/10_Recht/behoerden-und-pflichten.md.tmp.15820.6a6607c5faca",
+    "Arbeit/07_Dropshipping/00_FIRMA/10_Recht/behoerden-und-pflichten.md.tmp.15820.d76c5dd991a2",
+    "Arbeit/07_Dropshipping/00_FIRMA/10_Recht/behoerden-und-pflichten.md.tmp.15820.8e04a7007c29",
+    "Arbeit/07_Dropshipping/00_FIRMA/10_Recht/rechnungen-und-buchhaltung.md",
+    "Arbeit/07_Dropshipping/00_FIRMA/10_Recht/behoerden-und-pflichten.md",
     "Arbeit/07_Dropshipping/10_MARKEN/Ordvik/00_LAUNCH-CHECKLISTE.md",
     "Arbeit/07_Dropshipping/10_MARKEN/Ordvik/00_DEINE-KLICKS.md",
     "blogs/ratgeber/fluessigkeiten-handgepaeck.md",
-    "blogs/ratgeber",
-    "blogs",
     "Arbeit/07_Dropshipping/10_MARKEN/Katzenkorb/09_COPY-NEUBAU.md",
     "Arbeit/07_Dropshipping/10_MARKEN/Ordvik/assets/ads/hero-startseite-koffer.jpg",
-    "Arbeit/07_Dropshipping/10_MARKEN/Ordvik/shopify-migration/blog/kofferpacken-checkliste.html",
-    "Arbeit/07_Dropshipping/10_MARKEN/Ordvik/shopify-migration/blog/packwuerfel-was-sie-koennen.html",
-    "Arbeit/07_Dropshipping/10_MARKEN/Ordvik/shopify-migration/blog/packwuerfel-was-sie-koennen.html.tmp.9372.44323c026805",
-    "Arbeit/07_Dropshipping/10_MARKEN/Ordvik/shopify-migration/blog/fluessigkeiten-handgepaeck.html",
-    "Arbeit/07_Dropshipping/10_MARKEN/Ordvik/shopify-migration/blog/fluessigkeiten-handgepaeck.html.tmp.9372.d67236bfc06a",
-    "Arbeit/07_Dropshipping/10_MARKEN/Ordvik/shopify-migration/blog",
-    "Arbeit/07_Dropshipping/10_MARKEN/Ordvik/LOG.md.tmp.9372.abf60c566d48",
-    "Arbeit/07_Dropshipping/10_MARKEN/Ordvik/LOG.md.tmp.9372.23512caaaf2f",
     "Arbeit/07_Dropshipping/KIMI-UEBERGABE.md",
     "Arbeit/07_Dropshipping/99_ARCHIV/2026-08-03_aufraeumen/eingestellte-marken/Sipra/website/img/story.webp",
     "Arbeit/07_Dropshipping/99_ARCHIV/2026-08-03_aufraeumen/eingestellte-marken/Sipra/website/img/story.jpg",
@@ -214,9 +217,6 @@
     "Arbeit/07_Dropshipping/99_ARCHIV/2026-08-03_aufraeumen/eingestellte-marken/Sipra/22_supplier-vergleich-halme.md",
     "Arbeit/07_Dropshipping/99_ARCHIV/2026-08-03_aufraeumen/eingestellte-marken/Sipra/20_produkte.md",
     "Arbeit/07_Dropshipping/99_ARCHIV/2026-08-03_aufraeumen/eingestellte-marken/Sipra/02_LOG.md",
-    "Arbeit/07_Dropshipping/99_ARCHIV/2026-08-03_aufraeumen/eingestellte-marken/Sipra/10_marke.md",
-    "Arbeit/07_Dropshipping/99_ARCHIV/2026-08-03_aufraeumen/eingestellte-marken/Sipra/01_TODO.md",
-    "Arbeit/07_Dropshipping/99_ARCHIV/2026-08-03_aufraeumen/eingestellte-marken/Sipra/00_FAKTEN.md",
-    "Arbeit/07_Dropshipping/99_ARCHIV/2026-08-03_aufraeumen/eingestellte-marken/Kvistra/CLAUDE.md"
+    "Arbeit/07_Dropshipping/99_ARCHIV/2026-08-03_aufraeumen/eingestellte-marken/Sipra/10_marke.md"
   ]
 }

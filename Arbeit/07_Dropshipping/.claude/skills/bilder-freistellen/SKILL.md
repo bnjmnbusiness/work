@@ -6,21 +6,21 @@ description: Produktbilder freistellen und auf den Marken-Hintergrund bringen �
 # Bilder freistellen
 
 **ImageMagick:** `C:\Program Files\ImageMagick-7.1.2-Q16-HDRI\magick.exe`
-**Marken-Hintergrund Ordvik:** Creme `#f2ede4` (im Bild als `F1EDE4` messbar)
+**Marken-Hintergrund:** Creme `#f2ede4` (im Bild als `F1EDE4` messbar)
 
 ---
 
 ## 🔑 Schwere Fälle: Maske + Randzusammenhang, nicht Toleranz
 
 **Wenn Hände, Schattenverlauf oder helles Gewebe im Bild sind, scheitert jede Toleranz.**
-Am 02.08.2026 sind an einem Foto (Hände halten den Kulturbeutel, Tischschatten, helles Gewebe)
+Am 02.08.2026 sind an einem Foto (Hände halten das Produkt, Tischschatten, helles Gewebe)
 **drei toleranzbasierte Verfahren gescheitert** — jedes anders:
 
 | Versuch | Ergebnis |
 |---|---|
 | Flood-Fill, Toleranz 12 % | **Hände zerfressen** — helle Haut liegt innerhalb der Toleranz |
 | Sättigungs-/Helligkeitsmaske allein | **fleckig** — Schattenzonen unter dem Schwellwert |
-| Flood-Fill, dichte Saat, 8 % | **Tasche zerstört** — Füllung lief durch helle Gewebefasern |
+| Flood-Fill, dichte Saat, 8 % | **Produkt zerstört** — Füllung lief durch helle Gewebefasern |
 
 ✅ **Am 03.08.2026 hat ein vierter Ansatz es gelöst.** Der Trick ist, **zwei Fragen zu trennen**,
 die Flood-Fill vermischt: *„sieht der Pixel wie Hintergrund aus?"* und *„ist er vom Rand aus
@@ -94,10 +94,10 @@ magick in.jpg -fuzz <TOL>% -fill "#F1EDE4" \
 **Toleranz:** dunkles Produkt **12**, helles Produkt **3–5**.
 
 🔴 **Diese Zahl ist am 08.08.2026 ignoriert worden — mit sichtbarem Schaden.** Beim Normieren
-aller Produktbilder lief die Flutfüllung mit **7 %** über die *beigen* Packwürfel und den hellen
-Reise-Spender und **fraß weiße Flecken aus dem Produkt**. Der Inhaber meldete es als
-„extremst überbelichtet". Die richtige Zahl stand seit dem 19.07. im `LOG.md`, wörtlich:
-*„bei den Packwürfeln fraß 12 die Produktkanten weg"*.
+aller Produktbilder lief die Flutfüllung mit **7 %** über *beige und helle* Artikel und
+**fraß weiße Flecken aus dem Produkt**. Der Inhaber meldete es als „extremst überbelichtet".
+Die richtige Zahl war seit dem 19.07. notiert: **bei hellen Produkten fraß 12 die Produktkanten
+weg.**
 
 ➡️ **Regel, die daraus folgt:** Vor jeder Flutfüllung die Eckfarbe **und** die Produktfarbe messen.
 Liegen sie näher als ~8 % beieinander, wird **gar nicht gefüllt** — dann nur zuschneiden und auf
@@ -160,7 +160,7 @@ Handy-Fassung möglich. In `brand.css` verschieben und eine Variante ergänzen:
 .hero-img .bg{background-image:image-set(url('img/hero.webp') type('image/webp'),url('img/hero.jpg') type('image/jpeg'))}
 @media(max-width:900px){.hero-img .bg{background-image:image-set(url('img/hero-m.webp') type('image/webp'),url('img/hero-m.jpg') type('image/jpeg'))}}
 ```
-Bei Kelnora hat das das Handy-Hero von **416 KB auf 150 KB** gebracht.
+In einem gemessenen Fall hat das das Handy-Hero von **416 KB auf 150 KB** gebracht.
 
 ## WebP nachziehen — sonst wirkt die Korrektur nicht
 Die Seiten benutzen `<picture>` mit WebP zuerst. **Wer nur das JPEG repariert, ändert nichts** —
@@ -255,7 +255,8 @@ den Schirm wie ein Schwert auf dem Rücken trägt — das widersprach dem eigene
 von den übrigen nur WhatsApp-Katalogbilder (~500 px, hochskaliert) — und oft in **anderer
 Komposition**. Beim Farbwechsel bricht dann Qualität *und* Bildaufbau zusammen.
 
-**Am 08.08.2026 am Ordvik-Kulturbeutel gemessen** (Sobel × 1000, höher = detailreicher):
+**Am 08.08.2026 an einem Textilprodukt in sechs Farben gemessen** (Sobel × 1000, höher =
+detailreicher):
 
 | Farbe | Quelle | Schärfe | Komposition |
 |---|---|---|---|
@@ -279,10 +280,10 @@ magick k5.jpg -resize 200x200 -gravity center -crop 90x60%+0+0 +repage \
    1400 × 1400 normieren.
 
 ⚠️ **Der Bildfehler, auf den zu achten ist: Geisterbilder.** Das Modell verdoppelt das Motiv
-halbtransparent übereinander — zweimal aufgetreten (Packwürfel, Kabel-Organizer). Hilft im
+halbtransparent übereinander — an zwei verschiedenen Artikeln aufgetreten. Hilft im
 Prompt: *„EXACTLY FOUR items … Do not duplicate, mirror, ghost or repeat."*
 🔑 **Und wenn dieselbe Vorlage mehrfach geistert: nicht ein drittes Mal versuchen, sondern
-`upscale_image` auf das Originalbild.** Beim Packwürfel-Mint hat das die Schärfe **verdoppelt
+`upscale_image` auf das Originalbild.** In einem Fall hat das die Schärfe **verdoppelt
 (5,0 → 10,0)**, den weißen Fleck entfernt — und **nichts erfunden**, weil kein Modell etwas
 dazudichtet.
 
@@ -295,7 +296,7 @@ verdrehter Buchstabe.
 wörtlich in Anführungszeichen, mit Position und Größe.
 
 🔑 **Für echte Deckungsgleichheit die FERTIGE erste Farbe als Vorlage der übrigen nehmen**, nicht
-jede Farbe einzeln aus dem Original ableiten. Der Kabel-Organizer wurde erst so pixelgleich:
+jede Farbe einzeln aus dem Original ableiten. Ein Artikel wurde erst so pixelgleich:
 Grau erzeugt → Grau als Vorlage importiert → daraus Schwarz und Blau. Aus dem Original abgeleitet
 kamen abweichende Ausschnitte und Nebentaschen zurück.
 
@@ -306,7 +307,7 @@ verhandelbar" oben) — genauso wie eine geglättete Form oder ein zusätzliches
 
 ### Und noch einmal Lieferantenbilder prüfen, auch nach einer Aufräumaktion
 
-Am 08.08.2026 lagen beim Kabel-Organizer **10 Bilder**, davon **4 dieselbe Komposition** und
+Am 08.08.2026 lagen bei einem Artikel **10 Bilder**, davon **4 dieselbe Komposition** und
 **4 mit englischem Einbrenn-Text** — darunter „Cationic Oxford woven fabric" mit Wasser über der
 Tasche, also eine **technische Zusage ohne Beleg**. Und das nach einer Aufräumaktion, bei der
 schon 11 solcher Collagen gelöscht worden waren.

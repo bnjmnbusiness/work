@@ -3,8 +3,10 @@
 *Stand: JJJJ-MM-TT · Vor jeder Investition in Domain, Logo oder Werbung prüfen.*
 
 > **Warum das hier steht:** Ein Markenkonflikt kostet nicht nur Geld, sondern zwingt zur
-> kompletten Umbenennung — Website, Shop, Impressum, Social-Handles, Werbekonten.
-> In diesem Projekt ist das schon einmal passiert („LunaLocks" → „Kvistra").
+> kompletten Umbenennung — Shop, Impressum, Social-Handles, Werbekonten.
+> In diesem Projekt ist das schon zweimal passiert: einmal musste eine Marke kurz vor dem
+> Launch komplett umbenannt werden, einmal wurde ein fertiger Name wegen einer
+> EU-Wortmarke in derselben Klasse verworfen. **Prüfen, bevor gebaut wird, nicht danach.**
 
 ## Prüfstand
 

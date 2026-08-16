@@ -1,6 +1,6 @@
 # Finanzen — zentral für alle Marken
 
-*Stand: 2026-07-19*
+*Stand: 2026-08-16*
 
 > **Warum zentral und nicht je Marke:** Du machst **eine** Einnahmenüberschussrechnung über
 > alle Marken. Belege nach Marken getrennt abzulegen wäre bei der Steuer sogar hinderlich —
@@ -34,8 +34,8 @@ Monatsordner erst anlegen, wenn der erste Beleg da ist.
 
 ```
 JJJJ-MM-TT_quelle_marke_betrag.pdf
-2026-07-14_shopify_kvistra_1-00EUR.pdf
-2026-07-19_aliexpress_ordvik_ORDER-ID_12-34EUR.pdf
+2026-07-14_shopify_fokuwa_1-00EUR.pdf
+2026-07-19_supplier_fokuwa_ORDER-ID_12-34EUR.pdf
 ```
 
 Punkt im Betrag wird zum Bindestrich (Dateisysteme mögen keine zusätzlichen Punkte).

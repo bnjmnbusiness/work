@@ -1,6 +1,6 @@
 # Fulfillment per CSV — der Ablauf je Bestellung
 
-*Stand: 2026-08-03 · Gilt für Ordvik und Sipra (derselbe Supplier).*
+*Stand: 2026-08-03 · Gilt für jeden Supplier, der ohne Shopify-Zugang beliefert wird.*
 *Entscheidung vom 03.08.2026: **kein Shopify-Zugang für den Supplier.** Austausch per Datei.*
 
 > **Warum dieser Weg:** Bei etwa fünf Bestellungen im Monat kostet der manuelle Weg rund zehn
@@ -61,7 +61,8 @@ Seine Rechnung nach `00_FIRMA\20_Finanzen\2026\` mit Dateinamen nach dem Muster
 **Der AV-Vertrag muss unterschrieben sein.** Eine CSV mit Namen und Adressen zu verschicken ist
 rechtlich exakt dasselbe wie Zugriff zu geben — Auftragsverarbeitung nach Art. 28 DSGVO plus
 Drittlandtransfer nach Art. 44 ff. Der Übertragungsweg ändert an der Pflicht nichts.
-📄 Vorlage und Einordnung: `..\10_Recht\20_av-vertrag-supplier.md`
+📄 `[OFFEN: Die Vorlage lag unter 10_Recht\20_av-vertrag-supplier.md und ist nicht mehr da —
+neu anlegen, bevor die erste Kundenadresse das Haus verlässt.]`
 
 ## Wann auf Automatisierung wechseln
 

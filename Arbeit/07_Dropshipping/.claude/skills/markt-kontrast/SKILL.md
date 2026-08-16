@@ -61,7 +61,7 @@ Nach Schwartz. Bestimmt, was dein Text überhaupt behaupten darf:
 | 5 | Alles gesehen, keiner glaubt mehr | **Identifikation** — wer der Kunde ist, nicht was er kauft |
 
 ➡️ **Fast jeder erreichbare Markt ist Stufe 4 oder 5.** Wer dort mit einer Behauptung antritt
-(„das beste Packwürfel-Set"), ist unsichtbar. Auf Stufe 5 verkauft die Zugehörigkeit: *für wen*
+(„das beste Produkt seiner Art"), ist unsichtbar. Auf Stufe 5 verkauft die Zugehörigkeit: *für wen*
 das gemacht ist.
 
 **Prüfschritt:** Sieh dir 20 Anzeigen der Nische an. Wenn die meisten einen Mechanismus erklären,

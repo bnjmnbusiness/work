@@ -1,7 +1,7 @@
 # Verfahrensdokumentation (GoBD)
 
-*Stand: 2026-07-20 · Benjamin Nino Zänker, Einzelunternehmen, Kleinunternehmer § 19 UStG*
-*Gilt für alle Marken: Ordvik · Mysvik · Kvistra · Lyftra · Fokuwa*
+*Stand: 2026-08-16 · Benjamin Nino Zänker, Einzelunternehmen, Kleinunternehmer § 19 UStG*
+*Gilt für das gesamte Unternehmen und jede Marke darin — derzeit läuft eine (Fokuwa).*
 
 ---
 
@@ -22,7 +22,7 @@ Wer digital Belege ablegt, muss erklären können, **wie** das geschieht. Die Go
 | Steuer | Kleinunternehmer § 19 UStG — keine USt, kein Vorsteuerabzug, alles **brutto** |
 | Gewinnermittlung | Einnahmenüberschussrechnung, § 4 Abs. 3 EStG |
 | Geschäftsmodell | Onlinehandel, Streckengeschäft (Dropshipping). Keine eigene Lagerhaltung, keine Warenbestandsführung. |
-| Marken | Ordvik, Mysvik, Kvistra, Lyftra, Fokuwa — **keine eigenen Rechtsträger**, sondern Marken desselben Einzelunternehmens |
+| Marken | **keine eigenen Rechtsträger**, sondern Etiketten desselben Einzelunternehmens. Aufgegebene Marken ändern daran nichts: Belege und Buchungen aus ihrer Zeit gehören in dieselbe Buchführung und werden **nicht** entfernt |
 
 > ⚠️ **Der wichtigste Satz dieses Dokuments:** Weil alle Marken zu **einer** Person gehören, gibt es **eine** Buchführung, **eine** EÜR und **eine** § 19-Grenze über alles. Die Marken sind Etiketten, keine Firmen. Wer je Marke rechnet, rechnet falsch.
 
@@ -76,11 +76,12 @@ Wer digital Belege ablegt, muss erklären können, **wie** das geschieht. Die Go
 ```
 JJJJ-MM-TT_quelle_marke_betrag.pdf
 
-2026-07-14_shopify_kvistra_1-00EUR.pdf
-2026-07-19_aliexpress_ordvik_ORDER-8821_12-34EUR.pdf
-2026-08-01_meta-ads_ordvik_312-40EUR.pdf
+2026-07-14_shopify_fokuwa_1-00EUR.pdf
+2026-07-19_supplier_fokuwa_ORDER-8821_12-34EUR.pdf
+2026-08-01_meta-ads_fokuwa_312-40EUR.pdf
 ```
-Der Punkt im Betrag wird zum Bindestrich. Die **Marke steht im Dateinamen, nicht im Ordnerpfad** — so bleibt die Ablage chronologisch (wie die Steuer sie braucht) und trotzdem nach Marke auswertbar (`dir *_ordvik_*`).
+Der Punkt im Betrag wird zum Bindestrich. Die **Marke steht im Dateinamen, nicht im Ordnerpfad** — so bleibt die Ablage chronologisch (wie die Steuer sie braucht) und trotzdem nach Marke auswertbar (`dir *_fokuwa_*`).
+⚠️ Ein einmal abgelegter Beleg wird **nicht umbenannt**, auch nicht, wenn die Marke später aufgegeben oder umbenannt wird. Der Dateiname ist Teil des Belegs.
 
 ### Ordner
 ```
@@ -95,7 +96,7 @@ Monatsordner wird angelegt, wenn der erste Beleg kommt.
 
 ## 4. Der Fall, den man leicht falsch macht: eine Bestellung, mehrere Lieferanten
 
-Bei Ordvik liegen die vier Produkte bei **vier verschiedenen AliExpress-Verkäufern**. Eine Kundenbestellung mit zwei Artikeln erzeugt deshalb **zwei Einkaufsbelege** mit zwei Bestellnummern.
+Sobald die Produkte eines Shops bei **verschiedenen Lieferanten** liegen, erzeugt eine Kundenbestellung mit zwei Artikeln **zwei Einkaufsbelege** mit zwei Bestellnummern. Das ist schon einmal passiert: vier Produkte, vier verschiedene Verkäufer.
 
 **Buchhalterisch:** Beide Einkäufe sind eigenständige Betriebsausgaben und werden **einzeln** abgelegt. Sie werden **nicht** zu einem Beleg zusammengefasst, nur weil der Kunde eine Bestellung aufgegeben hat. Zusammenhang herstellen über die Shopify-Bestellnummer im Dateinamen.
 
@@ -137,7 +138,8 @@ Erster Arbeitstag des Monats:
    *(Netlify und Klaviyo sind am 07.08.2026 gekündigt und die Konten gelöscht — von dort kommt nichts mehr. Für Zeiträume davor können noch Schlussrechnungen eintreffen; die gehören normal ins Archiv.)*
 2. **Shopify je Store**: Umsatz des Monats ablesen → in `JJJJ/00_JAHRESUEBERSICHT.md` eintragen, Spalte je Marke.
 3. **CSV-Exporte** ziehen (Bestellungen + Auszahlungen) → `exporte/`.
-4. **Summe über alle Marken** bilden → **§ 19-Ampel** im `00_COCKPIT.md` aktualisieren.
+4. **Summe über alle Marken** bilden → **§ 19-Ampel** in `JJJJ/00_JAHRESUEBERSICHT.md` aktualisieren
+   (Abschnitt „§19-Grenzen im Blick" — dort steht sie, ein Cockpit gibt es nicht mehr).
 5. `02_FRISTEN.md` überfliegen.
 6. Backup ziehen.
 
@@ -145,7 +147,7 @@ Erster Arbeitstag des Monats:
 
 ## 8. Die § 19-Grenze — der teuerste Fehler, den man machen kann
 
-**Die Umsätze aller Marken zählen zusammen.** Ordvik + Mysvik + Kvistra + Lyftra + Fokuwa sind ein Unternehmen. Wer denkt „jede Marke hat ihre eigene Grenze", verliert die Kleinunternehmerregelung, ohne es zu merken.
+**Die Umsätze aller Marken zählen zusammen** — dazu die Webdesign-Einnahmen derselben Person. Alles zusammen ist **ein** Unternehmen. Wer denkt „jede Marke hat ihre eigene Grenze", verliert die Kleinunternehmerregelung, ohne es zu merken. Umsätze aufgegebener Marken zählen für ihr Jahr weiterhin mit.
 
 | Grenze | Wert | Was passiert beim Überschreiten |
 |---|---|---|

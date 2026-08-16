@@ -60,7 +60,6 @@ Rechtstexte (Master zentral → Ausfertigung je Marke) · GPSR (Verantwortlicher
 ├── CLAUDE.md                 ← Router, max. eine Bildschirmseite, KEINE IDs
 │
 ├── 00_FIRMA/                 ← alles Firmenweite (siehe oben)
-│   ├── 00_COCKPIT.md             Einstieg: Ampel je Marke + Umsatzgrenze
 │   ├── 01_STAMMDATEN.md          Person, Register-Nummern, §19-Status
 │   ├── 02_FRISTEN.md             die EINE Terminliste
 │   ├── 03_KONTENREGISTER.md      jeder Account einmal, mit Kosten + Kündigungsfrist
@@ -72,9 +71,7 @@ Rechtstexte (Master zentral → Ausfertigung je Marke) · GPSR (Verantwortlicher
 │   └── 50_Skripte/               derzeit leer — deploy.ps1 gelöscht 07.08.2026
 │
 ├── 10_MARKEN/
-│   ├── Kvistra/  Lyftra/  Mysvik/  Ordvik/
-│
-├── Fokuwa/                   🔒 eigenes Muster, eigene Sitzung, NICHT bearbeiten
+│   └── <Marke>/              ← derzeit genau eine: Katzenkorb
 │
 └── 99_ARCHIV/
 ```
@@ -120,7 +117,7 @@ Auslieferung.
 Eine **frische** Claude-Sitzung liest nur `CLAUDE.md` + `00_FAKTEN.md` und muss diese fünf Fragen beantworten können. Wenn nicht, ist der Umbau nicht fertig:
 
 1. Nenne Produkt-ID und Varianten-ID für Produkt X in Farbe/Größe Y.
-2. Was kostet der Shopify-Plan dieser Marke ab dem 15.10.2026?
+2. Was kostet der Shopify-Plan dieser Marke ab dem 14.10.2026?
 3. Welche Meta-Pixel-ID gehört zu dieser Marke?
 4. Welcher Rechtstext-Stand ist ausgerollt?
 5. Über welchen Store-Handle und welche Domain läuft der Verkauf?
@@ -137,7 +134,7 @@ Eine **frische** Claude-Sitzung liest nur `CLAUDE.md` + `00_FAKTEN.md` und muss 
 | Datum ISO, immer voran | `2026-07-19_dsers-diagnose.md` | `19.07._dsers.md` |
 | Kleinbuchstaben, Bindestrich | `thermo-leggings.md` | `Thermo_Leggings.md` |
 | Kein Status im Namen | `test-backlog.md` | `TODO_final_v2.md` |
-| Belege | `2026-07-14_shopify_kvistra_1-00EUR.pdf` | `Rechnung Shopify.pdf` |
+| Belege | `2026-07-14_shopify_fokuwa_1-00EUR.pdf` | `Rechnung Shopify.pdf` |
 
 **Nummern:** `00_` = zuerst lesen. Alles andere thematisch in Zehnerschritten, damit Neues dazwischenpasst, ohne umzubenennen. **`99_` ist die einzige Archivnummer.**
 
@@ -156,7 +153,7 @@ Eine **frische** Claude-Sitzung liest nur `CLAUDE.md` + `00_FAKTEN.md` und muss 
 
 **Vorher Pflicht:** ZIP des ganzen Ordners, abgelegt **außerhalb** von `07_Dropshipping`. Nichts löschen, bevor der Ersatz geprüft ist.
 
-**Reihenfolge der Marken:** Kvistra → Mysvik → Lyftra → **Ordvik zuletzt** (weil Ordvik funktioniert und als Nächstes live geht — ein Umbau kurz vor Launch ist unnötiges Risiko).
+**Reihenfolge bei mehreren Marken:** die ruhenden zuerst, **die laufende zuletzt.** Eine Marke, die verkauft oder kurz vor dem Launch steht, wird nicht nebenbei umgebaut — das ist unnötiges Risiko am einzigen Ort, an dem Geld entsteht.
 
 | # | Schritt | Fertig, wenn … |
 |---|---|---|

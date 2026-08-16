@@ -40,7 +40,7 @@ liegt das Feld in einem iframe und nimmt keine Eingaben an).
 > ## 🚧 HARTE SPERRE
 > **Keine Produktseite bauen, bevor die echte Varianten-ID in `00_FAKTEN.md` steht.**
 > Sonst entstehen wieder Platzhalter wie `VARIANTE` im Kauf-Link — und die fallen erst auf,
-> wenn ein Kunde nicht bestellen kann. (Genau das ist bei Lyftra passiert: sieben fertige
+> wenn ein Kunde nicht bestellen kann. (Genau das ist schon einmal passiert: sieben fertige
 > Produktseiten, kein einziger funktionierender Kauf-Button.)
 
 ## Schritt 5 — Storefront einrichten

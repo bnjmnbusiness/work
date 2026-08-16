@@ -1,5 +1,42 @@
 # LOG — Katzenkorb
 
+## 16.08.2026 — Aufräumen: alle fremden Marken raus, sechs Lehren gerettet
+
+**Gelöscht:** 367 Dateien zu Ordvik, Kvistra, Sipra und Kelnora. Übrig bleibt eine Marke.
+Vorher aus dem Ordvik-Ordner gerettet, weil firmenweit: `behoerden-und-pflichten.md` und
+`rechnungen-und-buchhaltung.md` (jetzt unter `00_FIRMA\10_Recht\`).
+
+🔴 **Die eigentliche Gefahr lag nicht bei den gelöschten Dateien, sondern in zwei Dateien, die
+bleiben sollten.** Im Master für alle sechs Rechtstexte stand noch der tote Markenname
+`MARLO·ORDNA` samt alter myshopify-Adresse — bei der nächsten Ausfertigung wäre er ins Impressum
+gewandert. Jetzt steht dort `[MARKE] – Inh. [VOR- UND NACHNAME]`.
+Ebenso zeigten drei Dateien auf ein `00_COCKPIT.md`, das es nicht mehr gibt; die §19-Ampel über
+alle Marken hatte damit kein Zuhause. Sie steht jetzt dort, wo die Summe ohnehin gebildet wird:
+`00_FIRMA\20_Finanzen\2026\00_JAHRESUEBERSICHT.md`.
+
+⚠️ **Und der Fehler beim Aufräumen selbst:** Die Löschläufe haben sechs markenneutrale Lehren
+mitgenommen, statt nur den Markennamen herauszunehmen. Gefunden hat das erst der Prüflauf danach,
+wiederhergestellt wurden sie aus Commit `5f20be0`:
+
+| Lehre | Neues Zuhause |
+|---|---|
+| das **10-Punkte-Raster** für Anzeigen-Teardowns | `bildanzeigen` |
+| „Ein Video, das nicht abgespielt wurde, ist nicht analysiert" | `bildanzeigen` |
+| „Laufzeit ist ein Indiz, kein Beweis" samt Begründung | `bildanzeigen` |
+| Aufbau des Recherchedokuments + „Hooks werden gezogen, nicht erfunden" | `hook-und-copy` |
+| die **Gegenprobe des Skeptikers** | `hook-und-copy` |
+| Klickpreis-Anker **0,91 €** (DE-Median) und „Monat 1 ist ein Verlustmonat" | `meta-auslieferung` |
+
+➡️ **Die Lehre daraus:** Wer nach einem Markennamen löscht, löscht auch das Wissen, das zufällig
+mit diesem Namen aufgeschrieben wurde. **Erst prüfen, ob der Satz die Marke braucht — meistens
+braucht er nur ihr Beispiel.** Nach jedem Löschlauf gehört ein Prüflauf, der das Gelöschte gegen
+die Frage hält: *war das ein Markenasset oder eine Lehre?*
+
+**Was bewusst stehen bleibt**, obwohl tote Namen darin vorkommen: die Kalibrierungsfälle der
+Namensprüfung (Lyftra, NORDWOLKE, OVANDA — sie belegen die Falschnegative des Verfahrens), die
+Store-Verwechslung in `001_FALLEN.md`, die Rechnungspräfixe der aufgegebenen Marken (damit sie
+nie wiederverwendet werden) und die noch verbundenen DSers-Stores.
+
 ## 16.08.2026 — Erste Creative-Runde, die Schreibregeln und ein Scroll-Sprung
 
 **Gebaut:** zehn Social-Posts (Tag 1–10) mit Bild, Beschreibung und angepinntem Kommentar.

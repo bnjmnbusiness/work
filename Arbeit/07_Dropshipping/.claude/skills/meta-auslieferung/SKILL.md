@@ -14,7 +14,9 @@ Creative überhaupt jemanden erreicht.
 - Wie die Seite gebaut wird, auf der der Klick landet → **`verkaufsseite`**
 - Warum es trotz Auslieferung nicht verkauft, LTV/CAC, Zahlen deuten → **`constraint-diagnose`**
 - Konto, Portfolio, Pixel, Datensatz, Reverse Charge einrichten → **`meta-setup`**
-- Markenzahlen, Ziel-CPA, Kill-Regeln, Budget → **`ordvik-ads`**
+
+⚠️ **Markenzahlen, Ziel-CPA und Kill-Regeln stehen in keinem Skill.** Sie gehören in die
+`CLAUDE.md` der Marke und werden dort nachgeschlagen, nicht hier vermutet.
 
 ---
 
@@ -55,8 +57,8 @@ bestimmen, wem es gezeigt wird. Ausgewertet wird unter anderem:
 Meta es **an ältere Frauen** aus. Ohne eine einzige Einstellung im Anzeigensatz.
 
 ➡️ **Daraus folgt ein Hebel, den fast niemand bewusst benutzt: Du castest deine Zielgruppe über
-das Bild.** Wenn du Leute erreichen willst, die einen Koffer packen, muss jemand im Bild einen
-Koffer packen — nicht das Produkt auf weißem Grund liegen.
+das Bild.** Wenn du Katzenhalter erreichen willst, muss eine Katze im Bild sein und benutzen, was
+du verkaufst — nicht das Produkt auf weißem Grund liegen.
 
 ### Andromeda — warum das jetzt so stark gilt
 
@@ -166,7 +168,10 @@ größte Datenmenge, die verfügbar ist. Wer täglich entscheidet, entscheidet e
 ⛔ **Nicht an der Lernphase herumoptimieren.** In sehr vielen Fällen lautet die richtige Antwort
 schlicht: **bessere Anzeigen machen.**
 
-*Ordvik erreicht die Lernphase strukturell nicht — was daraus folgt, steht in `ordvik-ads`.*
+⚠️ **Und die Lage in diesem Betrieb:** Bei einem Werbebudget von rund 150 €/Monat je Marke wird
+die Lernphase **strukturell nicht erreicht**. Das ist kein Defekt, den man wegoptimiert — es
+heißt nur, dass die Lernphase als Steuerungsgröße ausfällt und nach Klickrate, Hook-Rate und
+Kosten je Seitenaufruf entschieden wird (siehe „Budgetuntergrenze" unten).
 
 ---
 
@@ -277,6 +282,32 @@ seine ganze Laufzeit weniger ausgibt, als ein Kauf im Schnitt kostet, zeigt auch
 Creative meistens null Käufe. **Dann wird nach Klickrate, Hook-Rate und Kosten je Seitenaufruf
 aussortiert** — Kaufdaten sammelt man über die ganze Kampagne, nie je Anzeige.
 
+### 🔴 Die Rechnung, bevor irgendjemand eine Kampagne baut
+
+**Der Klickpreis ist der Anker, an dem sich entscheidet, ob 20 €/Tag überhaupt eine Frage
+beantworten können.** Er ist belegt, nicht geschätzt:
+
+| | |
+|---|---|
+| **Klickpreis Deutschland, Median** | **0,91 €** (superads.ai, Panel > 3 Mrd. $ Spend, Jul 2025–Jul 2026; Spanne 0,76–1,33 €) |
+| 20 €/Tag ergibt daraus | **~22 Klicks/Tag**, ~154/Woche |
+| Übliche Kaufquote bei kaltem Verkehr | **0,5–2,1 %** |
+
+➡️ **Daraus folgt die einzige Zahl, die zählt: die nötige Kaufquote — und die hängt an der
+beworbenen Menge, nicht am Creative.** Je höher der Deckungsbeitrag der beworbenen Stufe, desto
+niedriger die Quote, die reichen muss. **Deshalb zielt jede Anzeige auf den Mehrstückkauf, nie auf
+den Einzelverkauf.** Die Deckungsbeiträge stehen in der `CLAUDE.md` der Marke.
+
+⚠️ **Die Kaufquote ist eine begründete Annahme für einen Shop ohne Bewertungen, keine gemessene
+Zahl.** Der Klickpreis dagegen ist belegt. Die beiden nicht gleich behandeln.
+
+🔴 **Monat 1 ist ein Verlustmonat, und das ist eingeplant, nicht schiefgelaufen.** 20 €/Tag sind
+**714 € brutto** inklusive Reverse Charge (→ `meta-setup`) gegen realistisch 250–300 €
+Deckungsbeitrag. **600 €/Monat sind ein Lernbudget, kein Umsatzkanal.**
+⛔ **Wenn dieser Verlust nicht eingeplant ist, darf die Kampagne nicht starten.** Wer sie
+stattdessen nach zwei Wochen im Minus abschaltet, hat den Preis der Daten bezahlt und die Daten
+weggeworfen.
+
 🔴 **Der Fehler, den die Konzept-Struktur verhindert:** Du testest ein Konzept in **einer**
 Ausführung, sie floppt, du erklärst das Konzept für tot. In Wahrheit hat der Hook nicht getragen.
 **Ein Konzept ist erst widerlegt, wenn mehrere Ausführungen gescheitert sind** — deshalb 2–5
@@ -290,7 +321,7 @@ andere Eröffnungsszene, anderer Bildaufbau, andere Reihenfolge der Beweise. **G
 nicht Feinschliff.** Der Sinn ist, Meta überhaupt etwas zum Vergleichen zu geben.
 
 *Produktion der Varianten: `ki-animationsanzeigen`. Bildanzeigen als billigstes Testfeld:
-`bildanzeigen`. Markenzahlen und Kill-Regeln: `ordvik-ads`.*
+`bildanzeigen`.*
 
 ---
 

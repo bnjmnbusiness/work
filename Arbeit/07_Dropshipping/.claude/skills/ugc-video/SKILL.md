@@ -23,17 +23,17 @@ Der Hebel guter Produktvideos ist ohnehin nicht die Meinung, sondern **das Zeige
 
 | Statt | Besser |
 |---|---|
-| „Ich liebe diese Packwürfel" | Koffer vorher → Packwürfel rein → Koffer nachher. Ohne ein Wort. |
+| „Ich liebe diesen Korb" | Katze geht am zerfledderten Karton vorbei → legt sich in den Korb. Ohne ein Wort. |
 | KI-Person hält das Produkt hoch | Hände (keine erkennbare Person) demonstrieren die Funktion |
-| „Hat mein Leben verändert" | „Vier Fächer. Ein Griff. Gefunden." — Markenstimme, nicht Kundenstimme |
-| Auspack-Reaktion | Problem zeigen (Chaos im Koffer), dann Lösung zeigen |
+| „Hat mein Leben verändert" | ein sachlicher Satz in **Markenstimme**, nicht in Kundenstimme |
+| Auspack-Reaktion | Problem zeigen (der Karton, in dem sie seit Monaten schläft), dann Lösung zeigen |
 
 **Die Tonspur ist Markenstimme, nicht Kundenstimme.** „Wir haben das ausgesucht, weil …" ist
 zulässig. „Ich habe das gekauft und …" ist es nicht.
 
-📄 Die Angles stehen in `ordvik-ads` (A Wühlen · B Ordnung als Ruhe · C Koffer · D Ehrlich statt
-erfunden · E Nische). **Angle D ist für KI-Video der stärkste**, weil er die Einschränkung zur
+🔑 **Der stärkste Winkel für KI-Video ist „ehrlich statt erfunden"**, weil er die Einschränkung zur
 Position macht: eine neue Marke ohne gekaufte Bewertungen, die genau deshalb nichts vortäuscht.
+Die Winkel selbst stehen in der `CLAUDE.md` der Marke, nicht hier.
 
 ---
 
@@ -59,12 +59,14 @@ Proportionen ändern sich zwischen zwei Frames.
    🔑 **Die Grenze verläuft am Produkt, nicht am Verfahren.** Startbilder per Text-zu-Bild zu
    erzeugen ist richtig und der Normalfall (`ki-animationsanzeigen`) — Szene, Raum, Licht, Hände,
    Personen dürfen alle generiert sein. **Sobald das Produkt im Bild ist, muss das echte Foto als
-   Referenz mitlaufen.** Ohne diese Bedingung ist der Weg gesperrt: Beim Reise-Spender wurden aus
+   Referenz mitlaufen.** Ohne diese Bedingung ist der Weg gesperrt: In einem Versuch wurden aus
    vier Drucklaschen eine glatte Schraubflasche — ein anderer Artikel als der gelieferte.
 2. **Jeden Clip Frame für Frame gegen das Produktfoto halten.** Zählt die Fächer. Prüft die Farbe.
 3. **Bei Abweichung: verwerfen, nicht ausbessern.** Ein Clip, in dem das Produkt „fast" stimmt,
-   erzeugt genau die Retouren, die `research\insights.md` als Hauptproblem ausweist — sieben von
-   acht Kundeneinwänden sind Warenprobleme, keine Textprobleme.
+   erzeugt genau die Retouren, die die Kundenrecherche als Hauptproblem ausweist — **sieben von
+   acht Kundeneinwänden sind Waren- und Logistikprobleme, keine Textprobleme.**
+   Belegbasis für Katzenkorb: `10_MARKEN\Katzenkorb\12_VOC-ROHMATERIAL.md` und
+   `02_KUNDENSTIMMEN.md`.
 
 ⚠️ **Und die ehrliche Konsequenz:** Solange keine eigenen Fotos existieren, entsteht jedes Video
 aus Lieferantenbildern. Das begrenzt, was seriös zeigbar ist. **Eigene Aufnahmen bleiben der
@@ -181,7 +183,7 @@ Volltext gegengeprüft:
 
 ## 🔴 Die zwei Einstellungen, die 20.000 Views wertlos gemacht haben (Befund 06.08.2026)
 
-Ordvik hatte auf TikTok/YouTube/Instagram/Facebook rund **20.000 Views und NULL
+Ein Kanalsatz hatte auf TikTok/YouTube/Instagram/Facebook rund **20.000 Views und NULL
 Website-Besucher**. Es lag nicht an den Videos. Zwei Ursachen, beide unsichtbar, beide beim
 Hochladen entstanden:
 
@@ -192,17 +194,17 @@ gesetzt beim Upload**. Folgen, die YouTube dann still abschaltet:
 - **Benachrichtigungen an Abonnenten deaktiviert**
 - keine Karten/Endcards, keine personalisierte Ausspielung
 - ➡️ und das Schlimmste: **YouTube spielt den Clip an ein KINDER-Publikum aus.** Kinder kaufen
-  keine Reise-Organizer. Die Views sind echt und trotzdem wertlos.
+  nichts. Die Views sind echt und trotzdem wertlos.
 - **Prüfen:** Studio → Video → Zielgruppe. **Massenfix:** Inhalte → alle markieren →
   *Bearbeiten* → *Zielgruppe* → „Nein, nicht speziell für Kinder".
 - ⚠️ Das ist eine **rechtliche Erklärung** (COPPA) — sie muss der Inhaber selbst setzen. Bei
-  Reise-, Ordnungs- und Beauty-Produkten für Erwachsene ist „Nein" die wahrheitsgemäße Angabe.
+  Produkten, die Erwachsene für ihren Haushalt kaufen, ist „Nein" die wahrheitsgemäße Angabe.
 - 🔑 **Bei JEDEM Upload prüfen.** Die Frage kommt im Upload-Dialog und ist mit einem
   Fehlklick falsch gesetzt.
 
 **2. „Link in Bio" auf einer Plattform, die keine Bio hat.** Sieben von elf
 YouTube-Beschreibungen sagten „Link in Bio" bzw. „Link im Profil" und nannten die Domain als
-**reinen Text** („ordvik.de"). YouTube verlinkt nur, was mit **`https://`** beginnt.
+**reinen Text** (`marke.de`). YouTube verlinkt nur, was mit **`https://`** beginnt.
 - ➡️ **Regel: In JEDE YouTube-Beschreibung als ERSTE Zeile
   `Hier bestellen: https://<domain>/?utm_source=youtube`.** Nur dann ist er klickbar und
   steht in der eingeklappten Vorschau.
@@ -224,36 +226,36 @@ YouTube-Beschreibungen sagten „Link in Bio" bzw. „Link im Profil" und nannte
 | Erstes Bild | kein Logo, kein Markenname. Das kommt am Ende |
 
 ⚠️ **Bildsprache — offene Frage, nicht entschieden:** Alle relevanten Wettbewerber zeigen
-**Menschen oder Hände in echten Räumen**. Ordvik hat freigestellte Produkte auf Creme. Ob das im
-Feed Nachteil oder Aufmerksamkeitsvorteil ist, ist **nicht belegt** — als ersten A/B-Test
-aufsetzen, nicht vorab entscheiden. Beleg: `research\swipes\swipe-2026-07-20c-creatives.md`.
+**Menschen, Tiere oder Hände in echten Räumen**. Wir haben freigestellte Produkte auf Creme. Ob
+das im Feed Nachteil oder Aufmerksamkeitsvorteil ist, ist **nicht belegt** — als ersten A/B-Test
+aufsetzen, nicht vorab entscheiden.
 
 ## 🔑 Was beworben wird — nicht das Einzelprodukt
 
-Aus `unit-economics.md`: Einzelprodukte brauchen **3–8,6 % Kaufquote**, kalter Verkehr liefert
-0,5–2,1 %. **Nur die Mengenstaffel (`BUNDLE20`, −20 % ab 2 Stück derselben Sorte) kommt in den
-erreichbaren Bereich** (1,8–2,1 %).
+Aus der Unit-Economics-Rechnung der Marke: Einzelprodukte brauchen **3–8,6 % Kaufquote**, kalter
+Verkehr liefert 0,5–2,1 %. **Nur die Mengenstaffel kommt in den erreichbaren Bereich**
+(1,8–2,1 %). Welche Stufen und Prozentsätze gerade gelten, steht in der `CLAUDE.md` der Marke.
 
-➡️ **Das Video zeigt die Mehrfachnutzung**, nicht das Einzelstück: drei Packwürfel in einem
-Koffer, zwei Kulturbeutel für zwei Personen. Der Anlass ist ehrlich — bei diesen Produkten kauft
-man real pro Person.
+➡️ **Das Video zeigt die Mehrfachnutzung**, nicht das Einzelstück: zwei Körbe für zwei Katzen.
+Der Anlass ist ehrlich — zwei Katzen teilen keinen guten Platz, die eine besetzt ihn und die
+andere weicht aus.
 ⛔ **Nie Bündel aus verschiedenen Produkten** — der Sammel-Link verliert die Farbwahl.
 
 ## Namen und Ablage
 
-**Creative:** `[Produkt]_[Angle]_[HookNr]_[Format]_[Version]` → `Packwuerfel_Koffer_H03_9x16_v2`
-Dieselbe Konvention wie in `ordvik-ads`. Ohne saubere Namen ist die Auswertung nach zwei Wochen
-nicht mehr lesbar.
+**Creative:** `[Produkt]_[Angle]_[HookNr]_[Format]_[Version]` → `Katzenkorb_Karton_H03_9x16_v2`
+Ohne saubere Namen ist die Auswertung nach zwei Wochen nicht mehr lesbar.
 
-**Ablage:** `assets\ads\` im Markenordner. ⛔ **Nicht nach `website\`** — dort landet nur, was
-wirklich auf der Seite eingebunden ist, und Videodateien sind groß.
+**Ablage:** `assets\ads\` im Markenordner. ⛔ **Nicht ins `theme\`** — dort landet nur, was
+wirklich im Shop eingebunden ist, und Videodateien sind groß.
 
 ## Nach dem Schalten
 
-1. **Winner UND Loser** durchs 10-Punkte-Raster (`ordvik-research`). Aus Losern lernt man mehr.
+1. **Winner UND Loser** einzeln auswerten — Hook, Bildaufbau, erste Sekunde, Abbruchpunkt.
+   Aus Losern lernt man mehr.
 2. **Wo bricht die Zuschauerbindung ein?** Der Abbruchpunkt sagt, welche Sekunde nicht trägt.
 3. Winner klonen, **eine** Variable ändern. Zwei Änderungen gleichzeitig = kein Erkenntnisgewinn.
-4. Ergebnis in `cro\ergebnisse\` und in diesen Skill zurückspielen.
+4. Ergebnis im Markenordner festhalten und in diesen Skill zurückspielen.
 
 ⛔ **Anzeigen schalten und Geld ausgeben macht der Inhaber.** Der Assistent bereitet bis zum
 letzten Klick vor.

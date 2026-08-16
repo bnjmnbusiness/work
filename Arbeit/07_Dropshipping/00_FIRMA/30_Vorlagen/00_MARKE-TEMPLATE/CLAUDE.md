@@ -14,9 +14,8 @@ Lieferantenquellen und interne Notizen. Öffentlich wird nur, was von Hand in Sh
 eingetragen wird — beim Einfügen von Texten und Bildern selbst darauf achten.
 
 ## Was diese Marke ist
-<Zwei Sätze: Sortiment, Zielgruppe, Tonfall. Beispiel: „Ordvik verkauft funktionale Taschen
-und Ordnung fürs Gepäck an Menschen, die viel unterwegs sind. Ton: ruhig, sachlich,
-erwachsen — nie verspielt.">
+<Zwei Sätze: Sortiment, Zielgruppe, Tonfall. Muster: „<MARKE> verkauft <Sortiment> an <wer>.
+Ton: ruhig, sachlich, erwachsen — nie verspielt.">
 
 ## Wo was steht
 

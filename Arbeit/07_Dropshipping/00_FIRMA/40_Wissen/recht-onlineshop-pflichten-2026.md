@@ -1,6 +1,6 @@
 # Rechtliche Pflichtangaben deutscher Onlineshop 2026 — firmenweit
 
-*Recherchiert 23.07.2026 für Sipra, gilt für ALLE Marken · Fundstellen am Gesetzestext geprüft.*
+*Recherchiert 23.07.2026, gilt für ALLE Marken · Fundstellen am Gesetzestext geprüft.*
 *Keine Rechtsberatung. Vor Live-Gang über Anwalt oder Rechtstexte-Dienst (IT-Recht Kanzlei / Händlerbund) absichern.*
 
 ---
@@ -11,10 +11,10 @@
    **Hersteller**, nicht als „verantwortliche Person in der EU". Muss überall auf
    **„Hersteller im Sinne der Verordnung (EU) 2023/988"**. Vorteil: Bezugsquelle muss nicht
    offengelegt werden. Preis: volle Herstellerhaftung + Kennzeichnung am Produkt
-   (Name/Anschrift/Charge). **→ Geprüfter Ist-Stand je Marke: Abschnitt „Marken-Prüfstand" unten.**
+   (Name/Anschrift/Charge). **→ Die geprüfte Musterformulierung steht unten.**
 2. **OS-Plattform-Link MUSS WEG:** Die EU-Streitbeilegungsplattform ist zum **20.07.2025
-   abgeschaltet** (VO 2024/3228). Ein noch vorhandener Link ist abmahnbar. Sipra-Master ist
-   sauber — aber **Shopifys automatische Datenschutzerklärung und alte Backups prüfen.**
+   abgeschaltet** (VO 2024/3228). Ein noch vorhandener Link ist abmahnbar. Der Rechtstext-Master
+   ist sauber — aber **Shopifys automatische Datenschutzerklärung und alte Backups prüfen.**
 3. **§19-Hinweis gehört auf die Produktseite**, nicht nur in die AGB. „Steuer aus" in Shopify
    reicht nicht. Formulierung: „Kleinunternehmer gemäß § 19 UStG – keine ausgewiesene
    Umsatzsteuer."
@@ -24,60 +24,60 @@
 
 ---
 
-## 🔍 Marken-Prüfstand GPSR — geprüft 23.07.2026 (Volltextsuche über alle Ordner)
+## 🔍 GPSR — die Musterformulierung, geprüft 23.07.2026
 
-Die ursprüngliche Annahme „alle Marken haben es falsch" **stimmt nicht.** Tatsächlicher Stand:
+Diese Fassung hat die Prüfung bestanden und ist die **Vorlage für jede Produktseite**:
 
-| Marke | Ist-Formulierung | Bewertung |
-|---|---|---|
-| **Ordvik** | „Hersteller & Verantwortlicher (EU)" + Erklärsatz „Wir bringen dieses Produkt unter eigenem Namen in Verkehr und gelten damit als Hersteller im Sinne der EU-Produktsicherheitsverordnung (GPSR)." | ✅ **korrekt** — auf allen 11 Produktseiten. Der Erklärsatz ist die beste Fassung im ganzen Portfolio und sollte die Vorlage für alle anderen sein |
-| **Sipra** | „Hersteller im Sinne der Verordnung (EU) 2023/988" | ✅ korrigiert 23.07. |
-| **Fokuwa** | Website: „Hersteller und Verantwortlicher in der EU" · **Etikett: „EU-verantwortliche Person / Importeur"** | ⚠️ **Etikett falsch** — siehe unten |
-| **Kvistra / Mysvik** | hatten „Verantwortlicher (EU)" | ✅ **korrigiert 23.07.** auf die Ordvik-Formulierung — 3 Kvistra- + 5 Mysvik-Produktseiten. *(Der frühere Hinweis „Redeploy nötig" ist gegenstandslos: beide Marken sind eingestellt, und es gibt seit 07.08.2026 überhaupt keinen Deploy mehr — Shopify ist das Frontend.)* |
+> **Hersteller & Verantwortlicher (EU)** — Name, Anschrift, E-Mail
+> „Wir bringen dieses Produkt unter eigenem Namen in Verkehr und gelten damit als Hersteller
+> im Sinne der EU-Produktsicherheitsverordnung (GPSR)."
 
-> **Korrektur einer eigenen Fehlmeldung:** Ich hatte zuerst notiert, Kvistra und Mysvik hätten
-> *gar keinen* GPSR-Block. Das war falsch — der Block war vorhanden, nur mit der falschen
-> Rolle. Ursache war ein zu eng gefasster Suchbegriff.
+🔑 **Der Erklärsatz ist der wertvolle Teil.** „Verantwortlicher (EU)" allein ist die **falsche
+Rolle**, sobald der eigene Markenname auf dem Produkt steht — und genau dieser Fehler stand
+schon auf mehreren Shops gleichzeitig, weil er von Seite zu Seite kopiert wurde.
 
-**OS-Plattform-Link:** In keiner aktiven Marke gefunden. ✅ Ordviks Impressum nutzt korrekt den
-„nicht bereit und nicht verpflichtet"-Satz ohne Link.
+> **Und eine Lehre aus der Prüfung selbst:** Zuerst war notiert, zwei Shops hätten *gar keinen*
+> GPSR-Block. Das war falsch — der Block war da, nur mit der falschen Rolle. Ursache war ein zu
+> eng gefasster Suchbegriff. **Volltextsuche mit mehreren Schreibweisen, sonst misst man den
+> eigenen Suchbegriff statt den Shop.**
 
-### ⚠️ Fokuwa-Etikett — nicht von mir geändert (Bearbeitungsverbot), aber gemeldet
+**OS-Plattform-Link:** in keinem aktiven Shop gefunden. ✅ Richtig ist der Satz „nicht bereit und
+nicht verpflichtet" **ohne** Link.
 
-`Fokuwa/assets/brand-kit/fokuwa-gpsr-label-FINAL.svg`, Zeile 8:
+### ⚠️ Der Etiketten-Fund, der teuer geworden wäre
+
+Auf einem fertigen GPSR-Label stand als Rolle:
 
 > `EU-verantwortliche Person / Importeur:`
 
 **Zwei Probleme in einer Zeile:**
 
 1. **Rollenwiderspruch.** „Importeur" ist, wer Ware aus einem Drittland einführt, **ohne** sie
-   unter eigenem Namen zu vertreiben. Sobald „Fokuwa" auf dem Produkt steht, greift Art. 13
-   GPSR und die Rolle ist **Hersteller** — beides gleichzeitig ist rechtlich unmöglich. Der
-   Widerspruch fällt auf, weil die WEEE-Registrierung bei Deutsche Recycling korrekt **als
-   Hersteller** läuft. Etikett und Register sagen derzeit Verschiedenes.
-2. **Das teure Detail: Das Etikett trägt ein CE-Zeichen** (Zeile 16). Wer CE anbringt,
-   **erklärt damit selbst die Konformität** und braucht eine eigene EU-Konformitätserklärung
-   plus technische Unterlagen, 10 Jahre aufzubewahren (EMV-RL 2014/30/EU, RoHS, bei Funk
-   zusätzlich RED). Ein vom chinesischen Lieferanten übernommenes CE genügt dafür nicht — als
-   Quasi-Hersteller haftet man für die Erklärung selbst. In `legal/checkliste.md` ist dieser
-   Punkt nicht aufgeführt.
+   unter eigenem Namen zu vertreiben. Sobald der eigene Markenname auf dem Produkt steht, greift
+   Art. 13 GPSR und die Rolle ist **Hersteller** — beides gleichzeitig ist rechtlich unmöglich.
+   Aufgefallen ist der Widerspruch nur, weil dieselbe Person im WEEE-Register korrekt **als
+   Hersteller** eingetragen ist. **Etikett und Register müssen dasselbe sagen** — wer nur eines
+   von beidem ansieht, findet den Fehler nie.
+2. **Das teure Detail: Das Etikett trug ein CE-Zeichen.** Wer CE anbringt, **erklärt damit selbst
+   die Konformität** und braucht eine eigene EU-Konformitätserklärung plus technische Unterlagen,
+   10 Jahre aufzubewahren (EMV-RL 2014/30/EU, RoHS, bei Funk zusätzlich RED). Ein vom Lieferanten
+   übernommenes CE genügt dafür nicht — als Quasi-Hersteller haftet man für die Erklärung selbst.
 
-**Korrigierte Etikettzeile:**
+**So sieht die Zeile richtig aus:**
 
 ```
 Hersteller (Art. 13 VO (EU) 2023/988):
-Fokuwa · Inh. Benjamin Zänker
+<Marke> · Inh. Benjamin Zänker
 Hindenburgdamm 135, 12203 Berlin, Germany
-info@fokuwa.de · fokuwa.de
+<support-adresse> · <domain>
 ```
 
-**Zum CE:** entweder Konformitätserklärung des Lieferanten anfordern und eigene ausstellen —
+**Zum CE:** entweder Konformitätserklärung des Lieferanten anfordern und eine eigene ausstellen —
 oder das CE vom Etikett nehmen, bis das geklärt ist. Ein CE ohne Erklärung ist eine
 Ordnungswidrigkeit, ein fehlendes CE bei einem CE-pflichtigen Gerät ebenfalls. Der Ausweg ist
 die Erklärung, nicht das Weglassen.
-
-⚠️ **Beides ist Fokuwa-Sache.** Ich habe dort nichts geändert (Bearbeitungsverbot vom
-19.07.2026). Der Befund gehört in die nächste Fokuwa-Sitzung.
+⛔ **Und andersherum:** Auf ein Produkt, das keiner CE-Vorschrift unterliegt, gehört **kein** CE —
+das wäre selbst ein Verstoß.
 
 ---
 
@@ -88,7 +88,7 @@ die Erklärung, nicht das Weglassen.
 | Endpreis, hervorgehoben | § 3 PAngV, Art. 246a EGBGB | größer als Nebenangaben |
 | §19-Hinweis statt „inkl. MwSt." | § 6 PAngV, § 5 UWG | „Kleinunternehmer gemäß § 19 UStG – keine ausgewiesene Umsatzsteuer." |
 | Versandkosten (ob/Höhe) | § 6 PAngV | „Versandkostenfrei innerhalb Deutschlands." + Link |
-| Lieferzeit, berechenbar | Art. 246a EGBGB | „10–15 Werktage nach Zahlungseingang." Nicht „in der Regel"/„üblicherweise" |
+| Lieferzeit, berechenbar | Art. 246a EGBGB | konkrete Spanne, z. B. „8–14 Werktage nach Zahlungseingang." Nicht „in der Regel"/„üblicherweise". **Dieselbe Zahl muss in Versandrichtlinie, Produktseite, FAQ und Ankündigungsleiste stehen** |
 | Wesentliche Eigenschaften | Art. 246a EGBGB | Maße, Lieferumfang, Set-Größe |
 | GPSR Hersteller/verantw. Person | Art. 19 GPSR | Name, Anschrift, E-Mail — **im Angebot**, nicht nur Footer-Link |
 | GPSR Produktidentifikation + Bild | Art. 19 GPSR | Typbezeichnung + Foto |

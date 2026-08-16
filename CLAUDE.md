@@ -24,11 +24,11 @@ suchen, nicht hineinschreiben, bei Bedarf erfragen.
 
 **Produkte** — Hardware und Textil.
 
-**Modellcodes** — `[KÜRZEL]-[Typ][Nr.]`, z. B. `FW-EP01`. Identisch als Shopify-SKU, auf dem
-Produktetikett und in der Auftragsliste des Lieferanten. Farbe als Suffix: `OV-KB01-DB`.
+**Modellcodes** — `[KÜRZEL]-[Typ][Nr.]`, z. B. `[KÜRZEL]-KB01`. Identisch als Shopify-SKU, auf dem
+Produktetikett und in der Auftragsliste des Lieferanten. Farbe als Suffix: `[KÜRZEL]-KB01-BR`.
 
 **Prüfungen laufen gebündelt am Ende**, nicht während der Arbeit — Skill `launch-pruefung`,
-Bericht nach `plan\qa-review.md`.
+Bericht in die Launch-Checkliste der Marke.
 
 ## Arbeitsweise
 
@@ -47,8 +47,9 @@ Bericht nach `plan\qa-review.md`.
   exakten Menünamen. Screenshots kommen von dir.
 - **Ton, wenn das Marken-Briefing nichts anderes sagt:** ruhig, klar, selbstbewusst. Kein
   Marktschreier.
-- **Vor jedem Launch:** kompletter Ampel-Prüfbericht in `plan\qa-review.md` — Konsistenz,
-  Compliance, Recht, Technik, Finanzen, jede Produktseite. Erst wenn alles grün ist, Freigabe.
+- **Vor jedem Launch:** kompletter Ampel-Prüfbericht in der Launch-Checkliste der Marke —
+  Konsistenz, Compliance, Recht, Technik, Finanzen, jede Produktseite. Erst wenn alles grün ist,
+  Freigabe.
 
 ## Grenzen
 
@@ -63,9 +64,7 @@ Bericht nach `plan\qa-review.md`.
 |---|---|
 | `00_BASIS\` | Der wiederverwendbare Gründer-Kontext, 9 Dateien — Details zu allem oben |
 | `Arbeit\07_Dropshipping\` | Das Dropshipping-Geschäft, markenübergreifend |
-| `Arbeit\07_Dropshipping\10_MARKEN\` | Ordvik, Sipra, Kurogane, Kvistra, Mysvik |
-| `Arbeit\07_Dropshipping\Fokuwa\` | Fokuwa, eigenes Projekt |
-| `Arbeit\_UMZUG\` | Umzugsprotokolle und Prüfberichte, Archiv |
+| `Arbeit\07_Dropshipping\10_MARKEN\` | Katzenkorb — die einzige laufende Marke |
 | `PROJEKTE.md` | Welchen Ordner du für welche Arbeit öffnest |
 
 In `00_BASIS\` nachschlagen, wenn es konkret wird: `02` Geschäftsmodell und Supplier Ryan,
@@ -102,7 +101,7 @@ an keiner Konvention — Obsidian ist eine **Leseschicht**, keine zweite Ablage.
 
 ⚠️ **Wikilinks brauchen den vollen Pfad.** Dateinamen wiederholen sich absichtlich (`CLAUDE.md`,
 `01_TODO.md`, `02_LOG.md` gibt es je Marke). `[[CLAUDE]]` ist deshalb mehrdeutig — immer
-`[[Arbeit/07_Dropshipping/10_MARKEN/Ordvik/CLAUDE|Ordvik]]` schreiben.
+`[[Arbeit/07_Dropshipping/10_MARKEN/Katzenkorb/CLAUDE|Katzenkorb]]` schreiben.
 
 ⛔ **Obsidian Sync und Publish bleiben aus** (in `.obsidian/core-plugins.json` gesperrt). Der
 Vault enthält Einkaufspreise; Publish wäre eine Veröffentlichung.

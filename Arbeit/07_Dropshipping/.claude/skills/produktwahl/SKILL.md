@@ -7,7 +7,6 @@ description: Entscheiden, ob ein Produkt überhaupt verkauft werden soll — die
 
 **Was hier NICHT steht:**
 
-- Wettbewerber und Hooks recherchieren → **`ordvik-research`**
 - Marktsättigung, Kontrast, Positionierung → **`markt-kontrast`**
 - Engpassdiagnose eines laufenden Shops, LTV/CAC → **`constraint-diagnose`**
 - Den Store bauen → **`store-start`**
@@ -73,10 +72,10 @@ brauche das".
   Hobby).
 
 🔴 **Was dabei herauskommt, wenn dieses Kriterium fehlt — am eigenen Sortiment nachgewiesen:**
-Reise-Organizer sind ein Bedarf, den man **alle paar Jahre einmal** deckt. Kein
-Leidenschaftsmarkt, kein Wiederkauf. Genau das erklärt die Wiederkaufrate null, die
-`constraint-diagnose` als stillsten Engpass führt — **vorhersagbar gewesen, wenn dieses Kriterium
-vorher dagestanden hätte.**
+Ein Bedarf, den man **alle paar Jahre einmal** deckt, ist kein Leidenschaftsmarkt und erzeugt
+keinen Wiederkauf. Genau das erklärt eine Wiederkaufrate von null, die `constraint-diagnose` als
+stillsten Engpass führt — **vorhersagbar gewesen, wenn dieses Kriterium vorher dagestanden
+hätte.**
 
 ### 2 — Die Marge: zwei Regeln, die BEIDE gelten müssen
 
@@ -136,7 +135,7 @@ selten kaputt und macht keine Logistikprobleme.
 erzeugt genau die Probleme, die im Dropshipping nicht lösbar sind: Bruch, Retourenkosten,
 Versandaufschläge, lange Laufzeiten.
 
-⛔ **Beispiel aus dem eigenen Bestand:** Ein Vakuum-Koffer für 119,95 € reißt das Kriterium
+⛔ **Beispiel aus einer eigenen Prüfung:** Ein Vakuum-Koffer für 119,95 € reißt das Kriterium
 eindeutig. Ein Koffer ist kein Päckchen.
 
 ### 4 — Bonus: Potenzial für hohen Kundenwert
@@ -165,7 +164,7 @@ dass ein Produkt Geld verdient. Filter, Kategorien-IDs und die Kreditkosten steh
 3. Kundenwert.
 
 ⚠️ **Der Punktwert der Datenbank ist eine Vorsortierung, kein Urteil** — Begründung in
-`ordvik-research`. Und was dort viele Anzeigen fährt, ist per Definition **kein unbesetzter
+`bildanzeigen`. Und was dort viele Anzeigen fährt, ist per Definition **kein unbesetzter
 Markt**: Sättigung prüfen mit `markt-kontrast`.
 
 ---

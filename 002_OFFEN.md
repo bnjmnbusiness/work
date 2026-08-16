@@ -4,25 +4,28 @@
 
 > **Wozu diese Notiz:** Deine Doku benutzt seit Wochen konsequente Marker — `[OFFEN: …]`,
 > `[USER]`, `[CLAUDE]`, `⛔`, `⬜`. Genau deshalb braucht es hier **kein Plugin und keine neue
-> Liste**: Obsidians Suche kann sie über alle 237 Dateien einsammeln.
+> Liste**: Obsidians Suche sammelt sie über den ganzen Vault ein.
 >
 > Eine zweite Liste zu führen wäre der Fehler — dann gibt es zwei Wahrheiten.
 
 ---
 
-## Was im Vault steckt (Stand 2026-08-02)
+## Was die Marker bedeuten
 
-| Marker | Bedeutung | Treffer | Dateien |
-|---|---|---|---|
-| `[OFFEN:` | eine Lücke, die benannt ist statt geraten | **298** | 60 |
-| `[USER]` | nur der Inhaber kann es — Login, Zahlung, Identität, OAuth | **150** | 28 |
-| `[CLAUDE]` | kann der Assistent übernehmen | **75** | 8 |
-| `⛔` | Verbot oder harter Blocker | **141** | 36 |
-| `⬜` | offener Haken | **92** | 23 |
-| `- [ ]` | Aufgabe in einer Checkliste | **309** | 19 |
+| Marker | Bedeutung |
+|---|---|
+| `[OFFEN:` | eine Lücke, die benannt ist statt geraten |
+| `[USER]` | nur der Inhaber kann es — Login, Zahlung, Identität, OAuth |
+| `[CLAUDE]` | kann der Assistent übernehmen |
+| `⛔` | Verbot oder harter Blocker |
+| `⬜` | offener Haken |
+| `- [ ]` | Aufgabe in einer Checkliste |
 
-Die Zahl 298 ist **kein Rückstand**, sondern Absicht: Regel R5 lautet „nichts erfinden, Lücken
+Viele `[OFFEN:` sind **kein Rückstand**, sondern Absicht: Regel R5 lautet „nichts erfinden, Lücken
 als `[OFFEN: …]` markieren". Jeder dieser Marker ist eine bewusst nicht erfundene Zahl.
+
+⚠️ **Eine Trefferzahl steht hier bewusst nicht mehr.** Sie war nach dem Aufräumen vom 16.08.2026
+sofort falsch — gezählt wird in der Suche, nicht in dieser Notiz.
 
 ---
 
@@ -46,9 +49,9 @@ In Obsidian **Strg + Umschalt + F** (Suche im Vault), dann eine Zeile hier hinei
 "[OFFEN:"
 ```
 
-### Nur eine Marke — Beispiel Ordvik
+### Nur eine Marke — Beispiel Katzenkorb
 ```
-path:Ordvik "[OFFEN:"
+path:Katzenkorb "[OFFEN:"
 ```
 
 ### Alle Verbote und harten Blocker
@@ -61,9 +64,9 @@ path:Ordvik "[OFFEN:"
 path:00_FIRMA "[OFFEN:"
 ```
 
-### Offene Haken in den Gates von Kelnora
+### Offene Haken in einer Checkliste
 ```
-path:Kelnora "- [ ]"
+"- [ ]"
 ```
 
 ⚠️ **Backups ausschließen, falls doch etwas auftaucht:** `-path:_backup -path:99_ARCHIV`
@@ -77,10 +80,8 @@ Diese Notiz **sammelt** nur. Gearbeitet wird in den Dateien selbst — dort wird
 
 | Marke | Arbeitsliste |
 |---|---|
-| Ordvik | [[Arbeit/07_Dropshipping/10_MARKEN/Ordvik/00_LAUNCH-CHECKLISTE\|00_LAUNCH-CHECKLISTE.md]] — 16 Punkte in vier Dringlichkeitsstufen |
-| Kelnora | [[Arbeit/07_Dropshipping/10_MARKEN/Kelnora/01_TODO\|01_TODO.md]] — Gates 0–4 |
-| Sipra | [[Arbeit/07_Dropshipping/10_MARKEN/Sipra/01_TODO\|01_TODO.md]] |
-| Firma | [[Arbeit/07_Dropshipping/00_FIRMA/02_FRISTEN\|02_FRISTEN.md]] · [[Arbeit/07_Dropshipping/00_FIRMA/00_COCKPIT\|00_COCKPIT.md]] |
+| Katzenkorb | [[Arbeit/07_Dropshipping/10_MARKEN/Katzenkorb/08_LAUNCH-CHECKLISTE\|08_LAUNCH-CHECKLISTE.md]] |
+| Firma | [[Arbeit/07_Dropshipping/00_FIRMA/02_FRISTEN\|02_FRISTEN.md]] |
 
 ---
 
@@ -91,9 +92,9 @@ Diese Notiz **sammelt** nur. Gearbeitet wird in den Dateien selbst — dort wird
 ### ⏰ Mit Datum
 - **10.10.2026** — 1. Umsatzsteuer-Voranmeldung (Reverse Charge auf Meta-Ads, § 13b UStG).
   Der einzige Punkt, dessen Schaden sicher eintritt, wenn nichts passiert.
-- **14.10.2026** — Shopify-Aktionspreis endet. Danach 36 €/Monat je Store statt 1 €.
-  Betrifft **Kelnora** (`pnucva-jn`) — bis dahin muss der Shop stehen oder die Entscheidung fallen.
-- **15.08.2026** — Kvistra wird deaktiviert. Bereits gekündigt, nichts zu tun.
+- **14.10.2026** — Shopify-Aktionspreis endet. Danach 36 €/Monat **je Store** statt 1 €.
+  ⚠️ **Ein gelöschter Markenordner kündigt keinen Store.** Vor diesem Datum klären, welche Stores
+  noch abgerechnet werden — der eingefrorene Ur-Store bleibt dabei unangetastet.
 
 ### 🔴 Blockiert den ersten Werbeeuro
 - **USt-IdNr.** ins Meta-Werbekonto — wartet auf die ELSTER-Post. Ohne Nummer schlägt Meta 19 %

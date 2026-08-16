@@ -1,6 +1,6 @@
 # DSers — Betrieb und Fallstricke
 
-*Stand: 2026-07-19*
+*Stand: 2026-08-16*
 
 ---
 
@@ -13,7 +13,7 @@ Ein Push behandelt das Produkt als **vollständigen Ersatz**, nicht als Aktualis
 - Titel und Optionen werden wieder englisch/roh
 - Inventar-Verfolgung wird wieder eingeschaltet → Produkte werden „ausverkauft"
 
-Das ist am 13.07.2026 passiert und hat zwei komplette Marken lahmgelegt. Erhalten blieben nur
+Das ist am 13.07.2026 passiert und hat zwei komplette Shops lahmgelegt. Erhalten blieben nur
 die deutsche Beschreibung, das Steuer-Flag und die Bilder.
 
 **Regel R13: kein Push, kein Import ohne Rücksprache.**
@@ -26,15 +26,19 @@ die deutsche Beschreibung, das Steuer-Flag und die Bilder.
 | Versandoptionen → Germany | AliExpress Standard Shipping | ~14 Tage, getrackt, ~6,79 $ |
 
 ## Store-Slots (Free-Plan)
-Der Gratis-Plan erlaubt **3 verbundene Stores**. Aktuell belegt:
-`pnucva-jn` (Mysvik) · `kvistra` · **`idgfpn-54` (tot, blockiert)**
+Der Gratis-Plan erlaubt **3 verbundene Stores**. Belegt sind alle drei:
+`pnucva-jn` · `kvistra` · **`idgfpn-54` (tot, blockiert)**
+
+⚠️ **Die ersten beiden gehören aufgegebenen Marken.** Ein gelöschter Markenordner löst keine
+DSers-Verbindung — die Slots bleiben belegt, bis jemand sie trennt. **Verbindungen prüfen und
+lösen** → **[USER]**.
 
 **Warum sich der tote Store nicht entfernen lässt:** Der zugehörige Shopify-Store `marlo-ordna`
 ist eingefroren („Plan wurde gekündigt"). DSers' Disconnect läuft durch und meldet Erfolg, kann
 aber die Token-Rücknahme auf dem eingefrorenen Store nicht abschließen — der Eintrag bleibt.
 Zweimal sauber versucht.
 
-**Folge:** `ordna-store` (Ordvik) ist gar nicht verbunden.
+**Folge:** Für den laufenden Store ist kein Slot frei.
 **Lösung:** DSers-Support bitten, den Eintrag zwangsweise zu entfernen → **[USER]**.
 **Nicht tun:** DSers-Plan kaufen. Den eingefrorenen 384-€-Store reaktivieren.
 

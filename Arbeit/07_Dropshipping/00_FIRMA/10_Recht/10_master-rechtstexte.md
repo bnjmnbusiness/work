@@ -1,6 +1,6 @@
 # Shopify-Richtlinien: Einfügefertige Texte
 
-Für: Shopify Admin → Einstellungen → Richtlinien (marlo-ordna.myshopify.com)
+Für: Shopify Admin → Einstellungen → Richtlinien — Store der jeweiligen Marke
 
 **Vor dem Einfügen:** Alle Platzhalter in [ECKIGEN KLAMMERN] durch deine echten Daten ersetzen.
 **Wichtiger Hinweis:** Das sind sorgfältige Vorlagen, aber keine Rechtsberatung und ohne Gewähr.
@@ -17,7 +17,7 @@ Impressum
 Angaben gemäß § 5 DDG:
 
 [VOR- UND NACHNAME]
-MARLO·ORDNA (Einzelunternehmen)
+[MARKE] – Inh. [VOR- UND NACHNAME] (Einzelunternehmen)
 [STRASSE UND HAUSNUMMER]
 [PLZ UND ORT]
 Deutschland
@@ -44,8 +44,7 @@ vor einer Verbraucherschlichtungsstelle teilzunehmen.
 ```
 So erreichst du uns
 
-MARLO·ORDNA
-Inhaber: [VOR- UND NACHNAME]
+[MARKE] – Inh. [VOR- UND NACHNAME]
 [STRASSE UND HAUSNUMMER]
 [PLZ UND ORT]
 Deutschland

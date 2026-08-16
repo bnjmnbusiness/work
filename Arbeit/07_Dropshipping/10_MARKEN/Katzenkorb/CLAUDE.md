@@ -78,7 +78,8 @@ ist eine Momentaufnahme.
 
 🔑 **Die Klangraum-Entscheidung, die dahintersteht:** Die Kategorie hat drei besetzte Räume —
 pseudo-japanisch (FUKUMARU, FUWAN: chinesische Amazon-Marken), englisch (Stimulicat, Furrytail)
-und nordisch (Ordvik selbst). **Frei ist der deutsch klingende Raum**, und er trägt zusätzlich,
+und nordisch — dort lag auch die eigene, inzwischen aufgegebene Vorgängermarke.
+**Frei ist der deutsch klingende Raum**, und er trägt zusätzlich,
 was die Positionierung ohnehin behauptet: echte Maße, keine Behauptungen, kein weiterer
 Amazon-Import.
 
@@ -106,11 +107,12 @@ kein Logo, keine Domainverbindung, **und kein Name in einer Lieferanten-Mail.**
 `facebook.com/fokuwa.de` war nicht verfügbar. Die echte Seite hing nur nie am Portfolio, deshalb
 war sie dort unsichtbar — gefunden über *Seiten, die Benjamin Zänker verwaltet*.
 
-🔑 **Am 16.08.2026 aufgeräumt:** Fokuwa ins Portfolio `1760415518470831` geholt, **Ordvik und
-sipra.shop entfernt** — Entscheidung des Inhabers: *„beides verlorene Ideen, die ich nicht mehr
+🔑 **Am 16.08.2026 aufgeräumt:** Fokuwa ins Portfolio `1760415518470831` geholt, **die Seiten der
+aufgegebenen Marken entfernt** — Entscheidung des Inhabers: *„verlorene Ideen, die ich nicht mehr
 anfassen werde"*. Im Portfolio steht jetzt **nur noch Fokuwa**.
-⚠️ **Das Werbekonto Ordvik `1059216810416062` liegt weiterhin im Portfolio** und ist damit das
-einzige. Seine Seite ist raus — wer darüber Anzeigen schaltet, hat keine Seite mehr dafür.
+⚠️ **Ein Werbekonto einer aufgegebenen Marke liegt weiterhin im Portfolio** —
+`1059216810416062`, seinerzeit für Ordvik angelegt, und damit das einzige vorhandene. Seine Seite
+ist raus: wer darüber Anzeigen schaltet, hat keine Seite mehr dafür.
 Für Katzenkorb wird ohnehin ein eigenes Werbekonto gebraucht (EUR, Europe/Berlin, USt-IdNr.).
 ⚠️ Beim Entfernen verlangt Meta einen **Bestätigungscode per WhatsApp** und beim Hinzufügen die
 Zustimmung zu den **Commercial Terms** — beides macht der Inhaber selbst.
@@ -135,7 +137,7 @@ Vertrauen, als der Link bringt. **Sobald drei bis fünf Beiträge stehen, kommen
 | Was | Wert |
 |---|---|
 | Business-Portfolio (aktiv) | **`1760415518470831`**, Konto `bnjmn.business0` |
-| Werbekonto **Ordvik** | `1059216810416062` · Eigentümer `bnjmn.business0` · Benjamin uneingeschränkt |
+| Werbekonto (aus der aufgegebenen Marke Ordvik) | `1059216810416062` · Eigentümer `bnjmn.business0` · Benjamin uneingeschränkt |
 | Werbekonto Katzenkorb | ⬜ **existiert nicht** |
 | Meta-Ads-MCP (offiziell) | `https://mcp.facebook.com/ads` · in Claude Code als `meta-ads` eingetragen, Geltungsbereich `user` |
 
@@ -147,8 +149,8 @@ die aktive.** Der Aufruf mit dieser ID leitet auf `1760415518470831` um. Die alt
 🔑 **Meta hat einen eigenen MCP-Server für Werbung, Claude Code ist offiziell unterstützt.**
 Kein Drittanbieter, kein eigenes Entwicklerkonto, kein System-User-Token, kein App Review.
 Gesteuert wird er unter **Einstellungen → Integrationen → MCP-Server für Werbung**: dort wird
-**je Werbekonto** festgelegt, welche Aktionen ein Agent ausführen darf. Für Ordvik steht dort
-aktuell „–".
+**je Werbekonto** festgelegt, welche Aktionen ein Agent ausführen darf. Für das vorhandene
+Werbekonto steht dort aktuell „–".
 ✅ **Zwei eingebaute Bremsen laut Metas Doku:** Erstellte Anzeigen sind **standardmäßig
 pausiert**, und Budgetänderungen lassen sich mit einem Höchstbetrag deckeln.
 ⬜ `[USER]` OAuth bestätigen (`/mcp` → `meta-ads`) — der Assistent bestätigt kein OAuth.
@@ -1011,11 +1013,9 @@ Kunden — flüssig, plausibel und falsch.
 2. ⬜ **`[USER]` Lieferanten anfragen** — Text liegt in `01_LIEFERANTEN-ANFRAGE.md`
 3. ⬜ **`[USER]` CJdropshipping-Login** — einziger Kandidat mit deutschem Lager, würde das
    Frachtproblem komplett auflösen
-4. ⬜ **`[USER]` Shopify-Shop freigeben** — MCP hängt an Ordvik; `switch-shop` widerruft den
-   Ordvik-Zugang und braucht eine Freigabe
-5. ⬜ Bauform entscheiden (faltbar/starr), sobald Antworten da sind
-6. ⬜ Break-even-CPA rechnen, sobald der DDP-Preis steht
-7. ⬜ `[USER]` § 19 UStG und IOSS beim Steuerberater — **betrifft alle Marken zusammen**
-8. ⬜ Zolltarifnummer verbindlich klären — nur falls Eigenimport gewählt wird
+4. ⬜ Bauform entscheiden (faltbar/starr), sobald Antworten da sind
+5. ⬜ Break-even-CPA rechnen, sobald der DDP-Preis steht
+6. ⬜ `[USER]` § 19 UStG und IOSS beim Steuerberater — **gilt für das Unternehmen als Ganzes**
+7. ⬜ Zolltarifnummer verbindlich klären — nur falls Eigenimport gewählt wird
 
 ⛔ **Nicht anfassen, bis 1 und 2 stehen:** Logo, Domain, Theme, Startseite, Farbnuancen.

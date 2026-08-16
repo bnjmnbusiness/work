@@ -1,6 +1,6 @@
 # BILDWERKZEUGE EINRICHTEN — Freisteller & Bildgenerierung
 
-*Angelegt 2026-07-23 · Anleitung für Benjamin · gilt firmenweit, nicht nur für Sipra*
+*Angelegt 2026-07-23 · Anleitung für Benjamin · gilt firmenweit für jede Marke*
 
 ---
 
@@ -62,11 +62,13 @@ Produkte — reden wir über einen einstelligen Eurobetrag, nicht über ein Abo,
 Ein Skript, das für jedes Produktbild:
 1. das Original von der Shopify-CDN lädt,
 2. per Photoroom-API freistellt,
-3. auf eine **quadratische Leinwand in `#F6F3EE`** setzt, Motiv mittig auf 70 % Höhe,
+3. auf eine **quadratische Leinwand in der Markenfarbe** setzt (Hintergrund-Hex steht in
+   `10_marke.md` der Marke), Motiv mittig auf 70 % Höhe,
 4. per Staged Upload zurück nach Shopify schiebt und am Produkt ersetzt.
 
-Das ist genau der Regelsatz aus `10_MARKEN/Sipra/47_bildsprache-ki-prompts.md`, nur eben
-automatisch statt geklickt.
+Das ist derselbe Regelsatz, den man sonst von Hand klickt — nur automatisch.
+🔑 **Ein Hintergrund für alle Produkte einer Marke.** Prüfbefehl über alle Vorschaubilder:
+`magick bild -format "%[hex:p{4,4}]\n" info:` — steht dort `FFFFFF`, ist das Bild noch nicht umgestellt.
 
 ## Wenn du kein Geld ausgeben willst
 
@@ -74,7 +76,8 @@ automatisch statt geklickt.
 gearbeitet — sogar zwischen den einzelnen Röhrchen. Weg:
 
 > Produkt öffnen → Bild anklicken → **Farbhintergrund** → unter *Benutzerdefiniert* auf **+**
-> → Hex **`#F6F3EE`** eintippen → Enter → unten **„Motiv auswählen"** → oben rechts **Speichern**
+> → **Hintergrund-Hex der Marke** eintippen (steht in `10_marke.md`) → Enter → unten
+> **„Motiv auswählen"** → oben rechts **Speichern**
 
 ⚠️ **„Motiv auswählen" ist der entscheidende Knopf.** Nur die Farbe zu wählen bewirkt nichts.
 ⚠️ Shopify behält das Original — über das Verlaufs-Symbol oben rechts jederzeit zurück.
@@ -108,24 +111,27 @@ erreiche — Bildgenerierung, Freisteller und Hochskalierung aus derselben Quell
 ## Welches Modell
 
 **Flux** für Produktbilder — die beste Kombination aus Fotorealismus und Referenztreue.
-Wichtig ist die **Bild-zu-Bild-Variante**: Ich gebe das echte Lieferantenfoto als Referenz mit,
-damit Form und Riffelung des Glases stimmen. Ohne Referenz erfindet jedes Modell ein anderes
+Wichtig ist die **Bild-zu-Bild-Variante**: Das echte Lieferantenfoto kommt als Referenz mit,
+damit Form und Oberfläche des Produkts stimmen. Ohne Referenz erfindet jedes Modell ein anderes
 Produkt — und ein Bild, das ein Produkt zeigt, das so nicht geliefert wird, ist **irreführend
 nach § 5 UWG**.
 
-Die fertigen Prompts liegen in `10_MARKEN/Sipra/47_bildsprache-ki-prompts.md`.
+⛔ **Bei Abweichung am Produkt wird verworfen, nicht ausgebessert.** Ein Versuch hat einmal aus
+vier Drucklaschen eine glatte Schraubflasche gemacht — das war ein anderes Produkt, nicht ein
+schlechteres Bild.
+
+Die Prompts gehören in die Bildsprache-Datei der jeweiligen Marke, nicht hierher.
 
 ---
 
 ## ⚠️ Zwei Pflichten, die mit KI-Bildern dazukommen
 
-1. **Ab 02.08.2026 Kennzeichnungspflicht** (Art. 50 KI-VO). Details in
-   `10_MARKEN/Sipra/45_ki-videotools.md`. Praktisch: KI-Schalter auf der Plattform setzen
-   **und** sichtbar vermerken.
-2. **Die verbotene Bildsprache gilt auch für generierte Bilder** (`50_recht.md` §4d):
-   kein fallender Halm, keine Spülmaschine, kein heißes Getränk, **keine erfundenen Siegel** —
-   KI-Modelle malen BPA-frei-Icons und Glas-Gabel-Symbole unaufgefordert hin. Jedes Bild
-   danach absuchen.
+1. **Ab 02.08.2026 Kennzeichnungspflicht** (Art. 50 KI-VO). Praktisch: KI-Schalter auf der
+   Plattform setzen **und** sichtbar vermerken.
+2. **Die verbotene Bildsprache der Marke gilt auch für generierte Bilder** (steht in
+   `50_recht.md` der Marke). Firmenweit gilt in jedem Fall: **keine erfundenen Siegel** —
+   KI-Modelle malen Prüfzeichen, Haken und Icons unaufgefordert hin. Jedes Bild danach
+   absuchen, Bild für Bild, nicht zählen.
 
 ---
 
@@ -134,7 +140,11 @@ Die fertigen Prompts liegen in `10_MARKEN/Sipra/47_bildsprache-ki-prompts.md`.
 1. **Photoroom-Key** → Claude stellt alle vorhandenen Lieferantenbilder frei. Sofortwirkung,
    niedrigste Kosten, kein Rechtsrisiko.
 2. Erst danach **Replicate**, und nur für das, was fehlt: Hero-Motive, Lifestyle-Szenen.
-3. **Eigene Fotos vom Muster** schlagen weiterhin beides — 5 € Wareneinsatz, ein Fenster,
-   ein Blatt Papier. Steht als Gate-2-Aufgabe in `10_MARKEN/Sipra/01_TODO.md`.
+3. **Eigene Fotos vom Muster** schlagen weiterhin beides — wenige Euro Wareneinsatz, ein Fenster,
+   ein Blatt Papier. Gehört als Gate-Aufgabe ins `01_TODO.md` der jeweiligen Marke.
+
+⛔ **Und die Reihenfolge davor:** erst im Markenordner suchen (`find . -iname "*<produkt>*"`),
+dann in den Shopify-Dateien, **erst dann erzeugen**. Es ist schon vorgekommen, dass Bilder
+generiert wurden, während eine saubere 1200×1200-Aufnahme im eigenen Ordner lag.
 
 `[OFFEN: kein Key gesetzt — Stand 2026-07-23]`

@@ -1,32 +1,33 @@
 # Rechnungsnummern — eine Firma, mehrere Marken
 
-*Stand: 2026-07-20 · Gilt für alle Marken: Ordvik, Mysvik, Kvistra, Lyftra, Fokuwa und alles, was noch dazukommt.*
+*Stand: 2026-08-16 · Gilt für das gesamte Unternehmen — jede Marke, auch jede, die noch dazukommt.*
 
 ---
 
 ## Die Grundentscheidung: EIN Nummernkreis, Marke als Präfix
 
-**Warum nicht je Marke ein eigener Zähler:** Rechnungsnummern müssen **einmalig und fortlaufend** sein — und zwar über das gesamte Unternehmen, nicht je Marke. Du bist **eine** Person, **ein** Einzelunternehmen, **eine** Steuernummer. Fünf getrennte Zähler, die alle bei 001 anfangen, erzeugen fünfmal die Nummer „001" im selben Unternehmen. Das ist angreifbar.
+**Warum nicht je Marke ein eigener Zähler:** Rechnungsnummern müssen **einmalig und fortlaufend** sein — und zwar über das gesamte Unternehmen, nicht je Marke. Du bist **eine** Person, **ein** Einzelunternehmen, **eine** Steuernummer. Mehrere getrennte Zähler, die alle bei 001 anfangen, erzeugen mehrfach die Nummer „001" im selben Unternehmen. Das ist angreifbar.
 
 **Gleichzeitig willst du sehen, zu welcher Marke eine Rechnung gehört.** Beides geht, wenn die Marke als **Präfix** vor einer durchgehenden Nummer steht:
 
 ```
-ORD-2026-0001     Ordvik,  erste Rechnung 2026
-MYS-2026-0002     Mysvik,  zweite Rechnung 2026
-ORD-2026-0003     Ordvik,  dritte Rechnung 2026
-FOK-2026-0004     Fokuwa,  vierte Rechnung 2026
+FOK-2026-0001     Fokuwa,   erste Rechnung 2026
+SON-2026-0002     Webdesign, zweite Rechnung 2026
+FOK-2026-0003     Fokuwa,   dritte Rechnung 2026
 ```
 
 **Der Zähler läuft durch, egal welche Marke.** Das Präfix ist nur ein Etikett. Es gibt keine Lücken und keine Dopplungen, und man sieht trotzdem sofort, worum es geht.
 
-| Marke | Präfix |
-|---|---|
-| Ordvik | `ORD` |
-| Mysvik | `MYS` |
-| Kvistra | `KVI` |
-| Lyftra | `LYF` |
-| Fokuwa | `FOK` |
-| Sonstiges (z. B. Webdesign) | `SON` |
+| Marke | Präfix | |
+|---|---|---|
+| Fokuwa | `FOK` | laufend |
+| Sonstiges (z. B. Webdesign) | `SON` | laufend |
+| Ordvik | `ORD` | *(Marke aufgegeben)* |
+| Mysvik | `MYS` | *(Marke aufgegeben)* |
+| Kvistra | `KVI` | *(Marke aufgegeben)* |
+| Lyftra | `LYF` | *(Marke aufgegeben)* |
+
+⛔ **Vergebene Präfixe werden nicht recycelt.** Auch wenn eine Marke aufgegeben ist, bleibt ihr Präfix reserviert — eine neue Marke bekommt ein neues. Sonst stehen zwei verschiedene Empfänger unter derselben Kennung.
 
 **Jahreswechsel:** Der Zähler beginnt am 1. Januar wieder bei `0001`, das Jahr steht in der Nummer. Zulässig und üblich.
 
@@ -42,7 +43,7 @@ FOK-2026-0004     Fokuwa,  vierte Rechnung 2026
 |---|---|---|---|---|---|
 | | | | | | |
 
-**Storno/Korrektur:** Die falsche Rechnung bleibt bestehen. Es kommt eine **neue** Nummer mit dem Vermerk „Korrektur zu ORD-2026-0007". Nie überschreiben, nie löschen.
+**Storno/Korrektur:** Die falsche Rechnung bleibt bestehen. Es kommt eine **neue** Nummer mit dem Vermerk „Korrektur zu FOK-2026-0007". Nie überschreiben, nie löschen.
 
 ---
 
@@ -71,7 +72,7 @@ Kleinunternehmer haben einen verkürzten Katalog. Diese Angaben müssen drauf:
 | Name + Anschrift Empfänger | Rechnungsadresse aus Shopify |
 | **Steuernummer** | ⚠️ `[OFFEN — siehe 01_STAMMDATEN.md]` **Ohne diese Nummer ist keine formell korrekte Rechnung möglich.** |
 | Ausstellungsdatum | Tag der Erstellung |
-| Menge und Art der Ware | z. B. „1 × Ordvik Organizer-Tasche, Schwarz" |
+| Menge und Art der Ware | z. B. „1 × Katzenkorb Ø 40 cm, Kaffeebraun" |
 | Entgelt **in einer Summe** | z. B. „Gesamtbetrag: 54,95 €" |
 | Rechnungsnummer | nach obigem Schema |
 | Hinweis auf die Steuerbefreiung | siehe Satz unten |
@@ -81,7 +82,7 @@ Kleinunternehmer haben einen verkürzten Katalog. Diese Angaben müssen drauf:
 
 ⚠️ **Niemals Umsatzsteuer ausweisen.** Wer als Kleinunternehmer USt auf eine Rechnung schreibt, **schuldet sie dem Finanzamt** (§ 14c UStG) — auch wenn er sie gar nicht einbehalten hat.
 
-**Auf welchem Briefkopf?** Die der Marke, unter der verkauft wurde (Logo Ordvik), aber immer mit dem **Namen der natürlichen Person** darunter. „Ordvik" allein ist kein Rechtssubjekt.
+**Auf welchem Briefkopf?** Der Briefkopf der Marke, unter der verkauft wurde (deren Logo), aber immer mit dem **Namen der natürlichen Person** darunter: „<Marke> – Inh. Benjamin Nino Zänker". Ein Markenname allein ist kein Rechtssubjekt.
 
 ---
 

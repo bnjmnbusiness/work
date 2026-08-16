@@ -12,7 +12,7 @@
 | Datum | Was | Betrifft | Wenn versäumt | Im Kalender |
 |---|---|---|---|---|
 | 🔴 **2026-10-10** | **1. Umsatzsteuer-Voranmeldung** (Reverse Charge auf Meta-Ads, § 13b UStG) | Firma | Nachforderung + Verspätungszuschlag + Zinsen | ☐ |
-| **2026-10-14** | Shopify-Aktionspreis (1 €/Monat) endet | alle Stores | regulärer Preis greift — bei Advanced **384 €/Monat** | ☐ |
+| **2026-10-14** | Shopify-Aktionspreis (1 €/Monat) endet | **alle Stores, auch die aufgegebener Marken** | regulärer Preis greift — Basic ~36 €/Monat je Store, bei Advanced **384 €/Monat** | ☐ |
 | 2027-01-10 | USt-Voranmeldung Q4 2026 | Firma | wie oben | ☐ |
 | 2027-05-15 | LUCID-Jahresmengenmeldung | Firma | Bußgeld, Vertriebsverbot | ☐ |
 | 2027-07-31 | Einkommensteuererklärung + EÜR für 2026 | Firma | Verspätungszuschlag | ☐ |
@@ -38,7 +38,7 @@ das Startdatum feststeht.**
 
 ⚠️ **Vorher die USt-IdNr. im Meta-Werbekonto eintragen.** Ohne Nummer schlägt Meta zusätzlich
 19 % auf die Rechnung, und die Schuld nach § 13b besteht trotzdem → **Doppelbelastung**.
-Quelle: `10_MARKEN\Ordvik\_Doku\behoerden-und-pflichten.md`, Sofort-Liste Punkt 3.
+Quelle: `00_FIRMA\10_Recht\behoerden-und-pflichten.md`, Sofort-Liste Punkt 3.
 
 ### Fristen ohne festes Datum — an ein Ereignis gekoppelt
 
@@ -60,15 +60,17 @@ Quelle: `10_MARKEN\Ordvik\_Doku\behoerden-und-pflichten.md`, Sofort-Liste Punkt 
 ## Noch zu klären
 
 - `[OFFEN]` Einkommensteuer-Vorauszahlungen — werden die festgesetzt? Termine dann hier eintragen.
-- `[OFFEN]` Fokuwa hat eigene Fristen (WEEE-Stichtag). Die stehen in `..\Fokuwa\verwaltung\` und
-  in einer fertigen `.ics`-Datei. **Beide Quellen zusammenführen**, sobald Fokuwa nicht mehr
-  separat läuft — sonst gibt es zwei Terminlisten und eine wird vergessen.
+- `[OFFEN]` **WEEE-Stichtag der bestehenden Elektro-Registrierung.** Die Registrierung läuft auf
+  die Person und besteht weiter, auch wenn derzeit kein Elektroprodukt verkauft wird. Der Termin
+  stand früher in einer eigenen Terminliste samt `.ics`-Datei — **beide gibt es nicht mehr.**
+  Stichtag neu ermitteln und hier eintragen. Danach gilt wieder: eine Liste, diese hier.
 
 ---
 
 ## So importierst du die Termine ins Handy
-Fokuwa hat bereits eine fertige Kalenderdatei: `..\Fokuwa\verwaltung\fokuwa-fristen.ics`.
-Datei per Mail an dich selbst schicken und antippen — iOS und Android fragen dann, in welchen
-Kalender sie soll. Am Rechner: Google Kalender → Einstellungen → Importieren.
+Eine fertige `.ics`-Datei gibt es derzeit nicht. Wenn du eine willst, wird sie aus der Tabelle
+oben erzeugt: Datei per Mail an dich selbst schicken und antippen — iOS und Android fragen dann,
+in welchen Kalender sie soll. Am Rechner: Google Kalender → Einstellungen → Importieren.
 
-Für die firmenweiten Termine oben kann bei Bedarf eine eigene `.ics` erzeugt werden.
+⚠️ Bis dahin gilt die Regel oben: **Eine Frist ohne Kalendereintrag ist ungesichert.** Von Hand
+eintragen ist besser als warten.

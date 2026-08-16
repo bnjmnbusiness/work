@@ -5,7 +5,7 @@ description: Meta Business einrichten — Portfolio, Werbekonto, Datensatz/Pixel
 
 # Meta einrichten — firmenweit
 
-**Kampagnenzahlen, Ziel-CPA und Kill-Regeln stehen im Ads-Skill der Marke** (z. B. `ordvik-ads`).
+**Kampagnenzahlen, Ziel-CPA und Kill-Regeln stehen in der `CLAUDE.md` der Marke**, in keinem Skill.
 **Wie Meta ausliefert** — Auktion, Wertgleichung, Zielgruppen, Lernphase — steht in
 **`meta-auslieferung`**. Hier steht nur, was bei **jeder** Marke gleich ist — und was man **einmal
 falsch macht und dann behält**.
@@ -27,9 +27,11 @@ Diese vier stehen vor allem anderen, weil ein Fehler hier ein **neues Werbekonto
 Das aktive Portfolio ist **`1760415518470831`** (Konto `bnjmn.business0`). Ein Aufruf mit der
 früher notierten ID `1391439959572545` („Zänker Brands") **leitet dorthin um.**
 ⛔ **Die alte Notiz „Zugang über ein Konto ohne Adminrechte" gilt für dieses Portfolio nicht.**
-`bnjmn.business0` ist dort Eigentümer des Werbekontos Ordvik (`1059216810416062`), und die
-Einstellungsseite „MCP-Server für Werbung" wird angezeigt — Meta blendet sie ohne Zugriff aus.
-⚠️ Was daran stimmte: Beim **Umhängen des Shopify-Vertriebskanals** ist Ordvik am 30.07.2026 an
+`bnjmn.business0` ist dort Eigentümer des einzigen vorhandenen Werbekontos
+(**`1059216810416062`**, unter dem Namen Ordvik angelegt — die Marke ist aufgegeben, **das Konto
+besteht weiter und ist das einzige im Portfolio**), und die Einstellungsseite „MCP-Server für
+Werbung" wird angezeigt — Meta blendet sie ohne Zugriff aus.
+⚠️ Was daran stimmte: Beim **Umhängen eines Shopify-Vertriebskanals** ist das am 30.07.2026 an
 fehlenden Rechten gescheitert. Das ist ein Rechte-Problem am *verknüpften Unternehmen*, nicht am
 Portfolio. Vor jeder Aussage über Rechte: nachsehen, nicht erinnern.
 
@@ -108,11 +110,16 @@ Mechanik, dieselbe Anmeldepflicht.
    Vermischte Datensätze sind später nicht trennbar.
 4. **Werbekonto** anlegen: EUR, Europe/Berlin, USt-IdNr. → dann Zahlungsmethode.
 5. **Shopify-Vertriebskanal** verbinden, damit serverseitige Events laufen.
-6. **Website-Pixel** eintragen — in `consent.js`, lädt erst nach Einwilligung.
+6. **Pixel im Shopify-Kanal hinterlegen**, nicht im Theme-Code.
+   ⛔ **Kein `consent.js`, kein eigenes Skript.** Seit dem 07.08.2026 gibt es keine selbstgebaute
+   Website mehr — Shopify ist das Frontend. Die Einwilligung steuert Shopify selbst unter
+   **Einstellungen → Kundendatenschutz**; der Kanal feuert erst danach. Ein von Hand eingebautes
+   Pixel umgeht genau diese Sperre und wäre ein Datenschutzverstoß, kein Feature.
 
-**Pixel-IDs je Marke** stehen in `07_Dropshipping\CLAUDE.md`. Stand 08/2026:
-Ordvik `2475060593004232` · Sipra/Mysvik-Store `1266409428757505`.
-⚠️ Die alte Ordvik-ID `1695156551761856` ist **tot und im Konto nicht mehr vorhanden** — sie
+**Pixel-IDs je Marke** stehen in `07_Dropshipping\CLAUDE.md`. Stand 08/2026 existiert genau ein
+Pixel: **`2475060593004232`** (unter dem Namen Ordvik angelegt, die Marke ist aufgegeben —
+**der Datensatz besteht weiter**). Für Katzenkorb ist noch keiner angelegt.
+⚠️ Die alte ID `1695156551761856` ist **tot und im Konto nicht mehr vorhanden** — sie
 taucht in älteren Notizen noch auf. **Nicht wiederbeleben, keinen Kanal deswegen deinstallieren.**
 
 ---

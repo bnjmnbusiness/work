@@ -50,7 +50,8 @@ wird · die Sättigungsstufe des Marktes *(dafür ist `markt-kontrast` zuständi
 Verweis)*.
 
 ➡️ **Und es wird in jeden neuen Arbeitsgang mitgegeben** — Anzeigentext, Bildanzeige, Skript,
-Produktseite. Für Ordvik ist diese Datei **`research/insights.md`**.
+Produktseite. Für Katzenkorb sind das **`10_MARKEN\Katzenkorb\12_VOC-ROHMATERIAL.md`** (die
+Belegbasis) und **`02_KUNDENSTIMMEN.md`** (die wörtlichen Zitate).
 
 ⚠️ **Ohne dieses Dokument im Kontext erfindet die Maschine den Kunden** — flüssig, plausibel und
 falsch. Das ist der teuerste stille Fehler in der ganzen Kette.
@@ -222,7 +223,7 @@ hält den Daumen an, Sekunde 3–5 gibt ihm einen Grund zu bleiben. Wer nur auf 
 optimiert, bekommt Aufmerksamkeit ohne Anschluss; wer nur auf 5 optimiert, bekommt sie nie.
 
 ⚠️ **Diese Datei ist der einzige Ort, an dem diese Zahlen stehen.** Sie standen bis 15.08.2026 in
-`ugc-video` und in der Ordvik-`CLAUDE.md` mit **abweichenden** Werten nebeneinander — zwei
+`ugc-video` und in einer Marken-`CLAUDE.md` mit **abweichenden** Werten nebeneinander — zwei
 verschiedene Zahlen ergeben ein anderes Skript und eine andere Clip-Aufteilung.
 
 | Zutat | Gewicht | Was sie leistet |
@@ -296,6 +297,52 @@ Wenn du fremde Anzeigen ansiehst, kopiere **nie den Text**. Extrahiere das Gerü
 - Warum funktioniert der Hook — Neugier, Widerspruch, Wiedererkennung, Angst?
 
 Wer Wörter kopiert, kann genau diese eine Anzeige nachbauen. Wer Gerüste sammelt, kann jede bauen.
+
+---
+
+## 🔴 Das Recherchedokument — Hooks werden gezogen, nicht erfunden
+
+**Jede Marke hat genau ein Dokument, aus dem jeder Text gespeist wird.** Bei einer neuen Marke
+heißt es `research/insights.md`; für Katzenkorb sind es `02_KUNDENSTIMMEN.md` und
+`12_VOC-ROHMATERIAL.md`. Ohne es erfindet die Maschine den Kunden — flüssig, plausibel und falsch.
+
+| Abschnitt | Inhalt |
+|---|---|
+| **Hook-Bibliothek** | mindestens 20 Hooks, nach Winkel gruppiert, **jeder mit Quelle** |
+| **Einwand-Liste** | was vom Kauf abhält — aus **1–3-Sterne-Rezensionen**, je mit fertiger FAQ-Antwort |
+| **Preisanker** | was vergleichbare Produkte kosten, mit **Datum und Händler** |
+| **Wording-Guide** | übernehmen · vermeiden · harte Verbote |
+| **Teardown-Zusammenfassung** | was die Konkurrenz gut macht · wo unsere Lücke ist · was wir bewusst **nicht** kopieren |
+| **Nicht belegt / offen** | ⛔ Pflicht |
+| **Gegenprobe des Skeptikers** | ⛔ Pflicht |
+
+🔴 **Hooks werden aus der Bibliothek gezogen, nicht neu erfunden.** Wer beim Schreiben einen Hook
+braucht, der dort nicht steht, hat **eine Recherchelücke — keine Idee.**
+
+⛔ **Der Abschnitt „Nicht belegt / offen" ist Pflicht, nicht Kür.** Was nicht geprüft wurde, wird
+ausdrücklich hingeschrieben: welche Videos ungesehen blieben, welche Seite nicht geöffnet wurde,
+welcher Suchbegriff fehlt. Eine Recherche ohne diesen Abschnitt gilt als unfertig.
+
+### Die Gegenprobe des Skeptikers — am Ende jeder Recherche
+
+Die eigene Arbeit wird **gegen sich selbst gelesen**. Für jeden Kernbefund:
+
+- **Trägt der Beleg die Behauptung wirklich?** Oder wurde von „mehrere IDs mit gleichem Text" auf
+  „läuft seit Monaten" geschlossen?
+- **Ist der Wettbewerber vergleichbar?** Preisklasse, Bekanntheit, Bewertungsanzahl,
+  Kontohistorie. Was bei einer Marke mit 75.000 Bewertungen trägt, trägt bei einem Neustart nicht.
+- **Ist der Schluss beim eigenen Budget überhaupt umsetzbar?** Zielgruppen-Segmentierung, mehrere
+  Anzeigengruppen, Retargeting-Treppen sind bei 20 €/Tag strukturell ausgeschlossen. **Ein
+  richtiger Befund kann trotzdem unbrauchbar sein.**
+- **Was fehlt, das wichtiger wäre als alles Gefundene?** Solche Blocker gehören nach oben, nicht in
+  eine Fußnote. *(Beispiel aus der Praxis: Ohne `Purchase`-Event ist die Creative-Frage
+  zweitrangig.)*
+
+Am Ende steht eine Liste: **welche Befunde bleiben belastbar?** Der Rest wird gestrichen oder als
+unsicher markiert. **Eine Recherche, die alle eigenen Befunde überlebt, wurde nicht ernsthaft
+geprüft.**
+
+*Das 10-Punkte-Raster, nach dem einzelne Anzeigen zerlegt werden, steht in `bildanzeigen`.*
 
 ---
 

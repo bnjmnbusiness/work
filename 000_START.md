@@ -22,9 +22,9 @@
 
 Alles, was an der **Person** hängt — Steuer, Register, Konten, Fristen, Belege.
 
-- [[Arbeit/07_Dropshipping/00_FIRMA/00_COCKPIT|Cockpit]] — Ampel je Marke, § 19-Umsatzgrenze. **Erste Datei des Monats.**
 - [[Arbeit/07_Dropshipping/00_FIRMA/02_FRISTEN|Fristen]] — die **eine** Terminliste. Nächster harter Termin: **10.10.2026** (1. USt-Voranmeldung wegen Reverse Charge)
 - [[Arbeit/07_Dropshipping/00_FIRMA/01_STAMMDATEN|Stammdaten]] · [[Arbeit/07_Dropshipping/00_FIRMA/03_KONTENREGISTER|Kontenregister]] · [[Arbeit/07_Dropshipping/00_FIRMA/04_ARBEITSREGELN|Arbeitsregeln R1–R14]]
+- [[Arbeit/07_Dropshipping/00_FIRMA/10_Recht/behoerden-und-pflichten|Behörden & Pflichten]] — die vier Rechtsgebiete
 - [[Arbeit/07_Dropshipping/00_FIRMA/30_Vorlagen/00_ORDNER-STANDARD|Ordner-Standard]] — die Bauanleitung für jeden Markenordner
 
 ## Grundlagen
@@ -37,27 +37,19 @@ Alles, was an der **Person** hängt — Steuer, Register, Konten, Fristen, Beleg
 
 ## Marken
 
-### 🟡 Ordvik — Reise-Organizer · geht zuerst live
-- [[Arbeit/07_Dropshipping/10_MARKEN/Ordvik/CLAUDE|Was gilt]] ← maßgeblich
-- [[Arbeit/07_Dropshipping/10_MARKEN/Ordvik/00_LAUNCH-CHECKLISTE|Was noch fehlt]]
-- [[Arbeit/07_Dropshipping/10_MARKEN/Ordvik/_Doku/unit-economics|Unit Economics]] — einzige Quelle für DB und Break-even
-- [[Arbeit/07_Dropshipping/10_MARKEN/Ordvik/_Doku/behoerden-und-pflichten|Behörden & Pflichten]] — 342 Zeilen, vier Rechtsgebiete
-- [[Arbeit/07_Dropshipping/10_MARKEN/Ordvik/LOG|Historie]]
+### 🟢 Katzenkorb — Kratzkorb aus Baumwollseil · Shop ist live
+- [[Arbeit/07_Dropshipping/10_MARKEN/Katzenkorb/CLAUDE|Was gilt]] ← maßgeblich
+- [[Arbeit/07_Dropshipping/10_MARKEN/Katzenkorb/08_LAUNCH-CHECKLISTE|Was noch fehlt]]
+- [[Arbeit/07_Dropshipping/10_MARKEN/Katzenkorb/13_UNIT-ECONOMICS|Unit Economics]] — einzige Quelle für DB und Break-even
+- [[Arbeit/07_Dropshipping/10_MARKEN/Katzenkorb/LOG|Historie]]
 
-### 🔵 Kelnora — im Aufbau
-- [[Arbeit/07_Dropshipping/10_MARKEN/Kelnora/CLAUDE|Was gilt]]
-- [[Arbeit/07_Dropshipping/10_MARKEN/Kelnora/01_TODO|Die Gates 0–4]]
-- [[Arbeit/07_Dropshipping/10_MARKEN/Kelnora/namensrecherche|Namensprüfung]] — drei Namen, zwei gescheitert
+### ⛔ Aufgegeben
+Alle früheren Marken sind aufgegeben und werden **nicht** wiederbelebt — auch nicht teilweise, auch
+nicht als Vorlage. Die vollständige Sperrliste der Namen steht in
+[[Arbeit/07_Dropshipping/CLAUDE|Dropshipping-CLAUDE.md]] § 7.
 
-### 🟡 Sipra — Trinken, Küche
-- [[Arbeit/07_Dropshipping/10_MARKEN/Sipra/00_FAKTEN|Fakten]] · [[Arbeit/07_Dropshipping/10_MARKEN/Sipra/01_TODO|TODO]] · [[Arbeit/07_Dropshipping/10_MARKEN/Sipra/02_LOG|LOG]]
-
-### 🔒 Fokuwa — eigenes Projekt, **nicht bearbeiten**
-Lesen zum Abschauen ist erwünscht, schreiben nicht.
-- [[Arbeit/07_Dropshipping/Fokuwa/BRIEFING|Briefing]] · [[Arbeit/07_Dropshipping/Fokuwa/TODO|TODO]]
-
-### ⛔ Beendet
-**Kvistra** (gekündigt, Deaktivierung 15.08.2026) · **Mysvik** (Marke aufgegeben — der Store lebt als Kelnora weiter, siehe [[001_FALLEN|Falle 2]])
+⚠️ **Ein gelöschter Ordner kündigt keinen Shopify-Store.** Welche Stores noch abgerechnet werden,
+ist offen — der Punkt steht in [[002_OFFEN|002_OFFEN.md]] mit Datum.
 
 ---
 

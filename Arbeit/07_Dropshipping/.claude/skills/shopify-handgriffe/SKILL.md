@@ -33,7 +33,7 @@ anderen Namen führte als der Admin.
 **Am schnellsten per Duplizieren** — aber:
 
 - ⚠️ **Der SEO-Eintrag wird mitvererbt.** Am 24.07. trugen vier duplizierte Produkte den
-  Suchmaschinentitel der Organizer-Tasche samt altem Markennamen. **Nach jedem Duplizieren den
+  Suchmaschinentitel des Ausgangsprodukts samt altem Markennamen. **Nach jedem Duplizieren den
   SEO-Eintrag prüfen.**
 - Beim Duplizieren die **Medien abwählen**.
 - **Sofort setzen:** Steuer erheben **Nein** (`taxable:false`) · **Inventar NICHT verfolgen**.
@@ -90,7 +90,7 @@ zeigen — ein Preisangaben-Problem. Diese Falle ist mit dem Aufbau verschwunden
 
 ## 🔴 Gastzugänge (Collaborator-Anfragen) — drei Fallen, alle am 03.08.2026 belegt
 
-**Anlass:** Ein Fulfillment-Supplier hat Zugriff auf `ordvik-store` angefragt. Die Anfrage umfasste
+**Anlass:** Ein Fulfillment-Supplier hat Zugriff auf einen Store angefragt. Die Anfrage umfasste
 **praktisch Vollzugriff** — Produkte 11/11, Kunden 15/15, Einstellungen 12/14, App-Entwicklung 3/3,
 Finanzen, plus **„Apps und Kanäle verwalten und installieren"** und **„App-Gebühren genehmigen"**
 mit **allen sechs installierten Apps** inklusive DSers.
@@ -156,7 +156,7 @@ Textfeld. Was dort **nicht** funktioniert:
 ```js
 const view = document.querySelector('.cm-content').cmView.view;
 let text = view.state.doc.toString();
-text = text.split('10–15 Werktage').join('6–13 Tage');   // gezielt ersetzen, nicht neu schreiben
+text = text.split('10–15 Werktage').join('8–14 Werktage');  // gezielt ersetzen, nicht neu schreiben
 view.focus();
 view.dispatch({ changes: { from: 0, to: view.state.doc.length, insert: text } });
 ```
@@ -176,8 +176,8 @@ Werktage steht noch drin" — der Satz kam aber aus der **Ankündigungsleiste de
 jeder Seite mitläuft, nicht aus der Richtlinie. Immer den Kontext um den Treffer ansehen.
 
 ### Was am 08.08.2026 in den Richtlinien stand, ohne dass es irgendwo vermerkt war
-Der alte Ur-Store-Name **„MARLO·ORDNA"** in der Kontaktrichtlinie, eine **falsche Telefonnummer**
-und fünfmal die private Gmail-Adresse statt `support@ordvik.de`.
+Der Name des Ur-Stores **„MARLO·ORDNA"** in der Kontaktrichtlinie, eine **falsche Telefonnummer**
+und fünfmal die private Gmail-Adresse statt der Support-Adresse der Marke.
 ➡️ **Bei jeder Marke einmal alle sechs Richtlinien lesen**, nicht nur die, um die es gerade geht.
 Sie werden beim Store-Duplizieren mitgeschleppt und niemand sieht sie je wieder an.
 
@@ -195,7 +195,7 @@ Variantenwechsel zum passenden — dabei laufen die anderen Farben sichtbar durc
 "hide_variants": true,
 "slideshow_controls_style": "thumbnails"
 ```
-Gemessen nach der Umstellung: Wechsel von `ov-kulturbeutel.jpg` auf `kb-weinrot.webp` in 80 ms,
+Gemessen nach der Umstellung: Wechsel von einem Farbbild auf das nächste in 80 ms,
 **kein Zwischenbild**. Nebeneffekt: Die Galerie zeigt nur noch die Bilder der gewählten Farbe
 (12 → 6 Bilder im DOM).
 
@@ -212,7 +212,7 @@ themes(first:1, roles:[UNPUBLISHED], names:["…"]) { nodes { files(filenames:["
 **Der teuerste Ein-Zeilen-Fehler bisher.** Ein Overlay mit `display:flex` **überschreibt** die
 eingebaute Browserregel `[hidden]{display:none}`. Das JavaScript setzt `element.hidden = true`,
 die Prüfung meldet brav `hidden === true` — **und der Besucher sieht das Fenster weiter.**
-Beim Ordvik-Pop-up hieß das: Der Schließen-Knopf funktionierte, die Seite blieb trotzdem gesperrt.
+Bei einem Pop-up hieß das: Der Schließen-Knopf funktionierte, die Seite blieb trotzdem gesperrt.
 
 ```css
 /* Immer als ERSTE Regel, sonst gewinnt display:flex */
@@ -247,7 +247,7 @@ die Abfrage zeigte trotzdem den alten Stand.
 
 **Richtig prüfen:** im eingeloggten Browser die Vorschau öffnen und im DOM messen:
 ```js
-({ banner: document.body.innerHTML.includes('Bis zu 20 %'), pop: !!document.getElementById('ordvik-pop') })
+({ banner: document.body.innerHTML.includes('Bis zu 20 %'), pop: !!document.getElementById('kk-pop') })
 ```
 Gleiche Familie wie die Pinterest-200er-Falle: **Ein Status beweist nichts, der Inhalt schon.**
 
@@ -438,10 +438,10 @@ document.addEventListener('change', bald);
 🔑 **Gegenprobe, die das beweist** — Zustand vor UND nach einem Farbklick messen, nie nur nach
 dem Laden:
 ```js
-const vor = document.querySelectorAll('.ov-farbpunkt').length;
+const vor = document.querySelectorAll('.kk-farbpunkt').length;
 [...document.querySelectorAll('label')].find(e => e.textContent.trim() === 'Lila').click();
 await new Promise(r => setTimeout(r, 1500));
-({ vor, nach: document.querySelectorAll('.ov-farbpunkt').length });
+({ vor, nach: document.querySelectorAll('.kk-farbpunkt').length });
 ```
 
 **Wo etwas im Kaufbereich landet** — auch gemessen, nicht geraten: Der PayPal-Knopf sitzt in

@@ -10,7 +10,6 @@ description: Bildanzeigen (Statics) als billiges Testfeld, um die gewinnende Ver
 - Wie der Text formuliert wird, Hook-Zutaten, Recherchedokument → **`hook-und-copy`**
 - Der Video-Ablauf: Skript, Storyboard, Bild-zu-Video, Schnitt → **`ki-animationsanzeigen`**
 - Modelle, Kredite, Produkttreue im Video → **`ugc-video`**
-- Anzeigen-Teardown, 10-Punkte-Raster, Gegenprobe → **`ordvik-research`**
 - Wie Meta ausliefert und was die Auktion kostet → **`meta-auslieferung`**
 - Freistellen, Hintergrundfarben, Bildfehler beheben → **`bilder-freistellen`**
 
@@ -84,7 +83,7 @@ mehr — Ideen zu erzeugen ist der Teil, den die KI kann. **Immer beide Wege in 
 sonst misst man nur, wie gut man abschreibt.
 
 ⛔ **Kopiert wird nie der Text.** Was übernommen wird, ist das Gerüst. Das Verfahren steht in
-`hook-und-copy` („Swipen: die Philosophie, nicht die Wörter") und in `ordvik-research`.
+`hook-und-copy` („Swipen: die Philosophie, nicht die Wörter").
 
 ---
 
@@ -104,11 +103,11 @@ ausgelesen, nicht aus einem Video übernommen:
 | `technologies` | `shopify` | vergleichbare Betriebsgröße |
 | `status` | `active` / `inactive` | läuft die Anzeige noch |
 
-**Die Kategorien, ausgelesen (11 Stück).** Für Reise-Organizer die vier relevanten:
+**Die Kategorien, ausgelesen (11 Stück).** Für Heimtierzubehör die vier relevanten:
 
 | ID | Kategorie | Warum |
 |---|---|---|
-| **1** | Before and After | **das Packwürfel-Format schlechthin** — Koffer vorher, Koffer nachher |
+| **1** | Before and After | **das Format schlechthin** — Zustand vorher, Zustand nachher |
 | **20** | Us vs Them | Abgrenzung gegen das Amazon-Feld |
 | **18** | Features and Benefits | Merkmalsanzeigen der Wettbewerber |
 | **16** | Reasons why | Listenformat, trägt lange |
@@ -123,10 +122,46 @@ ausgelesen, nicht aus einem Video übernommen:
 zweistelligen Anteil des Guthabens für Material, das niemand durchsieht.
 
 ⚠️ **Der Punktwert ist eine Vorsortierung, kein Qualitätsurteil.** Er ist ein abgeleiteter Wert
-eines Drittanbieters, kein Umsatzbeleg — dieselbe Warnung wie bei der Laufzeit in
-`ordvik-research`. **Status ist kein Beweis.** Die Pflicht-Gegenprobe des Skeptikers bleibt.
+eines Drittanbieters, kein Umsatzbeleg — dieselbe Einschränkung gilt für die Laufzeit.
+**Status ist kein Beweis.** Die Pflicht-Gegenprobe des Skeptikers bleibt.
 
 ---
+
+## Das 10-Punkte-Raster für Anzeigen-Teardowns
+
+**Jede Anzeige wird nach denselben zehn Punkten zerlegt — die eigenen genauso wie die fremden.**
+Ohne festes Raster liest man aus jeder Anzeige das heraus, was man ohnehin glaubt.
+
+1. **Hook** — die ersten drei Sekunden bzw. die erste Textzeile
+2. **Skript** — der Argumentationsgang in einem Satz
+3. **Szene für Szene** — was ist wann zu sehen
+4. **Schnitt** — Tempo, Übergänge, Länge
+5. **Ton** — Musik, Sprache, Stille
+6. **Framework** — PAS · AIDA · Reframe · Szenario · Selbstselektion · reine Produktbeschreibung
+7. **Psychologischer Auslöser** — was genau soll der Leser fühlen
+8. **Zielgruppe** — für wen ist das erkennbar gemacht
+9. **Stärken** — was funktioniert
+10. **Übertragbar auf uns?** — ja / nein / nur teilweise, **mit Begründung**
+
+⛔ **Ein Video, das nicht abgespielt wurde, ist nicht analysiert.** Die Punkte 1, 3, 4 und 5 stehen
+bei Videoanzeigen **im Video**, nicht im Anzeigentext. Wer sie aus dem Vorschaubild ableitet,
+erfindet sie. Dann lieber ehrlich hinschreiben: *„Video ungesehen, Punkte 1/3/4/5 offen."*
+🔑 Dieselbe Familie wie „Status ist kein Beweis" — nur eine Ebene tiefer.
+
+⚠️ **Und jede Behauptung braucht eine wiederfindbare Quelle.** Bei Meta-Anzeigen ist das die
+**Bibliotheks-ID** plus Auslieferungsdatum. Ohne ID ist ein Fund keine Quelle, sondern eine
+Erinnerung.
+
+## ⚠️ Laufzeit ist ein Indiz, kein Beweis
+
+„Seit dem TT.MM.JJJJ ausgeliefert" ist das **Startdatum**, nicht der Nachweis durchgehender
+Schaltung mit relevantem Budget. **Mehrere Bibliotheks-IDs mit demselben Text sind mehrere
+Anzeigen, nicht eine lang laufende.** Wer daraus „läuft seit neun Monaten, also profitabel"
+macht, hat sich verrechnet.
+
+⚠️ **Und der zweite Trugschluss im selben Filter:** Im DE-Filter erscheinen auch **paneuropäische
+Kampagnen**. Eine englischsprachige Anzeige im deutschen Filter belegt keinen deutschen
+Markterfolg — sie belegt nur, dass Deutschland im Zielgebiet lag.
 
 ## Vom Swipe zum eigenen Motiv — in dieser Reihenfolge
 
@@ -143,7 +178,8 @@ eine Mischung aus Analyse und Umsetzung, in der beides halb ist.
 ausgetauschtem Logo. Elementweise durchgehen liefert ein eigenes Motiv.
 
 ➡️ **Die Recherche muss dabeiliegen** — sonst erfindet die Maschine den Kunden. Was in dieses
-Dokument gehört, steht in `hook-und-copy`; für Ordvik ist es `research/insights.md`.
+Dokument gehört, steht in `hook-und-copy`; für Katzenkorb sind es
+`10_MARKEN\Katzenkorb\12_VOC-ROHMATERIAL.md` und `02_KUNDENSTIMMEN.md`.
 
 ---
 
@@ -155,7 +191,7 @@ anders ist:
 1. **Prompt einfügen, mehrere Varianten auf einmal** (9:16). Aus vier Vorschlägen wählen kostet
    fast nichts.
 2. ⛔ **Immer ein echtes Produktfoto als Referenz mit hochladen**, sobald das Produkt im Bild ist.
-   Ohne Referenz erfindet das Modell das Produkt — beim Reise-Spender wurde aus vier Drucklaschen
+   Ohne Referenz erfindet das Modell das Produkt — in einem Versuch wurden aus vier Drucklaschen
    eine glatte Schraubflasche, also ein anderer Artikel als der gelieferte.
 3. **Szene, Umfeld und Personen dürfen aus reinem Text entstehen.** Das Verbot gilt dem *Produkt*,
    nicht dem Hintergrund.

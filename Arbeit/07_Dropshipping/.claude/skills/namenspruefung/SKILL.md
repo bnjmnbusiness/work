@@ -60,7 +60,8 @@ Alle vier liefern eine Seite, die wie ein sauberes Ergebnis aussieht.
 darunter die Sperrmarke.
 ⚠️ **Und die Falle in der Falle:** Ein Kontrolltest mit einem beliebigen Wort beweist nichts.
 `Nordwind*` lieferte 46 Treffer und täuschte damit vor, das Sternchen funktioniere.
-➡️ **Immer mit einem bekannten Positivtreffer gegentesten** (z. B. `ordvik` → 25 Treffer in TMview).
+➡️ **Immer mit einem bekannten Positivtreffer gegentesten** — z. B. `fukumaru`, das garantiert
+Treffer liefert (siehe die eingebaute Kalibrierung weiter unten).
 
 **2. Der Trefferlisten-Deep-Link führt seine Suche nicht aus.**
 `…/trefferliste?queryString=…` meldet ohne Sitzung „Session abgelaufen" — **mit** Sitzung liefert

@@ -1,6 +1,7 @@
 # Dropshipping — das Betriebshandbuch
 
-Mehrere Marken per Dropshipping, Zielmarkt **Deutschland**, alles auf Deutsch.
+Dropshipping-Marken, Zielmarkt **Deutschland**, alles auf Deutsch. Aktuell läuft **eine** Marke
+(§ 7) — die Regeln hier sind trotzdem markenunabhängig geschrieben.
 Firmendaten, Rechtsform, § 19 UStG und die Grenzen stehen in `work\CLAUDE.md` und gelten hier
 unverändert. **Für Markenarbeit gilt immer die `CLAUDE.md` der Marke, nicht diese Datei.**
 
@@ -98,11 +99,11 @@ stand — der Eltern-`div.hero` trug eine eigene `min-height`. Wer nur die inner
 sieht keine Wirkung und hält die Regel für kaputt.
 ➡️ **Bei Höhen die ganze Elternkette durchgehen**, nicht nur das Element, das man vermutet.
 
-**3. Erst erzeugt, dann nachgesehen.** Für den Reise-Spender wurden KI-Bilder generiert —
-in `web/public/img/` lag längst eine **saubere 1200×1200-Aufnahme auf Creme**. Wörtlich:
+**3. Erst erzeugt, dann nachgesehen.** Für ein Produkt wurden KI-Bilder generiert — im
+Markenordner lag längst eine **saubere 1200×1200-Aufnahme auf Creme**. Wörtlich:
 *„guck doch einfach in unsere alten dateien".*
-➡️ **Vor jeder Bilderzeugung `find . -iname "*<produkt>*"` im Markenordner.** Der alte
-Website-Ordner ist ein Bildarchiv, kein Müll.
+➡️ **Vor jeder Bilderzeugung `find . -iname "*<produkt>*"` im Markenordner.** Alte Bildordner
+sind ein Archiv, kein Müll.
 
 **4. Eine Kombinierbarkeit umgestellt, ohne die Nebenwirkung zu prüfen.** Damit `WILLKOMMEN5`
 neben dem Mengenrabatt greift, wurden alle automatischen Rabatte auf `orderDiscounts: true`
@@ -174,8 +175,8 @@ das melden.
 für Bilder, `upscale_image` für Auflösung, `remove_background` fürs Freistellen).
 
 ⚠️ **Trotzdem gilt die Reihenfolge, sonst wird Geld für Vorhandenes ausgegeben:**
-1. **Im Markenordner suchen** — `find . -iname "*<produkt>*"`. `web/public/img/` enthält die
-   Bilder der alten Website, oft in 1200×1200 und besser als alles Generierte.
+1. **Im Markenordner suchen** — `find . -iname "*<produkt>*"`. Die Bildordner der Marke
+   enthalten oft Aufnahmen in 1200×1200, besser als alles Generierte.
 2. **Shopify-Dateien durchsehen.**
 3. **Erst dann erzeugen** — und immer mit einer echten Aufnahme als Vorlage (`media_import_url`
    → `medias[{role:'image'}]`), nie aus reinem Text.
@@ -207,7 +208,8 @@ Besuchern verschiedene Tarife — maßgeblich ist nur die eigene Kasse).
 | `store-start` | neuen Store starten, Reihenfolge, was Zeitverschwendung ist |
 | ~~`website-bauen`~~ | ⛔ **überholt** — es gibt keine eigenen Websites mehr. Nicht laden |
 
-Markenskills liegen im Markenordner: `ordvik-ads`, `ordvik-research`.
+**Markeneigene Skills gibt es derzeit keine.** Wer einen anlegt, legt ihn in den Markenordner —
+und pflegt ihn mit. ⚠️ Ein veralteter Skill verteilt seinen Stand aktiv weiter (siehe § 9).
 
 ---
 
@@ -239,14 +241,15 @@ Nicht ungefragt prüfen, nicht als Blocker melden.
 7. **Conversion-Ausbau** — siehe § 4.
 8. **Domain verbinden**: `A @ → 23.227.38.65`, `CNAME www → shops.myshopify.com`.
    ⚠️ **MX-Einträge nicht anfassen**, sonst sind die Kundenmails und die Impressumsadresse tot.
-9. **Launch-Prüfung** nach Skill `launch-pruefung`, Bericht nach `plan\qa-review.md`.
+9. **Launch-Prüfung** nach Skill `launch-pruefung`, Bericht in die Launch-Checkliste der Marke.
    Erst wenn alles grün ist: Passwortschutz aus.
 
 ---
 
 ## 4. Conversion — was nachweislich wirkt
 
-Alles hier ist belegt, nicht geraten. Quellen: `10_MARKEN\Ordvik\research\`.
+Alles hier ist belegt, nicht geraten — gemessen in echten Shops, echten Warenkörben und echten
+Bewertungen. Die Belege je Marke liegen in deren Rechercheunterlagen.
 
 **Die Reihenfolge der Hebel, größter zuerst:**
 
@@ -266,9 +269,10 @@ Alles hier ist belegt, nicht geraten. Quellen: `10_MARKEN\Ordvik\research\`.
    beiden Zeitfenster (Wischentscheidung und Hook als Einheit) auseinandergehalten.
 4. **Preis-Bringschuld.** Wer über dem Amazon-Feld liegt, muss es auf der Seite einlösen. Wo das
    nicht geht, gehört der Artikel überprüft, nicht beworben.
-5. **Ehrlichkeit als Position.** Der unbesetzte Vertrauens-Claim der Nische ist
-   **echte cm-Maße + Reißverschlussqualität**. Sieben von acht Kundeneinwänden sind Waren- und
-   Logistikprobleme, keine Textprobleme — **kein Hook löst davon einen.**
+5. **Ehrlichkeit als Position.** Der unbesetzte Vertrauens-Claim ist fast immer derselbe:
+   **echte Zentimeter und echte Materialangaben statt Behauptungen.** Sieben von acht
+   Kundeneinwänden sind Waren- und Logistikprobleme, keine Textprobleme — **kein Hook löst
+   davon einen.**
 
 **Bildregeln — dreimal am selben Tag angemahnt, deshalb hier festgeschrieben:**
 
@@ -278,10 +282,10 @@ Alles hier ist belegt, nicht geraten. Quellen: `10_MARKEN\Ordvik\research\`.
   **nie** globaler Weiß-Austausch, sonst verschwinden helle Produktteile.
 - **Nach dem Umstellen Produktpixel gegenprüfen.** Stichproben vorher/nachher; Abweichungen von
   1–2 Einheiten sind JPEG-Rauschen, alles darüber ist ein Eingriff am Produkt.
-- **Erst im Archiv suchen, dann erzeugen.** `web/public/img/` enthält die Bilder der alten
-  Website in 1200×1200 — oft besser als alles Generierte.
-- ⛔ **KI-Umfärbungen driften.** Beim Reise-Spender erfand ein Versuch eine glatte Schraubflasche
-  statt der vier Drucklaschen — ein anderes Produkt. **Bei Abweichung verwerfen, nicht
+- **Erst im Archiv suchen, dann erzeugen.** Die Bildordner der Marke enthalten oft Aufnahmen in
+  1200×1200 — meist besser als alles Generierte.
+- ⛔ **KI-Umfärbungen driften.** Ein Versuch erfand einmal eine glatte Schraubflasche statt der
+  vier Drucklaschen des Originals — ein anderes Produkt. **Bei Abweichung verwerfen, nicht
   ausbessern**, und das Ergebnis als KI-Bild kennzeichnen.
 - **Jedes Lieferantenbild einzeln ansehen**, nicht zählen. Gefunden wurden bisher: englische
   Werbetexte, Wasserzeichen, „Leakproof", „60 % storage space", ein fremdes Markenlogo.
@@ -315,7 +319,8 @@ leere Platzhalter fallen sofort auf und kosten mehr Vertrauen, als sie bringen.
 - **Inventar wird nicht verfolgt.** Mit Verfolgung schaltet Shopify nach dem gesetzten Bestand
   still auf „ausverkauft", obwohl beliebig nachbestellt werden kann.
 - **Versand nur Deutschland**, kostenlos. EU-weit zöge OSS ab 10.000 € und GPSR/EPR je Land nach
-  sich. *(Ordvik: 6–13 Tage. Andere Marken 10–15 Werktage — maßgeblich ist die Marken-Datei.)*
+  sich. *(Die Lieferzeit steht in der Marken-Datei und muss überall im Shop gleich stehen —
+  Produktseite, FAQ, Ankündigungsleiste, Versandrichtlinie.)*
 - ⛔ **In DSers niemals „Push to Shopify".** Ein manueller Push hat Preise auf Einkaufspreise
   gesetzt und alle Varianten-IDs neu vergeben. Die Preisautomatik steht auf **„Nichts tun"** —
   so lassen.
@@ -349,16 +354,17 @@ raten — etwa Elektro ohne WEEE zu verkaufen.
 
 ## 7. Die Marken
 
+**Es gibt genau eine Marke.**
+
 | Marke | Ordner | Shopify-Handle | Stand |
 |---|---|---|---|
-| **Ordvik** — Reise-Organizer, Taschen | `10_MARKEN\Ordvik` | `ordvik-store` | live |
-| **Katzenkorb** — Kratzkorb für Katzen | `10_MARKEN\Katzenkorb` | ⬜ noch keiner | **im Aufbau seit 13.08.2026** |
+| **Katzenkorb** — Kratzkorb für Katzen | `10_MARKEN\Katzenkorb` | `w1yc0q-6q` | **live** — Details in der Marken-`CLAUDE.md` |
 
-⛔ **Sipra und Kelnora sind gelöscht** und werden nicht zurückgeholt — auch nicht teilweise, auch
-nicht als Vorlage.
+⛔ **Ordvik, Sipra und Kelnora sind gelöscht** (Ordvik am 16.08.2026, 367 Dateien) und werden
+nicht zurückgeholt — auch nicht teilweise, auch nicht als Vorlage.
 
-⛔ **Aufgegebene Namen — nicht wiederbeleben:** Kurogane, Lyftra, NORDWOLKE, OVANDA, Mysvik,
-Kvistra, Sipra, Kelnora, Fokuwa.
+⛔ **Aufgegebene Namen — nicht wiederbeleben:** Ordvik, Kurogane, Lyftra, NORDWOLKE, OVANDA,
+Mysvik, Kvistra, Sipra, Kelnora, Fokuwa.
 
 ⚠️ **Fokuwa wurde am 13.08.2026 für die Katzenkorb-Marke geprüft und verworfen** — nicht wegen
 der alten Sperrliste, sondern wegen `EM 018313728 „FUKUMARU"` (Kl. 20, Wortlaut „Kratzbäume für
@@ -367,21 +373,17 @@ Katzen", Kategorieführer auf amazon.de). Bericht:
 Benjamin besitzt weiterhin `fokuwa.de`, die Social-Handles und eine LUCID/WEEE/BattG-Registrierung
 als **Elektro**marke — der Name ist also verfügbar, aber für Heimtiermöbel ungeeignet.
 
-📌 **Fund zur offenen Store-Frage:** Im Kontenregister steht ein **aktiver Shopify-Store
-`w1yc0q-6q`** unter Fokuwa. Das ist einer der Stores aus `[OFFEN: welche werden noch
-abgerechnet]` — **ab 14.10.2026 36 €/Monat**.
-
 ⚠️ **Die Shopify-Stores der gelöschten Marken existieren möglicherweise weiter** — ein gelöschter
 Ordner kündigt keinen Store. `[OFFEN: prüfen, welche Stores noch abgerechnet werden, bevor am
 14.10.2026 der 36-€-Tarif greift]`
 
-⏰ **Ab 14.10.2026 kosten die Stores 36 €/Monat** statt 1 €. Bis dahin muss verkauft werden oder
-die Entscheidung fallen.
+⏰ **Ab 14.10.2026 kosten die Stores 36 €/Monat** statt 1 €. Das gilt **je Store**, auch für die
+der aufgegebenen Marken. Bis dahin muss verkauft werden oder die Entscheidung fallen.
 ⚠️ **Der Ur-Store `marlo-ordna` / `idgfpn-54` ist eingefroren** (war Advanced, 384 €/Monat).
 Nicht anfassen, nicht reaktivieren.
 
-**Produkt- und Varianten-IDs stehen in der `CLAUDE.md` von Ordvik**, nicht hier — sie ändern sich
-und dürfen nicht an zwei Stellen stehen.
+**Produkt- und Varianten-IDs stehen in der `CLAUDE.md` von Katzenkorb**, nicht hier — sie ändern
+sich und dürfen nicht an zwei Stellen stehen.
 
 ---
 
@@ -391,19 +393,22 @@ und dürfen nicht an zwei Stellen stehen.
 - Business-Portfolio **`1760415518470831`** (`bnjmn.business0`) — am 15.08.2026 im Konto gemessen.
   ⛔ Die früher notierte ID `1391439959572545` („Zänker Brands") **leitet dorthin um**; die
   Notiz „Konto ohne Adminrechte" gilt für das aktive Portfolio **nicht**.
-- Werbekonto **Ordvik `1059216810416062`**. Für Katzenkorb existiert **keines**.
+- Werbekonto **`1059216810416062`** — trägt noch den Namen der aufgegebenen Marke **Ordvik** und
+  ist das **einzige** im Portfolio. Für Katzenkorb existiert **keines**.
+  ⛔ Ein Werbekonto lässt sich nicht mehr aus einem Portfolio entfernen. Es bleibt, wie es ist.
 - **Seiten im Portfolio, Stand 16.08.2026: nur noch `Fokuwa` (`61593237397220`).** Ordvik und
   sipra.shop wurden entfernt — Entscheidung des Inhabers, beide Marken sind aufgegeben.
-  ⚠️ Das Werbekonto Ordvik liegt weiter im Portfolio, seine Seite nicht mehr.
+  ⚠️ Das Werbekonto liegt weiter im Portfolio, die Ordvik-Seite nicht mehr.
 - **Meta-Ads-MCP (offiziell): `https://mcp.facebook.com/ads`** — Claude Code ist unterstützt,
   eingetragen als `meta-ads`. Berechtigungsstufe **nur lesen**. Details im Skill `meta-setup`.
-- Pixel: Ordvik **`2475060593004232`**.
-  ⛔ Die alte Ordvik-ID `1695156551761856` ist **tot** — nicht wiederbeleben.
+- Pixel **`2475060593004232`** — angelegt für Ordvik, existiert weiter und ist das einzige.
+  ⛔ Die ältere ID `1695156551761856` ist **tot** — nicht wiederbeleben.
 - Der Assistent legt **keine Kampagnen an, zahlt nichts, bestätigt kein OAuth.**
 - **§ 13b UStG** trifft Meta, Shopify (Irland) und jedes Auslandsabo. Ohne USt-IdNr. schlägt der
   Anbieter 19 % auf **und** die Schuld besteht trotzdem → Doppelbelastung ohne Vorsteuerabzug.
 
-**DSers** — verbunden ist `jn0udw-04` (das ist Ordvik unter dem Ur-Handle, **nicht löschen**).
+**DSers** — verbunden ist `jn0udw-04` (der Store der aufgegebenen Marke Ordvik unter dem
+Ur-Handle — **die Verbindung besteht weiter und wird nicht gelöscht**).
 ⛔ Die Bestands-Automatik ist eine Bezahlfunktion (19,90 $/Monat). Alle Regeln stehen auf
 „Nichts tun". Kein Abo ohne Freigabe.
 `[OFFEN: der zweite verbundene Store `pnucva-jn` gehörte zu Kelnora — Verbindung prüfen und lösen]`
@@ -421,14 +426,14 @@ und dürfen nicht an zwei Stellen stehen.
 | **Was gilt** — Regeln, Verbote, IDs, Preise | `CLAUDE.md` der Marke | **immer** |
 | **Wie man etwas macht** — Handgriffe, Fallen | **Skill** in `.claude\skills\` | nur beim Thema |
 | **Was passiert ist** — Verlauf, Begründungen | `LOG.md` | auf Nachfrage |
-| **Was noch zu tun ist** | `01_TODO.md` / `00_LAUNCH-CHECKLISTE.md` | auf Nachfrage |
+| **Was noch zu tun ist** | die Launch-Checkliste der Marke | auf Nachfrage |
 
 ### 🔑 Selbstpflege ist Pflicht, nicht Kür — am selben Tag
 
 **Am Ende jeder Sitzung, ohne Aufforderung:**
 
 1. **Geänderte Fakten nachziehen** — Zahl, ID, Status, Preis. In der Marken-`CLAUDE.md` **und**
-   in `unit-economics.md`.
+   in der Unit-Economics-Datei der Marke.
 2. **Erledigtes entfernen**, nicht durchstreichen. Diese Dateien beschreiben, *was gilt*.
 3. **Drei Zeilen ins `LOG.md`** — was passiert ist und warum.
 4. **Widerlegtes löschen.** Eine überholte Zeile neben ihrer Korrektur ist schlimmer als keine
@@ -439,9 +444,9 @@ und dürfen nicht an zwei Stellen stehen.
 ⚠️ **Ein veralteter Skill ist gefährlicher als eine veraltete Notiz** — er lädt sich selbst und
 verteilt seinen Stand aktiv weiter.
 
-⚠️ **Warum das nicht optional ist:** `unit-economics.md` war einmal vier Tage überholt, obwohl sie
-„einzige Quelle" heißt. Der Deckungsbeitrag stand 16 € zu niedrig, und daraus folgte die falsche
-Aussage „Werbung rechnet sich nicht".
+⚠️ **Warum das nicht optional ist:** Eine Unit-Economics-Datei war einmal vier Tage überholt,
+obwohl sie „einzige Quelle" heißt. Der Deckungsbeitrag stand 16 € zu niedrig, und daraus folgte
+die falsche Aussage „Werbung rechnet sich nicht".
 
 ---
 
@@ -449,9 +454,8 @@ Aussage „Werbung rechnet sich nicht".
 
 | Ordner | Inhalt |
 |---|---|
-| `00_FIRMA\` | alles Firmenweite. **Einstieg: `00_FIRMA\00_COCKPIT.md`**, Arbeitsregeln R1–R14 in `04_ARBEITSREGELN.md`, Rechtstext-Master, Vorlagen |
-| `10_MARKEN\Ordvik\` | die laufende Marke — Einstieg `CLAUDE.md`, Historie `LOG.md` |
-| `10_MARKEN\Katzenkorb\` | die neue Marke, im Aufbau — Einstieg `CLAUDE.md` |
+| `00_FIRMA\` | alles Firmenweite — Stammdaten, Fristen, Kontenregister, Arbeitsregeln R1–R14 in `04_ARBEITSREGELN.md`, Rechtstext-Master, Vorlagen |
+| `10_MARKEN\Katzenkorb\` | die einzige Marke — Einstieg `CLAUDE.md`, Historie `LOG.md` |
 | `.claude\skills\` | die Skills, die sich beim Thema selbst laden |
 
 ## 11. Offen
@@ -459,5 +463,3 @@ Aussage „Werbung rechnet sich nicht".
 1. **Eigene Produktfotos** — der größte Qualitätshebel, und zugleich ein Margenthema.
 2. **Welche Shopify-Stores laufen noch?** Die Ordner der aufgegebenen Marken sind gelöscht, die
    Stores dadurch nicht. Vor dem 14.10.2026 klären, sonst kosten sie je 36 €/Monat.
-3. `[OFFEN: Kurswechsel zu bezahlten Anzeigen — im Ordvik-`LOG.md` vermerkt, in keiner `CLAUDE.md`
-   nachgezogen. Dort gilt weiterhin „nur organische Reichweite" vom 03.08.2026.]`

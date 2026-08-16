@@ -202,7 +202,7 @@ Rechnungstext und das `Purchase`-Event.
 | ⬜ | **Lieferant anfragen** | Text liegt in `01_LIEFERANTEN-ANFRAGE.md`. Ohne DDP-Preis ist 59,95 € angenommen, nicht gerechnet |
 | ⬜ | **CJdropshipping-Login** | einziger unerforschter Kandidat mit deutschem Lager |
 | ⬜ | **Passwortschutz aus** | erst wenn diese Liste grün ist |
-| ⬜ | **Store `pnucva-jn` (Kelnora)** | läuft noch, fünf NORDWOLKE-Produkte aktiv, ab 14.10. 36 €/Monat |
+| ⬜ | **Store `pnucva-jn`** | Store einer aufgegebenen Marke, läuft noch mit fünf aktiven Produkten — ab 14.10. 36 €/Monat |
 
 ### 🔴 Der Widerspruch, den ich bewusst nicht gebaut habe
 
