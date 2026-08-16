@@ -1,0 +1,151 @@
+{%- comment -%}
+  Bildcollage mit Textfeld (v30, 17.09.2026), wie „Die Katzen lieben es, wir lieben
+  es!" in der Vorlage: links fuenf Fotos (zwei oben, zwei unten, eins hoch rechts),
+  rechts ein hellgrauer Kasten mit Ueberschrift, Satz und Sand-Knopf.
+  Die Bilder sind Bloecke; bei weniger als fuenf faellt die Collage auf ein Raster zurueck.
+{%- endcomment -%}
+{%- assign bilder = section.blocks | where: 'type', 'bild' -%}
+<section class="kkcol">
+  <div class="kk-innen">
+    <div class="kkcol__innen">
+      <div class="kkcol__bilder kkcol__bilder--{{ bilder.size }}">
+        {%- for block in bilder -%}
+          <div class="kkcol__bild kkcol__bild--{{ forloop.index }}" {{ block.shopify_attributes }}>
+            {%- if block.settings.bild != blank -%}
+              {{ block.settings.bild | image_url: width: 1000 | image_tag: loading: 'lazy', widths: '300, 500, 700, 1000', sizes: '(max-width: 749px) 50vw, 340px', alt: block.settings.alt }}
+            {%- elsif block.settings.bild_url != blank -%}
+              {%- render 'kk-bild-satz', url: block.settings.bild_url, alt: block.settings.alt, sizes: '(max-width: 749px) 50vw, 33vw', widths: '300,400,600,800,1000', max: 1000, width: 700, height: 700 -%}
+            {%- endif -%}
+          </div>
+        {%- endfor -%}
+      </div>
+      <div class="kkcol__text">
+        <h2 class="kk-titel-gross kkcol__titel">{{ section.settings.titel | replace: '<p>', '' | replace: '</p>', '' }}</h2>
+        {%- if section.settings.text != blank -%}
+          <div class="kkcol__satz">{{ section.settings.text }}</div>
+        {%- endif -%}
+        {%- if section.settings.cta_label != blank -%}
+          <a class="kk-knopf kk-knopf--sand kkcol__knopf" href="{{ section.settings.cta_link | default: '/collections/shop' }}">{{ section.settings.cta_label }}</a>
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+</section>
+
+{% stylesheet %}
+  .kkcol {
+    padding-block: 1.25rem;
+    font-family: var(--kk-schrift, inherit);
+  }
+
+  .kkcol__innen {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+    background: var(--kk-flaeche, #eff3ee);
+    border-radius: var(--kk-radius, 6px);
+    overflow: hidden;
+  }
+
+  .kkcol__bilder {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr 1.6fr;
+    grid-template-rows: 1fr 1.5fr;
+    gap: 10px;
+  }
+
+  .kkcol__bild {
+    overflow: hidden;
+    background: #e8e5df;
+  }
+
+  .kkcol__bild img {
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .kkcol__bilder--5 .kkcol__bild--1 { grid-column: 1; grid-row: 1; }
+  .kkcol__bilder--5 .kkcol__bild--2 { grid-column: 2; grid-row: 1; }
+  .kkcol__bilder--5 .kkcol__bild--3 { grid-column: 1; grid-row: 2; }
+  .kkcol__bilder--5 .kkcol__bild--4 { grid-column: 2; grid-row: 2; }
+  .kkcol__bilder--5 .kkcol__bild--5 { grid-column: 3; grid-row: 1 / 3; }
+
+  .kkcol__bilder--4 .kkcol__bild--4 { grid-column: 3; grid-row: 1 / 3; }
+
+  .kkcol__bilder--3,
+  .kkcol__bilder--2,
+  .kkcol__bilder--1 {
+    grid-template-columns: repeat(auto-fit, minmax(0, 1fr));
+    grid-template-rows: auto;
+  }
+
+  .kkcol__text {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 1.25rem;
+    padding: 3rem 2.5rem;
+  }
+
+  .kkcol__titel {
+    font-size: clamp(1.75rem, 2.8vw, 2.5rem);
+    line-height: 1.25;
+  }
+
+  .kkcol__satz {
+    color: var(--kk-text-2);
+    font-size: 0.9375rem;
+    line-height: 1.6;
+  }
+
+  .kkcol__satz p { margin: 0; }
+  .kkcol__satz strong { color: var(--kk-text); }
+  .kkcol__satz a { color: var(--kk-text); text-underline-offset: 0.2em; }
+
+  .kkcol__knopf {
+    align-self: flex-start;
+  }
+
+  @media screen and (max-width: 989px) {
+    .kkcol__innen { grid-template-columns: 1fr; }
+    .kkcol__text { padding: 2rem 1.5rem; }
+  }
+
+  @media screen and (max-width: 749px) {
+    .kkcol__bilder { gap: 6px; grid-template-columns: 1fr 1fr; grid-template-rows: auto; }
+    .kkcol__bilder--5 .kkcol__bild--5 { grid-column: 1 / 3; grid-row: 1; aspect-ratio: 16 / 10; }
+    .kkcol__bilder--5 .kkcol__bild--1,
+    .kkcol__bilder--5 .kkcol__bild--2 { grid-column: auto; grid-row: 2; aspect-ratio: 1; }
+    .kkcol__bilder--5 .kkcol__bild--3,
+    .kkcol__bilder--5 .kkcol__bild--4 { display: none; }
+    .kkcol__text { padding: 1.75rem 1.25rem; gap: 1rem; }
+    .kkcol__knopf { align-self: stretch; }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Collage mit Text (Fokuwa)",
+  "tag": "section",
+  "settings": [
+    { "type": "richtext", "id": "titel", "label": "Überschrift (fett = strong)", "default": "<p><strong>Die Katzen lieben es,</strong> wir lieben es!</p>" },
+    { "type": "richtext", "id": "text", "label": "Satz", "default": "<p><strong>Über 100 Katzen</strong> in Deutschland, Österreich und der Schweiz haben ihren Platz schon gefunden.</p>" },
+    { "type": "text", "id": "cta_label", "label": "Knopf", "default": "Produkte entdecken" },
+    { "type": "url", "id": "cta_link", "label": "Ziel" }
+  ],
+  "blocks": [
+    {
+      "type": "bild",
+      "name": "Bild",
+      "settings": [
+        { "type": "image_picker", "id": "bild", "label": "Bild" },
+        { "type": "text", "id": "bild_url", "label": "Bild als Adresse (Rückfall)" },
+        { "type": "text", "id": "alt", "label": "Bildbeschreibung" }
+      ]
+    }
+  ],
+  "max_blocks": 5,
+  "presets": [{ "name": "Collage mit Text (Fokuwa)" }]
+}
+{% endschema %}

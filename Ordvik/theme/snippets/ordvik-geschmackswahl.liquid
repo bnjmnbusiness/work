@@ -1,0 +1,18 @@
+{%- comment -%} Geschmacksraster mit Zaehler. Zeigt nur lieferbare Varianten. {%- endcomment -%}
+<div class="ok-wahl" data-ok-wahl>
+  {%- for kv in kp.variants -%}
+    {%- unless kv.available -%}{%- continue -%}{%- endunless -%}
+    <div class="ok-wahl__karte" data-ok-sorte="{{ kv.title | escape }}" style="--ok-sorte: {{ kv.metafields.ordvik.farbe.value | default: '#EBDFCC' }};">
+      <div class="ok-wahl__bild">{%- if kv.image -%}{{ kv.image | image_url: width: 300 | image_tag: loading: 'lazy', widths: '150, 300', sizes: '140px', alt: kv.title }}{%- endif -%}</div>
+      <div>
+        <p class="ok-wahl__name">{{ kv.title }}</p>
+        {%- if kv.metafields.ordvik.profil != blank -%}<p class="ok-wahl__profil">{{ kv.metafields.ordvik.profil.value }}</p>{%- endif -%}
+      </div>
+      <div class="ok-zaehler">
+        <button type="button" data-ok-weniger aria-label="{{ kv.title }} weniger">&minus;</button>
+        <span data-ok-zahlsorte aria-live="polite">0</span>
+        <button type="button" data-ok-mehr aria-label="{{ kv.title }} mehr">+</button>
+      </div>
+    </div>
+  {%- endfor -%}
+</div>

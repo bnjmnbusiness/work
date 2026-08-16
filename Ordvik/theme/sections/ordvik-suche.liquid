@@ -1,0 +1,23 @@
+<section class="ok-sec ok-ton-creme" {% render 'ordvik-abstand', oben: 80, unten: 112 %}>
+  <div class="ok-wrap">
+    <p class="ok-auge">Suche</p>
+    <h1 class="ok-d2">Was suchst du?</h1>
+    <form action="{{ routes.search_url }}" method="get" class="ok-formular" role="search" style="max-width: 640px;">
+      <label>Suchbegriff<input class="ok-feld" type="search" name="q" value="{{ search.terms | escape }}" autocomplete="off"></label>
+      <input type="hidden" name="type" value="product">
+      <div><button class="ok-btn" type="submit">Suchen</button></div>
+    </form>
+    {%- if search.performed -%}
+      <p class="ok-lead">{{ search.results_count }} Treffer für „{{ search.terms | escape }}“</p>
+      <div class="ok-karten ok-abstand-oben" style="--ok-spalten: 4;">
+        {%- for r in search.results -%}
+          {%- if r.object_type == 'product' -%}{%- unless r.tags contains 'versteckt' -%}{% render 'ordvik-karte', p: r %}{%- endunless -%}{%- endif -%}
+        {%- endfor -%}
+      </div>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{ "name": "Ordvik Suche", "settings": [] }
+{% endschema %}

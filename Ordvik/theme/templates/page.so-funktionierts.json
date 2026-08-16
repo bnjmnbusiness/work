@@ -1,0 +1,36 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "intro": { "type": "ordvik-text", "settings": { "ton": "dunkel", "mitte": true, "breite": "860", "auge": "So funktioniert's", "titel": "Holz, Metall,", "titel_akzent": "ein Aromakern.", "text": "<p>Der Aroma-Stick hat keine Elektronik und keinen Tank. Du ziehst Luft durch einen Kern und schmeckst das Aroma. Das ist alles.</p>", "knopf_text": "", "knopf_link": "", "oben": 104, "unten": 104 } },
+    "schritte": {
+      "type": "ordvik-schritte",
+      "blocks": {
+        "s1": { "type": "schritt", "settings": { "titel": "Kern einsetzen", "text": "Mundstück abziehen, Aromakern hineinlegen, Mundstück wieder aufsetzen." } },
+        "s2": { "type": "schritt", "settings": { "titel": "Ziehen", "text": "Luft durch den Stick, wie du es kennst. Kein Knopf, kein Laden, kein Warten." } },
+        "s3": { "type": "schritt", "settings": { "titel": "Kern wechseln", "text": "Wenn das Aroma nachlässt, kommt der nächste Kern rein. Der Stick bleibt." } }
+      },
+      "block_order": ["s1", "s2", "s3"],
+      "settings": { "ton": "creme", "mitte": false, "auge": "In drei Handgriffen", "titel": "Einmal zeigen.", "titel_akzent": "Dann kannst du es.", "text": "", "oben": 104, "unten": 104 }
+    },
+    "geraet": {
+      "type": "ordvik-split",
+      "blocks": {
+        "g1": { "type": "punkt", "settings": { "text": "Zwei Hölzer: hell mit silbernem, dunkel mit schwarzem Mundstück" } },
+        "g2": { "type": "punkt", "settings": { "text": "Drei Kerne je Beutel, fünf Geschmäcker zur Wahl" } },
+        "g3": { "type": "punkt", "settings": { "text": "Kein Verbrauch außer den Kernen" } }
+      },
+      "block_order": ["g1", "g2", "g3"],
+      "settings": { "ton": "sand", "auge": "Warum ein Stick", "titel": "Die Hand kennt", "titel_akzent": "den Weg.", "text": "<p>Zur Packung, zum Feuerzeug, zum Mund. Wer aufhört, hört mit dem Nikotin auf, aber nicht mit der Bewegung. Der Stick gibt der Hand etwas zu tun.</p>", "knopf_text": "Zum Aroma-Stick", "knopf_link": "shopify://products/ordvik-aroma-stick", "produkt": "ordvik-aroma-stick", "bild_nr": 1, "format": "4 / 3", "bild_rechts": true, "oben": 104, "unten": 104 }
+    },
+    "sorten": { "type": "ordvik-geschmaecker", "settings": { "produkt": "ordvik-aromakerne", "ton": "creme", "auge": "Fünf Aromen", "titel": "Fünf Geschmäcker.", "titel_akzent": "Einer wird deiner.", "text": "", "knopf_text": "Alle Kerne", "knopf_link": "shopify://collections/kerne", "oben": 104, "unten": 104 } }
+  },
+  "order": ["intro", "schritte", "geraet", "sorten"]
+}

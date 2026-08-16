@@ -1,0 +1,13 @@
+<article class="ok-sec ok-ton-creme" {% render 'ordvik-abstand', oben: 80, unten: 112 %}>
+  <div class="ok-wrap" style="max-width: 780px;">
+    <p class="ok-auge">{{ article.published_at | date: '%d.%m.%Y' }}</p>
+    <h1 class="ok-d2">{{ article.title }}</h1>
+    {%- if article.image -%}<div class="ok-split__bild ok-abstand-oben">{{ article.image | image_url: width: 1400 | image_tag: loading: 'lazy', sizes: '(min-width: 800px) 780px, 100vw', alt: article.image.alt }}</div>{%- endif -%}
+    <div class="ok-rte ok-abstand-oben">{{ article.content }}</div>
+    <div class="ok-aktionen"><a class="ok-link" href="{{ blog.url }}">Alle Beiträge</a></div>
+  </div>
+</article>
+
+{% schema %}
+{ "name": "Ordvik Artikel", "settings": [] }
+{% endschema %}

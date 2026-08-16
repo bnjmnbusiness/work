@@ -26,6 +26,7 @@ entstanden, den ich am 01.08.2026 aufgeräumt habe.
 | Wofür | Ordner öffnen |
 |---|---|
 | Marke **Katzenkorb** | `work\Arbeit\07_Dropshipping\10_MARKEN\Katzenkorb` |
+| Marke **Ordvik** | `work\Ordvik` |
 | Markenübergreifend, Firma, Recht, Finanzen | `work\Arbeit\07_Dropshipping` |
 | Alles quer über `Arbeit` hinweg | `work\Arbeit` |
 

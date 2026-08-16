@@ -1,0 +1,229 @@
+/* ═══ Warenkorb mit Wortmarke und Ladehinweis, v37 (25.09.2026) ═══════════════
+   Inhaber: „Auch warenkorb soll wortmarke enthalten ubd ansprechend aussehen" und
+   „es dauert viel zu lange, bis der Checkout und auch der Warenkorb geöffnet werden".
+   Lädt nach kk-hell.css (layout/theme.liquid), gleiche Spezifität gewinnt hier. */
+
+/* ── Kopf: Wortmarke links, feiner Strich, Titel mit Anzahl, Schliessen rechts ── */
+#cart-drawer .kkwk__kopf {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 14px 12px 20px;
+  background: var(--kk-bg);
+  border-block-end: 1px solid var(--kk-linie);
+}
+
+#cart-drawer .kkwk__kopf-links {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-inline-size: 0;
+}
+
+#cart-drawer .kkwk__marke {
+  display: block;
+  block-size: 20px;
+  inline-size: auto;
+  flex: 0 0 auto;
+}
+
+#cart-drawer .kkwk__titel {
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--kk-text-2);
+  white-space: nowrap;
+}
+
+/* Statt der Tasche aus kk-hell.css ein feiner Strich zwischen Marke und Titel */
+#cart-drawer .kkwk__titel::before {
+  inline-size: 1px;
+  block-size: 18px;
+  background: var(--kk-linie-2);
+}
+
+#cart-drawer .kkwk__kopf .theme-drawer__close-button {
+  flex: 0 0 auto;
+}
+
+@media (max-width: 380px) {
+  #cart-drawer .kkwk__marke { block-size: 17px; }
+  #cart-drawer .kkwk__kopf-links { gap: 10px; }
+}
+
+/* ── Zusagen als ruhige Plaketten mit grünem Symbol ── */
+#cart-drawer .kkwk__zeile {
+  gap: 8px;
+  padding: 10px 16px;
+  background: var(--kk-bg);
+}
+
+#cart-drawer .kkwk__zeile span {
+  padding: 5px 11px;
+  background: #fff;
+  border: 1px solid var(--kk-linie);
+  border-radius: var(--kk-pille);
+  color: var(--kk-text);
+}
+
+#cart-drawer .kkwk__zeile svg {
+  color: var(--kk-gruen);
+}
+
+/* ── Artikel: weichere Bildecken ── */
+#cart-drawer .cart-items__media-container,
+#cart-drawer .cart-items__media img {
+  border-radius: 10px;
+}
+
+/* ── Summe: eigene Fläche in warmem Weiss, Ersparnis als grüne Plakette ── */
+#cart-drawer .cart-drawer__summary {
+  background: var(--kk-bg);
+  border-block-start: 1px solid var(--kk-linie);
+  mask-image: none;
+}
+
+#cart-drawer .kkwk__sparen-wert {
+  padding: 3px 10px;
+  background: var(--kk-gruen-hell);
+  color: var(--kk-gruen);
+  border-radius: var(--kk-pille);
+  font-weight: 700;
+}
+
+#cart-drawer .cart__checkout-button {
+  border-radius: 10px;
+  box-shadow: 0 6px 18px rgba(47, 94, 72, 0.26);
+}
+
+/* Kasse wird geöffnet: der Knopf dreht, statt still zu warten */
+.cart__checkout-button.kkwk--unterwegs {
+  pointer-events: none;
+  opacity: 0.94;
+}
+
+.cart__checkout-button.kkwk--unterwegs::after {
+  content: '';
+  display: inline-block;
+  inline-size: 16px;
+  block-size: 16px;
+  margin-inline-start: 10px;
+  vertical-align: -3px;
+  border: 2px solid rgba(255, 255, 255, 0.45);
+  border-block-start-color: #fff;
+  border-radius: 50%;
+  animation: kkwk-dreh 0.7s linear infinite;
+}
+
+/* ── Ladehinweis: die Schublade ist sofort offen, bis der Artikel drin ist ── */
+/* Beim Laden bleibt nur der Kopf mit der Wortmarke stehen; der alte oder leere Inhalt
+   darunter scheint sonst durch („Dein Warenkorb ist leer" neben „Wird in den Warenkorb gelegt"). */
+#cart-drawer[data-kk-laedt] cart-items-component {
+  visibility: hidden;
+}
+
+#cart-drawer .kkwk__laden {
+  position: absolute;
+  inset: 62px 0 0 0;
+  z-index: 20;
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  background: var(--kk-bg);
+  color: var(--kk-text);
+  font-family: var(--kk-schrift);
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+
+#cart-drawer[data-kk-laedt] .kkwk__laden {
+  display: flex;
+}
+
+#cart-drawer .kkwk__laden-kreis {
+  inline-size: 30px;
+  block-size: 30px;
+  border: 3px solid var(--kk-gruen-hell);
+  border-block-start-color: var(--kk-gruen);
+  border-radius: 50%;
+  animation: kkwk-dreh 0.8s linear infinite;
+}
+
+@keyframes kkwk-dreh {
+  to { transform: rotate(360deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #cart-drawer .kkwk__laden-kreis,
+  .cart__checkout-button.kkwk--unterwegs::after { animation-duration: 2s; }
+}
+
+/* ── Vorschau im Ladehinweis, v40 (26.09.2026) ──
+   Inhaber: „es dauert immer noch viel zu lange, wenn ich in den Warenkorb drücke, bis es dann im Warenkorb ist“.
+   assets/kk-warenkorb.js setzt die Zeile beim Öffnen aus den Vorlagen in sections/kk-produkt.liquid ein, mit
+   denselben Klassen wie die echte Zeile; hier nur, was außerhalb von cart-drawer-component fehlt. Der Kasten
+   beginnt unter dem Kopf, genau dort, wo der echte Inhalt beginnt. Darunter dreht leise der Hinweis. */
+#cart-drawer[data-kk-laedt] .kkwk__laden[data-kk-mit-vorschau] {
+  --cart-drawer-padding: var(--theme-drawer-padding);
+  --font-paragraph--line-height: 1;
+  display: block;
+  inset-block-start: 67px;
+  overflow: hidden;
+  background: #fff;
+  text-align: center;
+}
+
+#cart-drawer .kkwk__laden:not([data-kk-mit-vorschau]) .kkwk__vorschau {
+  display: none;
+}
+
+#cart-drawer .kkwk__vorschau {
+  text-align: start;
+}
+
+#cart-drawer .kkwk__laden[data-kk-mit-vorschau] .kkwk__laden-kreis,
+#cart-drawer .kkwk__laden[data-kk-mit-vorschau] .kkwk__laden-text {
+  display: inline-block;
+  vertical-align: middle;
+  margin-block-start: 18px;
+}
+
+#cart-drawer .kkwk__laden[data-kk-mit-vorschau] .kkwk__laden-kreis {
+  inline-size: 16px;
+  block-size: 16px;
+  margin-inline-end: 8px;
+  border-width: 2px;
+}
+
+#cart-drawer .kkwk__laden[data-kk-mit-vorschau] .kkwk__laden-text {
+  font-size: 0.875rem;
+  color: var(--kk-text-2);
+}
+
+/* Preis wie Horizons text-component in der echten Zeile */
+#cart-drawer .kkwk__vorschau [data-kkv='preis'] {
+  display: inline-block;
+  line-height: 1;
+}
+
+/* Titel mit Anzahl im Kopf der leeren Schublade nur während der Vorschau (snippets/cart-drawer.liquid) */
+#cart-drawer:not([data-kk-vorschau-an]) .kkwk__titel--laden {
+  display: none;
+}
+
+/* Überblenden, sobald die echte Zeile steht: der Warenkorb ist schon sichtbar, die Vorschau geht in 0,18 s aus */
+#cart-drawer[data-kk-fertig] cart-items-component {
+  visibility: visible;
+}
+
+#cart-drawer[data-kk-fertig] .kkwk__laden {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.18s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #cart-drawer[data-kk-fertig] .kkwk__laden { transition: none; }
+}

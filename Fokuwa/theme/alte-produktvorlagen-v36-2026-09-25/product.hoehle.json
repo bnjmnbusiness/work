@@ -1,0 +1,454 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */{
+  "sections": {
+    "main": {
+      "type": "product-information",
+      "blocks": {
+        "disclosures_g9mWze": {
+          "type": "disclosures",
+          "name": "t:names.disclosures",
+          "settings": {
+            "padding-block-start": 0,
+            "padding-block-end": 0,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0,
+            "heading": "Disclosures",
+            "heading_preset": "h5",
+            "open_by_default": false,
+            "icon": "caret",
+            "disclosure_heading_preset": "h6",
+            "text_color": "",
+            "dividers": true,
+            "divider_color": "{{ settings.color_palette.color2 }}"
+          },
+          "blocks": {}
+        },
+        "media-gallery": {
+          "type": "_product-media-gallery",
+          "static": true,
+          "settings": {
+            "padding-block-start": 0,
+            "padding-block-end": 0,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0,
+            "media_presentation": "carousel",
+            "media_columns": "two",
+            "image_gap": 4,
+            "large_first_image": false,
+            "icons_style": "arrow",
+            "slideshow_controls_style": "thumbnails",
+            "slideshow_mobile_controls_style": "dots",
+            "thumbnail_position": "bottom",
+            "thumbnail_width": 56,
+            "thumbnail_radius": 0,
+            "aspect_ratio": "square",
+            "constrain_to_viewport": true,
+            "media_fit": "cover",
+            "media_radius": 0,
+            "extend_media": false,
+            "zoom": true,
+            "video_loop": false,
+            "hide_variants": false
+          },
+          "blocks": {}
+        },
+        "product-details": {
+          "type": "_product-details",
+          "static": true,
+          "settings": {
+            "width": "fill",
+            "custom_width": 100,
+            "width_mobile": "fill",
+            "custom_width_mobile": 100,
+            "height": "fit",
+            "details_position": "flex-start",
+            "gap": 20,
+            "sticky_details_desktop": true,
+            "background_media": "none",
+            "background_color": "",
+            "video_position": "cover",
+            "background_image_position": "cover",
+            "border": "none",
+            "border_width": 1,
+            "border_opacity": 100,
+            "border_color": "",
+            "border_radius": 0,
+            "padding-block-start": 16,
+            "padding-block-end": 24,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0
+          },
+          "blocks": {
+            "group_icgrde": {
+              "type": "group",
+              "name": "t:names.header",
+              "settings": {
+                "padding-block-start": 0,
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0,
+                "content_direction": "column",
+                "vertical_on_mobile": true,
+                "horizontal_alignment": "flex-start",
+                "vertical_alignment": "center",
+                "align_baseline": false,
+                "horizontal_alignment_flex_direction_column": "flex-start",
+                "vertical_alignment_flex_direction_column": "center",
+                "gap": 8,
+                "width": "fill",
+                "custom_width": 100,
+                "width_mobile": "fill",
+                "custom_width_mobile": 100,
+                "height": "fit",
+                "custom_height": 100,
+                "background_media": "none",
+                "background_color": "",
+                "video_position": "cover",
+                "background_image_position": "cover",
+                "toggle_overlay": false,
+                "overlay_color": "#00000026",
+                "overlay_style": "solid",
+                "gradient_direction": "to top",
+                "border": "none",
+                "border_width": 1,
+                "border_opacity": 100,
+                "border_color": "",
+                "border_radius": 0,
+                "link": "",
+                "open_in_new_tab": false,
+                "placeholder": ""
+              },
+              "blocks": {
+                "text_xrnftG": {
+                  "type": "text",
+                  "name": "t:names.product_title",
+                  "settings": {
+                    "padding-block-start": 0,
+                    "padding-block-end": 0,
+                    "padding-inline-start": 0,
+                    "padding-inline-end": 0,
+                    "text": "<h1>Rückzug Höhle</h1>",
+                    "width": "100%",
+                    "max_width": "normal",
+                    "alignment": "left",
+                    "type_preset": "h3",
+                    "font": "var(--font-body--family)",
+                    "font_size": "1rem",
+                    "line_height": "normal",
+                    "letter_spacing": "normal",
+                    "case": "none",
+                    "wrap": "pretty",
+                    "text_color": "",
+                    "background": false,
+                    "background_color": "#00000026",
+                    "corner_radius": 0
+                  },
+                  "blocks": {}
+                }
+              },
+              "block_order": [
+                "text_xrnftG"
+              ]
+            },
+            "kk_kopf": {
+              "type": "buybox-kopf",
+              "settings": {
+                "empfehlung": "",
+                "empfehlung_bild": "",
+                "bewertung_zeigen": false,
+                "bewertung_note": "",
+                "bewertung_text": "",
+                "punkte": "Geschlossen, mit einer Öffnung::hinten und oben zu, vorn der Blick auf die Tür\nSteht frei im Raum::keine Wand, keine Ecke nötig",
+                "farb_label": "",
+                "farben": "",
+                "preis_zeigen": false,
+                "preis_hinweis": "Versand in DE, AT und CH kostenlos · Bald erhältlich",
+                "preis_hinweis_stark": "kostenlos",
+                "bewertung_anker": "#bewertungen",
+                "knopf_text": "",
+                "knopf_text_kurz": "Bewerten",
+                "knopf_url": ""
+              },
+              "blocks": {}
+            },
+            "variant_picker_R3rGDr": {
+              "type": "variant-picker",
+              "settings": {
+                "padding-block-start": 0,
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0,
+                "variant_style": "buttons",
+                "show_swatches": false,
+                "option_label_text_color": "",
+                "variant_style_class": "default",
+                "custom_variant_background": "{{ settings.color_palette.background }}",
+                "custom_variant_text": "{{ settings.color_palette.foreground }}",
+                "custom_variant_border": "{{ settings.color_palette.foreground }}",
+                "selected_variant_style_class": "default",
+                "custom_selected_variant_background": "{{ settings.color_palette.foreground }}",
+                "custom_selected_variant_text": "{{ settings.color_palette.background }}",
+                "custom_selected_variant_border": "{{ settings.color_palette.foreground }}",
+                "alignment": "left"
+              },
+              "blocks": {}
+            },
+            "buy_buttons_eYQEYi": {
+              "type": "buy-buttons",
+              "settings": {
+                "padding-block-start": 0,
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0,
+                "stacking": true,
+                "text_color": "",
+                "show_pickup_availability": false,
+                "gift_card_form": true,
+                "recipient_button_style": "default",
+                "recipient_button_background": "{{ settings.color_palette.background }}",
+                "recipient_button_text": "{{ settings.color_palette.foreground }}",
+                "recipient_button_border": "{{ settings.color_palette.foreground }}",
+                "selected_recipient_button_style": "default",
+                "selected_recipient_button_background": "{{ settings.color_palette.foreground }}",
+                "selected_recipient_button_text": "{{ settings.color_palette.background }}",
+                "selected_recipient_button_border": "{{ settings.color_palette.foreground }}",
+                "input_style": "default",
+                "input_background_color": "{{ settings.color_palette.background }}",
+                "input_text_color": "{{ settings.color_palette.foreground }}",
+                "input_border_color": "{{ settings.color_palette.foreground }}",
+                "border_width": 1,
+                "border_radius": 0
+              },
+              "blocks": {
+                "quantity": {
+                  "type": "quantity",
+                  "disabled": true,
+                  "static": true,
+                  "settings": {
+                    "input_style": "default",
+                    "input_background_color": "{{ settings.color_palette.background }}",
+                    "input_text_color": "{{ settings.color_palette.foreground }}",
+                    "input_border_color": "{{ settings.color_palette.foreground }}",
+                    "border_width": 1,
+                    "border_radius": 0
+                  },
+                  "blocks": {}
+                },
+                "add-to-cart": {
+                  "type": "add-to-cart",
+                  "static": true,
+                  "settings": {
+                    "style_class": "button",
+                    "custom_button_background": "{{ settings.color_palette.foreground }}",
+                    "custom_button_text": "{{ settings.color_palette.background }}",
+                    "custom_button_border": "{{ settings.color_palette.background }}"
+                  },
+                  "blocks": {}
+                },
+                "accelerated-checkout": {
+                  "type": "accelerated-checkout",
+                  "disabled": true,
+                  "static": true,
+                  "settings": {},
+                  "blocks": {}
+                }
+              },
+              "block_order": []
+            },
+            "kk_zahlung": {
+              "type": "buybox-zahlung",
+              "settings": {
+                "show_icons": true,
+                "note": "Die Rückgabe setzt voraus, dass der Artikel sauber, vollständig und unbeschädigt ist. Dein gesetzliches Widerrufsrecht bleibt davon unberührt. Bei Zahlung mit PayPal oder Klarna gelten zusätzlich deren eigene Käuferschutzbedingungen.",
+                "ablauf": "Sofort::Bestätigung per E-Mail | 1–2 Werktage::Wir versenden | Unterwegs::Sendungsverfolgung | 5 bis 8 Tage::Paket ist da",
+                "zusagen": "zeit::Lieferung in 5 bis 8 Tagen\nversand::Versand nach Deutschland kostenlos, ohne Mindestbestellwert\nrueckgabe::45 Tage Rücknahme — sauber, trocken, vollständig und unbeschädigt zurück, ohne Angabe von Gründen. Dein Widerrufsrecht bleibt davon unberührt: 30 Tage, ohne Bedingungen."
+              },
+              "blocks": {}
+            },
+            "kk_details": {
+              "type": "buybox-details",
+              "settings": {
+                "t1": "Was dabei ist",
+                "i1": "<p>Dabei ist die Höhle aus Baumwolle in der gewählten Größe und Farbe, mit zwei Ohren am Dach und einem aufgenähten Etikett an der Seite.</p><p>Spielzeug und Zubehör sind nicht enthalten. Was genau in den Karton kommt, steht hier vollständig, bevor die Höhle bestellbar ist.</p><p>Wenn du etwas hineinlegen möchtest, nimm eine Decke, die schon nach ihr riecht. Etwas dazuzukaufen ist dafür nicht nötig.</p>",
+                "t2": "Material und Maße",
+                "i2": "<p><strong>Material:</strong> 100 % Baumwolle — dieselbe Faser wie beim Korb und bei der Matte. Nichts ist beschichtet, nichts aufgesprüht. Die Oberfläche lässt sich absaugen.</p><p><strong>M</strong> · 33 × 33 × 33 cm<br><strong>L</strong> · 36 × 36 × 36 cm<br><strong>XL</strong> · 39 × 39 × 40 cm</p><p>Farben: Hellgrau und Schwarz, beide in allen drei Größen. M und L sind Würfel. Bei XL ist die Höhe einen Zentimeter größer als Breite und Tiefe.</p><p>Alle Maße sind an der Außenkante gemessen. Kleine Abweichungen sind bei genähtem Textil möglich.</p><p>Zwischen den Größen liegen je drei Zentimeter. Halte die Grundfläche gegen den Platz, auf dem deine Katze heute zusammengerollt schläft.</p>",
+                "t3": "Pflege und Reinigung",
+                "i3": "<p><strong>Im Alltag:</strong> ausschütteln und absaugen. Haare gehen mit einer Fusselrolle oder einem angefeuchteten Gummihandschuh heraus.</p><p><strong>Wenn etwas danebengeht:</strong></p><p><strong>1.</strong> Festes sofort abnehmen, mit Küchenpapier, ohne es einzureiben.<br><strong>2.</strong> Den Rest abtupfen. Reiben drückt es tiefer in die Faser.<br><strong>3.</strong> Punktuell behandeln: lauwarmes Wasser mit etwas Gallseife oder ein Enzymreiniger für Haustiere. Feucht, nicht nass.<br><strong>4.</strong> Mit einem sauberen, feuchten Tuch nachwischen.<br><strong>5.</strong> Vollständig an der Luft trocknen lassen, aufrecht und mit Abstand zur Heizung.</p><p>Gegen Restgeruch hilft ein <strong>Enzymreiniger</strong>. Essig und Duftreiniger überdecken ihn nur.</p><p><strong>Nicht in die Waschmaschine und nicht in den Trockner.</strong> Nur punktuell mit lauwarmem Wasser reinigen und vollständig an der Luft trocknen lassen.</p>",
+                "t4": "Lieferung und Rückgabe",
+                "i4": "<p><strong>Diese Höhle ist noch nicht bestellbar.</strong> Sie kommt bald.</p><p><strong>Versand nach Deutschland kostenlos</strong>, ohne Mindestbestellwert. Insgesamt bist du bei 5 bis 8 Tagen. Wir versenden nach Deutschland, Österreich und in die Schweiz.</p><p><strong>45 Tage Rücknahme</strong> — sauber, trocken, vollständig und unbeschädigt zurück, ohne Angabe von Gründen. Nicht zurückgenommen werden können Artikel mit Flecken oder Gerüchen sowie beschädigte Artikel.</p><p><strong>Dein Widerrufsrecht bleibt davon unberührt: 30 Tage, ohne Bedingungen.</strong> Die Einzelheiten und das Muster-Widerrufsformular stehen in unserer <a href=\"/policies/refund-policy\">Widerrufsbelehrung</a>.</p>",
+                "t5": "Höhle oder Korb?",
+                "i5": "<p>Den <strong>Instinkt Korb</strong> stellst du offen in den Raum. Die <strong>Rückzug Höhle</strong> ist zu, bis auf eine Öffnung.</p><p>Das sind zwei verschiedene Bedürfnisse. Viele Katzen nutzen beides, je nach Tageszeit und je nachdem, wer gerade zu Besuch ist.</p><p>Welche deine Katze nimmt, entscheidet sie.</p>"
+              },
+              "blocks": {}
+            },
+            "preis": {
+              "type": "price",
+              "settings": {
+                "show_sale_price_first": true,
+                "show_installments": false,
+                "show_tax_info": false,
+                "width": "100%",
+                "alignment": "left",
+                "font": "var(--font-body--family)",
+                "font_size": "1.75rem",
+                "line_height": "normal",
+                "letter_spacing": "normal",
+                "case": "none",
+                "padding-block-start": 0,
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
+              }
+            }
+          },
+          "block_order": [
+            "group_icgrde",
+            "preis",
+            "kk_kopf",
+            "variant_picker_R3rGDr",
+            "buy_buttons_eYQEYi",
+            "kk_zahlung",
+            "kk_details"
+          ]
+        }
+      },
+      "block_order": [
+        "disclosures_g9mWze"
+      ],
+      "settings": {
+        "content_width": "content-center-aligned",
+        "desktop_media_position": "left",
+        "equal_columns": false,
+        "limit_details_width": false,
+        "gap": 40,
+        "enable_sticky_add_to_cart": true,
+        "background_color": "{{ settings.color_palette.background }}",
+        "padding-block-start": 0,
+        "padding-block-end": 0
+      }
+    },
+    "kk_faq": {
+      "type": "objection-faq",
+      "blocks": {
+        "q1": {
+          "type": "qa",
+          "settings": {
+            "question": "Höhle oder Korb: was ist der Unterschied?",
+            "answer": "<p>Den Instinkt Korb stellst du offen mitten in den Raum: flach, offen, sie liegt drin und sieht alles. Die Rückzug Höhle ist rundum zu, bis auf eine runde Öffnung, und der Blick geht nach vorn auf die Tür. Das sind zwei verschiedene Bedürfnisse. Wenn deine Katze bisher lieber im Karton mit Deckel liegt als auf der offenen Decke, ist die Höhle die naheliegendere von beiden. Liegt sie am liebsten dort, wo am meisten los ist, nimm den Korb.</p>"
+          }
+        },
+        "q2": {
+          "type": "qa",
+          "settings": {
+            "question": "Woraus besteht die Höhle?",
+            "answer": "<p>Aus 100 % Baumwolle — dieselbe Faser wie beim Korb und bei der Matte. Nichts ist beschichtet, nichts aufgesprüht. Was diese Höhle zusätzlich ausmacht, ist ihre Form: rundum geschlossen, eine runde Öffnung, der Blick geht nach vorn.</p>"
+          }
+        },
+        "q3": {
+          "type": "qa",
+          "settings": {
+            "question": "Welche Größe nehme ich?",
+            "answer": "<p>M ist 33 × 33 × 33 cm, L 36 × 36 × 36 cm, XL 39 × 39 × 40 cm. Zwischen den Größen liegen je drei Zentimeter, das ist wenig. Miss die Fläche, auf der deine Katze heute zusammengerollt schläft, und halte sie gegen die Grundfläche. Eine Katze, die sich in der Höhle noch strecken will, braucht die größere Grundfläche. Eine Gewichtsempfehlung je Größe geben wir nicht. Alle Maße sind an der Außenkante gemessen, kleine Abweichungen sind bei genähtem Textil möglich.</p>"
+          }
+        },
+        "q4": {
+          "type": "qa",
+          "settings": {
+            "question": "Wie halte ich die Höhle sauber?",
+            "answer": "<p>Im Alltag ausschütteln und absaugen; Haare gehen mit einer Fusselrolle oder einem angefeuchteten Gummihandschuh heraus. Bei Flecken: Festes abnehmen, den Rest abtupfen, denn Reiben drückt es tiefer in die Faser. Dann punktuell mit lauwarmem Wasser und Gallseife oder einem Enzymreiniger für Haustiere behandeln und vollständig an der Luft trocknen lassen. Gegen Restgeruch hilft ein Enzymreiniger, Essig und Duftreiniger überdecken ihn nur. Nicht in die Waschmaschine und nicht in den Trockner.</p>"
+          }
+        },
+        "q5": {
+          "type": "qa",
+          "settings": {
+            "question": "Wie lange dauert die Lieferung?",
+            "answer": "<p>5 bis 8 Tage nach dem Kauf. Versand nach Deutschland, Österreich und in die Schweiz ist kostenlos, ohne Mindestbestellwert. Wir versenden nach Deutschland, Österreich und in die Schweiz.</p>"
+          }
+        },
+        "q6": {
+          "type": "qa",
+          "settings": {
+            "question": "Was, wenn es nicht passt?",
+            "answer": "<p>45 Tage Rücknahme — sauber, trocken, vollständig und unbeschädigt zurück, ohne Angabe von Gründen. Nicht zurückgenommen werden können Artikel mit Flecken oder Gerüchen sowie beschädigte Artikel. Dein Widerrufsrecht bleibt davon unberührt: 30 Tage, ohne Bedingungen.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "q1",
+        "q2",
+        "q3",
+        "q4",
+        "q5",
+        "q6"
+      ],
+      "settings": {
+        "eyebrow": "Bevor du fragst",
+        "heading": "Häufige Fragen",
+        "open_first": false,
+        "background_color": "#f2f5f1",
+        "text_color": "#1a1917",
+        "accent_color": "#2f5e48"
+      }
+    },
+    "kk_trust": {
+      "type": "trust-strip",
+      "blocks": {
+        "g0": {
+          "type": "siegel",
+          "settings": {
+            "label": "Versand kostenlos",
+            "detail": "Nach Deutschland ohne Mindestbestellwert, 5 bis 8 Tage"
+          }
+        },
+        "g3": {
+          "type": "siegel",
+          "settings": {
+            "label": "45 Tage Rückgabe",
+            "detail": "Sauber, vollständig und unbeschädigt zurück — ohne Angabe von Gründen. Gesetzliches Widerrufsrecht bleibt unberührt."
+          }
+        },
+        "g4": {
+          "type": "siegel",
+          "settings": {
+            "label": "PayPal und Klarna",
+            "detail": "Bei Zahlung darüber gelten zusätzlich deren eigene Käuferschutzbedingungen"
+          }
+        },
+        "gpsr": {
+          "type": "hersteller",
+          "settings": {
+            "titel": "Hersteller und Produktsicherheit",
+            "inhalt": "<p><strong>Hersteller und EU-verantwortliche Person:</strong> Benjamin Nino Zänker, Hindenburgdamm 135, 12203 Berlin, Deutschland · support@fokuwa.de</p><p><strong>Produktart:</strong> Geschlossene Katzenhöhle aus Baumwolle. <strong>Modellbezeichnung:</strong> KH01-M / KH01-L / KH01-XL, mit Farbsuffix -HG (Hellgrau) und -SW (Schwarz). <strong>Material:</strong> 100 % Baumwolle. Bezugsquelle der Angabe: Inhaber, 24.08.2026. Das Pflegeetikett des Lieferanten tragen wir hier nach, bevor die Höhle bestellbar ist.</p><p><strong>Sicherheitshinweise:</strong> Kein Kinderspielzeug. Baumwolle ist brennbar — von offenem Feuer, Kerzen, Heizstrahlern und Kaminen fernhalten. Nicht in die Waschmaschine und nicht in den Trockner. Nur punktuell mit lauwarmem Wasser reinigen und vollständig an der Luft trocknen lassen. An Ohren und Etikett gibt es Nähte: Wenn deine Katze an Nähten zupft oder Textil frisst, regelmäßig kontrollieren und lose Teile abtrennen. Keine Transportbox. Auf glatten Böden kann die Höhle verrutschen, eine dünne Unterlage hilft.</p><p><strong>Hinweis zu den Abbildungen:</strong> [OFFEN: Für dieses Produkt liegen noch keine Bilder vor. Sobald welche hochgeladen sind, wird hier vermerkt, ob und welche davon mit künstlicher Intelligenz erzeugt wurden — Pflicht nach AI Act Art. 50.]</p>"
+          }
+        }
+      },
+      "block_order": [
+        "g0",
+        "g3",
+        "g4",
+        "gpsr"
+      ],
+      "settings": {
+        "show_timeline": false,
+        "timeline_heading": "",
+        "show_payments": false,
+        "payment_label": "Zahlung",
+        "background_color": "#e9f0ea",
+        "text_color": "#1a1917",
+        "accent_color": "#2f5e48"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "kk_faq",
+    "kk_trust"
+  ]
+}

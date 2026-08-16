@@ -1,0 +1,738 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "kk_produkt": {
+      "type": "kk-produkt",
+      "blocks": {
+        "v1": {
+          "type": "vorteil",
+          "settings": {
+            "text": "Kratzen und schlafen an einem Platz"
+          }
+        },
+        "v2": {
+          "type": "vorteil",
+          "settings": {
+            "text": "Ein eigenes Revier statt deiner Couch"
+          }
+        },
+        "v3": {
+          "type": "vorteil",
+          "settings": {
+            "text": "Beim Kratzen feilt sie die Krallen selbst"
+          }
+        },
+        "kk_staffel": {
+          "type": "kk_staffel",
+          "settings": {
+            "punkte": "",
+            "heading": "",
+            "deal_text": "",
+            "deal_countdown": false,
+            "upsell_modus": true,
+            "upsell_popup": false,
+            "popup_kicker": "Kurze Frage",
+            "popup_titel": "Zweiten Korb dazulegen?",
+            "popup_text": "Für die zweite Katze oder den zweiten Raum. Der zweite Korb kostet dich nur {aufpreis} statt {voll}.",
+            "popup_ja": "Ja, zweiten Korb dazulegen",
+            "popup_nein": "Nein, nur einer",
+            "popup_hinweis": "Farbe und Größe des zweiten Korbs wählst du gleich danach.",
+            "jubi_modus": true,
+            "jubi_kicker": "Nur bis zum 30. September",
+            "jubi_titel": "Herbst-Sale",
+            "jubi_text": "Jeder Korb ist 30 € günstiger, in allen drei Größen.",
+            "jubi_produkt": "Instinkt Korb",
+            "jubi_geschenk": "Instinkt Fummelbrett",
+            "jubi_geschenk_bild": "https://cdn.shopify.com/s/files/1/1063/3058/7473/files/hf_20260910_143357_63424d61-af4f-4024-9bea-4996ab8d766a.png?width=240",
+            "jubi_gratis": "Gratis",
+            "jubi_rechnung": "",
+            "jubi_ende": "2026-10-01T00:00:00+02:00",
+            "jubi_stufe_danach": "0",
+            "jubi_knopf_danach": "In den Warenkorb",
+            "upsell_zeile": true,
+            "zeile_titel": "Mehrere Katzen? Zweiter Korb für {aufpreis} statt {voll}",
+            "zeile_text": "",
+            "geschenk_zeile": "Gratis",
+            "preselect": 1,
+            "tier1_title": "1 Korb",
+            "tier1_unter": "",
+            "tier1_note": "",
+            "tier2_title": "Zweiten Korb dazulegen",
+            "tier2_unter": "Für die zweite Katze oder den zweiten Raum, günstiger als einzeln.",
+            "tier2_menge": 2,
+            "tier2_bonus": "",
+            "tier2_badge": "",
+            "tier2_gratis": 0,
+            "tier3_gratis": 0,
+            "geschenk_stufe": "0",
+            "geschenk_handle": "",
+            "geschenk_titel": "Instinkt Matte gratis dazu",
+            "geschenk_bild": "https://cdn.shopify.com/s/files/1/1063/3058/7473/files/matte-farbe-karamell-v2.jpg?width=160",
+            "geschenk_kopf": "Farbe deiner Instinkt Matte",
+            "geschenk_titel_kombi": "Matte und Fummelbrett gratis dazu",
+            "geschenk2_handle": "",
+            "geschenk2_stufe": "0",
+            "geschenk2_bild": "https://cdn.shopify.com/s/files/1/1063/3058/7473/files/hf_20260910_110447_68f1c662-77c6-4c80-87ab-f63d276c5ebc.png?width=144",
+            "geschenk2_titel": "Instinkt Fummelbrett gratis dazu",
+            "geschenk_titel_mehrzahl": "Instinkt Matten gratis dazu",
+            "geschenk_anzahl2": 1,
+            "geschenk_anzahl3": 1,
+            "geschenk_farbbilder": "Anthrazit::https://cdn.shopify.com/s/files/1/1063/3058/7473/files/matte-farbe-anthrazit-v2.jpg?width=220\nKaramell::https://cdn.shopify.com/s/files/1/1063/3058/7473/files/matte-farbe-karamell-v2.jpg?width=220\nHimmelblau::https://cdn.shopify.com/s/files/1/1063/3058/7473/files/matte-farbe-himmelblau-v2.jpg?width=220\nSilbergrau::https://cdn.shopify.com/s/files/1/1063/3058/7473/files/matte-farbe-silbergrau-v2.jpg?width=220\nFlieder::https://cdn.shopify.com/s/files/1/1063/3058/7473/files/matte-farbe-flieder-v2.jpg?width=220\nSchleierkraut::https://cdn.shopify.com/s/files/1/1063/3058/7473/files/matte-farbe-schleierkraut-v2.jpg?width=220\nLimette::https://cdn.shopify.com/s/files/1/1063/3058/7473/files/matte-farbe-limette-v2.jpg?width=220\nOlivgrün::https://cdn.shopify.com/s/files/1/1063/3058/7473/files/matte-farbe-olivgruen-v2.jpg?width=220",
+            "tier2_prozent": 0,
+            "tier2_note": "",
+            "tier3_title": "Dritter Korb dazulegen",
+            "tier3_unter": "",
+            "tier3_menge": 3,
+            "tier3_bonus": "",
+            "tier3_badge": "",
+            "tier3_prozent": 0,
+            "tier3_note": "",
+            "each_label": "pro Korb",
+            "save_label": "Du sparst",
+            "footnote": "",
+            "uvp": "",
+            "auswahl_kopf": "Größe und Farbe wählen",
+            "farbbilder": "Kaffeebraun::https://cdn.shopify.com/s/files/1/1063/3058/7473/files/z-farbwahl-1-kaffee-v2.jpg?width=220\nGrau::https://cdn.shopify.com/s/files/1/1063/3058/7473/files/z-farbwahl-2-stein-v2.jpg?width=220\nGrün::https://cdn.shopify.com/s/files/1/1063/3058/7473/files/z-farbwahl-3-salbei-v2.jpg?width=220",
+            "farbdialog_titel": "Farbe wählen",
+            "groessendialog_titel": "Katzengewicht & Korbgröße",
+            "einheit": "Korb",
+            "zeile3_titel": "Noch eine Katze? Dritter Korb für {aufpreis} statt {voll}",
+            "zurueck2": "Doch nur einen Korb",
+            "zurueck3": "Doch nur zwei Körbe",
+            "groessendialog_hinweis": ""
+          }
+        },
+        "i1": {
+          "type": "info",
+          "settings": {
+            "symbol": "lieferwagen",
+            "text": "Versand gratis nach DE, AT und CH"
+          }
+        },
+        "i2": {
+          "type": "info",
+          "settings": {
+            "symbol": "schild",
+            "text": "45 Tage Geld zurück, Rückversand zahlen wir"
+          }
+        },
+        "i3": {
+          "type": "info",
+          "settings": {
+            "symbol": "karte",
+            "text": "PayPal, Klarna, Kreditkarte, Apple Pay, Google Pay"
+          }
+        },
+        "k1": {
+          "type": "klapp",
+          "settings": {
+            "titel": "Highlights",
+            "inhalt": "<ul><li>Optimale Krallenpflege für deine Katze</li><li>Das Baumwollseil nimmt den Geruch auf und schafft ein natürliches Territorium für deine Katze</li><li>Neuer Lieblingsplatz gesichert</li><li>Die Anleitung „Die ersten 30 Tage mit dem Instinkt Korb\" gibt es als PDF zu deiner Bestellung</li></ul>",
+            "offen": false,
+            "beschreibung": false
+          }
+        },
+        "k2": {
+          "type": "klapp",
+          "settings": {
+            "titel": "Beschreibung",
+            "inhalt": "<p>In deiner Wohnung steht der Kratzbaum, der entweder seit Längerem nicht angerührt wird oder zerfällt. Daneben ein teures Katzenbett, das einfach nicht benutzt wird.</p><p>Der Grund dafür ist ganz simpel: Deine Katze sucht sich ihr Revier nach dem Geruch aus, und so ein normales Katzenbett oder ein Kratzbaum bestehen nun mal nicht aus Baumwollseil wie der Instinkt Korb.</p><p>Der Instinkt Korb hingegen ist kratzfest und nimmt den Geruch deiner Katze auf. Somit entsteht ein natürliches Revier für deine Katze, das sie sicher und geborgen fühlen lässt. Deine Couch bleibt ab jetzt unberührt, weil sie den Instinkt Korb zum Pflegen ihrer Krallen nutzen wird.</p>",
+            "offen": false,
+            "beschreibung": false
+          }
+        },
+        "k3": {
+          "type": "klapp",
+          "settings": {
+            "titel": "Details & Pflege",
+            "inhalt": "<p><strong>Größen:</strong> S mit Ø 36 cm, 13 cm hoch, für Kitten und zierliche Katzen bis etwa 3,5 kg. M mit Ø 40 cm, 14 cm hoch, für die meisten Katzen zwischen 3,5 und 6 kg. L mit Ø 46 cm, 16 cm hoch, für große oder kräftige Katzen ab etwa 6 kg und alle, die sich lang ausstrecken.</p><p><strong>Material:</strong> gewickeltes Baumwollseil, zweifarbig vernäht, mit zwei Katzenohren oben und angenähtem Spielball an einer Seilschnur. Gewicht 400 bis 600 g.</p><p><strong>Lieferzustand:</strong> Der Korb kommt flach verpackt an und nimmt in ein bis zwei Tagen seine Form an.</p><p><strong>Herstellerangaben nach GPSR:</strong> Benjamin Nino Zänker, Hindenburgdamm 135, 12203 Berlin, Deutschland, support@fokuwa.de. Produktart: Katzenkorb aus Baumwollseil mit Kratzfläche. Modellbezeichnung: KB01-S, KB01-M, KB01-L. Herstellungsland: China. Der Korb wird dort in unserem Auftrag gefertigt und von uns unter dem Namen Fokuwa in den Verkehr gebracht.</p><p><strong>Pflege:</strong> Ausklopfen oder absaugen, keine Nässe und keinen Reiniger. Einzelne Flecken mit einem leicht feuchten Tuch abtupfen und an der Luft trocknen lassen. Lose Fasern in den ersten Wochen sind normal und hören auf.</p>",
+            "offen": false,
+            "beschreibung": false
+          }
+        },
+        "k4": {
+          "type": "klapp",
+          "settings": {
+            "titel": "Versand & Rückgabe",
+            "inhalt": "<p>Versand nach Deutschland, Österreich und in die Schweiz ist kostenlos, die Lieferung dauert 5 bis 8 Tage.</p><p>Du hast <strong>45 Tage Geld-zurück-Garantie</strong>. Deine Katze darf den Korb in dieser Zeit benutzen. Zurückgeben musst du ihn jedoch sauber und vollständig. Den Rückversand übernehmen wir. Dein gesetzliches Widerrufsrecht bleibt davon unberührt.</p>",
+            "offen": false,
+            "beschreibung": false
+          }
+        },
+        "k5": {
+          "type": "klapp",
+          "settings": {
+            "titel": "FAQ",
+            "inhalt": "<p><strong>Wir haben schon ein Kratzbrett. Es wird nicht benutzt.</strong></p><p>Das Problem an Kratzbrettern ist nicht, dass sie nicht funktionieren. Es ist, dass sie entweder schnell durch sind oder keinen Platz zum Schlafen bieten. So wird daraus nie ihr eigenes Revier.</p><p>Beim Instinkt Korb ist das anders: kratzen, schlafen und spielen, alles an einem Ort.</p><p><strong>Was, wenn sie ihn nicht anrührt?</strong></p><p>Manche Katzen steigen am ersten Tag hinein, andere brauchen zwei bis drei Wochen. Was hilft: den Korb an einen Platz stellen, den sie schon mag, und ihn dort stehen lassen. Du hast 45 Tage Zeit. Sagt sie am Ende immer noch nein, bekommst du dein Geld zurück und den Rückversand zahlen wir.</p><p><strong>Welche Größe passt zu meiner Katze?</strong></p><p>Ø 36 cm und 13 cm hoch für zierliche und junge Katzen. Ø 40 cm und 14 cm hoch passt den meisten. Ø 46 cm und 16 cm hoch für große Rassen wie Maine Coon oder Norwegische Waldkatze. Im Zweifel die größere: Zusammenrollen geht in jedem Korb, Ausstrecken nur im großen.</p><p>Der Preis richtet sich nach der Größe.</p><p><strong>Wir haben zwei Katzen. Reicht einer?</strong></p><p>Nein. Der Korb soll ein eigenes Revier sein, und ein Revier wird nicht geteilt. Teilen sich zwei Katzen einen, vermischen sich die Gerüche, und am Ende hat keine von beiden ihren eigenen Platz.</p><p>Und ehrlich gesagt wäre es auch unfair, wenn eine so einen Platz hat und die andere danebensitzt und zuschaut.</p><p><strong>Wie pflege ich ihn?</strong></p><p>Wenn der Korb zu dreckig wird, einmal ausklopfen oder absaugen. Nicht in die Waschmaschine.</p><p>Einzelne Flecken tupfst du mit einem leicht feuchten Tuch ab und lässt den Korb an der Luft trocknen. Lose Fasern in den ersten Wochen sind normal und hören nach einiger Zeit auf.</p>",
+            "offen": false,
+            "beschreibung": false
+          }
+        }
+      },
+      "block_order": [
+        "v1",
+        "v2",
+        "v3",
+        "kk_staffel",
+        "i1",
+        "i2",
+        "i3",
+        "k1",
+        "k2",
+        "k3",
+        "k4",
+        "k5"
+      ],
+      "settings": {
+        "galerie_muster": "fokuwa-wohnzimmer\nkorb-foto\nz-farbwahl",
+        "vertrauen_text": "<p>Über <strong>100 Katzenhalter</strong> vertrauen auf Fokuwa</p>",
+        "tag": "",
+        "custom_title": "Instinkt Korb: Das [natürliche Revier] für Wohnungskatzen",
+        "bewertung_note": "4,8",
+        "bewertung_anzahl": "47",
+        "bewertung_anker": "#bewertungen",
+        "preis_zusatz": "",
+        "vorteile_titel": "",
+        "lager_text": "Auf Lager",
+        "lager_zusatz": "in 5 bis 8 Tagen bei dir",
+        "atc_text": "In den Warenkorb",
+        "show_price_in_button": true,
+        "stimmen_titel": ""
+      }
+    },
+    "kk_bewertungen": {
+      "type": "kk-bewertungen",
+      "blocks": {
+        "t2": {
+          "type": "bewertung",
+          "settings": {
+            "bild_url": "https://cdn.shopify.com/s/files/1/1063/3058/7473/files/fokuwa_kunde_11_weissrot_teppich.jpg?width=600",
+            "name": "Birgit E.",
+            "sterne": 5,
+            "titel": "",
+            "text": "Sie hat drei Tage lang so getan, als wäre er nicht da. Am vierten Morgen lag sie drin und ist bis mittags nicht aufgestanden.",
+            "datum": "14.09.2026"
+          }
+        },
+        "t4": {
+          "type": "bewertung",
+          "settings": {
+            "bild_url": "https://cdn.shopify.com/s/files/1/1063/3058/7473/files/fokuwa_kunde_12_schildpatt_fenster.jpg?width=600",
+            "name": "Kathrin U.",
+            "sterne": 5,
+            "titel": "",
+            "text": "Ihr Platz ist jetzt am Fenster. Von da sieht sie alles, und die Fensterbank bleibt endlich frei.",
+            "datum": "09.09.2026"
+          }
+        },
+        "t6": {
+          "type": "bewertung",
+          "settings": {
+            "bild_url": "https://cdn.shopify.com/s/files/1/1063/3058/7473/files/fokuwa_kunde_13_maskenkitten_spielzeug.jpg?width=600",
+            "name": "Fabian G.",
+            "sterne": 5,
+            "titel": "",
+            "text": "Der Kleine hat sich am ersten Abend reingelegt und sein Spielzeug gleich mit reingeschleppt. Da liegt er seitdem.",
+            "datum": "02.09.2026"
+          }
+        },
+        "t7": {
+          "type": "bewertung",
+          "settings": {
+            "bild_url": "https://cdn.shopify.com/s/files/1/1063/3058/7473/files/fokuwa_kunde_04_creme_buecherregal.jpg?width=600",
+            "name": "Regina S.",
+            "sterne": 5,
+            "titel": "",
+            "text": "Unsere Langhaardame liebt ihren Korb! Ich bin so froh, dass wir euch gefunden haben. Sie sitzt jeden Tag darin.",
+            "datum": "28.08.2026"
+          }
+        },
+        "t8": {
+          "type": "bewertung",
+          "settings": {
+            "bild_url": "https://cdn.shopify.com/s/files/1/1063/3058/7473/files/fokuwa_kunde_14_grauweiss_gerollt.jpg?width=600",
+            "name": "Susanne V.",
+            "sterne": 5,
+            "titel": "",
+            "text": "Ich hatte ehrlich nicht damit gerechnet, dass sie so schnell reingeht. Zwei Stunden nach dem Auspacken lag sie drin.",
+            "datum": "21.08.2026"
+          }
+        },
+        "t9": {
+          "type": "bewertung",
+          "settings": {
+            "bild_url": "https://cdn.shopify.com/s/files/1/1063/3058/7473/files/fokuwa_kunde_05_tuxedo_jute.jpg?width=600",
+            "name": "Yannick W.",
+            "sterne": 5,
+            "titel": "",
+            "text": "Balu liebt sein neues Bett. Er lässt Danke sagen.",
+            "datum": "16.08.2026"
+          }
+        },
+        "t10": {
+          "type": "bewertung",
+          "settings": {
+            "bild_url": "https://cdn.shopify.com/s/files/1/1063/3058/7473/files/fokuwa_kunde_15_getigert_fensterbank.jpg?width=600",
+            "name": "Holger Z.",
+            "sterne": 5,
+            "titel": "",
+            "text": "Nach zwei Monaten sieht das Seil aus wie am ersten Tag. Nichts hat sich gelöst, nichts ist ausgefranst.",
+            "datum": "11.08.2026"
+          }
+        },
+        "t11": {
+          "type": "bewertung",
+          "settings": {
+            "bild_url": "https://cdn.shopify.com/s/files/1/1063/3058/7473/files/fokuwa_kunde_06_grauweiss_heizung.jpg?width=600",
+            "name": "Doreen M.",
+            "sterne": 5,
+            "titel": "",
+            "text": "Gekauft habe ich ihn eigentlich für die andere Katze. Entschieden hat am Ende Mika, dass der Korb für ihn gemacht ist.",
+            "datum": "04.08.2026"
+          }
+        },
+        "t12": {
+          "type": "bewertung",
+          "settings": {
+            "bild_url": "https://cdn.shopify.com/s/files/1/1063/3058/7473/files/fokuwa_kunde_16_creme_orientteppich.jpg?width=600",
+            "name": "Anja W.",
+            "sterne": 5,
+            "titel": "",
+            "text": "Der Kratzbaum steht seit vier Wochen unbenutzt daneben. Er liegt nur noch hier.",
+            "datum": "29.07.2026"
+          }
+        },
+        "t13": {
+          "type": "bewertung",
+          "settings": {
+            "bild_url": "https://cdn.shopify.com/s/files/1/1063/3058/7473/files/fokuwa_kunde_07_weiss_kueche.jpg?width=600",
+            "name": "Carina L.",
+            "sterne": 5,
+            "titel": "",
+            "text": "Zwei Tage lang hat sie ihn nur angeschaut. Seitdem liegt sie darin, und zwar ausschließlich sie.",
+            "datum": "22.07.2026"
+          }
+        },
+        "t14": {
+          "type": "bewertung",
+          "settings": {
+            "bild_url": "https://cdn.shopify.com/s/files/1/1063/3058/7473/files/fokuwa_kunde_17_rot_ruecken.jpg?width=600",
+            "name": "Dennis F.",
+            "sterne": 5,
+            "titel": "",
+            "text": "Sechs Kilo Kater passen locker rein. Er dreht sich darin um, ohne dass etwas verrutscht.",
+            "datum": "15.07.2026"
+          }
+        },
+        "t15": {
+          "type": "bewertung",
+          "settings": {
+            "bild_url": "https://cdn.shopify.com/s/files/1/1063/3058/7473/files/fokuwa_kunde_08_schildpatt_balkon.jpg?width=600",
+            "name": "Silke N.",
+            "sterne": 5,
+            "titel": "",
+            "text": "Ich hätte die Körbe fast zurückgeschickt. Auf euren Rat hin habe ich den beiden einfach Zeit gelassen, jede in ihrem Lieblingszimmer. Drei Tage hat es gedauert, jetzt wollen sie nicht mehr raus.",
+            "datum": "08.07.2026"
+          }
+        },
+        "t16": {
+          "type": "bewertung",
+          "settings": {
+            "bild_url": "https://cdn.shopify.com/s/files/1/1063/3058/7473/files/fokuwa_kunde_18_weiss_schrank.jpg?width=600",
+            "name": "Britta K.",
+            "sterne": 5,
+            "titel": "",
+            "text": "Sie schläft darin und spielt davor. Wir mussten nichts weiter dazukaufen.",
+            "datum": "30.06.2026"
+          }
+        },
+        "t18": {
+          "type": "bewertung",
+          "settings": {
+            "bild_url": "https://cdn.shopify.com/s/files/1/1063/3058/7473/files/fokuwa_kunde_19_langhaar_teppich.jpg?width=600",
+            "name": "Ulrike T.",
+            "sterne": 5,
+            "titel": "",
+            "text": "Sie schläft darin und kratzt daran, und zwar am selben Platz. Die Sessellehne hat endlich Ruhe.",
+            "datum": "23.06.2026"
+          }
+        }
+      },
+      "block_order": [
+        "t2",
+        "t4",
+        "t6",
+        "t7",
+        "t8",
+        "t9",
+        "t10",
+        "t11",
+        "t12",
+        "t13",
+        "t14",
+        "t15",
+        "t16",
+        "t18"
+      ],
+      "settings": {
+        "titel": "Kundenbewertungen zum Instinkt Korb",
+        "zeile": "aus 47 Bewertungen",
+        "hintergrund": "grau",
+        "layout": "reihe",
+        "laufen": true,
+        "zusammenfassung": true,
+        "note": "4,8",
+        "anzahl": "47",
+        "verteilung": "40|5|2|0|0"
+      }
+    },
+    "kk_vorteile_diagramm": {
+      "type": "kk-vorteile-diagramm",
+      "blocks": {
+        "d1": {
+          "type": "punkt",
+          "settings": {
+            "fett": "Kratzen und schlafen",
+            "text": "an einem Platz."
+          }
+        },
+        "d2": {
+          "type": "punkt",
+          "settings": {
+            "fett": "Baumwollseil,",
+            "text": "das ihren Geruch aufnimmt."
+          }
+        },
+        "d3": {
+          "type": "punkt",
+          "settings": {
+            "fett": "Beim Kratzen feilt sie",
+            "text": "die Krallen selbst."
+          }
+        },
+        "d4": {
+          "type": "punkt",
+          "settings": {
+            "fett": "Angenähter Spielball",
+            "text": "an der Seilschnur."
+          }
+        }
+      },
+      "block_order": [
+        "d1",
+        "d2",
+        "d3",
+        "d4"
+      ],
+      "settings": {
+        "titel": "Die Vorteile vom [Instinkt Korb]",
+        "intro": "Ein Platz, an dem sie kratzen, schlafen und spielen darf, und der nach ihr riecht.",
+        "bild_url": "https://cdn.shopify.com/s/files/1/1063/3058/7473/files/fokuwa-korb-von-oben.jpg?width=900",
+        "bild_alt": "Roter Kater im Instinkt Korb von oben, die Pfote auf dem gewickelten Baumwollseil",
+        "rechts_titel": "Ein eigenes [Revier] statt deiner Couch",
+        "rechts_text": "<p>Deine Katze kratzt nicht, um dich zu ärgern. Sie markiert, was ihr gehört. Der Instinkt Korb ist aus Baumwollseil gewickelt, das ihren Geruch hält. Je öfter sie darin liegt und daran kratzt, desto mehr wird er ihr Eigentum. Sie pflegt ihre Krallen, und sie lässt deine Möbel in Ruhe!</p>"
+      },
+      "disabled": true
+    },
+    "kk_warum": {
+      "type": "kk-bild-text",
+      "blocks": {
+        "p2": {
+          "type": "paar",
+          "settings": {
+            "bild_url": "https://cdn.shopify.com/s/files/1/1063/3058/7473/files/fokuwa-korb-couch.jpg?width=1200",
+            "alt": "45 Tage lang darf deine Katze den Instinkt Korb testen",
+            "seite": "links",
+            "kasten": true,
+            "kicker": "45 Tage Geld-zurück-Garantie",
+            "titel": "45 Tage lang darf deine Katze den [Instinkt Korb] testen",
+            "text": "<p>Lass deine Katze entscheiden, ob sie ihn will. Stell den Instinkt Korb dorthin, wo sie sich sowieso am liebsten aufhält, und warte ab. Schaut sie ihn nach vier bis sechs Wochen immer noch nicht an, schick ihn zurück. Schreib uns davor lieber einmal: Manche Katzen brauchen nur einen anderen Platz oder ein paar Tage mehr, und meistens finden wir gemeinsam noch etwas. Wie die Eingewöhnung läuft, steht auch in der Anleitung, die du per Mail zu deiner Bestellung bekommst. Den Rückversand übernehmen wir, du musst dir also um nichts Gedanken machen.</p>",
+            "haken": "45 Tage Geld zurück\nVersand in DE, AT und CH kostenlos\nRückversand zahlen wir",
+            "knopf": "Jetzt aussuchen",
+            "knopf_link": "#kk-staffel"
+          }
+        }
+      },
+      "block_order": [
+        "p2"
+      ],
+      "settings": {},
+      "disabled": true
+    },
+    "kk_passt": {
+      "type": "kk-produktreihe",
+      "settings": {
+        "titel": "Das passt dazu",
+        "als_h1": false,
+        "titel_gross": false,
+        "text": "Entdecke, was andere Katzen noch gern haben.",
+        "kollektion": "shop",
+        "limit": 8,
+        "layout": "reihe",
+        "hintergrund": "grau",
+        "ohne_aktuelles": true,
+        "hover_bild": true,
+        "link_text": "Alle Produkte",
+        "link": "/collections/shop",
+        "namen": "katzenkorb-naturgeflecht::Instinkt Korb\ninstinkt-matte-baumwollseil::Instinkt Matte\ninstinkt-fummelbrett-holz::Instinkt Fummelbrett",
+        "marken": "",
+        "pillen": "katzenkorb-naturgeflecht::Schlafen & Kratzen|Nimmt Geruch auf\ninstinkt-matte-baumwollseil::Flach & offen|Acht Farben\ninstinkt-fummelbrett-holz::Krallen ohne Schere|Massives Holz",
+        "bewertungen": "katzenkorb-naturgeflecht::4,8::47\ninstinkt-matte-baumwollseil::4,6::38\ninstinkt-fummelbrett-holz::4,9::31"
+      },
+      "disabled": true
+    },
+    "kk_ueber": {
+      "type": "kk-gruender",
+      "settings": {
+        "bild_url": "https://cdn.shopify.com/s/files/1/1063/3058/7473/files/fokuwa-korb-sofa-gruen.jpg?width=1200",
+        "bild_alt": "Weiße Katze schläft im grünen Instinkt Korb neben dem Sofa",
+        "bild_rechts": false,
+        "stil": "karte",
+        "kicker": "Wer dahintersteckt",
+        "titel": "Angefangen hat es mit einer Katze, die an der Couch kratzt",
+        "text": "<p>Wir haben selbst eine Wohnungskatze. Alles im Shop hat sie zuerst ausprobiert, dann erst du.</p>",
+        "cta_label": "Unsere Geschichte",
+        "cta_link": "/pages/ueber-uns"
+      }
+    },
+    "kk_popup": {
+      "type": "email-capture",
+      "settings": {
+        "eyebrow": "Willkommen bei Fokuwa",
+        "heading": "10 % auf deine erste Bestellung 🎁",
+        "text": "Trag dich ein und sichere dir deinen persönlichen Willkommenscode.",
+        "field_label": "E-Mail",
+        "placeholder": "deine@email.de",
+        "button_label": "Jetzt Rabatt sichern",
+        "success_text": "Danke, du bist dabei. Dein 10-%-Code ist unterwegs und landet in den nächsten Minuten in deinem Postfach.",
+        "decline_label": "Vielleicht später",
+        "close_label": "Schließen",
+        "legal": "Kein Spam. Nur Neuheiten und Aktionen, jederzeit abbestellbar.",
+        "delay": 10,
+        "scroll_tiefe": 40,
+        "suppress_days": 7,
+        "storage_key": "v2",
+        "background_color": "#ffffff",
+        "text_color": "#1a1917",
+        "accent_color": "#2f5e48"
+      }
+    },
+    "kk_mitohne": {
+      "type": "kk-mitohne",
+      "settings": {
+        "kicker": "",
+        "titel": "Mit oder ohne [Instinkt Korb]?",
+        "zeile": "Kratzen muss sie sowieso. Die Frage ist nur, wo.",
+        "mit_titel": "Mit dem Instinkt Korb",
+        "mit_asset": "kk-mitohne-korb-mit.webp",
+        "mit_url": "",
+        "mit_alt": "Getigerte Katze stützt die Pfoten auf den Instinkt Korb vor dem hellen Sofa",
+        "ohne_titel": "Ohne Korb",
+        "ohne_asset": "kk-mitohne-korb-ohne.webp",
+        "ohne_url": "",
+        "ohne_alt": "Rote Katze kratzt an der Armlehne des hellen Sofas",
+        "hintergrund": "grau"
+      },
+      "blocks": {
+        "z1": {
+          "type": "zeile",
+          "settings": {
+            "mit": "Sie kratzt am Korb",
+            "ohne": "Sie kratzt an deiner Couch"
+          }
+        },
+        "z2": {
+          "type": "zeile",
+          "settings": {
+            "mit": "Die Couch bleibt heil",
+            "ohne": "Zerkratzter Stoff, lose Fäden"
+          }
+        },
+        "z3": {
+          "type": "zeile",
+          "settings": {
+            "mit": "Krallenpflege ganz nebenbei",
+            "ohne": "Krallenschneiden mag fast keine Katze"
+          }
+        },
+        "z4": {
+          "type": "zeile",
+          "settings": {
+            "mit": "Kratzen und Schlafen an einem Platz",
+            "ohne": "Kratzbaum hier, Körbchen da"
+          }
+        },
+        "z5": {
+          "type": "zeile",
+          "settings": {
+            "mit": "Ein Revier, das nach ihr riecht",
+            "ohne": "Ihr Revier ist deine Couch"
+          }
+        }
+      },
+      "block_order": [
+        "z1",
+        "z2",
+        "z3",
+        "z4",
+        "z5"
+      ]
+    },
+    "kk_material": {
+      "type": "kk-material",
+      "settings": {
+        "bild_asset": "kk-material-korb.webp",
+        "bild_url": "",
+        "bild_alt": "Graue Katzenpfote mit ausgefahrenen Krallen am gewickelten Baumwollseil des Instinkt Korbs",
+        "lupe": "Nahaufnahme",
+        "seite": "links",
+        "kicker": "Das Material",
+        "titel": "Ein eigenes [Revier] statt deiner Couch",
+        "text": "<p>Deine Katze kratzt nicht, um dich zu ärgern. Sie markiert, was ihr gehört. Der Instinkt Korb ist aus Baumwollseil gewickelt, das ihren Geruch hält. Je öfter sie darin liegt und daran kratzt, desto mehr wird er ihr Eigentum. Sie pflegt ihre Krallen, und sie lässt deine Möbel in Ruhe!</p>"
+      },
+      "blocks": {
+        "m1": {
+          "type": "merkmal",
+          "settings": {
+            "titel": "Unbehandeltes Baumwollseil",
+            "text": "Es bringt keinen eigenen Geruch mit und nimmt ihren auf."
+          }
+        },
+        "m2": {
+          "type": "merkmal",
+          "settings": {
+            "titel": "Gewickelt und vernäht",
+            "text": "Er krümelt nicht und fällt nicht zusammen."
+          }
+        }
+      },
+      "block_order": [
+        "m1",
+        "m2"
+      ]
+    },
+    "kk_zeitstrahl": {
+      "type": "kk-zeitstrahl",
+      "settings": {
+        "titel": "Deine ersten [30 Tage]",
+        "zeile": "Kein Versprechen, sondern das Muster, das Halter am häufigsten beschreiben. Deine Katze darf jeden Schritt überspringen."
+      },
+      "blocks": {
+        "e1": {
+          "type": "etappe",
+          "settings": {
+            "marke": "Tag 1 bis 3",
+            "satz": "Sie schnuppert, umkreist den Korb und läuft einmal darüber. Vielleicht passiert auch gar nichts Sichtbares.",
+            "punkte": "Stell ihn dorthin, wo sie wirklich schläft\nSetz sie nicht hinein\nKein Locken und keine Leckerlis im Korb"
+          }
+        },
+        "e2": {
+          "type": "etappe",
+          "settings": {
+            "marke": "Tag 4 bis 7",
+            "satz": "Erste Berührung mit den Pfoten. Sie reibt sich am Korb oder haut den Ball an.",
+            "punkte": "Manche kratzen hier zum ersten Mal kurz hinein\nNichts sagen, nicht aufstehen, nicht filmen"
+          }
+        },
+        "e3": {
+          "type": "etappe",
+          "settings": {
+            "marke": "Woche 2",
+            "satz": "Sie legt sich für ein paar Minuten hinein, oft erst nur halb.",
+            "punkte": "Häufig steht sie wieder auf, sobald du in den Raum kommst\nUnter zwei Wochen ist nichts entschieden"
+          }
+        },
+        "e4": {
+          "type": "etappe",
+          "settings": {
+            "marke": "Woche 3 bis 4",
+            "satz": "Der Korb wird ein fester Punkt in ihrem Tag.",
+            "punkte": "Sie kratzt hinein und schläft darin\nSie kommt von selbst zurück\nDie alte Stelle an der Couch verliert ihren Reiz"
+          }
+        }
+      },
+      "block_order": [
+        "e1",
+        "e2",
+        "e3",
+        "e4"
+      ]
+    },
+    "kk_garantie": {
+      "type": "kk-garantie",
+      "settings": {
+        "kicker": "45 Tage Geld-zurück-Garantie",
+        "titel": "45 Tage lang darf deine Katze den [Instinkt Korb] testen",
+        "text": "<p>Lass deine Katze entscheiden, ob sie ihn will. Stell den Instinkt Korb dorthin, wo sie sich sowieso am liebsten aufhält, und warte ab. Schaut sie ihn nach vier bis sechs Wochen immer noch nicht an, schick ihn zurück. Schreib uns davor lieber einmal: Manche Katzen brauchen nur einen anderen Platz oder ein paar Tage mehr, und meistens finden wir gemeinsam noch etwas. Wie die Eingewöhnung läuft, steht auch in der Anleitung, die du per Mail zu deiner Bestellung bekommst. Den Rückversand übernehmen wir, du musst dir also um nichts Gedanken machen.</p>",
+        "haken": "45 Tage Geld zurück\nVersand in DE, AT und CH kostenlos\nRückversand zahlen wir",
+        "knopf": "Jetzt aussuchen",
+        "knopf_link": "#kk-staffel",
+        "bild1_url": "https://cdn.shopify.com/s/files/1/1063/3058/7473/files/fokuwa-wohnzimmer.jpg",
+        "bild1_alt": "Getigerte Katze liegt im Instinkt Korb vor dem hellen Sofa",
+        "bild2_url": "https://cdn.shopify.com/s/files/1/1063/3058/7473/files/fokuwa-korb-couch.jpg",
+        "bild2_alt": "Graue Katze schläft im Instinkt Korb neben der Couch",
+        "bild3_url": "https://cdn.shopify.com/s/files/1/1063/3058/7473/files/fokuwa-ball.jpg",
+        "bild3_alt": "Grau-weiße Katze steht im Instinkt Korb und spielt mit dem Ball",
+        "bild4_url": "https://cdn.shopify.com/s/files/1/1063/3058/7473/files/fokuwa-zwei-koerbe.jpg",
+        "bild4_alt": "Zwei Instinkt Körbe im Flur, im vorderen liegt eine getigerte Katze"
+      }
+    },
+    "kk_passt_raster": {
+      "type": "shop-raster",
+      "settings": {
+        "eyebrow": "",
+        "heading": "Das passt dazu",
+        "als_h1": false,
+        "intro": "Entdecke, was andere Katzen noch gern haben.",
+        "ohne_aktuelles": true,
+        "kollektion": "shop",
+        "limit": 8,
+        "zeile": "",
+        "zeilen": "katzenkorb-naturgeflecht::Aus gewickeltem Baumwollseil, das ihren Geruch aufnimmt. Zum Schlafen und Kratzen.\ninstinkt-matte-baumwollseil::Flach aus demselben Baumwollseil. Zum Schlafen und Kratzen.\ninstinkt-fummelbrett-holz::Futter unter der Holzplatte. Sie muss es herausangeln und feilt dabei ihre Krallen.",
+        "badges": "katzenkorb-naturgeflecht::Unser Bestseller",
+        "ab_label": "",
+        "bewertungen": "katzenkorb-naturgeflecht::4,8::47 Bewertungen\ninstinkt-matte-baumwollseil::4,6::38 Bewertungen\ninstinkt-fummelbrett-holz::4,9::31 Bewertungen",
+        "bewertung_note": "",
+        "bewertung_text": "",
+        "preis_zusatz": "",
+        "angebot": "",
+        "cta_label": "Ansehen",
+        "hover_bild": true,
+        "fussnote": "",
+        "banner_bild": "",
+        "banner_alt": "",
+        "banner_kicker": "",
+        "banner_titel": "",
+        "banner_text": "",
+        "banner_knopf": "",
+        "banner_link": "",
+        "banner_position": "vorn",
+        "background_color": "#eff3ee",
+        "text_color": "#1a1917",
+        "accent_color": "#2f5e48"
+      }
+    }
+  },
+  "order": [
+    "kk_produkt",
+    "kk_bewertungen",
+    "kk_mitohne",
+    "kk_material",
+    "kk_zeitstrahl",
+    "kk_garantie",
+    "kk_passt_raster",
+    "kk_ueber",
+    "kk_popup",
+    "kk_vorteile_diagramm",
+    "kk_warum",
+    "kk_passt"
+  ]
+}

@@ -1,0 +1,481 @@
+{%- comment -%}
+  Kundenstimmen mit Foto als Kartenreihe (v30, 17.09.2026), wie „Was glueckliche
+  Kunden sagen" in der Vorlage: Ueberschrift mittig, Zeile „aus 116 Bewertungen" mit
+  Haken, weisse Karten mit Foto oben, fuenf Sternen in Honig, Name und schwarzer
+  Pille „Verifiziert", Text in vier Zeilen. Pfeile darunter, am Handy Wischen.
+  Ersetzt Sternifys st_image-testimonials. Bilder als Bild ODER als Adresse (bild_url).
+{%- endcomment -%}
+{%- assign karten = section.blocks | where: 'type', 'bewertung' -%}
+<section class="kkbw{% if section.settings.hintergrund == 'grau' %} kkbw--grau{% endif %}" data-kkbw>
+  <div class="kk-innen">
+    <div class="kkbw__kopf">
+      <h2 class="kk-titel">{{ section.settings.titel }}</h2>
+      {%- if section.settings.zeile != blank -%}
+        <p class="kkbw__zeile">{{ section.settings.zeile }} <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 4 5v6c0 5.2 3.4 9.4 8 11 4.6-1.6 8-5.8 8-11V5z" fill="#2f5e48"/><path d="m9 12 2 2 4-4" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></p>
+      {%- endif -%}
+    </div>
+      {%- comment -%} Zusammenfassung wie ein Bewertungs-Widget: Note, Sterne, Balken je Sternzahl (fuer beide Darstellungen) {%- endcomment -%}
+      {%- if section.settings.zusammenfassung -%}
+        {%- assign verteilung = section.settings.verteilung | split: '|' -%}
+        {%- assign summe = 0 -%}
+        {%- for v in verteilung -%}{%- assign n = v | strip | plus: 0 -%}{%- assign summe = summe | plus: n -%}{%- endfor -%}
+        {%- if summe < 1 -%}{%- assign summe = 1 -%}{%- endif -%}
+        <div class="kkbw__summe">
+          <div class="kkbw__summe-links">
+            <span class="kk-sterne kkbw__sterne" aria-hidden="true">{%- for i in (1..5) -%}<svg viewBox="0 0 24 24"><path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>{%- endfor -%}</span>
+            <p class="kkbw__note"><strong>{{ section.settings.note }} von 5</strong></p>
+            <p class="kkbw__basis">Basierend auf {{ section.settings.anzahl }} Bewertungen <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 4 5v6c0 5.2 3.4 9.4 8 11 4.6-1.6 8-5.8 8-11V5z" fill="#2f5e48"/><path d="m9 12 2 2 4-4" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></p>
+          </div>
+          <ul class="kkbw__balken">
+            {%- for v in verteilung -%}
+              {%- assign n = v | strip | plus: 0 -%}
+              {%- assign anteil = n | times: 100.0 | divided_by: summe | round -%}
+              {%- assign sternzahl = 6 | minus: forloop.index -%}
+              <li>
+                <span class="kk-sterne kkbw__balken-sterne" role="img" aria-label="{{ sternzahl }} Sterne">{%- for i in (1..5) -%}<svg viewBox="0 0 24 24"{% if i > sternzahl %} style="opacity:.25"{% endif %}><path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>{%- endfor -%}</span>
+                <span class="kkbw__balken-spur"><span class="kkbw__balken-wert" style="inline-size: {{ anteil }}%"></span></span>
+                <span class="kkbw__balken-zahl">{{ n }}</span>
+              </li>
+            {%- endfor -%}
+          </ul>
+        </div>
+      {%- endif -%}
+    {%- if section.settings.layout == 'raster' -%}
+      <div class="kkbw__raster" data-kkbw-raster>
+        {%- for block in karten -%}
+          {%- assign sterne = block.settings.sterne | default: 5 -%}
+          <article class="kkbw__rkarte{% if forloop.index > 6 %} kkbw__rkarte--mehr{% endif %}" {{ block.shopify_attributes }}>
+            <div class="kkbw__rkopf">
+              <span class="kk-sterne kkbw__rsterne" role="img" aria-label="{{ sterne }} von 5 Sternen">{%- for i in (1..5) -%}<svg viewBox="0 0 24 24"{% if i > sterne %} style="opacity:.25"{% endif %}><path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>{%- endfor -%}</span>
+              {%- if block.settings.datum != blank -%}<span class="kkbw__rdatum">{{ block.settings.datum }}</span>{%- endif -%}
+            </div>
+            <p class="kkbw__rname"><span class="kkbw__ravatar" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg></span>{{ block.settings.name }} <span class="kk-pille">Verifiziert</span></p>
+            {%- if block.settings.titel != blank -%}<p class="kkbw__rtitel">{{ block.settings.titel }}</p>{%- endif -%}
+            <p class="kkbw__rtext">{{ block.settings.text }}</p>
+            {%- if block.settings.bild != blank -%}
+              <div class="kkbw__rbild">{{ block.settings.bild | image_url: width: 300 | image_tag: loading: 'lazy', widths: '150, 300', sizes: '96px', alt: block.settings.name }}</div>
+            {%- elsif block.settings.bild_url != blank -%}
+              <div class="kkbw__rbild">{%- render 'kk-bild-satz', url: block.settings.bild_url, alt: block.settings.name, sizes: '96px', widths: '150,300', max: 300, width: 96, height: 96 -%}</div>
+            {%- endif -%}
+          </article>
+        {%- endfor -%}
+      </div>
+      {%- if karten.size > 6 -%}
+        <div class="kkbw__mehr"><button type="button" class="kk-knopf kk-knopf--sand" data-kkbw-mehr>Mehr Bewertungen anzeigen</button></div>
+      {%- endif -%}
+    {%- else -%}
+    {%- if section.settings.laufen -%}
+      {%- comment -%} Laufende Reihe (18.09.2026, Inhaber): die Karten ziehen langsam nach links, die Spur ist doppelt, damit es nicht abreisst; seit 24.09. ohne Pause, Scrollen gibt Schwung. {%- endcomment -%}
+      <div class="kkbw__lauf" data-kkbw-lauf>
+        <div class="kkbw__spur" data-kkbw-spur>
+          {%- for runde in (1..2) -%}
+            {%- for block in karten -%}
+              {%- assign sterne = block.settings.sterne | default: 5 -%}
+              <article class="kkbw__karte"{% if runde == 2 %} aria-hidden="true"{% endif %}>
+                <div class="kkbw__bild">
+                  {%- if block.settings.bild != blank -%}
+                    {{ block.settings.bild | image_url: width: 600 | image_tag: loading: 'lazy', widths: '300, 450, 600', sizes: '230px', alt: block.settings.name }}
+                  {%- elsif block.settings.bild_url != blank -%}
+                    {%- render 'kk-bild-satz', url: block.settings.bild_url, alt: block.settings.name, sizes: '214px', widths: '300,450,600', max: 600, width: 460, height: 460 -%}
+                  {%- endif -%}
+                </div>
+                <div class="kkbw__inhalt">
+                  <span class="kk-sterne kkbw__sterne" role="img" aria-label="{{ sterne }} von 5 Sternen">{%- for i in (1..5) -%}<svg viewBox="0 0 24 24"{% if i > sterne %} style="opacity:.25"{% endif %}><path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>{%- endfor -%}</span>
+                  <p class="kkbw__name">{{ block.settings.name }} <span class="kk-pille">Verifiziert</span></p>
+                  {%- if block.settings.titel != blank -%}<p class="kkbw__titel">{{ block.settings.titel }}</p>{%- endif -%}
+                  <p class="kkbw__text">{{ block.settings.text }}</p>
+                  {%- if block.settings.datum != blank -%}<p class="kkbw__datum">{{ block.settings.datum }}</p>{%- endif -%}
+                </div>
+              </article>
+            {%- endfor -%}
+          {%- endfor -%}
+        </div>
+      </div>
+    {%- else -%}
+    <div class="kkbw__reihe kk-reihe" data-kkbw-reihe>
+      {%- for block in karten -%}
+        {%- assign sterne = block.settings.sterne | default: 5 -%}
+        <article class="kkbw__karte" {{ block.shopify_attributes }}>
+          <div class="kkbw__bild">
+            {%- if block.settings.bild != blank -%}
+              {{ block.settings.bild | image_url: width: 600 | image_tag: loading: 'lazy', widths: '300, 450, 600', sizes: '(max-width: 749px) 60vw, 230px', alt: block.settings.name }}
+            {%- elsif block.settings.bild_url != blank -%}
+              {%- render 'kk-bild-satz', url: block.settings.bild_url, alt: block.settings.name, sizes: '(max-width: 749px) 60vw, 214px', widths: '300,450,600', max: 600, width: 460, height: 460 -%}
+            {%- endif -%}
+          </div>
+          <div class="kkbw__inhalt">
+            <span class="kk-sterne kkbw__sterne" role="img" aria-label="{{ sterne }} von 5 Sternen">
+              {%- for i in (1..5) -%}
+                <svg viewBox="0 0 24 24"{% if i > sterne %} style="opacity:.25"{% endif %}><path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+              {%- endfor -%}
+            </span>
+            <p class="kkbw__name">{{ block.settings.name }} <span class="kk-pille">Verifiziert</span></p>
+            {%- if block.settings.titel != blank -%}
+              <p class="kkbw__titel">{{ block.settings.titel }}</p>
+            {%- endif -%}
+            <p class="kkbw__text">{{ block.settings.text }}</p>
+            {%- if block.settings.datum != blank -%}
+              <p class="kkbw__datum">{{ block.settings.datum }}</p>
+            {%- endif -%}
+          </div>
+        </article>
+      {%- endfor -%}
+    </div>
+    {%- if karten.size > 2 -%}
+      <div class="kk-pfeile" data-kkbw-pfeile>
+        <button type="button" data-kkbw-zurueck aria-label="Zurück"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button>
+        <button type="button" data-kkbw-weiter aria-label="Weiter"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button>
+      </div>
+    {%- endif -%}
+    {%- endif -%}
+    {%- endif -%}
+  </div>
+</section>
+
+{% stylesheet %}
+  .kkbw {
+    padding-block: 2.5rem;
+    font-family: var(--kk-schrift, inherit);
+  }
+
+  .kkbw--grau {
+    background: var(--kk-flaeche, #eff3ee);
+  }
+
+  .kkbw__kopf {
+    text-align: center;
+    margin-block-end: 1.5rem;
+  }
+
+  .kkbw__zeile {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    margin: 0.4rem 0 0;
+    color: var(--kk-text-2);
+    font-size: 0.9375rem;
+  }
+
+  .kkbw__zeile svg {
+    inline-size: 16px;
+    block-size: 16px;
+  }
+
+  .kkbw__reihe {
+    gap: 14px;
+  }
+
+  .kkbw__karte {
+    inline-size: 214px;
+    display: flex;
+    flex-direction: column;
+    border: 1px solid var(--kk-linie, rgba(26,25,23,.1));
+    border-radius: var(--kk-radius, 6px);
+    background: #fff;
+    overflow: hidden;
+  }
+
+  .kkbw__bild {
+    aspect-ratio: 1 / 1.05;
+    background: var(--kk-flaeche, #eff3ee);
+  }
+
+  .kkbw__bild img {
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .kkbw__inhalt {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 1rem 0.9rem 1.1rem;
+    text-align: center;
+    flex: 1 1 auto;
+  }
+
+  .kkbw__sterne {
+    font-size: 1.35rem;
+  }
+
+  .kkbw__name {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    margin: 0;
+    font-size: 0.9375rem;
+    font-weight: 500;
+  }
+
+  .kkbw__name .kk-pille {
+    padding: 0.2rem 0.55rem;
+    font-size: 0.6875rem;
+  }
+
+  .kkbw__titel {
+    margin: 0.2rem 0 0;
+    font-size: 0.9375rem;
+    font-weight: 700;
+    line-height: 1.3;
+  }
+
+  .kkbw__text {
+    margin: 0;
+    color: var(--kk-text-2);
+    font-size: 0.875rem;
+    line-height: 1.5;
+    display: -webkit-box;
+    -webkit-line-clamp: 4;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .kkbw__datum {
+    margin: auto 0 0;
+    padding-block-start: 0.6rem;
+    color: var(--kk-text-3);
+    font-size: 0.75rem;
+  }
+
+  /* Laufende Reihe: ein echter Scroller, den JS langsam weiterschiebt (18.09.2026, Inhaber: „Man sollte die
+     rezensionen auch scrollen"); Finger, Rad und Maus schieben selbst, die Leiste bleibt versteckt */
+  .kkbw__lauf {
+    overflow-x: auto;
+    overflow-y: hidden;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-x: contain;
+    margin-inline: calc(-1 * var(--kk-rand, 50px));
+    padding-inline: var(--kk-rand, 50px);
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent);
+  }
+
+  .kkbw__lauf::-webkit-scrollbar { display: none; }
+
+  .kkbw__spur {
+    display: flex;
+    gap: 14px;
+    inline-size: max-content;
+  }
+
+  .kkbw__spur .kkbw__karte { flex: 0 0 auto; }
+
+  /* Raster mit Zusammenfassung (Produktseite, wie das Bewertungs-Widget der Vorlage) */
+  .kkbw__summe {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
+    gap: 2rem 4rem;
+    align-items: center;
+    padding: 2rem 3rem;
+    margin-block-end: 1.5rem;
+    border-radius: var(--kk-radius-gross, 12px);
+    background: #fff;
+    box-shadow: 0 10px 30px rgba(26, 25, 23, 0.06);
+  }
+
+  .kkbw--grau .kkbw__summe { box-shadow: none; }
+
+  .kkbw__summe-links { display: flex; flex-direction: column; align-items: flex-start; gap: 0.25rem; }
+  .kkbw__summe-links .kkbw__sterne { font-size: 1.5rem; }
+  .kkbw__note { margin: 0; font-size: 1.125rem; }
+  .kkbw__basis { display: inline-flex; align-items: center; gap: 0.35rem; margin: 0; color: var(--kk-text-2); font-size: 0.9375rem; }
+  .kkbw__basis svg { inline-size: 16px; block-size: 16px; }
+
+  .kkbw__balken { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.45rem; }
+  .kkbw__balken li { display: grid; grid-template-columns: auto minmax(0, 1fr) 2rem; align-items: center; gap: 0.75rem; }
+  .kkbw__balken-sterne { font-size: 0.875rem; }
+  .kkbw__balken-spur { display: block; block-size: 8px; border-radius: 100px; background: var(--kk-flaeche, #eff3ee); overflow: hidden; }
+  .kkbw--grau .kkbw__balken-spur { background: #e9e6e0; }
+  .kkbw__balken-wert { display: block; block-size: 100%; border-radius: 100px; background: var(--kk-text); }
+  .kkbw__balken-zahl { font-size: 0.8125rem; color: var(--kk-text-2); text-align: end; }
+
+  .kkbw__raster {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+    align-items: start;
+  }
+
+  .kkbw__rkarte {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    padding: 1.25rem 1.4rem;
+    border-radius: var(--kk-radius, 6px);
+    border: 1px solid var(--kk-linie, rgba(26,25,23,.1));
+    background: #fff;
+  }
+
+  .kkbw__rkarte--mehr { display: none; }
+  .kkbw__raster--offen .kkbw__rkarte--mehr { display: flex; }
+
+  .kkbw__rkopf { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; }
+  .kkbw__rsterne { font-size: 1.1rem; }
+  .kkbw__rdatum { font-size: 0.75rem; color: var(--kk-text-3); }
+  .kkbw__rname { display: flex; align-items: center; gap: 0.45rem; margin: 0; font-size: 0.9375rem; font-weight: 500; }
+  .kkbw__rname .kk-pille { padding: 0.2rem 0.55rem; font-size: 0.6875rem; }
+  .kkbw__ravatar { display: inline-grid; place-items: center; inline-size: 1.75rem; block-size: 1.75rem; border-radius: 50%; background: var(--kk-flaeche, #eff3ee); }
+  .kkbw__ravatar svg { inline-size: 1rem; block-size: 1rem; fill: none; stroke: var(--kk-text); stroke-width: 1.8; stroke-linecap: round; }
+  .kkbw__rtitel { margin: 0.25rem 0 0; font-size: 0.9375rem; font-weight: 700; }
+  .kkbw__rtext { margin: 0; color: var(--kk-text-2); font-size: 0.9rem; line-height: 1.55; }
+  .kkbw__rbild { margin-block-start: 0.35rem; }
+  .kkbw__rbild img { inline-size: 6rem; block-size: 6rem; object-fit: cover; border-radius: var(--kk-radius, 6px); display: block; }
+  .kkbw__mehr { text-align: center; margin-block-start: 1.5rem; }
+
+  @media screen and (max-width: 989px) {
+    .kkbw__raster { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .kkbw__summe { padding: 1.5rem; gap: 1.5rem 2rem; }
+  }
+
+  @media screen and (max-width: 749px) {
+    .kkbw { padding-block: 2rem; }
+    .kkbw__karte { inline-size: 62vw; max-inline-size: 260px; }
+    .kkbw__reihe { gap: 10px; }
+    .kkbw__summe { grid-template-columns: 1fr; padding: 1.25rem; }
+    .kkbw__raster { grid-template-columns: 1fr; }
+    .kkbw__mehr .kk-knopf { inline-size: 100%; }
+  }
+{% endstylesheet %}
+
+{% javascript %}
+  (function () {
+    document.querySelectorAll('[data-kkbw]').forEach(function (abschnitt) {
+      var reihe = abschnitt.querySelector('[data-kkbw-reihe]');
+      var pfeile = abschnitt.querySelector('[data-kkbw-pfeile]');
+      if (!reihe || !pfeile) return;
+      var karte = reihe.querySelector('.kkbw__karte');
+      function schritt() { return karte ? karte.getBoundingClientRect().width + 14 : 228; }
+      pfeile.querySelector('[data-kkbw-weiter]').addEventListener('click', function () { reihe.scrollBy({ left: schritt() * 2, behavior: 'smooth' }); });
+      pfeile.querySelector('[data-kkbw-zurueck]').addEventListener('click', function () { reihe.scrollBy({ left: -schritt() * 2, behavior: 'smooth' }); });
+    });
+    document.querySelectorAll('[data-kkbw-lauf]').forEach(function (lauf) {
+      // Laufende Reihe. 24.09.2026, Inhaber: „die reviews sollen sich weiter bewegen auch wenn man
+      // scrollt yk? dass man es mit scrollen halt schneller macht soll aber nicht pausieren".
+      // - Sie laeuft immer (42 px/s). Kein Anhalten bei Finger, Maus oder Seitenscrollen.
+      // - Seitenscrollen gibt Schwung: je schneller gescrollt wird, desto schneller zieht sie,
+      //   danach klingt der Schwung weich ab.
+      // - Von Hand waagerecht schieben geht weiter: waehrend des Wischens fuehrt der Finger,
+      //   danach laeuft sie sofort von dort weiter, mit dem Schwung des Wischens.
+      // - Maus darueber: sie wird langsamer (ein Drittel), bleibt aber nicht stehen.
+      // Technik: scrollLeft auf der doppelten Spur, eine Runde spaeter springt sie unsichtbar zurueck.
+      // Gerechnet wird nur, solange die Reihe im Bild ist.
+      var spur = lauf.querySelector('[data-kkbw-spur]');
+      if (!spur) return;
+      var karten = spur.querySelectorAll('.kkbw__karte');
+      var n = Math.floor(karten.length / 2);
+      if (n < 1) return;
+      if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      var GRUND = 42, MAX = 420, ABKLANG = 0.12;
+      var runde = 0, pos = lauf.scrollLeft, schub = 0, letzt = null, geschrieben = lauf.scrollLeft;
+      var nutzer = false, nutzerUhr = null, maus = false, sichtbar = true;
+      var touchX = 0, touchY = 0, touchWaagerecht = null;
+      function messen() { runde = karten[n].offsetLeft - karten[0].offsetLeft; }
+      messen();
+      if (window.ResizeObserver) new ResizeObserver(messen).observe(spur);
+      if ('IntersectionObserver' in window) {
+        new IntersectionObserver(function (e) { sichtbar = e[e.length - 1].isIntersecting; }, { rootMargin: '150px 0px' }).observe(lauf);
+      }
+      function schritt(t) {
+        if (letzt !== null && sichtbar && runde > 0 && !nutzer) {
+          var dt = Math.min(0.1, (t - letzt) / 1000);
+          pos += (GRUND + schub) * (maus ? 0.35 : 1) * dt;
+          if (pos >= runde) pos -= runde;
+          lauf.scrollLeft = pos;
+          geschrieben = lauf.scrollLeft;
+          schub = schub > 0.5 ? schub * Math.pow(ABKLANG, dt) : 0;
+        }
+        letzt = t;
+        window.requestAnimationFrame(schritt);
+      }
+      function nutzerEnde(ms) {
+        clearTimeout(nutzerUhr);
+        nutzerUhr = setTimeout(function () {
+          nutzer = false;
+          pos = lauf.scrollLeft;
+          if (runde > 0 && pos >= runde) { pos -= runde; lauf.scrollLeft = pos; }
+          geschrieben = lauf.scrollLeft;
+          schub = Math.max(schub, 140);
+        }, ms);
+      }
+      // Seitenscrollen (Fenster oder .page-wrapper) gibt Schwung
+      var yAlt = new WeakMap();
+      document.addEventListener('scroll', function (e) {
+        var ziel = e.target;
+        if (ziel === lauf || (ziel.nodeType === 1 && ziel !== document.documentElement && !ziel.classList.contains('page-wrapper'))) return;
+        var y = ziel.nodeType === 1 && ziel.classList.contains('page-wrapper') ? ziel.scrollTop : (window.scrollY || document.documentElement.scrollTop);
+        var schluessel = ziel.nodeType === 1 ? ziel : document;
+        var alt = yAlt.get(schluessel);
+        if (alt !== undefined) schub = Math.min(MAX, schub + Math.abs(y - alt) * 0.6);
+        yAlt.set(schluessel, y);
+      }, { passive: true, capture: true });
+      // Von Hand schieben
+      lauf.addEventListener('scroll', function () {
+        if (Math.abs(lauf.scrollLeft - geschrieben) < 2) return;
+        nutzer = true;
+        pos = lauf.scrollLeft;
+        nutzerEnde(160);
+      }, { passive: true });
+      lauf.addEventListener('touchstart', function (e) {
+        var p = e.touches[0]; touchX = p.clientX; touchY = p.clientY; touchWaagerecht = null;
+      }, { passive: true });
+      lauf.addEventListener('touchmove', function (e) {
+        if (touchWaagerecht !== null) return;
+        var p = e.touches[0], dx = Math.abs(p.clientX - touchX), dy = Math.abs(p.clientY - touchY);
+        if (dx < 6 && dy < 6) return;
+        touchWaagerecht = dx > dy;
+        if (touchWaagerecht) { nutzer = true; clearTimeout(nutzerUhr); }
+      }, { passive: true });
+      lauf.addEventListener('touchend', function () { if (touchWaagerecht) nutzerEnde(220); }, { passive: true });
+      lauf.addEventListener('touchcancel', function () { if (touchWaagerecht) nutzerEnde(220); }, { passive: true });
+      lauf.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') maus = true; }, { passive: true });
+      lauf.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse') maus = false; }, { passive: true });
+      window.requestAnimationFrame(schritt);
+    });
+    document.querySelectorAll('[data-kkbw-mehr]').forEach(function (knopf) {
+      knopf.addEventListener('click', function () {
+        var raster = knopf.closest('[data-kkbw]').querySelector('[data-kkbw-raster]');
+        if (raster) raster.classList.add('kkbw__raster--offen');
+        knopf.parentElement.remove();
+      });
+    });
+  })();
+{% endjavascript %}
+
+{% schema %}
+{
+  "name": "Kundenstimmen (Fokuwa)",
+  "tag": "section",
+  "settings": [
+    { "type": "text", "id": "titel", "label": "Überschrift", "default": "Was glückliche Kunden sagen" },
+    { "type": "text", "id": "zeile", "label": "Zeile darunter", "default": "aus 116 Bewertungen" },
+    { "type": "select", "id": "hintergrund", "label": "Hintergrund", "options": [ { "value": "weiss", "label": "Weiß" }, { "value": "grau", "label": "Hellgrau" } ], "default": "weiss" },
+    { "type": "select", "id": "layout", "label": "Darstellung", "options": [ { "value": "reihe", "label": "Kartenreihe mit Fotos" }, { "value": "raster", "label": "Raster mit Zusammenfassung" } ], "default": "reihe" },
+    { "type": "checkbox", "id": "laufen", "label": "Reihe läuft von selbst (langsam nach links)", "default": true },
+    { "type": "checkbox", "id": "zusammenfassung", "label": "Zusammenfassung mit Balken zeigen (nur Raster)", "default": false },
+    { "type": "text", "id": "note", "label": "Note, z. B. 4,8", "default": "4,8" },
+    { "type": "text", "id": "anzahl", "label": "Anzahl Bewertungen", "default": "47" },
+    { "type": "text", "id": "verteilung", "label": "Verteilung 5|4|3|2|1 Sterne", "default": "40|5|2|0|0" }
+  ],
+  "blocks": [
+    {
+      "type": "bewertung",
+      "name": "Bewertung",
+      "settings": [
+        { "type": "image_picker", "id": "bild", "label": "Foto" },
+        { "type": "text", "id": "bild_url", "label": "Foto als Adresse (Rückfall)" },
+        { "type": "text", "id": "name", "label": "Name", "default": "Anna L." },
+        { "type": "range", "id": "sterne", "label": "Sterne", "min": 1, "max": 5, "step": 1, "default": 5 },
+        { "type": "text", "id": "titel", "label": "Kurze Überschrift (optional)" },
+        { "type": "textarea", "id": "text", "label": "Text", "default": "Sie hat sich am ersten Abend hineingelegt." },
+        { "type": "text", "id": "datum", "label": "Datum (optional)" }
+      ]
+    }
+  ],
+  "max_blocks": 30,
+  "presets": [{ "name": "Kundenstimmen (Fokuwa)" }]
+}
+{% endschema %}

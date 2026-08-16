@@ -1,0 +1,227 @@
+<div class="kkzahl" {{ block.shopify_attributes }}>
+
+  {%- comment -%}
+    Drei Zusagen direkt unter dem Kaufknopf, VOR den Zahlungssymbolen.
+    Format je Zeile: `schluessel::Text`. Schlüssel steuert nur das Symbol:
+    `versand`, `rueckgabe`, `zeit`. Alles andere bekommt einen Haken.
+
+    🔑 Die Stelle ist nicht beliebig: Dort entstehen die drei Fragen, während
+    der Finger über dem Knopf schwebt — Wann kommt es? Kann ich es zurückgeben?
+    Kostet der Versand extra? In sechs von 22 untersuchten Shops steht an genau
+    dieser Stelle derselbe Block.
+  {%- endcomment -%}
+  {%- assign zusagen = block.settings.zusagen | newline_to_br | split: '<br />' -%}
+  {%- if zusagen.size > 0 and block.settings.zusagen != blank -%}
+    <ul class="kkzahl__zusagen">
+      {%- for zeile in zusagen -%}
+        {%- assign sauber = zeile | strip -%}
+        {%- if sauber != blank -%}
+          {%- assign teile = sauber | split: '::' -%}
+          {%- assign art = teile[0] | strip -%}
+          <li>
+            <svg viewBox="0 0 20 20" aria-hidden="true">
+              {%- case art -%}
+                {%- when 'versand' -%}
+                  <path d="M1.8 5.4h9.4v7.8H1.8zM11.2 8.2h3.4l2.6 2.6v2.4h-6z" fill="none"
+                        stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+                  <circle cx="5.4" cy="15.2" r="1.5" fill="none" stroke="currentColor" stroke-width="1.5"/>
+                  <circle cx="14" cy="15.2" r="1.5" fill="none" stroke="currentColor" stroke-width="1.5"/>
+                {%- when 'rueckgabe' -%}
+                  <path d="M4 9.2a6.2 6.2 0 1 1 1.6 4.4" fill="none" stroke="currentColor"
+                        stroke-width="1.6" stroke-linecap="round"/>
+                  <path d="M1.4 6.2 4 9.4l3.3-2.2" fill="none" stroke="currentColor"
+                        stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                {%- when 'zeit' -%}
+                  <circle cx="10" cy="10" r="7.4" fill="none" stroke="currentColor" stroke-width="1.6"/>
+                  <path d="M10 5.6V10l3 1.9" fill="none" stroke="currentColor"
+                        stroke-width="1.6" stroke-linecap="round"/>
+                {%- else -%}
+                  <path d="M4.5 10.4 8 13.9l7.5-7.8" fill="none" stroke="currentColor"
+                        stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+              {%- endcase -%}
+            </svg>
+            <span>{% if teile.size > 1 %}{{ teile[1] | strip }}{% else %}{{ sauber }}{% endif %}</span>
+          </li>
+        {%- endif -%}
+      {%- endfor -%}
+    </ul>
+  {%- endif -%}
+
+  {%- if block.settings.show_icons -%}
+    <ul class="kkzahl__icons">
+      {%- for type in shop.enabled_payment_types -%}
+        <li>{{ type | payment_type_svg_tag: class: 'kkzahl__icon' }}</li>
+      {%- endfor -%}
+    </ul>
+  {%- endif -%}
+
+  {%- if block.settings.note != blank -%}
+    <p class="kkzahl__note">{{ block.settings.note }}</p>
+  {%- endif -%}
+
+  {%- assign schritte = block.settings.ablauf | split: '|' -%}
+  {%- if schritte.size > 1 -%}
+    <ol class="kkzahl__ablauf">
+      {%- for schritt in schritte -%}
+        {%- assign teile = schritt | split: '::' -%}
+        <li class="kkzahl__schritt">
+          <span class="kkzahl__punkt" aria-hidden="true"></span>
+          <span class="kkzahl__wann">{{ teile[0] | strip }}</span>
+          <span class="kkzahl__was">{{ teile[1] | strip }}</span>
+        </li>
+      {%- endfor -%}
+    </ol>
+  {%- endif -%}
+</div>
+
+{% stylesheet %}
+  .kkzahl {
+    display: block;
+    inline-size: 100%;
+    margin-block-start: 0.9rem;
+  }
+
+  /* Die drei Zusagen. Bewusst ohne Fläche und ohne Farbe: Sie stehen direkt
+     unter dem Kaufknopf und dürfen ihm nicht die Aufmerksamkeit nehmen. */
+  .kkzahl__zusagen {
+    margin: 0 0 0.9rem;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    gap: 0.5rem;
+  }
+
+  .kkzahl__zusagen li {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-size: 0.9375rem;
+    line-height: 1.35;
+    color: #3a352f;
+  }
+
+  .kkzahl__zusagen svg {
+    flex: 0 0 auto;
+    inline-size: 1.15rem;
+    block-size: 1.15rem;
+    color: #2f5e48;
+  }
+
+  @media screen and (max-width: 749px) {
+    .kkzahl__zusagen { gap: 0.42rem; margin-block-end: 0.75rem; }
+    .kkzahl__zusagen li { font-size: 0.875rem; }
+  }
+
+  .kkzahl__icons {
+    margin: 0;
+    padding: 0.75rem 0.9rem;
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem 0.5rem;
+    border: 1px solid rgb(34 32 29 / 12%);
+    border-radius: 6px;
+    background: #ffffff;
+  }
+
+  .kkzahl__icons svg {
+    block-size: 1.5rem;
+    inline-size: auto;
+    display: block;
+  }
+
+  .kkzahl__note {
+    margin: 0.6rem 0 0;
+    font-size: 0.8125rem;
+    line-height: 1.45;
+    text-align: center;
+    opacity: 0.6;
+  }
+
+  /* Kompakter Lieferablauf direkt unter den Zahlungssymbolen. Die grosse
+     Fassung unten auf der Seite ist dafuer entfallen. */
+  .kkzahl__ablauf {
+    margin: 0.95rem 0 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    column-gap: 0.35rem;
+  }
+
+  .kkzahl__schritt {
+    position: relative;
+    padding-block-start: 0.85rem;
+    text-align: start;
+  }
+
+  /* Die Linie laeuft zwischen den Punkten, nicht ueber den Rand hinaus. */
+  .kkzahl__schritt::before {
+    content: "";
+    position: absolute;
+    inset-block-start: 0.24rem;
+    inset-inline-start: 0.3rem;
+    inline-size: calc(100% + 0.35rem);
+    block-size: 1px;
+    background: rgb(34 32 29 / 18%);
+  }
+
+  .kkzahl__schritt:last-child::before {
+    display: none;
+  }
+
+  .kkzahl__punkt {
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline-start: 0;
+    inline-size: 0.45rem;
+    block-size: 0.45rem;
+    border-radius: 50%;
+    background: #3d7358;
+  }
+
+  .kkzahl__wann {
+    display: block;
+    font-size: 0.625rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    opacity: 0.5;
+    line-height: 1.3;
+  }
+
+  .kkzahl__was {
+    display: block;
+    margin-block-start: 0.1rem;
+    font-size: 0.75rem;
+    line-height: 1.3;
+    opacity: 0.8;
+  }
+
+  @media screen and (max-width: 420px) {
+    .kkzahl__ablauf {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      row-gap: 0.7rem;
+    }
+
+    .kkzahl__schritt:nth-child(2)::before {
+      display: none;
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Zahlungssymbole",
+  "settings": [
+    { "type": "paragraph", "content": "Zusagen: eine je Zeile, Format schluessel::Text. Schluessel steuert nur das Symbol — versand, rueckgabe, zeit. Sie stehen direkt unter dem Kaufknopf und VOR den Zahlungssymbolen." },
+    { "type": "textarea", "id": "zusagen", "label": "Zusagen unter dem Knopf" },
+    { "type": "checkbox", "id": "show_icons", "label": "Symbole zeigen", "default": true },
+    { "type": "text", "id": "note", "label": "Zeile darunter" },
+    { "type": "paragraph", "content": "Lieferablauf: Schritte mit senkrechtem Strich trennen, Zeit und Ereignis mit zwei Doppelpunkten. Beispiel: Sofort::Bestaetigung | 1-2 Werktage::Versand" },
+    { "type": "textarea", "id": "ablauf", "label": "Lieferablauf" }
+  ],
+  "presets": [{ "name": "Zahlungssymbole" }]
+}
+{% endschema %}

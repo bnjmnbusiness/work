@@ -1,0 +1,58 @@
+{%- assign s = section.settings -%}
+<section class="ok-sec ok-ton-{{ s.ton }} ok-mitte" {% render 'ordvik-abstand', oben: s.oben, unten: s.unten %}>
+  <div class="ok-wrap" style="max-width: 980px;">
+    {%- if s.auge != blank -%}<p class="ok-auge">{{ s.auge }}</p>{%- endif -%}
+    <h2 class="ok-d2">{{ s.titel }}{% if s.titel_akzent != blank %} <span class="ok-akzent ok-block">{{ s.titel_akzent }}</span>{% endif %}</h2>
+    {%- if s.text != blank -%}<p class="ok-lead">{{ s.text }}</p>{%- endif -%}
+    <div class="ok-vgl">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col"><span class="ok-sr">Merkmal</span></th>
+            <th scope="col">{{ s.spalte_1 }}</th>
+            <th scope="col">{{ s.spalte_2 }}</th>
+            <th scope="col" class="ok-vgl__wir">{{ s.spalte_wir }}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {%- for block in section.blocks -%}
+            <tr {{ block.shopify_attributes }}>
+              <td>{{ block.settings.merkmal }}</td>
+              <td>{% render 'ordvik-wert', w: block.settings.w1 %}</td>
+              <td>{% render 'ordvik-wert', w: block.settings.w2 %}</td>
+              <td class="ok-vgl__wir">{% render 'ordvik-wert', w: block.settings.wir %}</td>
+            </tr>
+          {%- endfor -%}
+        </tbody>
+      </table>
+    </div>
+    {%- if s.fussnote != blank -%}<p class="ok-klein ok-abstand-oben" style="margin-top: 16px;">{{ s.fussnote }}</p>{%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Ordvik Vergleich",
+  "max_blocks": 10,
+  "blocks": [ { "type": "zeile", "name": "Zeile", "settings": [
+    { "type": "text", "id": "merkmal", "label": "Merkmal" },
+    { "type": "text", "id": "w1", "label": "Erste Spalte: ja, nein oder Text", "default": "nein" },
+    { "type": "text", "id": "w2", "label": "Zweite Spalte: ja, nein oder Text", "default": "nein" },
+    { "type": "text", "id": "wir", "label": "Ordvik: ja, nein oder Text", "default": "ja" } ] } ],
+  "settings": [
+    { "type": "select", "id": "ton", "label": "Farbe", "default": "sand", "options": [
+      { "value": "creme", "label": "Creme" }, { "value": "papier", "label": "Papier" }, { "value": "sand", "label": "Sand" } ] },
+    { "type": "text", "id": "auge", "label": "Kleine Zeile oben" },
+    { "type": "text", "id": "titel", "label": "Überschrift, groß" },
+    { "type": "text", "id": "titel_akzent", "label": "Überschrift, kursiv" },
+    { "type": "textarea", "id": "text", "label": "Text" },
+    { "type": "text", "id": "spalte_1", "label": "Erste Spalte", "default": "Zigarette" },
+    { "type": "text", "id": "spalte_2", "label": "Zweite Spalte", "default": "E-Zigarette" },
+    { "type": "text", "id": "spalte_wir", "label": "Eigene Spalte", "default": "Ordvik" },
+    { "type": "text", "id": "fussnote", "label": "Fußnote" },
+    { "type": "range", "id": "oben", "label": "Abstand oben", "min": 0, "max": 160, "step": 8, "unit": "px", "default": 112 },
+    { "type": "range", "id": "unten", "label": "Abstand unten", "min": 0, "max": 160, "step": 8, "unit": "px", "default": 112 }
+  ],
+  "presets": [{ "name": "Ordvik Vergleich" }]
+}
+{% endschema %}

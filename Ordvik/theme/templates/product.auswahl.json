@@ -1,0 +1,43 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "ordvik-kaufbox",
+      "blocks": {
+        "t1": { "type": "vertrauen", "settings": { "icon": "blatt-aus", "text": "Ohne Nikotin" } },
+        "t2": { "type": "vertrauen", "settings": { "icon": "hand", "text": "Mehrfach wählbar" } },
+        "t3": { "type": "vertrauen", "settings": { "icon": "paket", "text": "Drei Kerne je Beutel" } },
+        "a1": { "type": "aufklapper", "settings": { "titel": "Was du bekommst", "beschreibung": true, "offen": false, "inhalt": "" } },
+        "a2": { "type": "aufklapper", "settings": { "titel": "Rückgabe", "beschreibung": false, "offen": false, "inhalt": "<p>Ungeöffnete Beutel kannst du innerhalb von 14 Tagen zurückgeben. Geöffnete Beutel nehmen wir aus hygienischen Gründen nicht zurück.</p>" } }
+      },
+      "block_order": ["t1", "t2", "t3", "a1", "a2"],
+      "settings": {
+        "modus": "auswahl",
+        "auge": "Aromakerne",
+        "unterzeile": "Drei Beutel, neun Kerne.",
+        "ausverkauft_zeigen": false,
+        "titel_holz": "Holz wählen",
+        "titel_kerne": "Kerne dazu",
+        "geschenk_text": "",
+        "kerne_produkt": "ordvik-aromakerne",
+        "anzahl": 3,
+        "titel_auswahl": "[n] Geschmäcker wählen",
+        "vorschlag": "Minze, Kaffee, Zitrone",
+        "titel_abo": "Nachschub"
+      }
+    },
+    "sorten": {
+      "type": "ordvik-geschmaecker",
+      "settings": { "produkt": "ordvik-aromakerne", "ton": "sand", "auge": "Die Geschmäcker", "titel": "Was du wählen kannst.", "titel_akzent": "", "text": "Jeder Beutel enthält drei Kerne desselben Geschmacks.", "knopf_text": "", "knopf_link": "", "oben": 104, "unten": 104 }
+    }
+  },
+  "order": ["main", "sorten"]
+}

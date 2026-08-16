@@ -1,0 +1,1688 @@
+{%- comment -%} Tempo Handy (26.09.2026): Stil VOR dem Markup, sonst zeichnet der Browser den Abschnitt erst ungestylt und schiebt ihn dann zurecht (Layout-Verschiebung). {%- endcomment -%}
+<style>{% raw %}
+  .kkp {
+    padding-block: 1.5rem 2.5rem;
+    font-family: var(--kk-schrift, inherit);
+    color: var(--kk-text);
+  }
+
+  .kkp__raster {
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+    gap: 3rem;
+    align-items: start;
+  }
+
+  /* ── Galerie ─────────────────────────────────────────────────────────── */
+  /* Die Galerie klebt beim Scrollen oben (Vorlage): dafuer muss die Medienspalte die volle
+     Zeilenhoehe haben (align-self: stretch), sonst hat das sticky-Kind keinen Weg. */
+  .kkp__medien { align-self: stretch; }
+
+  .kkp__galerie {
+    position: sticky;
+    top: calc(var(--header-height, 80px) + 16px);
+  }
+
+  .kkp__swiper {
+    position: relative;
+    inline-size: 100%;
+    max-inline-size: 100%;
+    aspect-ratio: 1;
+    border-radius: var(--kk-radius, 6px);
+    overflow: hidden;
+    background: var(--kk-flaeche, #eff3ee);
+  }
+
+  .kkp__folie img,
+  .kkp__folie video {
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .kkp__pfeil {
+    position: absolute;
+    top: 50%;
+    z-index: 2;
+    inline-size: 40px;
+    block-size: 40px;
+    margin-block-start: -20px;
+    border: 0;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.9);
+    color: var(--kk-text);
+    cursor: pointer;
+    display: grid;
+    place-items: center;
+    box-shadow: 0 2px 8px rgba(26, 25, 23, 0.14);
+    opacity: 0;
+    transition: opacity 0.2s ease;
+  }
+
+  .kkp__swiper:hover .kkp__pfeil { opacity: 1; }
+  .kkp__pfeil--zurueck { inset-inline-start: 14px; }
+  .kkp__pfeil--weiter { inset-inline-end: 14px; }
+  .kkp__pfeil svg { inline-size: 18px; block-size: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; }
+  .kkp__pfeil.swiper-button-disabled { opacity: 0 !important; pointer-events: none; }
+
+  .kkp__minis {
+    margin-block-start: 10px;
+    padding-inline: 2px;
+  }
+
+  .kkp__mini {
+    inline-size: 90px;
+    block-size: 90px;
+    padding: 0;
+    border: 1.5px solid transparent;
+    border-radius: var(--kk-radius, 6px);
+    background: var(--kk-flaeche, #eff3ee);
+    overflow: hidden;
+    cursor: pointer;
+    opacity: 0.8;
+  }
+
+  .kkp__mini img { inline-size: 100%; block-size: 100%; object-fit: cover; display: block; }
+  .kkp__mini.swiper-slide-thumb-active { border-color: var(--kk-text); opacity: 1; }
+
+  /* ── Kaufkarte ───────────────────────────────────────────────────────── */
+  /* Ohne Rahmen und Schatten (18.09.2026, Inhaber: „ohne diese ganzen umrandungen so wie es in
+     nem professionellen shop ist"): die Kaufzone steht frei neben der Galerie. */
+  .kkp__karte {
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+    padding: 0.25rem 0 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+  }
+
+  .kkp__vertrauen {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.7rem 0.9rem;
+    border-radius: var(--kk-radius, 6px);
+    background: var(--kk-flaeche, #eff3ee);
+    font-size: 0.8125rem;
+    color: var(--kk-text-2);
+    line-height: 1.35;
+  }
+
+  .kkp__vertrauen strong { color: var(--kk-text); }
+
+  .kkp__avatare {
+    display: flex;
+    flex: 0 0 auto;
+  }
+
+  .kkp__avatare img {
+    inline-size: 32px;
+    block-size: 32px;
+    border-radius: 50%;
+    border: 2px solid #fff;
+    object-fit: cover;
+    margin-inline-start: -8px;
+  }
+
+  .kkp__avatare img:first-child { margin-inline-start: 0; }
+
+  .kkp__tag {
+    align-self: flex-start;
+    font-size: 0.6875rem;
+  }
+
+  .kkp__titel {
+    margin: 0;
+    font-size: clamp(1.75rem, 3vw, 2.5rem);
+    font-weight: 400;
+    line-height: 1.2;
+    letter-spacing: 0.02em;
+  }
+
+  .kkp__untertitel {
+    margin: -0.5rem 0 0;
+    font-size: 0.6875rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--kk-text-2);
+  }
+
+  .kkp__untertitel strong { color: var(--kk-text); }
+
+  .kkp__bew {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--kk-text);
+    text-decoration: none;
+    font-size: 0.9375rem;
+  }
+
+  .kkp__bew .kk-sterne { font-size: 1.25rem; }
+
+  .kkp__preisblock {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    padding-block: 0.25rem;
+  }
+
+  .kkp__sparen { align-self: flex-start; font-size: 0.6875rem; }
+
+  .kkp__preiszeile {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .kkp__alt { color: var(--kk-text-3); font-size: 0.9375rem; }
+  .kkp__preis { font-size: 1.5rem; font-weight: 500; }
+  .kkp__vorteil { font-size: 0.75rem; }
+
+  /* v35 (24.09.2026), Inhaber: „mach wieder wie davor aber bisschen schöner und attraktiver": die Preiszeile
+     von v34, der Preis groesser und kraeftiger, der Streichpreis leiser, die Pille gruen mit Blatt. Wechselt
+     der Preis (Groesse, zweiter Korb), pulsiert er kurz (kk-produkt.js, grosserPreis). */
+  .kkp__preiszeile { align-items: baseline; flex-wrap: wrap; gap: 0.35rem 0.75rem; }
+  .kkp__preiszeile .kkp__preis {
+    display: inline-block;
+    font-size: 2rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+    font-variant-numeric: tabular-nums;
+    color: var(--kk-text);
+    transform-origin: left center;
+  }
+  .kkp__preiszeile .kkp__alt {
+    font-size: 1.0625rem;
+    color: var(--kk-text-3);
+    text-decoration-thickness: 1.5px;
+    font-variant-numeric: tabular-nums;
+  }
+  .kkp__preiszeile .kkp__vorteil {
+    align-self: center;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    padding: 0.32rem 0.75rem 0.32rem 0.55rem;
+    border-radius: var(--kk-pille, 100px);
+    background: var(--kk-primaer, #2f5e48);
+    color: #fff;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    box-shadow: 0 4px 12px rgba(47, 94, 72, 0.22);
+  }
+  .kkp__preiszeile .kkp__vorteil[hidden] { display: none; }
+  .kkp__blatt {
+    inline-size: 0.95rem;
+    block-size: 0.95rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .kkp__preis--neu { animation: kkp-puls 0.55s cubic-bezier(0.2, 0.8, 0.2, 1); }
+  @keyframes kkp-puls {
+    0% { transform: scale(1); }
+    40% { transform: scale(1.07); color: var(--kk-primaer, #2f5e48); }
+    100% { transform: scale(1); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .kkp__preis--neu { animation: none; }
+  }
+  @media screen and (max-width: 749px) {
+    .kkp__preiszeile .kkp__preis { font-size: 1.75rem; }
+  }
+
+  .kkp__preiszusatz {
+    margin: 0;
+    font-size: 0.8125rem;
+    color: var(--kk-text-2);
+  }
+
+  .kkp__vorteile-titel {
+    margin: 0 0 0.6rem;
+    font-size: 1rem;
+    font-weight: 700;
+  }
+
+  .kkp__form {
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+  }
+
+  .kkp__lager {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin: 0;
+    font-size: 0.875rem;
+    color: var(--kk-text-2);
+  }
+
+  .kkp__lager strong { color: var(--kk-gruen, #2f5e48); font-weight: 700; }
+
+  .kkp__lagerpunkt {
+    inline-size: 9px;
+    block-size: 9px;
+    border-radius: 50%;
+    background: var(--kk-gruen, #2f5e48);
+    box-shadow: 0 0 0 3px rgba(31, 143, 60, 0.18);
+  }
+
+  .kkp__zusagen {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    justify-content: space-between;
+    gap: 0.5rem;
+    font-size: 0.8125rem;
+    white-space: nowrap;
+  }
+
+  .kkp__zusagen li {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    color: var(--kk-text);
+  }
+
+  .kkp__zusagen svg {
+    inline-size: 18px;
+    block-size: 18px;
+    fill: none;
+    stroke: var(--kk-text);
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .kkp__kaufknopf {
+    min-height: 52px;
+    font-size: 1rem;
+    font-weight: 600;
+  }
+
+  .kkp__kaufknopf[data-kk-status='laeuft'] { opacity: 0.85; }
+  .kkp__kaufknopf[data-kk-status='fertig'] { background: var(--kk-gruen, #2f5e48); border-color: var(--kk-gruen, #2f5e48); }
+
+  .kkp__fehler {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    margin-block-end: 0.5rem;
+    color: var(--kk-rot, #c8102e);
+    font-size: 0.875rem;
+  }
+
+  .kkp__fehler .svg-wrapper { inline-size: 18px; block-size: 18px; }
+  .kkp__fehler.hidden { display: none; }
+
+  .kkp__infos {
+    list-style: none;
+    margin: 0;
+    padding: 0.9rem 1rem;
+    display: grid;
+    gap: 0.6rem;
+    border-radius: var(--kk-radius, 6px);
+    background: var(--kk-flaeche, #eff3ee);
+    font-size: 0.8125rem;
+  }
+
+  .kkp__infos li {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+  }
+
+  .kkp__zahlarten {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .kkp__zahlicon {
+    inline-size: 34px;
+    block-size: 22px;
+    display: block;
+  }
+
+  .kkp__infosymbol {
+    flex: 0 0 auto;
+    inline-size: 22px;
+    block-size: 22px;
+  }
+
+  .kkp__infosymbol svg {
+    inline-size: 100%;
+    block-size: 100%;
+    fill: none;
+    stroke: var(--kk-text);
+    stroke-width: 1.4;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .kkp__klapper {
+    border-block-start: 1px solid var(--kk-linie, rgba(26,25,23,.1));
+  }
+
+  .kkp__stimmen-titel {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin: 0.5rem 0 0.9rem;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    text-align: center;
+  }
+
+  .kkp__stimmen-titel::before,
+  .kkp__stimmen-titel::after {
+    content: '';
+    flex: 1 1 auto;
+    block-size: 1px;
+    background: var(--kk-text);
+  }
+
+  .kkp__stimmen-rahmen {
+    position: relative;
+    padding: 1rem 1.25rem;
+    border-radius: var(--kk-radius, 6px);
+    box-shadow: 0 2px 16px rgba(26, 25, 23, 0.1);
+  }
+
+  .kkp__stimmen-bahn {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+
+  .kkp__stimmen-bahn::-webkit-scrollbar { display: none; }
+
+  .kkp__stimme {
+    flex: 0 0 100%;
+    scroll-snap-align: start;
+    display: flex;
+    gap: 0.9rem;
+    align-items: flex-start;
+  }
+
+  .kkp__stimme-bild {
+    flex: 0 0 80px;
+    inline-size: 80px;
+    block-size: 80px;
+    border-radius: var(--kk-radius, 6px);
+    overflow: hidden;
+    background: var(--kk-flaeche, #eff3ee);
+  }
+
+  .kkp__stimme-bild img { inline-size: 100%; block-size: 100%; object-fit: cover; display: block; }
+
+  .kkp__stimme-kopf {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    margin: 0 0 0.3rem;
+    font-size: 0.875rem;
+  }
+
+  .kkp__stimme-kopf .kk-sterne { font-size: 1.05rem; }
+  .kkp__haken { inline-size: 16px; block-size: 16px; }
+
+  .kkp__stimme-satz {
+    margin: 0;
+    font-size: 0.875rem;
+    line-height: 1.45;
+    color: var(--kk-text-2);
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .kkp__stimme-zu {
+    margin: 0.35rem 0 0;
+    font-size: 0.75rem;
+    color: var(--kk-text-3);
+  }
+
+  .kkp__stimme-zu strong { color: var(--kk-text); font-weight: 600; }
+
+  .kkp__stimmen-pfeil {
+    position: absolute;
+    top: 50%;
+    inline-size: 30px;
+    block-size: 30px;
+    margin-block-start: -15px;
+    border: 0;
+    border-radius: 50%;
+    background: #fff;
+    color: var(--kk-text);
+    box-shadow: 0 2px 8px rgba(26, 25, 23, 0.16);
+    cursor: pointer;
+    display: grid;
+    place-items: center;
+    z-index: 1;
+  }
+
+  .kkp__stimmen-pfeil svg { inline-size: 14px; block-size: 14px; fill: none; stroke: currentColor; stroke-width: 1.8; }
+  .kkp__stimmen-pfeil--zurueck { inset-inline-start: -12px; }
+  .kkp__stimmen-pfeil--weiter { inset-inline-end: -12px; }
+
+  /* ── Kaufleiste am unteren Rand ──────────────────────────────────────── */
+  .kkp__leiste {
+    position: fixed;
+    inset-inline: 0;
+    inset-block-end: 0;
+    z-index: 40;
+    background: #fff;
+    border-block-start: 1px solid var(--kk-linie, rgba(26,25,23,.1));
+    box-shadow: 0 -6px 24px rgba(26, 25, 23, 0.08);
+    transform: translateY(110%);
+    transition: transform 0.25s ease;
+    font-family: var(--kk-schrift, inherit);
+  }
+
+  .kkp__leiste[data-kk-an='1'] { transform: translateY(0); }
+
+  .kkp__leiste-innen {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-block: 0.6rem;
+  }
+
+  .kkp__leiste-links {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    min-inline-size: 0;
+  }
+
+  .kkp__leiste-links img { inline-size: 48px; block-size: 48px; border-radius: var(--kk-radius, 6px); object-fit: cover; }
+  .kkp__leiste-name { margin: 0; font-size: 0.875rem; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .kkp__leiste-preis { margin: 0; font-size: 0.875rem; color: var(--kk-text-2); }
+  .kkp__leiste-knopf { flex: 0 0 auto; }
+
+  @media screen and (max-width: 989px) {
+    .kkp { padding-block: 0.75rem 2rem; }
+    /* minmax(0, 1fr) statt 1fr: mit dem Automin der Spalte schaukeln sich Swiper-Folienbreite
+       und Spaltenbreite gegenseitig hoch (gemessen 17.09.: 33.554.432 px) */
+    .kkp__raster { grid-template-columns: minmax(0, 1fr); gap: 1.25rem; }
+    .kkp__medien, .kkp__kauf { min-inline-size: 0; }
+    .kkp__galerie { position: static; }
+    .kkp__pfeil { opacity: 1; }
+    .kkp__mini { inline-size: 64px; block-size: 64px; }
+    .kkp__karte { padding: 0; }
+    .kkp__titel { font-size: 1.75rem; }
+    .kkp__zusagen { font-size: 0.75rem; gap: 0.25rem; }
+    .kkp__zusagen svg { inline-size: 15px; block-size: 15px; }
+    .kkp__leiste-knopf { padding-inline: 18px; font-size: 0.875rem; }
+  }
+
+  @media screen and (max-width: 419px) {
+    .kkp__zusagen { font-size: 0.6875rem; }
+    .kkp__leiste-links img { display: none; }
+  }
+{% endraw %}</style>
+{%- comment -%} Tempo 24.09.2026: CSS/JS dieser Datei steht in ihrer Ausgabe statt im globalen Buendel. {%- endcomment -%}
+{%- comment -%}
+  ═══ PRODUKTSEITE OHNE STERNIFY (v30, 17.09.2026) ═══════════════════════════
+  Inhaber: „baue ohne sternify, das können wir alles selber machen". Aufbau nach
+  der Vorlage mintyandmarla.de: links die Galerie (Swiper, Miniaturen darunter),
+  rechts eine weisse Karte mit Vertrauenszeile, Pille, Titel, Sternen, Preis mit
+  gruener Spar-Pille, Haken-Liste, Set-Box (snippets/kk-staffel), Lagerzeile,
+  Zusagen, schwarzem Kaufknopf, grauem Infokasten, Aufklappern und Kundenstimme.
+
+  🔑 Der Kaufweg ist Horizons eigener: <product-form-component> mit dem
+     Formular, `ref`-Attribute wie in blocks/buy-buttons.liquid. Die Set-Box
+     (assets/kk-staffel.js) haengt sich an genau dieses Formular und dispatcht
+     Horizons CartLinesUpdateEvent, die Schublade oeffnet sich damit von selbst.
+  🔑 Zwei Klassennamen sind Kompatibilitaet zu kk-staffel.js und bleiben:
+     `.st_pi-atc` / `.st_pi-atc-inner` am Kaufknopf (Preis auf dem Knopf, Status
+     „Wird in den Warenkorb gelegt …") und `.st_pi-swiper` an der Galerie
+     (Sprung zum Farbbild beim Klick auf eine Farbkachel). Sie haben nichts mehr
+     mit der App zu tun.
+  🔑 `.st_pi-price` / `.st_pi-compare` traegt die grosse Zahl; assets/kk-produkt.js
+     schreibt dort die Summe der gewaehlten Stufe hinein.
+  ⚠️ Galerie-Filter fuer den Korb: Dateinamen mit `-grau` / `-gruen` zeigen nur
+     bei der Farbe; `z-farbwahl` ohne `-v2` bleibt draussen (alte Bilder).
+{%- endcomment -%}
+{%- liquid
+  assign current_variant = product.selected_or_first_available_variant
+  assign form_id = 'kk-produkt-form-' | append: section.id
+
+  # Galerie: Startfolie ist das Titelbild, ausser die Adresse nennt eine andere Variante.
+  assign kk_erste_gewaehlt = true
+  if product.selected_variant and product.selected_variant.id != product.variants.first.id
+    assign kk_erste_gewaehlt = false
+  endif
+  assign start_media_id = product.featured_media.id
+  unless kk_erste_gewaehlt
+    if current_variant.featured_media
+      assign start_media_id = current_variant.featured_media.id
+    endif
+  endunless
+
+  # Galerie eindampfen (18.09.2026, Inhaber: „entferne die ganzen bilder ohne funktion"):
+  # steht in galerie_muster etwas, zeigt die Galerie nur Medien, deren Dateiname eines der
+  # Muster enthaelt, plus das Variantenbild. Die Dateien bleiben am Produkt (andere Vorlagen
+  # und das Live-Theme brauchen sie), nur die Galerie zeigt sie nicht mehr.
+  assign kk_muster = section.settings.galerie_muster | downcase | strip | newline_to_br | split: '<br />'
+  assign kk_muster_an = false
+  if section.settings.galerie_muster != blank
+    assign kk_muster_an = true
+  endif
+  assign kk_variantenbild = ''
+  if current_variant.featured_media
+    assign kk_variantenbild = current_variant.featured_media.id
+  endif
+
+  # Farbfilter (nur Korb): -grau, -gruen, sonst Braun = alles ohne Kennung.
+  assign kk_korb = ''
+  unless product.handle contains 'matte' or product.handle contains 'fummel'
+    assign kk_farbindex = -1
+    for kk_opt in product.options_with_values
+      assign kk_on = kk_opt.name | downcase
+      if kk_on contains 'farbe'
+        assign kk_farbindex = forloop.index0
+      endif
+    endfor
+    if kk_farbindex >= 0
+      assign kk_gewaehlt = current_variant.options[kk_farbindex] | downcase
+      case kk_gewaehlt
+        when 'grau'
+          assign kk_korb = 'grau'
+        when 'grün'
+          assign kk_korb = 'gruen'
+        else
+          assign kk_korb = 'braun'
+      endcase
+    endif
+  endunless
+
+  # Titel: „Instinkt Korb: Das [natürliche Revier] für Wohnungskatzen"
+  assign titel_roh = section.settings.custom_title | default: product.title
+  assign titel_teile = titel_roh | split: ':'
+  assign titel_name = titel_teile[0] | strip
+  assign titel_rest = ''
+  if titel_teile.size > 1
+    assign titel_rest = titel_roh | remove_first: titel_teile[0] | remove_first: ':' | strip
+  endif
+  assign titel_rest = titel_rest | replace: '[', '<strong>' | replace: ']', '</strong>'
+
+  # Sparen-Pille: Vergleichspreis der gewaehlten Variante.
+  assign sparen = 0
+  assign prozent = 0
+  if current_variant.compare_at_price > current_variant.price
+    assign sparen = current_variant.compare_at_price | minus: current_variant.price
+    assign prozent = sparen | times: 100.0 | divided_by: current_variant.compare_at_price | round
+  endif
+
+  assign vorteile = section.blocks | where: 'type', 'vorteil'
+  assign infos = section.blocks | where: 'type', 'info'
+  assign klapper = section.blocks | where: 'type', 'klapp'
+  assign stimmen = section.blocks | where: 'type', 'stimme'
+  assign staffel_block = section.blocks | where: 'type', 'kk_staffel' | first
+  assign zusagen_block = section.blocks | where: 'type', 'kk_zusagen' | first
+-%}
+
+<section class="kkp" data-kkp data-section-id="{{ section.id }}">
+  <div class="kk-innen kkp__raster">
+
+    <div class="kkp__medien">
+      <div class="kkp__galerie">
+        <div class="st_pi-swiper swiper kkp__swiper" data-kkp-galerie data-start-media="{{ start_media_id }}">
+          <div class="swiper-wrapper">
+            {%- for media in product.media -%}
+              {%- assign kk_src = media.preview_image.src | downcase -%}
+              {%- assign kk_zeige = true -%}
+              {%- if kk_korb != '' and kk_src contains 'fokuwa-' -%}
+                {%- if kk_korb == 'grau' -%}
+                  {%- unless kk_src contains '-grau' -%}{%- assign kk_zeige = false -%}{%- endunless -%}
+                {%- elsif kk_korb == 'gruen' -%}
+                  {%- unless kk_src contains '-gruen' -%}{%- assign kk_zeige = false -%}{%- endunless -%}
+                {%- else -%}
+                  {%- if kk_src contains '-grau' or kk_src contains '-gruen' -%}{%- assign kk_zeige = false -%}{%- endif -%}
+                {%- endif -%}
+              {%- endif -%}
+              {%- if kk_src contains 'z-farbwahl' -%}{%- unless kk_src contains '-v2' -%}{%- assign kk_zeige = false -%}{%- endunless -%}{%- endif -%}
+              {%- if kk_muster_an and kk_zeige and media.id != kk_variantenbild -%}
+                {%- assign kk_treffer = false -%}
+                {%- for kk_m in kk_muster -%}
+                  {%- assign kk_ms = kk_m | strip -%}
+                  {%- if kk_ms != blank and kk_src contains kk_ms -%}{%- assign kk_treffer = true -%}{%- endif -%}
+                {%- endfor -%}
+                {%- unless kk_treffer -%}{%- assign kk_zeige = false -%}{%- endunless -%}
+              {%- endif -%}
+              {%- if kk_zeige -%}
+                <div class="swiper-slide kkp__folie" data-media-id="{{ media.id }}">
+                  {%- if media.media_type == 'image' -%}
+                    {%- if media.id == start_media_id -%}
+                      {%- comment -%} Tempo Handy (26.09.2026): Qualitaet 75 und Stufe 750, halbiert das Titelbild. {%- endcomment -%}
+                      {%- capture kk_titel_satz -%}
+                        {%- for kk_w in (1..5) -%}
+                          {%- case kk_w -%}{%- when 1 -%}{%- assign kk_wz = 500 -%}{%- when 2 -%}{%- assign kk_wz = 750 -%}{%- when 3 -%}{%- assign kk_wz = 900 -%}{%- when 4 -%}{%- assign kk_wz = 1100 -%}{%- else -%}{%- assign kk_wz = 1400 -%}{%- endcase -%}
+                          {{ media.preview_image | image_url: width: kk_wz }}&quality=75 {{ kk_wz }}w{% unless forloop.last %}, {% endunless %}
+                        {%- endfor -%}
+                      {%- endcapture -%}
+                      <img src="{{ media.preview_image | image_url: width: 750 }}&quality=75" srcset="{{ kk_titel_satz | strip }}" sizes="(max-width: 989px) 100vw, 660px" width="{{ media.preview_image.width }}" height="{{ media.preview_image.height }}" alt="{{ media.alt | escape }}" loading="eager" fetchpriority="high">
+                    {%- else -%}
+                      {%- comment -%}
+                        Tempo (18.09.2026): Folien ab der zweiten laden erst, wenn sie an der Reihe sind (Swiper-Lazy,
+                        `data-src`/`data-srcset`). Mit `loading="lazy"` holte der Browser die naechsten zwei Folien
+                        trotzdem sofort (285 KB am Handy, gemessen), weil sie im Lazy-Rand liegen.
+                      {%- endcomment -%}
+                      {%- assign kk_breiten = '500,750,900,1100,1400' | split: ',' -%}
+                      {%- capture kk_satz -%}
+                        {%- for kk_w in kk_breiten -%}
+                          {%- assign kk_wz = kk_w | plus: 0 -%}
+                          {{ media.preview_image | image_url: width: kk_wz }}&quality=75 {{ kk_wz }}w{% unless forloop.last %}, {% endunless %}
+                        {%- endfor -%}
+                      {%- endcapture -%}
+                      <img class="swiper-lazy" data-src="{{ media.preview_image | image_url: width: 750 }}&quality=75" data-srcset="{{ kk_satz | strip | replace: '  ', ' ' }}" sizes="(max-width: 989px) 100vw, 660px" width="{{ media.preview_image.width }}" height="{{ media.preview_image.height }}" alt="{{ media.alt | escape }}">
+                    {%- endif -%}
+                  {%- else -%}
+                    {{ media | media_tag: image_size: '1400x' }}
+                  {%- endif -%}
+                </div>
+              {%- endif -%}
+            {%- endfor -%}
+          </div>
+          <button type="button" class="kkp__pfeil kkp__pfeil--zurueck" data-kkp-zurueck aria-label="Vorheriges Bild"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button>
+          <button type="button" class="kkp__pfeil kkp__pfeil--weiter" data-kkp-weiter aria-label="Nächstes Bild"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button>
+        </div>
+        <div class="swiper kkp__minis" data-kkp-minis>
+          <div class="swiper-wrapper">
+            {%- for media in product.media -%}
+              {%- assign kk_src = media.preview_image.src | downcase -%}
+              {%- assign kk_zeige = true -%}
+              {%- if kk_korb != '' and kk_src contains 'fokuwa-' -%}
+                {%- if kk_korb == 'grau' -%}
+                  {%- unless kk_src contains '-grau' -%}{%- assign kk_zeige = false -%}{%- endunless -%}
+                {%- elsif kk_korb == 'gruen' -%}
+                  {%- unless kk_src contains '-gruen' -%}{%- assign kk_zeige = false -%}{%- endunless -%}
+                {%- else -%}
+                  {%- if kk_src contains '-grau' or kk_src contains '-gruen' -%}{%- assign kk_zeige = false -%}{%- endif -%}
+                {%- endif -%}
+              {%- endif -%}
+              {%- if kk_src contains 'z-farbwahl' -%}{%- unless kk_src contains '-v2' -%}{%- assign kk_zeige = false -%}{%- endunless -%}{%- endif -%}
+              {%- if kk_muster_an and kk_zeige and media.id != kk_variantenbild -%}
+                {%- assign kk_treffer = false -%}
+                {%- for kk_m in kk_muster -%}
+                  {%- assign kk_ms = kk_m | strip -%}
+                  {%- if kk_ms != blank and kk_src contains kk_ms -%}{%- assign kk_treffer = true -%}{%- endif -%}
+                {%- endfor -%}
+                {%- unless kk_treffer -%}{%- assign kk_zeige = false -%}{%- endunless -%}
+              {%- endif -%}
+              {%- if kk_zeige -%}
+                <button type="button" class="swiper-slide kkp__mini" data-media-id="{{ media.id }}" aria-label="Bild {{ forloop.index }}">
+                  {%- comment -%} Tempo Handy (26.09.2026): passende Breite statt immer 200 px. {%- endcomment -%}
+                  <img src="{{ media.preview_image | image_url: width: 180 }}&quality=75" srcset="{{ media.preview_image | image_url: width: 120 }}&quality=75 120w, {{ media.preview_image | image_url: width: 180 }}&quality=75 180w, {{ media.preview_image | image_url: width: 270 }}&quality=75 270w" sizes="(max-width: 749px) 64px, 90px" alt="" loading="lazy" decoding="async" width="90" height="90">
+                </button>
+              {%- endif -%}
+            {%- endfor -%}
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="kkp__kauf">
+      <div class="kkp__karte">
+
+        {%- if section.settings.vertrauen_text != blank -%}
+          <div class="kkp__vertrauen">
+            <span class="kkp__avatare" aria-hidden="true">
+              {%- for i in (1..3) -%}
+                {%- assign ak = 'avatar_' | append: i -%}
+                {%- if section.settings[ak] != blank -%}
+                  {{ section.settings[ak] | image_url: width: 80, height: 80, crop: 'center' | image_tag: loading: 'lazy', alt: '' }}
+                {%- else -%}
+                  {%- assign dn = 'fokuwa-avatar-0' | append: i | append: '.png' -%}
+                  <img src="{{ dn | file_img_url: '80x80' }}" alt="" loading="lazy" width="40" height="40">
+                {%- endif -%}
+              {%- endfor -%}
+            </span>
+            <span class="kkp__vertrauen-text">{{ section.settings.vertrauen_text | replace: '<p>', '' | replace: '</p>', '' }}</span>
+          </div>
+        {%- endif -%}
+
+        {%- if section.settings.tag != blank -%}
+          <span class="kk-pille kk-pille--flaeche kkp__tag">{{ section.settings.tag }}</span>
+        {%- endif -%}
+
+        <h1 class="kkp__titel">{{ titel_name }}</h1>
+        {%- if titel_rest != blank -%}
+          <p class="kkp__untertitel">{{ titel_rest }}</p>
+        {%- endif -%}
+
+        {%- if section.settings.bewertung_anzahl != blank -%}
+          {%- capture bew_innen -%}
+            <span class="kk-sterne" aria-hidden="true">{%- for i in (1..5) -%}<svg viewBox="0 0 24 24"><path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>{%- endfor -%}</span>
+            <span class="kkp__bewtext">{% if section.settings.bewertung_note != blank %}{{ section.settings.bewertung_note }} {% endif %}({{ section.settings.bewertung_anzahl }})</span>
+          {%- endcapture -%}
+          {%- if section.settings.bewertung_anker != blank -%}
+            <a class="kkp__bew" href="{{ section.settings.bewertung_anker }}">{{ bew_innen }}</a>
+          {%- else -%}
+            <div class="kkp__bew">{{ bew_innen }}</div>
+          {%- endif -%}
+        {%- endif -%}
+
+        <div class="kkp__preisblock" data-kkp-preisblock>
+          {%- comment -%} Die gruene Pille „33 % sparen (30,00 €)" ist seit 18.09. raus: Streichpreis und Pille „Jubiläumspreis" sagen es schon (Inhaber: Dopplungen). kk-produkt.js prueft `if (sparen)`. {%- endcomment -%}
+          <div class="st_pi-price-row kkp__preiszeile">
+            <s class="st_pi-compare kkp__alt" data-kkp-alt{% if sparen == 0 %} hidden{% endif %}>{{ current_variant.compare_at_price | money }}</s>
+            <span class="st_pi-price kkp__preis" data-kkp-preis>{{ current_variant.price | money }}</span>
+            {%- if sparen > 0 -%}<span class="kk-pille kkp__vorteil" data-kkp-vorteil><svg class="kkp__blatt" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19C5 11 10 6 19 5c-1 9-6 14-14 14z"/><path d="M5 19l7-7"/></svg>Herbst-Sale</span>{%- endif -%}
+          </div>
+          {%- if section.settings.preis_zusatz != blank -%}
+            <p class="kkp__preiszusatz">{{ section.settings.preis_zusatz }}</p>
+          {%- endif -%}
+        </div>
+
+        {%- if vorteile.size > 0 -%}
+          <div class="kkp__vorteile">
+            {%- if section.settings.vorteile_titel != blank -%}
+              <p class="kkp__vorteile-titel">{{ section.settings.vorteile_titel }}</p>
+            {%- endif -%}
+            <ul class="kk-haken">
+              {%- for block in vorteile -%}
+                <li {{ block.shopify_attributes }}>{{ block.settings.text }}</li>
+              {%- endfor -%}
+            </ul>
+          </div>
+        {%- endif -%}
+
+        <product-form-component
+          data-section-id="{{ section.id }}"
+          data-product-id="{{ product.id }}"
+          data-product-url="{{ product.url }}"
+          on:submit="/handleSubmit"
+          data-quantity-default="1"
+          data-quantity-error-max="{{ 'products.product.quantity_error_max' | t }}"
+        >
+          <div class="visually-hidden" aria-live="assertive" role="status" aria-atomic="true" ref="liveRegion"></div>
+          {%- form 'product', product, id: form_id, data-type: 'add-to-cart-form', class: 'kkp__form' -%}
+            <input type="hidden" name="id" ref="variantId" value="{{ current_variant.id }}" data-st-variant-id>
+            <input type="hidden" name="quantity" value="1" data-st-qty-input>
+
+            {%- if staffel_block -%}
+              <div class="kkp__staffel" {{ staffel_block.shopify_attributes }}>
+                {%- render 'kk-staffel', block: staffel_block, product: product -%}
+              </div>
+            {%- endif -%}
+
+            {%- if section.settings.lager_text != blank -%}
+              <p class="kkp__lager"><span class="kkp__lagerpunkt" aria-hidden="true"></span><strong>{{ section.settings.lager_text }}</strong>{% if section.settings.lager_zusatz != blank %} <span>{{ section.settings.lager_zusatz }}</span>{% endif %}</p>
+            {%- endif -%}
+
+            {%- if zusagen_block -%}
+              {%- capture kk_zusagen_html -%}
+                {%- for kk_i in (1..3) -%}
+                  {%- assign kk_tk = 'text_' | append: kk_i -%}
+                  {%- assign kk_sk = 'symbol_' | append: kk_i -%}
+                  {%- assign kk_zt = zusagen_block.settings[kk_tk] | strip -%}
+                  {%- if kk_zt != blank -%}
+                    <li>
+                      {%- case zusagen_block.settings[kk_sk] -%}
+                        {%- when 'lieferwagen' -%}
+                          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7.5h10v8H3zM13 10h4l3 3v2.5h-7z"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg>
+                        {%- when 'paket' -%}
+                          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 7v10l8 4 8-4V7z"/><path d="M4 7l8 4 8-4M12 11v10"/></svg>
+                        {%- when 'schild' -%}
+                          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 5 5.5V11c0 4.6 3 8.4 7 10 4-1.6 7-5.4 7-10V5.5z"/><path d="m9 12 2 2 4-4"/></svg>
+                        {%- when 'haken' -%}
+                          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg>
+                        {%- else -%}
+                          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11a8 8 0 0 1 14.5-4.5M20 13a8 8 0 0 1-14.5 4.5"/><path d="M18 3v4h-4M6 21v-4h4"/></svg>
+                      {%- endcase -%}
+                      {{ kk_zt }}
+                    </li>
+                  {%- endif -%}
+                {%- endfor -%}
+              {%- endcapture -%}
+              {%- if kk_zusagen_html contains '<li>' -%}
+                <ul class="kkp__zusagen" {{ zusagen_block.shopify_attributes }}>{{ kk_zusagen_html }}</ul>
+              {%- endif -%}
+            {%- endif -%}
+
+            <div class="kkp__knoepfe" ref="productFormButtons">
+              <span class="product-form-text__error hidden kkp__fehler" ref="addToCartTextError">
+                <span class="svg-wrapper">{{- 'icon-error.svg' | inline_asset_content -}}</span>
+              </span>
+              <add-to-cart-component ref="addToCartButtonContainer" data-product-variant-media="{%- assign kk_vm = current_variant.featured_media | default: product.featured_media -%}{%- if kk_vm -%}{{ kk_vm.preview_image | image_url: width: 100 }}{%- endif -%}" data-add-to-cart-animation="false">
+                <button type="submit" name="add" ref="addToCartButton" on:click="/handleClick" class="kk-knopf kk-knopf--breit kkp__kaufknopf st_pi-atc" data-st-atc {% unless current_variant.available %}disabled{% endunless %}>
+                  <span class="st_pi-atc-inner">
+                    {%- if current_variant.available -%}
+                      {{ section.settings.atc_text | default: 'In den Warenkorb' }}{% if section.settings.show_price_in_button %} &bull; {{ current_variant.price | money | strip_html }}{% endif %}
+                    {%- else -%}
+                      Ausverkauft
+                    {%- endif -%}
+                  </span>
+                </button>
+              </add-to-cart-component>
+            </div>
+          {%- endform -%}
+        </product-form-component>
+
+        {%- if infos.size > 0 -%}
+          <ul class="kkp__infos">
+            {%- for block in infos -%}
+              <li {{ block.shopify_attributes }}>
+                <span class="kkp__infosymbol" aria-hidden="true">
+                  {%- case block.settings.symbol -%}
+                    {%- when 'lieferwagen' -%}<svg viewBox="0 0 24 24"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7z"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg>
+                    {%- when 'schild' -%}<svg viewBox="0 0 24 24"><path d="M12 3 5 5.5V11c0 4.6 3 8.4 7 10 4-1.6 7-5.4 7-10V5.5z"/><path d="m9 12 2 2 4-4"/></svg>
+                    {%- when 'karte' -%}<svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18M7 14h4"/></svg>
+                    {%- when 'buch' -%}<svg viewBox="0 0 24 24"><path d="M4 5h7a2 2 0 0 1 2 2v12a2 2 0 0 0-2-2H4zM20 5h-7a2 2 0 0 0-2 2v12a2 2 0 0 1 2-2h7z"/></svg>
+                    {%- when 'chat' -%}<svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg>
+                    {%- when 'pfote' -%}<svg viewBox="0 0 24 24"><circle cx="7" cy="8" r="2"/><circle cx="12" cy="6" r="2"/><circle cx="17" cy="8" r="2"/><path d="M12 11c-3 0-6 3-6 6 0 1.7 1.3 3 3 3h6c1.7 0 3-1.3 3-3 0-3-3-6-6-6z"/></svg>
+                    {%- else -%}<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg>
+                  {%- endcase -%}
+                </span>
+                {%- if block.settings.symbol == 'karte' -%}
+                  {%- comment -%} Zahlarten als Symbole (18.09.2026, Inhaber: „Füge wieder die payment icons ein"); der Text bleibt fuer Vorleser {%- endcomment -%}
+                  <span class="kkp__zahlarten">
+                    <span class="visually-hidden">{{ block.settings.text }}</span>
+                    {%- for type in shop.enabled_payment_types -%}
+                      {%- if type == 'eps' or type == 'unionpay' or type == 'maestro' or type == 'american_express' -%}{%- continue -%}{%- endif -%}
+                      {{ type | payment_type_svg_tag: class: 'kkp__zahlicon' }}
+                    {%- endfor -%}
+                  </span>
+                {%- else -%}
+                  <span>{{ block.settings.text }}</span>
+                {%- endif -%}
+              </li>
+            {%- endfor -%}
+          </ul>
+        {%- endif -%}
+
+        {%- if klapper.size > 0 -%}
+          <div class="kkp__klapper">
+            {%- for block in klapper -%}
+              <details class="kk-klapp" {% if block.settings.offen %}open{% endif %} {{ block.shopify_attributes }}>
+                <summary>{{ block.settings.titel }}</summary>
+                <div class="kk-klapp__inhalt">{% if block.settings.beschreibung %}{{ product.description }}{% else %}{{ block.settings.inhalt }}{% endif %}</div>
+              </details>
+            {%- endfor -%}
+          </div>
+        {%- endif -%}
+
+        {%- if stimmen.size > 0 -%}
+          <div class="kkp__stimmen" data-kkp-stimmen>
+            {%- if section.settings.stimmen_titel != blank -%}
+              <p class="kkp__stimmen-titel"><span>{{ section.settings.stimmen_titel }}</span></p>
+            {%- endif -%}
+            <div class="kkp__stimmen-rahmen">
+              <button type="button" class="kkp__stimmen-pfeil kkp__stimmen-pfeil--zurueck" data-kkp-stimme-zurueck aria-label="Vorherige Stimme"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button>
+              <div class="kkp__stimmen-bahn" data-kkp-stimmen-bahn>
+                {%- for block in stimmen -%}
+                  <article class="kkp__stimme" {{ block.shopify_attributes }}>
+                    {%- if block.settings.bild != blank -%}
+                      <div class="kkp__stimme-bild">{{ block.settings.bild | image_url: width: 200, height: 200, crop: 'center' | image_tag: loading: 'lazy', alt: '' }}</div>
+                    {%- elsif block.settings.bild_url != blank -%}
+                      <div class="kkp__stimme-bild"><img src="{{ block.settings.bild_url }}" alt="" loading="lazy" width="80" height="80"></div>
+                    {%- endif -%}
+                    <div class="kkp__stimme-text">
+                      <p class="kkp__stimme-kopf"><span class="kk-sterne" aria-hidden="true">{%- for i in (1..5) -%}<svg viewBox="0 0 24 24"><path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>{%- endfor -%}</span> <strong>{{ block.settings.name }}</strong> <svg class="kkp__haken" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#2f5e48"/><path d="m8 12 3 3 5-6" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></p>
+                      <p class="kkp__stimme-satz">{{ block.settings.text }}</p>
+                      {%- if block.settings.zu != blank -%}
+                        <p class="kkp__stimme-zu">Bewertung für: <strong>{{ block.settings.zu }}</strong></p>
+                      {%- endif -%}
+                    </div>
+                  </article>
+                {%- endfor -%}
+              </div>
+              <button type="button" class="kkp__stimmen-pfeil kkp__stimmen-pfeil--weiter" data-kkp-stimme-weiter aria-label="Nächste Stimme"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button>
+            </div>
+          </div>
+        {%- endif -%}
+
+      </div>
+    </div>
+  </div>
+
+  <script type="application/json" data-kkp-varianten>
+    {
+      {%- for variant in product.variants -%}
+        "{{ variant.id }}": [{{ variant.price }}, {{ variant.compare_at_price | default: 0 }}]{% unless forloop.last %},{% endunless %}
+      {%- endfor -%}
+    }
+  </script>
+
+  {%- comment -%}
+    ⚡ v40 (26.09.2026), Inhaber: „es dauert immer noch viel zu lange, wenn ich in den Warenkorb drücke, bis es
+    dann im Warenkorb ist“. Vorschau fuer die Schublade (assets/kk-warenkorb.js): Der Artikel steht beim Oeffnen
+    schon drin, die echte Zeile aus Shopifys Antwort ersetzt ihn. Daten je Variante, auch fuer die
+    Folgeprodukte …-zweiter/-dritter der Staffel:
+    g = dritte Zusage der Schublade (Regel wie snippets/cart-drawer.liquid), fest = Folgeprodukte mit festen
+    Preisen vorhanden, b = Freisteller je Farbe (snippets/kk-freisteller wie im Warenkorb), p = [Name, Untertitel]
+    je Produkt (Teilung am „: “ wie snippets/cart-products), v = Varianten-ID → [Produkt, Optionen, Preis,
+    Vergleichspreis, Farbe]. Die Vorlagen darunter tragen dieselben Klassen wie die echte Zeile.
+  {%- endcomment -%}
+  {%- liquid
+    assign kkv_farbe = -1
+    for opt in product.options_with_values
+      assign kkv_on = opt.name | downcase
+      if kkv_on contains 'farbe'
+        assign kkv_farbe = forloop.index0
+      endif
+    endfor
+    assign kkv_garantie = '45 Tage Geld zurück'
+    if product.handle == 'instinkt-fummelbrett-holz'
+      assign kkv_garantie = '14 Tage gesetzliches Widerrufsrecht'
+    endif
+    assign kkv_h2 = product.handle | append: '-zweiter'
+    assign kkv_h3 = product.handle | append: '-dritter'
+    assign kkv_f2 = all_products[kkv_h2]
+    assign kkv_f3 = all_products[kkv_h3]
+    assign kkv_fest = false
+    if kkv_f2.variants.size > 0
+      assign kkv_fest = true
+    endif
+  -%}
+  <script type="application/json" data-kk-vorschau-daten>
+    {"g":{{ kkv_garantie | json }},"fest":{{ kkv_fest }},"b":{
+      {%- assign kkv_gesehen = '|' -%}
+      {%- assign kkv_erstes = true -%}
+      {%- for v in product.variants -%}
+        {%- assign kkv_f = '' -%}
+        {%- if kkv_farbe >= 0 -%}{%- assign kkv_f = v.options[kkv_farbe] -%}{%- endif -%}
+        {%- assign kkv_such = '|' | append: kkv_f | append: '|' -%}
+        {%- if kkv_gesehen contains kkv_such -%}{%- continue -%}{%- endif -%}
+        {%- assign kkv_gesehen = kkv_gesehen | append: kkv_f | append: '|' -%}
+        {%- capture kkv_bild -%}{%- render 'kk-freisteller', produkt: product, variante: v, breite: 250 -%}{%- endcapture -%}
+        {%- assign kkv_bild = kkv_bild | strip -%}
+        {%- if kkv_bild == blank -%}{%- assign kkv_bild = v.image | default: product.featured_image | image_url: width: 250 -%}{%- endif -%}
+        {%- unless kkv_erstes -%},{%- endunless -%}{%- assign kkv_erstes = false -%}
+        {{- kkv_f | json }}:{{ kkv_bild | json -}}
+      {%- endfor -%}
+    },"p":{
+      {%- assign kkv_erstes = true -%}
+      {%- for n in (0..2) -%}
+        {%- case n -%}{%- when 0 -%}{%- assign kkv_pr = product -%}{%- when 1 -%}{%- assign kkv_pr = kkv_f2 -%}{%- else -%}{%- assign kkv_pr = kkv_f3 -%}{%- endcase -%}
+        {%- if kkv_pr.variants.size == 0 -%}{%- continue -%}{%- endif -%}
+        {%- assign kkv_name = kkv_pr.title -%}
+        {%- assign kkv_unter = '' -%}
+        {%- if kkv_pr.title contains ': ' -%}
+          {%- assign kkv_teile = kkv_pr.title | split: ': ' -%}
+          {%- assign kkv_name = kkv_teile[0] -%}
+          {%- assign kkv_unter = kkv_teile | slice: 1, 5 | join: ': ' -%}
+        {%- endif -%}
+        {%- unless kkv_erstes -%},{%- endunless -%}{%- assign kkv_erstes = false -%}
+        "{{ n }}":[{{ kkv_name | json }},{{ kkv_unter | json }}]
+      {%- endfor -%}
+    },"v":{
+      {%- assign kkv_erstes = true -%}
+      {%- for n in (0..2) -%}
+        {%- case n -%}{%- when 0 -%}{%- assign kkv_pr = product -%}{%- when 1 -%}{%- assign kkv_pr = kkv_f2 -%}{%- else -%}{%- assign kkv_pr = kkv_f3 -%}{%- endcase -%}
+        {%- if kkv_pr.variants.size == 0 -%}{%- continue -%}{%- endif -%}
+        {%- assign kkv_fi = -1 -%}
+        {%- for opt in kkv_pr.options_with_values -%}
+          {%- assign kkv_on = opt.name | downcase -%}
+          {%- if kkv_on contains 'farbe' -%}{%- assign kkv_fi = forloop.index0 -%}{%- endif -%}
+        {%- endfor -%}
+        {%- for v in kkv_pr.variants -%}
+          {%- unless kkv_erstes -%},{%- endunless -%}{%- assign kkv_erstes = false -%}
+          "{{ v.id }}":[{{ n }},{% if kkv_pr.has_only_default_variant %}[]{% else %}{{ v.options | json }}{% endif %},{{ v.price }},{{ v.compare_at_price | default: 0 }},{% if kkv_fi >= 0 %}{{ v.options[kkv_fi] | json }}{% else %}""{% endif %}]
+        {%- endfor -%}
+      {%- endfor -%}
+    }}
+  </script>
+  <template id="kk-vorschau">
+    <div class="kkwk__vorschau" data-kk-vorschau inert aria-hidden="true">
+      <div class="kkwk__zeile">
+        <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h11v8H3zM14 10h4l3 3v2h-7z"/><circle cx="7" cy="17" r="1.6"/><circle cx="17" cy="17" r="1.6"/></svg>Versand gratis</span>
+        <span class="kkwk__zeile-mitte"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>5 bis 8 Tage</span>
+        <span data-kkv="garantie"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 5-3.5 8-7 10-3.5-2-7-5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg>{{ kkv_garantie }}</span>
+      </div>
+      <div class="cart-drawer__items"><div class="cart-items__wrapper"><div class="cart-items"><table class="cart-items__table" role="presentation"><tbody data-kkv="zeilen"></tbody></table></div></div></div>
+    </div>
+  </template>
+  <template id="kk-vorschau-zeile">
+    <tr class="cart-items__table-row cart-items__table-row--full-width-variants"><td class="cart-items__media"><span class="cart-items__media-container" style="--ratio:1;"><img alt="" width="250" height="250" class="cart-items__media-image border-style" data-kkv="bild"></span></td><td class="cart-items__details cart-primary-typography"><div class="cart-items__product-info"><div class="cart-items__title-row"><span class="cart-items__title" data-kkv="name"></span><span class="kkwk__untertitel" data-kkv="unter"></span></div></div><div class="cart-items__variants-wrapper" data-kkv="varianten"><dl class="cart-items__variants" data-kkv="optionen"></dl><dl class="cart-items__properties" data-kkv="angebot"><div class="cart-items__property"> <dt>Angebot:</dt> <dd data-kkv="angebot-text"></dd> </div></dl></div></td><td class="cart-items__quantity"><div class="cart-items__quantity-controls"><div class="quantity-selector-wrapper"><div class="quantity-selector cart-primary-typography"><button class="button quantity-minus button-unstyled" type="button" data-kkv="minus"><span class="svg-wrapper icon-plus">{{- 'icon-minus.svg' | inline_asset_content -}}</span></button><input type="number" value="1" data-kkv="menge"><button class="button quantity-plus button-unstyled" type="button"><span class="svg-wrapper icon-plus">{{- 'icon-plus.svg' | inline_asset_content -}}</span></button></div></div><button class="button cart-items__remove" type="button">{{- 'icon-delete.svg' | inline_asset_content -}}</button></div></td><td class="cart-items__price cart-secondary-typography"><s class="kkwk__zeile-regulaer" data-kkv="regulaer"></s><span data-kkv="preis"></span></td></tr>
+  </template>
+</section>
+
+<div class="kkp__leiste" id="kk-kaufleiste" hidden data-kkp-leiste>
+  <div class="kk-innen kkp__leiste-innen">
+    <div class="kkp__leiste-links">
+      {%- if product.featured_image -%}<img src="{{ product.featured_image | image_url: width: 96, height: 96, crop: 'center' }}" alt="" width="48" height="48" loading="lazy">{%- endif -%}
+      <div>
+        <p class="kkp__leiste-name">{{ titel_name }}</p>
+        <p class="kkp__leiste-preis" data-kk-kl-preis>{{ current_variant.price | money }}</p>
+      </div>
+    </div>
+    <button type="button" class="kk-knopf kkp__leiste-knopf" data-kk-kl-knopf>{{ section.settings.atc_text | default: 'In den Warenkorb' }}</button>
+  </div>
+</div>
+
+<script src="{{ 'kk-produkt.js' | asset_url }}" defer></script>
+
+
+{% schema %}
+{
+  "name": "Produktseite (Fokuwa)",
+  "tag": "div",
+  "settings": [
+    { "type": "textarea", "id": "galerie_muster", "label": "Galerie: nur Dateien mit diesen Wörtern (eins je Zeile, leer = alle)", "info": "Das Variantenbild wird immer gezeigt." },
+    { "type": "header", "content": "Vertrauenszeile" },
+    { "type": "richtext", "id": "vertrauen_text", "label": "Text", "default": "<p>Über <strong>100 Katzenhalter</strong> in DE, AT und CH vertrauen auf Fokuwa</p>" },
+    { "type": "image_picker", "id": "avatar_1", "label": "Avatar 1" },
+    { "type": "image_picker", "id": "avatar_2", "label": "Avatar 2" },
+    { "type": "image_picker", "id": "avatar_3", "label": "Avatar 3" },
+    { "type": "header", "content": "Titel" },
+    { "type": "text", "id": "tag", "label": "Pille über dem Titel", "default": "Für Wohnungskatzen" },
+    { "type": "text", "id": "custom_title", "label": "Titel (Name: Zeile, [Hervorhebung])" },
+    { "type": "text", "id": "bewertung_note", "label": "Note", "default": "4,8" },
+    { "type": "text", "id": "bewertung_anzahl", "label": "Anzahl", "default": "47" },
+    { "type": "text", "id": "bewertung_anker", "label": "Sprungziel der Sternezeile", "default": "#bewertungen" },
+    { "type": "text", "id": "preis_zusatz", "label": "Zeile unter dem Preis", "default": "Versand gratis in DE, AT und CH · 5 bis 8 Tage" },
+    { "type": "text", "id": "vorteile_titel", "label": "Fette Zeile über den Haken", "default": "Das kann der Instinkt Korb" },
+    { "type": "header", "content": "Lager und Knopf" },
+    { "type": "text", "id": "lager_text", "label": "Lagertext", "default": "Auf Lager" },
+    { "type": "text", "id": "lager_zusatz", "label": "Zusatz", "default": "in 5 bis 8 Tagen bei dir" },
+    { "type": "text", "id": "atc_text", "label": "Kaufknopf", "default": "In den Warenkorb" },
+    { "type": "checkbox", "id": "show_price_in_button", "label": "Preis auf dem Knopf", "default": true },
+    { "type": "header", "content": "Kundenstimme" },
+    { "type": "text", "id": "stimmen_titel", "label": "Zeile über der Stimme", "default": "Von über 100 Katzenhaltern empfohlen!" }
+  ],
+  "blocks": [
+    {
+      "type": "vorteil",
+      "name": "Haken-Zeile",
+      "settings": [
+        { "type": "text", "id": "text", "label": "Text", "default": "Kratzen und schlafen am selben Platz" }
+      ]
+    },
+    {
+      "type": "info",
+      "name": "Info-Zeile",
+      "settings": [
+        { "type": "select", "id": "symbol", "label": "Symbol", "options": [
+          { "value": "lieferwagen", "label": "Lieferwagen" }, { "value": "schild", "label": "Schild" }, { "value": "karte", "label": "Karte" }, { "value": "buch", "label": "Buch" }, { "value": "chat", "label": "Chat" }, { "value": "pfote", "label": "Pfote" }, { "value": "haken", "label": "Haken" }
+        ], "default": "lieferwagen" },
+        { "type": "text", "id": "text", "label": "Text", "default": "Versand gratis nach DE, AT und CH" }
+      ]
+    },
+    {
+      "type": "klapp",
+      "name": "Aufklapper",
+      "settings": [
+        { "type": "text", "id": "titel", "label": "Überschrift", "default": "Beschreibung" },
+        { "type": "richtext", "id": "inhalt", "label": "Inhalt", "default": "<p>Text</p>" },
+        { "type": "checkbox", "id": "offen", "label": "Beim Laden offen", "default": false },
+        { "type": "checkbox", "id": "beschreibung", "label": "Stattdessen die Shopify-Beschreibung zeigen", "default": false }
+      ]
+    },
+    {
+      "type": "stimme",
+      "name": "Kundenstimme",
+      "settings": [
+        { "type": "image_picker", "id": "bild", "label": "Bild" },
+        { "type": "text", "id": "bild_url", "label": "Bild als Adresse (Rückfall)" },
+        { "type": "text", "id": "name", "label": "Name", "default": "Anna L." },
+        { "type": "textarea", "id": "text", "label": "Text", "default": "Sie hat sich am ersten Abend hineingelegt." },
+        { "type": "text", "id": "zu", "label": "Bewertung für", "default": "Instinkt Korb" }
+      ]
+    },
+    {
+      "type": "kk_zusagen",
+      "name": "Zusagen (Fokuwa)",
+      "limit": 1,
+      "settings": [
+        { "type": "text", "id": "text_1", "label": "Zusage 1", "default": "5 bis 8 Tage" },
+        { "type": "select", "id": "symbol_1", "label": "Symbol 1", "options": [ { "value": "lieferwagen", "label": "Lieferwagen" }, { "value": "paket", "label": "Paket" }, { "value": "rueckgabe", "label": "Rückgabe" }, { "value": "schild", "label": "Schild" }, { "value": "haken", "label": "Haken" } ], "default": "lieferwagen" },
+        { "type": "text", "id": "text_2", "label": "Zusage 2", "default": "Versand gratis" },
+        { "type": "select", "id": "symbol_2", "label": "Symbol 2", "options": [ { "value": "lieferwagen", "label": "Lieferwagen" }, { "value": "paket", "label": "Paket" }, { "value": "rueckgabe", "label": "Rückgabe" }, { "value": "schild", "label": "Schild" }, { "value": "haken", "label": "Haken" } ], "default": "paket" },
+        { "type": "text", "id": "text_3", "label": "Zusage 3", "default": "45 Tage Geld zurück" },
+        { "type": "select", "id": "symbol_3", "label": "Symbol 3", "options": [ { "value": "lieferwagen", "label": "Lieferwagen" }, { "value": "paket", "label": "Paket" }, { "value": "rueckgabe", "label": "Rückgabe" }, { "value": "schild", "label": "Schild" }, { "value": "haken", "label": "Haken" } ], "default": "rueckgabe" },
+        { "type": "color", "id": "symbol_farbe", "label": "Symbolfarbe", "default": "#1a1917" },
+        { "type": "color", "id": "text_farbe", "label": "Textfarbe", "default": "#1a1917" }
+      ]
+    },
+    {
+        "type": "kk_staffel",
+        "name": "Mengenstaffel (Fokuwa)",
+        "limit": 1,
+        "settings": [
+            {
+                "type": "textarea",
+                "id": "punkte",
+                "label": "Vertrauenspunkte, eine je Zeile"
+            },
+            {
+                "type": "text",
+                "id": "heading",
+                "label": "Ueberschrift ueber der Staffel",
+                "default": "Mengenrabatt"
+            },
+            {
+                "type": "text",
+                "id": "deal_text",
+                "label": "Deal-Band ueber der Staffel",
+                "info": "Leer lassen, dann rendert das Band gar nicht."
+            },
+            {
+                "type": "checkbox",
+                "id": "deal_countdown",
+                "label": "Restzeit bis Tagesende anzeigen",
+                "default": false
+            },
+            {
+                "type": "checkbox",
+                "id": "upsell_modus",
+                "label": "Upsell statt Staffel: Stufe 1 ist das Angebot, Stufe 2 der Zusatz",
+                "default": false
+            },
+            {
+                "type": "checkbox",
+                "id": "upsell_popup",
+                "label": "Upsell als Pop-up: Stufe 2 erst nach dem Ja im Pop-up",
+                "default": false
+            },
+            {
+                "type": "text",
+                "id": "popup_kicker",
+                "label": "Pop-up: kleine Zeile ueber dem Titel",
+                "default": "Kurze Frage"
+            },
+            {
+                "type": "text",
+                "id": "popup_titel",
+                "label": "Pop-up: Titel",
+                "default": "Zweiten Korb dazulegen?"
+            },
+            {
+                "type": "textarea",
+                "id": "popup_text",
+                "label": "Pop-up: Text ({aufpreis}, {voll}, {sparen} werden ersetzt)",
+                "default": "Für die zweite Katze oder den zweiten Raum. Der zweite Korb kostet dich nur {aufpreis} statt {voll}."
+            },
+            {
+                "type": "text",
+                "id": "popup_ja",
+                "label": "Pop-up: Ja-Knopf",
+                "default": "Ja, zweiten Korb dazulegen"
+            },
+            {
+                "type": "text",
+                "id": "popup_nein",
+                "label": "Pop-up: Nein-Knopf",
+                "default": "Nein, nur einer"
+            },
+            {
+                "type": "text",
+                "id": "popup_hinweis",
+                "label": "Pop-up: Hinweiszeile unter den Knoepfen",
+                "default": "Farbe und Größe des zweiten Korbs wählst du gleich danach."
+            },
+            {
+                "type": "checkbox",
+                "id": "jubi_modus",
+                "label": "Set-Box: Stufe 1 als Set mit dem zweiten Geschenk (Jubiläums-Special)",
+                "default": false
+            },
+            {
+                "type": "paragraph",
+                "content": "🎉 Die Set-Box zeigt das Hauptprodukt und das ZWEITE Geschenk als zwei Kacheln. Sie rendert nur, wenn das zweite Geschenk ab Stufe 1 gilt, sonst würde sie ein Geschenk versprechen, das nicht in den Warenkorb kommt."
+            },
+            {
+                "type": "text",
+                "id": "jubi_kicker",
+                "label": "Set-Box: kleine Zeile im Band",
+                "default": "1 Jahr Fokuwa 🎉"
+            },
+            {
+                "type": "text",
+                "id": "jubi_titel",
+                "label": "Set-Box: Überschrift im Band",
+                "default": "Unser Jubiläums-Set"
+            },
+            {
+                "type": "textarea",
+                "id": "jubi_text",
+                "label": "Set-Box: Satz unter dem Band"
+            },
+            {
+                "type": "text",
+                "id": "jubi_produkt",
+                "label": "Set-Box: Name auf der linken Kachel",
+                "default": "Instinkt Korb"
+            },
+            {
+                "type": "text",
+                "id": "jubi_geschenk",
+                "label": "Set-Box: Name auf der Geschenk-Kachel",
+                "default": "Instinkt Fummelbrett"
+            },
+            {
+                "type": "text",
+                "id": "jubi_geschenk_bild",
+                "label": "Set-Box: Bild der Geschenk-Kachel (URL, sonst Geschenkbild)"
+            },
+            {
+                "type": "text",
+                "id": "jubi_gratis",
+                "label": "Set-Box: Wort auf der Pille",
+                "default": "Gratis"
+            },
+            {
+                "type": "text",
+                "id": "jubi_rechnung",
+                "label": "Set-Box: Wertaufstellung ({voll}, {summe} werden ersetzt)",
+                "default": "Einzeln {voll} · Im Jubiläums-Set {summe}"
+            },
+            {
+                "type": "text",
+                "id": "jubi_ende",
+                "label": "Set-Box: Ende (JJJJ-MM-TTThh:mm:ss+02:00), leer = kein Ende",
+                "default": "2026-10-01T00:00:00+02:00"
+            },
+            {
+                "type": "text",
+                "id": "jubi_stufe_danach",
+                "label": "Set-Box: zweites Geschenk ab welcher Stufe nach dem Ende",
+                "default": "3"
+            },
+            {
+                "type": "text",
+                "id": "jubi_knopf_danach",
+                "label": "Set-Box: Kaufknopf-Text nach dem Ende",
+                "default": "In den Warenkorb"
+            },
+            {
+                "type": "checkbox",
+                "id": "upsell_zeile",
+                "label": "Zweiter Korb als dezente Zeile statt Karte oder Pop-up",
+                "default": false
+            },
+            {
+                "type": "text",
+                "id": "zeile_titel",
+                "label": "Zeile: Titel ({aufpreis}, {voll} werden ersetzt)",
+                "default": "Mehrere Katzen? Zweiter Korb für {aufpreis} statt {voll}"
+            },
+            {
+                "type": "textarea",
+                "id": "zeile_text",
+                "label": "Zeile: Begründung darunter"
+            },
+            {
+                "type": "text",
+                "id": "geschenk_zeile",
+                "label": "Beschriftung der Geschenkzeile im Auswahlkasten",
+                "default": "Gratis"
+            },
+            {
+                "type": "range",
+                "id": "preselect",
+                "min": 1,
+                "max": 3,
+                "step": 1,
+                "label": "Vorausgewaehlt",
+                "default": 1
+            },
+            {
+                "type": "paragraph",
+                "content": "⛔ Untertitel-Pille und Streichpreis sind am 23.08.2026 entfernt. Die Ersparnis steht als eigene Zeile auf der Karte und wird IMMER gegen den aktuellen Einzelpreis mal Anzahl gerechnet."
+            },
+            {
+                "type": "header",
+                "content": "Stufe 1"
+            },
+            {
+                "type": "text",
+                "id": "tier1_title",
+                "label": "Titel",
+                "default": "1 Korb"
+            },
+            {
+                "type": "text",
+                "id": "tier1_unter",
+                "label": "Untertitel unter dem Titel"
+            },
+            {
+                "type": "text",
+                "id": "tier1_note",
+                "label": "Notiz"
+            },
+            {
+                "type": "header",
+                "content": "Stufe 2"
+            },
+            {
+                "type": "text",
+                "id": "tier2_title",
+                "label": "Titel",
+                "default": "2 Koerbe"
+            },
+            {
+                "type": "text",
+                "id": "tier2_unter",
+                "label": "Untertitel unter dem Titel"
+            },
+            {
+                "type": "range",
+                "id": "tier2_menge",
+                "label": "Wie viele Koerbe diese Stufe umfasst",
+                "info": "0 = so viele wie die Stufennummer.",
+                "min": 0,
+                "max": 8,
+                "step": 1,
+                "default": 0
+            },
+            {
+                "type": "textarea",
+                "id": "tier2_bonus",
+                "label": "Zugabe-Kaestchen in Stufe 2",
+                "info": "Leer lassen, dann rendert das Kaestchen nicht."
+            },
+            {
+                "type": "paragraph",
+                "content": "⛔ Badge nur mit echtem Beleg. \"Am beliebtesten\" oder \"Beliebt!\" ist ohne Verkaufszahlen nach Anhang Nr. 23b UWG unlauter."
+            },
+            {
+                "type": "text",
+                "id": "tier2_badge",
+                "label": "Badge"
+            },
+            {
+                "type": "range",
+                "id": "tier2_gratis",
+                "label": "Davon gratis bei Stufe 2 (Stueck)",
+                "info": "Groesser als 0 ueberstimmt den Prozentsatz. Fuer 'zahle 1, nimm 2' auf 1 setzen.",
+                "min": 0,
+                "max": 2,
+                "step": 1,
+                "default": 0
+            },
+            {
+                "type": "range",
+                "id": "tier3_gratis",
+                "label": "Davon gratis bei Stufe 3 (Stueck)",
+                "info": "Groesser als 0 ueberstimmt den Prozentsatz.",
+                "min": 0,
+                "max": 3,
+                "step": 1,
+                "default": 0
+            },
+            {
+                "type": "header",
+                "content": "Geschenk zur Bestellung"
+            },
+            {
+                "type": "select",
+                "id": "geschenk_stufe",
+                "label": "Ab welcher Stufe gibt es das Geschenk",
+                "info": "Das Geschenk ist ein eigenes, verstecktes Produkt zu 0,00 EUR. Kein Rabatt beteiligt.",
+                "options": [
+                    {
+                        "value": "0",
+                        "label": "Kein Geschenk"
+                    },
+                    {
+                        "value": "2",
+                        "label": "Ab Stufe 2"
+                    },
+                    {
+                        "value": "3",
+                        "label": "Nur bei Stufe 3"
+                    }
+                ],
+                "default": "0"
+            },
+            {
+                "type": "text",
+                "id": "geschenk_handle",
+                "label": "Handle des Geschenkprodukts",
+                "info": "Groessen, Farben und Varianten kommen aus dem Produkt selbst."
+            },
+            {
+                "type": "text",
+                "id": "geschenk_titel",
+                "label": "Text auf der Karte",
+                "default": "Instinkt Matte gratis dazu"
+            },
+            {
+                "type": "text",
+                "id": "geschenk_bild",
+                "label": "Bild auf der Karte (URL)"
+            },
+            {
+                "type": "text",
+                "id": "geschenk_kopf",
+                "label": "Ueberschrift im Pop-up",
+                "default": "Dein Geschenk aussuchen"
+            },
+            {
+                "type": "text",
+                "id": "geschenk_titel_kombi",
+                "label": "Text auf der Karte bei Matte UND zweitem Geschenk",
+                "default": "Matte und Fummelbrett gratis dazu"
+            },
+            {
+                "type": "text",
+                "id": "geschenk2_handle",
+                "label": "Zweites Geschenk: Handle (nur EINE Ausfuehrung)"
+            },
+            {
+                "type": "text",
+                "id": "geschenk2_stufe",
+                "label": "Zweites Geschenk: ab welcher Stufe",
+                "default": "0"
+            },
+            {
+                "type": "text",
+                "id": "geschenk2_bild",
+                "label": "Bild des zweiten Geschenks (URL)"
+            },
+            {
+                "type": "text",
+                "id": "geschenk2_titel",
+                "label": "Zweites Geschenk: Text auf der Karte",
+                "default": "Instinkt Fummelbrett gratis dazu"
+            },
+            {
+                "type": "text",
+                "id": "geschenk_titel_mehrzahl",
+                "label": "Text auf der Karte bei mehreren",
+                "default": "Instinkt Matten gratis dazu"
+            },
+            {
+                "type": "range",
+                "id": "geschenk_anzahl2",
+                "label": "Geschenke bei Stufe 2",
+                "min": 0,
+                "max": 3,
+                "step": 1,
+                "default": 1
+            },
+            {
+                "type": "range",
+                "id": "geschenk_anzahl3",
+                "label": "Geschenke bei Stufe 3",
+                "min": 0,
+                "max": 3,
+                "step": 1,
+                "default": 1
+            },
+            {
+                "type": "textarea",
+                "id": "geschenk_farbbilder",
+                "label": "Farbbilder des Geschenks",
+                "info": "Je Zeile: Farbwert::Bild-URL"
+            },
+            {
+                "type": "range",
+                "id": "tier2_prozent",
+                "label": "Rabatt ab 2 Stueck (%)",
+                "min": 0,
+                "max": 60,
+                "step": 1,
+                "unit": "%",
+                "default": 15
+            },
+            {
+                "type": "text",
+                "id": "tier2_note",
+                "label": "Notiz"
+            },
+            {
+                "type": "header",
+                "content": "Stufe 3"
+            },
+            {
+                "type": "text",
+                "id": "tier3_title",
+                "label": "Titel",
+                "default": "3 Koerbe"
+            },
+            {
+                "type": "text",
+                "id": "tier3_unter",
+                "label": "Untertitel unter dem Titel"
+            },
+            {
+                "type": "range",
+                "id": "tier3_menge",
+                "label": "Wie viele Koerbe diese Stufe umfasst",
+                "info": "0 = so viele wie die Stufennummer. Fuer „2 + 2 gratis\" hier 4 eintragen.",
+                "min": 0,
+                "max": 8,
+                "step": 1,
+                "default": 0
+            },
+            {
+                "type": "textarea",
+                "id": "tier3_bonus",
+                "label": "Zugabe-Kaestchen in Stufe 3",
+                "info": "Leer lassen, dann rendert das Kaestchen nicht."
+            },
+            {
+                "type": "text",
+                "id": "tier3_badge",
+                "label": "Badge",
+                "default": "Bester Stueckpreis"
+            },
+            {
+                "type": "range",
+                "id": "tier3_prozent",
+                "label": "Rabatt ab 3 Stueck (%)",
+                "min": 0,
+                "max": 60,
+                "step": 1,
+                "unit": "%",
+                "default": 25
+            },
+            {
+                "type": "text",
+                "id": "tier3_note",
+                "label": "Notiz"
+            },
+            {
+                "type": "header",
+                "content": "Beschriftungen"
+            },
+            {
+                "type": "text",
+                "id": "each_label",
+                "label": "je Stueck",
+                "default": "pro Korb"
+            },
+            {
+                "type": "text",
+                "id": "save_label",
+                "label": "Ersparnis, Wort vor dem Betrag",
+                "default": "Du sparst"
+            },
+            {
+                "type": "textarea",
+                "id": "footnote",
+                "label": "Fussnote"
+            },
+            {
+                "type": "text",
+                "id": "uvp",
+                "label": "Vorher-Preise je Groesse",
+                "info": "Format Preis::Vorher, getrennt mit |. Beispiel 59.95::79.95|64.95::84.95|69.95::89.95. Wird NUR bei einem Korb als Streichpreis angezeigt.",
+                "default": "59.95::79.95|64.95::84.95|69.95::89.95"
+            },
+            {
+                "type": "text",
+                "id": "auswahl_kopf",
+                "label": "Ueberschrift Auswahl je Korb",
+                "default": "Farbe und Groesse je Korb"
+            },
+            {
+                "type": "header",
+                "content": "Farbwahl mit Bildern"
+            },
+            {
+                "type": "paragraph",
+                "content": "Eine Zeile je Farbe im Format Farbwert::Bild-URL. Der Farbwert muss EXAKT so heissen wie die Variantenoption in Shopify, sonst bleibt der Knopf leer. Leer lassen = wieder Auswahlfeld statt Bilder."
+            },
+            {
+                "type": "textarea",
+                "id": "farbbilder",
+                "label": "Farbe zu Bild"
+            },
+            {
+                "type": "text",
+                "id": "farbdialog_titel",
+                "label": "Farb-Pop-up (seit 14.09.2026 ohne Funktion)",
+                "default": "Farbe wählen"
+            },
+            {
+                "type": "text",
+                "id": "groessendialog_titel",
+                "label": "Beschriftung ueber den Groessenknoepfen (leer = Optionsname)"
+            },
+            {
+                "type": "text",
+                "id": "einheit",
+                "label": "Wort vor der Zeilennummer (Korb 1, Korb 2)",
+                "default": "Korb"
+              },
+              {
+                "type": "text",
+                "id": "zeile3_titel",
+                "label": "Zeile für den dritten ({aufpreis}, {voll})",
+                "default": "Noch eine Katze? Dritter Korb für {aufpreis} statt {voll}"
+              },
+              {
+                "type": "text",
+                "id": "zurueck2",
+                "label": "Zurück-Knopf bei zwei",
+                "default": "Doch nur einen Korb"
+              },
+              {
+                "type": "text",
+                "id": "zurueck3",
+                "label": "Zurück-Knopf bei drei",
+                "default": "Doch nur zwei Körbe"
+              },
+              {
+                "type": "text",
+                "id": "groessendialog_hinweis",
+                "label": "Hinweis unter der Beschriftung (nur wenn die Groessen Gewichte sind)"
+            }
+        ]
+    }
+  ],
+  "presets": [{ "name": "Produktseite (Fokuwa)" }]
+}
+{% endschema %}

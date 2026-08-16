@@ -1,0 +1,54 @@
+<section class="ok-sec ok-ton-creme" {% render 'ordvik-abstand', oben: 72, unten: 112 %}>
+  <div class="ok-wrap" style="max-width: 860px;">
+    <p class="ok-auge">Dein Einkauf</p>
+    <h1 class="ok-d2">Warenkorb</h1>
+    {%- if cart.item_count == 0 -%}
+      <p class="ok-lead">Noch leer. Der Griff wartet schon.</p>
+      <div class="ok-aktionen"><a class="ok-btn" href="{{ routes.root_url }}products/ordvik-aroma-stick">Zum Aroma-Stick</a></div>
+    {%- else -%}
+      <form action="{{ routes.cart_url }}" method="post" class="ok-abstand-oben">
+        <div class="ok-korb__liste" style="padding: 0;">
+          {%- for item in cart.items -%}
+            {%- assign ist_geschenk = false -%}
+            {%- if item.product.tags contains 'Zugabe' -%}{%- assign ist_geschenk = true -%}{%- endif -%}
+            <div class="ok-zeile">
+              <a class="ok-zeile__bild" href="{{ item.url }}">{%- if item.image -%}{{ item.image | image_url: width: 200 | image_tag: alt: '' }}{%- else -%}<span class="ok-leer" style="background:#EBDFCC;color:#98663C;opacity:1">{% render 'ordvik-icon', name: 'geschenk', groesse: 28 %}</span>{%- endif -%}</a>
+              <div>
+                <a class="ok-zeile__name" href="{{ item.url }}">{{ item.product.title | remove_first: 'ORDVIK ' }}</a>
+                <div class="ok-zeile__meta">
+                  {%- unless item.product.has_only_default_variant or ist_geschenk -%}{{ item.variant.title }}<br>{%- endunless -%}
+                  {%- for p in item.properties -%}{%- assign erstes = p.first | slice: 0 -%}{%- unless erstes == '_' or p.last == blank -%}{{ p.first }}: {{ p.last }}<br>{%- endunless -%}{%- endfor -%}
+                  {%- if item.selling_plan_allocation -%}{{ item.selling_plan_allocation.selling_plan.name }}{%- endif -%}
+                </div>
+                {%- if ist_geschenk -%}
+                  <span class="ok-marke">Geschenkt</span><input type="hidden" name="updates[]" value="1">
+                {%- else -%}
+                  <label class="ok-klein" style="display: inline-flex; gap: 8px; align-items: center; margin-top: 10px;">Menge <input class="ok-feld" style="width: 84px; min-height: 40px; padding: 6px 10px;" type="number" name="updates[]" value="{{ item.quantity }}" min="0" inputmode="numeric"></label>
+                {%- endif -%}
+              </div>
+              <div class="ok-zeile__preis">{{ item.final_line_price | money_without_currency }} &euro;</div>
+            </div>
+          {%- endfor -%}
+        </div>
+        <div class="ok-korb__fuss" style="margin-top: 24px; border-radius: var(--ok-r); border: 1px solid var(--ok-linie);">
+          <div class="ok-korb__summe"><span>Zwischensumme</span><span>{{ cart.total_price | money_without_currency }} &euro;</span></div>
+          <p class="ok-korb__klein">Endpreis, keine Umsatzsteuer nach &sect; 19 UStG. Versand wird an der Kasse berechnet.</p>
+          <div class="ok-aktionen" style="margin-top: 0;">
+            <button class="ok-btn ok-btn--gross" type="submit" name="checkout">Zur Kasse</button>
+            <button class="ok-link" type="submit" name="update" style="background: none; border: 0; border-bottom: 1.5px solid currentColor; cursor: pointer;">Mengen aktualisieren</button>
+          </div>
+        </div>
+      </form>
+    {%- endif -%}
+  </div>
+</section>
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    var O = window.ordvik;
+    if (O && O.korbAbgleich) O.korbAbgleich().then(function (neu) { if (neu) location.reload(); });
+  });
+</script>
+
+{% schema %}
+{ "name": "Ordvik Warenkorbseite", "settings": [] }
+{% endschema %}

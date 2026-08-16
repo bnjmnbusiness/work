@@ -1,0 +1,674 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "product-information",
+      "blocks": {
+        "disclosures_g9mWze": {
+          "type": "disclosures",
+          "name": "t:names.disclosures",
+          "settings": {
+            "padding-block-start": 0,
+            "padding-block-end": 0,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0,
+            "heading": "Disclosures",
+            "heading_preset": "h5",
+            "open_by_default": false,
+            "icon": "caret",
+            "disclosure_heading_preset": "h6",
+            "text_color": "",
+            "dividers": true,
+            "divider_color": "{{ settings.color_palette.color2 }}"
+          },
+          "blocks": {}
+        },
+        "media-gallery": {
+          "type": "_product-media-gallery",
+          "static": true,
+          "settings": {
+            "padding-block-start": 0,
+            "padding-block-end": 0,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0,
+            "media_presentation": "carousel",
+            "media_columns": "two",
+            "image_gap": 4,
+            "large_first_image": false,
+            "icons_style": "arrow",
+            "slideshow_controls_style": "thumbnails",
+            "slideshow_mobile_controls_style": "dots",
+            "thumbnail_position": "bottom",
+            "thumbnail_width": 56,
+            "thumbnail_radius": 0,
+            "aspect_ratio": "square",
+            "constrain_to_viewport": true,
+            "media_fit": "cover",
+            "media_radius": 0,
+            "extend_media": false,
+            "zoom": true,
+            "video_loop": false,
+            "hide_variants": false
+          },
+          "blocks": {}
+        },
+        "product-details": {
+          "type": "_product-details",
+          "static": true,
+          "settings": {
+            "width": "fill",
+            "custom_width": 100,
+            "width_mobile": "fill",
+            "custom_width_mobile": 100,
+            "height": "fit",
+            "details_position": "flex-start",
+            "gap": 20,
+            "sticky_details_desktop": true,
+            "background_media": "none",
+            "background_color": "",
+            "video_position": "cover",
+            "background_image_position": "cover",
+            "border": "none",
+            "border_width": 1,
+            "border_opacity": 100,
+            "border_color": "",
+            "border_radius": 0,
+            "padding-block-start": 16,
+            "padding-block-end": 24,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0
+          },
+          "blocks": {
+            "group_icgrde": {
+              "type": "group",
+              "name": "t:names.header",
+              "settings": {
+                "padding-block-start": 0,
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0,
+                "content_direction": "column",
+                "vertical_on_mobile": true,
+                "horizontal_alignment": "flex-start",
+                "vertical_alignment": "center",
+                "align_baseline": false,
+                "horizontal_alignment_flex_direction_column": "flex-start",
+                "vertical_alignment_flex_direction_column": "center",
+                "gap": 8,
+                "width": "fill",
+                "custom_width": 100,
+                "width_mobile": "fill",
+                "custom_width_mobile": 100,
+                "height": "fit",
+                "custom_height": 100,
+                "background_media": "none",
+                "background_color": "",
+                "video_position": "cover",
+                "background_image_position": "cover",
+                "toggle_overlay": false,
+                "overlay_color": "#00000026",
+                "overlay_style": "solid",
+                "gradient_direction": "to top",
+                "border": "none",
+                "border_width": 1,
+                "border_opacity": 100,
+                "border_color": "",
+                "border_radius": 0,
+                "link": "",
+                "open_in_new_tab": false,
+                "placeholder": ""
+              },
+              "blocks": {
+                "text_xrnftG": {
+                  "type": "text",
+                  "name": "t:names.product_title",
+                  "settings": {
+                    "padding-block-start": 0,
+                    "padding-block-end": 0,
+                    "padding-inline-start": 0,
+                    "padding-inline-end": 0,
+                    "text": "<h1>Instinkt Korb: Das natürliche Revier für deine Katze</h1>",
+                    "width": "100%",
+                    "max_width": "normal",
+                    "alignment": "left",
+                    "type_preset": "h3",
+                    "font": "var(--font-body--family)",
+                    "font_size": "1rem",
+                    "line_height": "normal",
+                    "letter_spacing": "normal",
+                    "case": "none",
+                    "wrap": "pretty",
+                    "text_color": "",
+                    "background": false,
+                    "background_color": "#00000026",
+                    "corner_radius": 0
+                  },
+                  "blocks": {}
+                }
+              },
+              "block_order": [
+                "text_xrnftG"
+              ]
+            },
+            "kk_kopf": {
+              "type": "buybox-kopf",
+              "settings": {
+                "empfehlung": "",
+                "empfehlung_bild": "",
+                "bewertung_zeigen": true,
+                "bewertung_note": "4,8",
+                "bewertung_text": "47 Bewertungen",
+                "punkte": "Entwickelt mit dem Ziel, natürliches Revierverhalten zu unterstützen und stressbezogenes Verhalten bei Wohnungskatzen zu reduzieren.\n\nDas natürliche Baumwollseil nimmt individuelle Geruchsspuren auf und macht den Platz mit der Zeit immer vertrauter.",
+                "farb_label": "",
+                "farben": "",
+                "preis_zeigen": true,
+                "preis_hinweis": "",
+                "preis_hinweis_stark": "",
+                "bewertung_anker": "#bewertungen",
+                "knopf_text": "",
+                "knopf_text_kurz": "",
+                "knopf_url": ""
+              },
+              "blocks": {}
+            },
+            "variant_picker_R3rGDr": {
+              "type": "variant-picker",
+              "settings": {
+                "padding-block-start": 0,
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0,
+                "variant_style": "buttons",
+                "show_swatches": false,
+                "option_label_text_color": "",
+                "variant_style_class": "default",
+                "custom_variant_background": "{{ settings.color_palette.background }}",
+                "custom_variant_text": "{{ settings.color_palette.foreground }}",
+                "custom_variant_border": "{{ settings.color_palette.foreground }}",
+                "selected_variant_style_class": "default",
+                "custom_selected_variant_background": "{{ settings.color_palette.foreground }}",
+                "custom_selected_variant_text": "{{ settings.color_palette.background }}",
+                "custom_selected_variant_border": "{{ settings.color_palette.foreground }}",
+                "alignment": "left"
+              },
+              "blocks": {}
+            },
+            "kk_staffel": {
+              "type": "buybox-ladder",
+              "settings": {
+                "punkte": "",
+                "heading": "",
+                "preselect": 2,
+                "tier1_title": "1 Korb",
+                "tier1_note": "",
+                "tier2_title": "1 Korb + 1 Gratis",
+                "tier2_badge": "Angebot",
+                "uvp": "",
+                "tier2_prozent": 0,
+                "tier2_note": "",
+                "tier3_title": "2 Körbe + 2 Gratis",
+                "tier3_prozent": 0,
+                "tier3_note": "",
+                "each_label": "pro Korb",
+                "save_label": "Du sparst",
+                "footnote": "",
+                "auswahl_kopf": "Farbe und Größe je Korb",
+                "tier3_badge": "Bestes Angebot",
+                "farbbilder": "Kaffeebraun::https://cdn.shopify.com/s/files/1/1063/3058/7473/files/z-farbwahl-1-kaffee-v2.jpg?width=220&width=240\nGrau::https://cdn.shopify.com/s/files/1/1063/3058/7473/files/z-farbwahl-2-stein-v2.jpg?width=220&width=240\nGrün::https://cdn.shopify.com/s/files/1/1063/3058/7473/files/z-farbwahl-3-salbei-v2.jpg?width=220&width=240",
+                "farbdialog_titel": "Welche Farbe?",
+                "tier2_gratis": 1,
+                "tier3_gratis": 2,
+                "deal_text": "24-Stunden-Deal",
+                "deal_countdown": true,
+                "tier3_bonus": "Kostenlos: Anleitung „Die ersten 30 Tage mit dem Instinkt Korb - die Anleitung“ als PDF zu deiner Bestellung.",
+                "tier2_bonus": "",
+                "tier3_menge": 4,
+                "tier2_menge": 0,
+                "tier2_unter": "Einen fürs Wohnzimmer & einen fürs Schlafzimmer",
+                "tier3_unter": "Einen für jeden Raum",
+                "tier1_unter": ""
+              },
+              "blocks": {}
+            },
+            "buy_buttons_eYQEYi": {
+              "type": "buy-buttons",
+              "settings": {
+                "padding-block-start": 0,
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0,
+                "stacking": true,
+                "text_color": "",
+                "show_pickup_availability": false,
+                "gift_card_form": true,
+                "recipient_button_style": "default",
+                "recipient_button_background": "{{ settings.color_palette.background }}",
+                "recipient_button_text": "{{ settings.color_palette.foreground }}",
+                "recipient_button_border": "{{ settings.color_palette.foreground }}",
+                "selected_recipient_button_style": "default",
+                "selected_recipient_button_background": "{{ settings.color_palette.foreground }}",
+                "selected_recipient_button_text": "{{ settings.color_palette.background }}",
+                "selected_recipient_button_border": "{{ settings.color_palette.foreground }}",
+                "input_style": "default",
+                "input_background_color": "{{ settings.color_palette.background }}",
+                "input_text_color": "{{ settings.color_palette.foreground }}",
+                "input_border_color": "{{ settings.color_palette.foreground }}",
+                "border_width": 1,
+                "border_radius": 0
+              },
+              "blocks": {
+                "quantity": {
+                  "type": "quantity",
+                  "disabled": true,
+                  "static": true,
+                  "settings": {
+                    "input_style": "default",
+                    "input_background_color": "{{ settings.color_palette.background }}",
+                    "input_text_color": "{{ settings.color_palette.foreground }}",
+                    "input_border_color": "{{ settings.color_palette.foreground }}",
+                    "border_width": 1,
+                    "border_radius": 0
+                  },
+                  "blocks": {}
+                },
+                "add-to-cart": {
+                  "type": "add-to-cart",
+                  "static": true,
+                  "settings": {
+                    "style_class": "button",
+                    "custom_button_background": "{{ settings.color_palette.foreground }}",
+                    "custom_button_text": "{{ settings.color_palette.background }}",
+                    "custom_button_border": "{{ settings.color_palette.background }}"
+                  },
+                  "blocks": {}
+                },
+                "accelerated-checkout": {
+                  "type": "accelerated-checkout",
+                  "disabled": true,
+                  "static": true,
+                  "settings": {},
+                  "blocks": {}
+                }
+              },
+              "block_order": []
+            },
+            "kk_zahlung": {
+              "type": "buybox-zahlung",
+              "settings": {
+                "show_icons": true,
+                "note": "Deine Katze darf den Korb benutzen, Kratzspuren sind kein Rückgabegrund. Zurück muss er sauber und ganz sein. Dein gesetzliches Widerrufsrecht bleibt davon unberührt. Bei Zahlung mit PayPal oder Klarna gelten zusätzlich deren eigene Käuferschutzbedingungen.",
+                "ablauf": "Sofort::Bestätigung per E-Mail | 1–2 Werktage::Wir versenden | Unterwegs::Sendungsverfolgung | 5 bis 8 Tage::Korb ist da",
+                "zusagen": "zeit::Lieferung in 5 bis 8 Tagen\nversand::Versand in DE, AT und CH kostenlos, ohne Mindestbestellwert\nrueckgabe::45 Tage Rückgabe · Rückversand kostenlos · 30 Tage Widerrufsrecht"
+              },
+              "blocks": {}
+            },
+            "kk_details": {
+              "type": "buybox-details",
+              "settings": {
+                "t1": "Was dabei ist",
+                "i1": "<p>Ein Korb aus gewickeltem Baumwollseil, zweifarbig, mit Katzenohren oben. Dazu ein Spielball an einer Seilschnur, fest angenäht.</p><p><strong>Sie liegt direkt auf dem Seil.</strong> Genau dafür ist die Fläche gemacht: rau genug zum Kratzen, weich genug zum Schlafen. Wenn du es kuscheliger magst, leg ihre eigene Decke hinein.</p>",
+                "t2": "Material und Maße",
+                "i2": "<p><strong>Material:</strong> gewickeltes Baumwollseil, zweifarbig. Keine Trägerplatte, kein aufgeklebter Bezug, keine Beschichtung.</p><p><strong>Ø 36 cm</strong> · 13 cm hoch · 400 g · für Katzen bis 3,5 kg<br><strong>Ø 40 cm</strong> · 14 cm hoch · 500 g · für 3,5 bis 6 kg<br><strong>Ø 46 cm</strong> · 16 cm hoch · 600 g · für 6 bis 8 kg</p><p>Liegt deine Katze zwischen zwei Klassen, nimm die größere, dann kann sie sich strecken. Zwei Körbe sind nicht millimetergleich: Wicklung und Höhe fallen leicht unterschiedlich aus.</p>",
+                "t3": "Pflege und Reinigung",
+                "i3": "<p><strong>Im Alltag:</strong> ausklopfen oder absaugen. Haare gehen mit einer Fusselrolle oder einem angefeuchteten Gummihandschuh heraus.</p><p><strong>Wenn etwas danebengeht</strong>, zum Beispiel Erbrochenes, Urin oder Kot:</p><p><strong>1.</strong> Festes sofort abnehmen, mit Küchenpapier oder einem Löffel. Nicht einreiben.<br><strong>2.</strong> Den Rest abtupfen statt reiben. Reiben drückt es tiefer ins Seil.<br><strong>3.</strong> Die Stelle punktuell behandeln: lauwarmes Wasser mit etwas Gallseife oder ein Enzymreiniger für Haustiere. Feucht, nicht nass.<br><strong>4.</strong> Mit einem sauberen, feuchten Tuch nachwischen.<br><strong>5.</strong> Vollständig an der Luft trocknen lassen, aufrecht und mit Abstand zur Heizung. Ein feucht weggestellter Korb bekommt Stockflecken.</p><p>Gegen den Restgeruch hilft nur ein <strong>Enzymreiniger</strong>. Essig und Duftreiniger überdecken ihn für dich, nicht für sie. Und wo sie noch etwas riecht, geht sie wieder hin.</p><p><strong>Nicht in die Waschmaschine, nicht in den Trockner</strong>, keine Nässe, kein scharfer Reiniger: Die Wicklung verzieht sich, und der Korb kommt verformt wieder heraus.</p><p><strong>Auf Parkett, Laminat und PVC</strong> leg eine dünne Unterlage unter den Korb. Gefärbtes Baumwollseil kann bei Feuchtigkeit abfärben, und der Korb steht auf glatten Böden nicht rutschfest.</p><p>Ehrlich dazu: Ist Urin bis in den Boden gezogen, bekommst du das Seil nicht mehr vollständig geruchsfrei. Lose Fasern in den ersten Wochen sind dagegen normal und hören von selbst auf.</p>",
+                "t4": "Lieferung und Rückgabe",
+                "i4": "<p><strong>Versand nach Deutschland, Österreich und in die Schweiz kostenlos</strong>, ohne Mindestbestellwert. Wir geben die Bestellung in 1 bis 2 Werktagen ab; insgesamt bist du bei 5 bis 8 Tagen.</p><p><strong>45 Tage Rückgabe, ohne Angabe von Gründen.</strong> Deine Katze darf den Korb in dieser Zeit benutzen. <strong>Kratzspuren sind kein Rückgabegrund</strong>, dafür ist er gebaut. Melde die Rückgabe über das Formular unter <a href=\"/pages/widerruf\">Rückgabe anmelden</a> an.</p><p>Zurück muss er sauber und ganz sein: keine Flecken, keine fremden Gerüche wie Rauch oder Reinigungsmittel, nicht zerrissen oder zerstört, und der angenähte Spielball gehört dazu.</p><p><strong>Dein gesetzliches Widerrufsrecht bleibt davon unberührt.</strong> Es gilt 30 Tage ab Erhalt, ohne Bedingungen und ohne Angabe von Gründen. Die Einzelheiten stehen im <a href=\"/policies/refund-policy\">Widerrufsrecht</a>.</p>",
+                "t5": "Herstellung",
+                "i5": "<p><strong>Jeder Korb wird Lage für Lage gewickelt.</strong> Das Baumwollseil wird vernäht, nicht gewebt und nicht auf eine Trägerplatte geklebt. Der ganze Korb ist ein Stück Seil.</p><p>Weil jeder Korb einzeln von Hand entsteht, sind zwei Exemplare nicht millimetergleich. Lose Fasern in den ersten Wochen sind normal: Beim Wickeln bleiben Faserenden im Seil zurück, die sich nach und nach lösen. Das hört von selbst auf.</p><p><strong>Hergestellt in China</strong>, in der Werkstatt, die wir dafür ausgesucht haben. Gefertigt wird nach unserer Vorgabe: zweifarbiges Baumwollseil, Katzenohren oben, angenähter Spielball. Geprüft und verantwortet wird der Korb von uns in Berlin.</p><p>Der Korb kommt flach verpackt an und braucht ein bis zwei Tage, bis er seine Form vollständig annimmt.</p>"
+              },
+              "blocks": {}
+            }
+          },
+          "block_order": [
+            "group_icgrde",
+            "kk_kopf",
+            "variant_picker_R3rGDr",
+            "kk_staffel",
+            "buy_buttons_eYQEYi",
+            "kk_zahlung",
+            "kk_details"
+          ]
+        }
+      },
+      "block_order": [
+        "disclosures_g9mWze"
+      ],
+      "settings": {
+        "content_width": "content-center-aligned",
+        "desktop_media_position": "left",
+        "equal_columns": false,
+        "limit_details_width": false,
+        "gap": 40,
+        "enable_sticky_add_to_cart": true,
+        "background_color": "{{ settings.color_palette.background }}",
+        "padding-block-start": 0,
+        "padding-block-end": 0
+      }
+    },
+    "kk_voices": {
+      "type": "proof-quotes",
+      "blocks": {
+        "v1": {
+          "type": "voice",
+          "settings": {
+            "quote": "Wallie hat es von Anfang an geliebt! Er spielt und schläft darin, und ich bin überrascht, wie gut es seine Krallen in Schuss hält. Definitiv sein Geld wert!",
+            "source": "Carol A."
+          }
+        },
+        "v2": {
+          "type": "voice",
+          "settings": {
+            "quote": "Anfangs war Alfie nicht so wirklich von diesem Bett begeistert, außerdem schien es ihm zu klein zu sein. Es dauerte nur etwa eine Woche, und jetzt kann er gar nicht genug davon bekommen. Ich glaube, er mag es, sich hineinzulegen und den ganzen Tag darin zu kuscheln.",
+            "source": "Janice M J."
+          }
+        },
+        "v3": {
+          "type": "voice",
+          "settings": {
+            "quote": "Glückliche Katze!!! Sie hat sich sofort auf den baumelnden Ball gestürzt, aber es hat ein paar Wochen gedauert, bis sie hineingeklettert ist. Jetzt verbringt sie mindestens den halben Tag darin. Sie liebt es, ihr Kinn darauf zu legen. Es scheint gut zu halten; ich höre oft ihre Krallen, wenn sie darauf „tretelt“.",
+            "source": "Katherine S."
+          }
+        },
+        "v4": {
+          "type": "voice",
+          "settings": {
+            "quote": "Mein Kater Fluffs liebt den Korb. Er liegt stundenlang darin. Der beste Kauf, den ich je für ihn gemacht habe.",
+            "source": ""
+          }
+        },
+        "v5": {
+          "type": "voice",
+          "settings": {
+            "quote": "Ich habe drei von diesen Körben an verschiedenen Stellen stehen. Die Katzen versuchen jedes Mal, als Erste in den im Wintergarten zu kommen. Wahrscheinlich brauche ich da noch einen, damit es nicht mehr so viele böse Blicke zwischen ihnen gibt.",
+            "source": ""
+          }
+        },
+        "v6": {
+          "type": "voice",
+          "settings": {
+            "quote": "Uns hat eine Streunerin adoptiert. Sie war ziemlich scheu und nicht an viel Nähe gewöhnt. Nach ein paar Wochen hat sie sich an mir gerieben, aber nur zu ihren Bedingungen. Sie hat ewig unter dem Bett unserer Tochter geschlafen. Sie ist immer noch Freigängerin. Ich habe Kartons, Decken und alles Mögliche probiert. Mein Mann meinte, ich würde mit diesem Kauf Geld verschwenden. Ich habe den Korb in ihrer Nähe stehen lassen, sie hat daran geschnuppert und ist ein paar Mal vorbeigelaufen. Dann habe ich ihn auf meine Seite vom Bett gestellt, und sie ist tatsächlich reingegangen! Es hat eine Weile gedauert. Jetzt steht er auf unserer Veranda, weil sie da am glücklichsten ist.",
+            "source": ""
+          }
+        }
+      },
+      "block_order": [
+        "v1",
+        "v2",
+        "v3",
+        "v4",
+        "v5",
+        "v6"
+      ],
+      "settings": {
+        "eyebrow": "Bewertungen",
+        "heading": "Was Katzenhalter nach ein paar Wochen schreiben",
+        "intro": "",
+        "footnote": "",
+        "show_stars": true,
+        "background_color": "#eff3ee",
+        "text_color": "#1a1917",
+        "accent_color": "#2f5e48",
+        "knopf_text": "Bewertung schreiben",
+        "knopf_url": "/pages/bewertung"
+      }
+    },
+    "kk_trust": {
+      "type": "trust-strip",
+      "blocks": {
+        "g0": {
+          "type": "siegel",
+          "settings": {
+            "label": "Versand kostenlos",
+            "detail": "DE, AT und CH ohne Mindestbestellwert, 5 bis 8 Tage"
+          }
+        },
+        "g3": {
+          "type": "siegel",
+          "settings": {
+            "label": "45 Tage Geld-zurück-Garantie",
+            "detail": "Sie darf ihn benutzen, Kratzspuren sind kein Rückgabegrund. Sauber und ganz zurück, ohne Angabe von Gründen. Das Rückporto bekommst du zusammen mit dem Kaufpreis zurück. Gesetzliches Widerrufsrecht bleibt unberührt."
+          }
+        },
+        "g4": {
+          "type": "siegel",
+          "settings": {
+            "label": "PayPal und Klarna",
+            "detail": "Bei Zahlung darüber gelten zusätzlich deren eigene Käuferschutzbedingungen"
+          }
+        },
+        "gpsr": {
+          "type": "hersteller",
+          "settings": {
+            "titel": "Hersteller und Produktsicherheit",
+            "inhalt": "<p><strong>Hersteller und EU-Verantwortlicher:</strong> Benjamin Nino Zänker, Hindenburgdamm 135, 12203 Berlin, Deutschland · support@fokuwa.de</p><p><strong>Herstellungsland:</strong> China. Der Korb wird dort in unserem Auftrag gefertigt und von uns unter dem Namen Fokuwa in den Verkehr gebracht. Ansprechpartner für Produktsicherheit, Gewährleistung und Rückfragen ist die oben genannte Anschrift in Berlin.</p><p><strong>Produktart:</strong> Katzenkorb aus Baumwollseil mit Kratzfläche. <strong>Modellbezeichnung:</strong> KB01-S / KB01-M / KB01-L. <strong>Material:</strong> Baumwolle.</p><p><strong>Sicherheitshinweise:</strong> Kein Kinderspielzeug. Der Spielball hängt an einer Seilschnur. Katzen damit nicht unbeaufsichtigt lassen, wenn sie dazu neigen, Fäden zu fressen; bei aufgeriebener Schnur den Ball abschneiden. Nicht in die Waschmaschine, nicht in den Trockner, von offenem Feuer fernhalten. Bei bekannter Empfindlichkeit gegen Textilfasern vor dem Kauf prüfen.</p><p><strong>Hinweis zu den Abbildungen:</strong> Alle Abbildungen auf dieser Seite sind <strong>mit KI erzeugt</strong>, auch die freigestellten Korbaufnahmen. Grundlage sind die Aufnahmen des Herstellers, damit Form, Farbe, Katzenohren und Spielball dem gelieferten Korb entsprechen. Katzen, Räume und Licht sind inszeniert.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "g0",
+        "g3",
+        "g4",
+        "gpsr"
+      ],
+      "settings": {
+        "show_timeline": false,
+        "timeline_heading": "",
+        "show_payments": false,
+        "payment_label": "Zahlung",
+        "background_color": "#eff3ee",
+        "text_color": "#1a1917",
+        "accent_color": "#2f5e48"
+      }
+    },
+    "kk_gruende": {
+      "type": "benefits-trio",
+      "blocks": {
+        "g1": {
+          "type": "benefit",
+          "settings": {
+            "title": "Kratzen und Liegen am selben Ort",
+            "text": "Ein Kratzbaum steht extra im Raum. Hier ist der Liegeplatz selbst die Kratzfläche: Der ganze Korb ist ein Stück Seil. Sie muss sich nicht zwischen beidem entscheiden.",
+            "proof": "",
+            "bild_url": "https://cdn.shopify.com/s/files/1/1063/3058/7473/files/benefit-kratzen-braun.jpg?v=1787308996",
+            "bild_alt": "Rot getigerte Katze greift mit ausgefahrenen Krallen in den Korb"
+          }
+        },
+        "g2": {
+          "type": "benefit",
+          "settings": {
+            "title": "Er darf im Wohnzimmer stehen bleiben",
+            "text": "Zwei Farben gewickeltes Baumwollseil, sonst nichts. Kein Plüsch, keine Bommel, nichts aufgeklebt und keine Trägerplatte darunter.",
+            "proof": "",
+            "bild_url": "https://cdn.shopify.com/s/files/1/1063/3058/7473/files/benefit-wohnzimmer-braun.jpg?v=1787308996",
+            "bild_alt": "Getigerte Katze liegt zusammengerollt im Katzenkorb aus Baumwollseil neben dem Sofa"
+          }
+        },
+        "g3": {
+          "type": "benefit",
+          "settings": {
+            "title": "Für zwei Katzen zwei Plätze",
+            "text": "Biete jeder Katze einen eigenen Ruheplatz zur Wahl an. Nimm zwei Körbe und zahle nur einen.",
+            "proof": "",
+            "bild_url": "https://cdn.shopify.com/s/files/1/1063/3058/7473/files/fokuwa-zwei-koerbe.jpg?v=1787394929",
+            "bild_alt": "Zwei Instinkt Körbe im Flur, jede Katze liegt in ihrem eigenen"
+          }
+        }
+      },
+      "block_order": [
+        "g1",
+        "g2",
+        "g3"
+      ],
+      "settings": {
+        "heading": "Was ihn vom Kratzbaum unterscheidet",
+        "background_color": "#eff3ee",
+        "text_color": "#1a1917",
+        "accent_color": "#2f5e48"
+      }
+    },
+    "st_faq": {
+      "type": "st_faq-and-text",
+      "blocks": {
+        "f1": {
+          "type": "faq_item",
+          "settings": {
+            "question": "Wir haben schon ein Kratzbrett. Es wird nicht benutzt.",
+            "answer": "<p>Das hören wir oft. Zwei Dinge helfen bei der Entscheidung.</p><p><strong>Der Ort.</strong> Ein Kratzbaum ist groß und landet deshalb oft in der Ecke. In deutschen Katzenforen heißt es: „Die Kratzbäume sollten dort stehen wo ihr euch viel aufhaltet.“ Der Korb ist gleichzeitig der Liegeplatz und kann neben dem Sofa stehen.</p><p><strong>Der Geruch.</strong> Das Baumwollseil nimmt ihren Geruch auf. Je öfter sie im Korb liegt oder daran kratzt, desto mehr riecht der Platz nach ihr. Und ein Platz, der nach ihr riecht, ist ihrer.</p><p>Ob deine Katze ihn annimmt, entscheidet sie. Versprechen können wir das nicht. Deshalb hast du 45 Tage Rückgabe, und der Rückversand ist kostenlos.</p>"
+          }
+        },
+        "f2": {
+          "type": "faq_item",
+          "settings": {
+            "question": "Was, wenn sie ihn nicht anrührt?",
+            "answer": "<p>Das kommt vor. Manche Katzen gehen am ersten Tag hinein, manche brauchen zwei Wochen, manche gar nicht. Der häufigste Grund ist der Standort: neben das Sofa, nicht in die Ecke. Eine <a href=\"/pages/gewoehnungsanleitung\">Gewöhnungsanleitung</a> haben wir geschrieben. Eine Seite, in fünf Minuten gelesen.</p><p>Und du hast 45 Tage Rückgabe. Sie darf ihn in der Zeit in Ruhe ausprobieren, Kratzspuren sind kein Rückgabegrund.</p>"
+          }
+        },
+        "f3": {
+          "type": "faq_item",
+          "settings": {
+            "question": "Welche Größe passt zu meiner Katze?",
+            "answer": "<p>Nach Gewicht: <strong>bis 3,5 kg</strong> den Korb mit Ø 36 cm, <strong>3,5 bis 6 kg</strong> den mit Ø 40 cm, <strong>6 bis 8 kg</strong> den mit Ø 46 cm.</p><p>Liegt deine Katze zwischen zwei Klassen, nimm die größere, dann kann sie sich ausstrecken. Ob sie den Korb annimmt, hängt nicht nur von der Größe ab; eine Passform können wir nicht garantieren. Deshalb hast du 45 Tage Rückgabe.</p>"
+          }
+        },
+        "f4": {
+          "type": "faq_item",
+          "settings": {
+            "question": "Wir haben zwei Katzen. Reicht einer?",
+            "answer": "<p>Kommt darauf an. Ein Platz lässt sich schlecht teilen: Wenn zwei Katzen einen Liegeplatz haben, weicht in vielen Haushalten eine von beiden aus. Wenn du zwei nimmst, stell sie nicht nebeneinander, sondern in verschiedene Bereiche.</p><p>Ob deine beiden sich einen teilen, wissen wir nicht, das hängt von den Katzen ab.</p>"
+          }
+        },
+        "f5": {
+          "type": "faq_item",
+          "settings": {
+            "question": "Was mache ich, wenn die Katze hineinmacht?",
+            "answer": "<p>Passiert, meistens einmal. Wichtig ist, dass du sofort drangehst und <strong>nicht reibst</strong>. Reiben drückt alles tiefer ins Seil.</p><p>Festes mit Küchenpapier oder einem Löffel abnehmen, den Rest abtupfen. Dann die Stelle punktuell mit lauwarmem Wasser und etwas Gallseife oder einem Enzymreiniger für Haustiere behandeln, feucht und nicht nass. Nachwischen und vollständig an der Luft trocknen lassen.</p><p>Gegen den Restgeruch hilft nur ein <strong>Enzymreiniger</strong>. Essig und Duftreiniger überdecken ihn für dich, nicht für sie. Und wo sie noch etwas riecht, geht sie wieder hin.</p><p><strong>Nicht in die Waschmaschine und nicht in den Trockner.</strong> Die Wicklung verzieht sich, und der Korb kommt verformt heraus. Und ehrlich: Ist Urin bis in den Boden gezogen, bekommst du ihn nicht mehr vollständig geruchsfrei.</p>"
+          }
+        },
+        "f6": {
+          "type": "faq_item",
+          "settings": {
+            "question": "Wie lange dauert die Lieferung?",
+            "answer": "<p>Nach Deutschland, Österreich und in die Schweiz <strong>5 bis 8 Tage</strong> nach Zahlungseingang, der Versand ist kostenlos.</p><p>Wir geben die Bestellung innerhalb von 1 bis 2 Werktagen ab; du bekommst eine Sendungsverfolgung, sobald das Paket unterwegs ist.</p>"
+          }
+        },
+        "f7": {
+          "type": "faq_item",
+          "settings": {
+            "question": "Wie funktioniert die Rückgabe?",
+            "answer": "<p><strong>45 Tage ab Lieferung</strong>, ohne Angabe von Gründen. <strong>Den Rückversand zahlen wir.</strong> Melde die Rückgabe über das Formular unter <a href=\"/pages/widerruf\">Rückgabe anmelden</a> an, dann bekommst du die Rücksendeadresse per E-Mail.</p><p><strong>Du hast dabei drei Möglichkeiten:</strong> Geld zurück auf dasselbe Zahlungsmittel, Guthaben für den Shop mit <strong>10 Prozent extra</strong>, oder Umtausch in eine andere Größe oder Farbe.</p><p><strong>Deine Katze darf den Korb benutzen.</strong> Kratzspuren sind kein Rückgabegrund, dafür ist er gebaut. Zurück muss er <strong>sauber und ganz</strong> sein: keine Flecken, keine fremden Gerüche wie Rauch oder Reinigungsmittel, nicht zerrissen oder zerstört, und der angenähte Spielball gehört dazu.</p><p>Davon unberührt bleibt dein <strong>gesetzliches Widerrufsrecht von 30 Tagen</strong>. Das gilt ohne Bedingungen. Du darfst den Korb prüfen wie im Laden. Die Einzelheiten stehen im <a href=\"/policies/refund-policy\">Widerrufsrecht</a>.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "f1",
+        "f2",
+        "f3",
+        "f4",
+        "f5",
+        "f6",
+        "f7"
+      ],
+      "settings": {
+        "heading_text": "Was Leute uns [vorher fragen]",
+        "show_social_proof": false,
+        "accordion_behavior": true,
+        "box_mode_enabled": true,
+        "full_width": false,
+        "section_background_color": "#ffffff",
+        "background_color": "#eff3ee",
+        "border_radius": 14,
+        "title_font": "lora_n7",
+        "title_color": "#1a1917",
+        "title_size": 32,
+        "mobile_title_size": 24,
+        "highlight_mode": "solid",
+        "highlight_color": "#2f5e48",
+        "question_font": "dm_sans_n5",
+        "question_color": "#1a1917",
+        "answer_font": "dm_sans_n4",
+        "answer_color": "#5c5955",
+        "text_font": "dm_sans_n4",
+        "icon_color": "#1a1917",
+        "divider_color": "#dfe6df",
+        "box_bg_color": "#ffffff"
+      }
+    },
+    "st_features": {
+      "type": "st_features-icons",
+      "blocks": {
+        "m1": {
+          "type": "feature",
+          "settings": {
+            "title": "Kratzen und Liegen am selben Ort",
+            "motiv": "korb"
+          }
+        },
+        "m2": {
+          "type": "feature",
+          "settings": {
+            "title": "Gewickeltes Baumwollseil, sonst nichts",
+            "motiv": "seil"
+          }
+        },
+        "m3": {
+          "type": "feature",
+          "settings": {
+            "title": "Versand in DE, AT und CH kostenlos",
+            "motiv": "versand"
+          }
+        },
+        "m4": {
+          "type": "feature",
+          "settings": {
+            "title": "45 Tage Geld-zurück-Garantie",
+            "motiv": "garantie"
+          }
+        }
+      },
+      "block_order": [
+        "m1",
+        "m2",
+        "m3",
+        "m4"
+      ],
+      "settings": {
+        "section_title": "Was den [Instinkt Korb] ausmacht",
+        "section_subtitle": "Vier Dinge, die du nachprüfen kannst",
+        "full_width": false,
+        "section_scroll_on_mobile": true,
+        "section_background_color": "#ffffff",
+        "section_bg_color": "#ffffff",
+        "header_font": "lora_n7",
+        "header_color": "#1a1917",
+        "header_title_highlight_mode": "solid",
+        "header_title_highlight_color": "#2f5e48",
+        "header_fontsize_desktop": 32,
+        "header_fontsize_mobile": 24,
+        "section_subtitle_font": "dm_sans_n4",
+        "section_subtitle_color": "#5c5955",
+        "feature_title_font": "dm_sans_n5",
+        "feature_title_color": "#1a1917",
+        "feature_gap": 18,
+        "icon_color": "#1a1917",
+        "icon_size": 60,
+        "icon_margin_bottom": 15
+      }
+    }
+  },
+  "order": [
+    "main",
+    "kk_voices",
+    "st_features",
+    "kk_gruende",
+    "st_faq",
+    "kk_trust"
+  ]
+}

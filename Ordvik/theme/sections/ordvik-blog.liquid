@@ -1,0 +1,24 @@
+<section class="ok-sec ok-ton-creme" {% render 'ordvik-abstand', oben: 80, unten: 112 %}>
+  <div class="ok-wrap" style="max-width: 860px;">
+    <p class="ok-auge">Journal</p>
+    <h1 class="ok-d2">{{ blog.title }}</h1>
+    {%- paginate blog.articles by 12 -%}
+      <div class="ok-faq">
+        {%- for a in blog.articles -%}
+          <a href="{{ a.url }}" style="display: block; padding: 22px 0; border-bottom: 1px solid var(--ok-linie); text-decoration: none;">
+            <span class="ok-klein">{{ a.published_at | date: '%d.%m.%Y' }}</span>
+            <span class="ok-d3" style="display: block; margin-top: 6px;">{{ a.title }}</span>
+            {%- if a.excerpt != blank -%}<span class="ok-text" style="display: block; margin-top: 8px;">{{ a.excerpt | strip_html | truncate: 180 }}</span>{%- endif -%}
+          </a>
+        {%- else -%}
+          <p class="ok-lead">Noch keine Beiträge.</p>
+        {%- endfor -%}
+      </div>
+      {%- if paginate.pages > 1 -%}<nav class="ok-aktionen">{{ paginate | default_pagination }}</nav>{%- endif -%}
+    {%- endpaginate -%}
+  </div>
+</section>
+
+{% schema %}
+{ "name": "Ordvik Blog", "settings": [] }
+{% endschema %}

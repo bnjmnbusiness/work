@@ -4,6 +4,24 @@ Diese Datei wird in **jedem** Chat unterhalb von `work\` automatisch geladen. Si
 was für alle Marken gleichzeitig gilt. Markenspezifisches gehört in die `CLAUDE.md` der Marke,
 Details in `00_BASIS\`.
 
+## ⛔ KEINE GIT-AUFRÄUMBEFEHLE IM WORK-ORDNER (Datenverlust vom 23.09.2026, 19:09 Uhr)
+
+Am 23.09.2026 um 19:09 Uhr stehen im Reflog des work-Repos ein `git stash` (`reset: moving to HEAD`)
+und um 19:10 Uhr `checkout: moving from theme/cro-redesign to main`. Danach waren alle Dateien weg,
+die nie committet waren: der **komplette Ordner `Fokuwa\`** (CLAUDE.md, LOG.md, UEBERGABE.md, alle
+Werkzeuge, fast alle Bilder) und **`E Commerce 2026\Steuern\`** (Kasse, `BUCHUNGEN-2026.xlsx`, alle
+Belege). Der Windows-Papierkorb hat nichts davon, Git auch nicht. Rettung nur über den
+OneDrive-Papierkorb in der Cloud (Stand 24.09.2026: dafür muss Benjamin zuerst die neuen
+Microsoft-Nutzungsbedingungen bestätigen).
+
+⛔ **Im work-Repo niemals:** `git stash` (in jeder Form), `git clean`, `git reset --hard`,
+`git checkout <branch>` oder `git switch`, `git restore .`, `git checkout -- .`. Der größte Teil der
+Geschäftsdateien ist nicht committet, und jeder dieser Befehle löscht sie ohne Rückfrage, auch
+Ordner, die in `.gitignore` stehen.
+✅ **Wer Git braucht:** ein eigenes Repo im eigenen Unterordner anlegen (zum Beispiel `Ordvik\`) oder
+nur gezielt einzelne Dateien mit `git add <datei>` committen. Vor jedem Git-Befehl `git status`
+lesen und nichts tun, was ungetrackte Dateien anfasst.
+
 ## Unternehmen
 
 Es gibt **ein** Unternehmen und darunter mehrere Marken.
@@ -64,7 +82,8 @@ Bericht in die Launch-Checkliste der Marke.
 |---|---|
 | `00_BASIS\` | Der wiederverwendbare Gründer-Kontext, 9 Dateien — Details zu allem oben |
 | `Arbeit\07_Dropshipping\` | Das Dropshipping-Geschäft, markenübergreifend |
-| `Arbeit\07_Dropshipping\10_MARKEN\` | Katzenkorb — die einzige laufende Marke |
+| `Arbeit\07_Dropshipping\10_MARKEN\` | Katzenkorb |
+| `Ordvik\` | Ordvik, Aroma-Stick, Neustart seit 23.09.2026, noch nicht live |
 | `PROJEKTE.md` | Welchen Ordner du für welche Arbeit öffnest |
 
 In `00_BASIS\` nachschlagen, wenn es konkret wird: `02` Geschäftsmodell und Supplier Ryan,

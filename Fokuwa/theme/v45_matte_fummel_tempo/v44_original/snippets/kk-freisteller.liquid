@@ -1,0 +1,61 @@
+{%- comment -%}
+  🖼 Freisteller für den Warenkorb (Zeilen und Upsell-Karten), v38 (25.09.2026).
+  Benjamin: „einheitliche bilder für körbe etc, nimm da halt ohne hintergrund, dass man erkennt das
+  produkt direkt und einheitlich“.
+  Gibt die URL des Freistellers auf hellem Grund aus (Alt-Text „… freigestellt“):
+  - Korb und Matte je Farbe: Alt-Text „Instinkt Korb in Grau, freigestellt“ (Suche nach „in <Farbe>,“,
+    damit „Grau“ nicht „Silbergrau“ trifft),
+  - Produkte ohne Farbe (Fummelbrett): Dateiname enthält „freisteller“.
+  Angebotsprodukte nehmen die Freisteller ihres Hauptprodukts. Gibt nichts aus, wenn keiner passt.
+  Aufruf: {% render 'kk-freisteller', produkt: p, variante: v, breite: 250 %}
+{%- endcomment -%}
+{%- liquid
+  assign quelle = produkt
+  case produkt.handle
+    when 'katzenkorb-angebot-warenkorb'
+      assign quelle = all_products['katzenkorb-naturgeflecht']
+    when 'instinkt-matte-angebot-fummelbrett'
+      assign quelle = all_products['instinkt-matte-baumwollseil']
+    when 'instinkt-fummelbrett-angebot-matte'
+      assign quelle = all_products['instinkt-fummelbrett-holz']
+  endcase
+  assign ohne_folge = produkt.handle | remove: '-zweiter' | remove: '-dritter'
+  if ohne_folge != produkt.handle
+    assign quelle = all_products[ohne_folge]
+  endif
+
+  assign farbe = ''
+  for opt in produkt.options_with_values
+    assign opt_name = opt.name | downcase
+    if opt_name contains 'farbe'
+      assign farbe = variante.options[forloop.index0]
+    endif
+  endfor
+
+  assign treffer = nil
+  for m in quelle.media
+    if m.media_type != 'image'
+      continue
+    endif
+    unless m.alt contains 'freigestellt'
+      continue
+    endunless
+    if farbe != blank
+      assign such = 'in ' | append: farbe | append: ','
+      if m.alt contains such
+        assign treffer = m.preview_image
+        break
+      endif
+    else
+      assign quelle_src = m.preview_image.src | downcase
+      if quelle_src contains 'freisteller'
+        assign treffer = m.preview_image
+        break
+      endif
+    endif
+  endfor
+
+  if treffer
+    echo treffer | image_url: width: breite, height: breite, crop: 'center'
+  endif
+-%}

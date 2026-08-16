@@ -1,0 +1,194 @@
+{%- comment -%}
+  Vorteile als Diagramm (v30b, 18.09.2026), wie „Die Vorteile von unserem 3 in 1 Kratzbrett"
+  in der Vorlage: Ueberschrift mittig, kurzer Absatz, links das Produkt mit drei Punkten,
+  die per Linie und Haken-Kreis am Bild haengen, rechts Ueberschrift mit fettem Teil und Absatz.
+  Fetter Teil in eckigen Klammern: „Ein eigenes [Revier] statt deiner Couch".
+{%- endcomment -%}
+{%- assign titel = section.settings.titel | replace: '[', '<strong>' | replace: ']', '</strong>' -%}
+{%- assign rechts_titel = section.settings.rechts_titel | replace: '[', '<strong>' | replace: ']', '</strong>' -%}
+<section class="kkvd">
+  <div class="kk-innen">
+    <div class="kkvd__kopf">
+      <h2 class="kkvd__titel">{{ titel }}</h2>
+      {%- if section.settings.intro != blank -%}
+        <p class="kkvd__intro">{{ section.settings.intro }}</p>
+      {%- endif -%}
+    </div>
+    <div class="kkvd__raster">
+      <div class="kkvd__diagramm">
+        <div class="kkvd__bild">
+          {%- if section.settings.bild != blank -%}
+            {{ section.settings.bild | image_url: width: 900 | image_tag: loading: 'lazy', widths: '400, 600, 900', sizes: '(max-width: 749px) 70vw, 320px', alt: section.settings.bild_alt }}
+          {%- elsif section.settings.bild_url != blank -%}
+            {%- render 'kk-bild-satz', url: section.settings.bild_url, alt: section.settings.bild_alt, sizes: '(max-width: 749px) 70vw, 320px', widths: '300,400,600,900', max: 900, width: 600, height: 600 -%}
+          {%- endif -%}
+        </div>
+        <ul class="kkvd__punkte">
+          {%- for block in section.blocks -%}
+            <li class="kkvd__punkt" {{ block.shopify_attributes }}>
+              <span class="kkvd__linie" aria-hidden="true"></span>
+              <span class="kkvd__haken" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+              </span>
+              <span class="kkvd__punkt-text"><strong>{{ block.settings.fett }}</strong> {{ block.settings.text }}</span>
+            </li>
+          {%- endfor -%}
+        </ul>
+      </div>
+      <div class="kkvd__text">
+        <h3 class="kkvd__rechts-titel">{{ rechts_titel }}</h3>
+        <div class="kkvd__absatz">{{ section.settings.rechts_text }}</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% stylesheet %}
+  .kkvd {
+    padding-block: 3rem 2rem;
+    font-family: var(--kk-schrift, inherit);
+    color: var(--kk-text);
+  }
+
+  .kkvd__kopf {
+    max-inline-size: 40rem;
+    margin: 0 auto 2.5rem;
+    text-align: center;
+  }
+
+  .kkvd__titel {
+    margin: 0 0 0.75rem;
+    font-size: clamp(1.5rem, 2.6vw, 2rem);
+    font-weight: 700;
+    line-height: 1.25;
+  }
+
+  .kkvd__intro {
+    margin: 0;
+    font-size: 1rem;
+    line-height: 1.6;
+    color: var(--kk-text-2);
+  }
+
+  .kkvd__raster {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    gap: 3rem 5rem;
+    align-items: center;
+  }
+
+  .kkvd__diagramm {
+    display: grid;
+    grid-template-columns: minmax(0, 220px) minmax(0, 1fr);
+    gap: 0;
+    align-items: center;
+  }
+
+  .kkvd__bild img {
+    inline-size: 100%;
+    block-size: auto;
+    display: block;
+    border-radius: var(--kk-radius, 6px);
+  }
+
+  .kkvd__punkte {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 1.25rem;
+  }
+
+  .kkvd__punkt {
+    display: grid;
+    grid-template-columns: 3.25rem auto minmax(0, 1fr);
+    align-items: center;
+    gap: 0 0.6rem;
+    font-size: 0.9375rem;
+    line-height: 1.5;
+  }
+
+  .kkvd__linie {
+    block-size: 2px;
+    background: var(--kk-text);
+  }
+
+  .kkvd__haken {
+    display: grid;
+    place-items: center;
+    inline-size: 1.75rem;
+    block-size: 1.75rem;
+    border-radius: 50%;
+    background: var(--kk-text);
+  }
+
+  .kkvd__haken svg {
+    inline-size: 0.95rem;
+    block-size: 0.95rem;
+    fill: none;
+    stroke: #fff;
+    stroke-width: 2.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .kkvd__punkt-text strong { font-weight: 700; }
+
+  .kkvd__rechts-titel {
+    margin: 0 0 0.9rem;
+    font-size: clamp(1.25rem, 2vw, 1.5rem);
+    font-weight: 400;
+    line-height: 1.3;
+  }
+
+  .kkvd__rechts-titel strong { font-weight: 700; }
+
+  .kkvd__absatz {
+    color: var(--kk-text-2);
+    font-size: 0.9375rem;
+    line-height: 1.75;
+  }
+
+  .kkvd__absatz p { margin: 0 0 0.75rem; }
+  .kkvd__absatz p:last-child { margin: 0; }
+
+  @media screen and (max-width: 989px) {
+    .kkvd__raster { grid-template-columns: 1fr; gap: 2rem; }
+  }
+
+  @media screen and (max-width: 749px) {
+    .kkvd { padding-block: 2rem 1rem; }
+    .kkvd__diagramm { grid-template-columns: 1fr; gap: 1.25rem; }
+    .kkvd__bild { max-inline-size: 16rem; margin: 0 auto; }
+    .kkvd__punkt { grid-template-columns: auto minmax(0, 1fr); }
+    .kkvd__linie { display: none; }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Vorteildiagramm (Fokuwa)",
+  "tag": "section",
+  "settings": [
+    { "type": "text", "id": "titel", "label": "Überschrift (fett in [Klammern])", "default": "Die Vorteile vom [Instinkt Korb]" },
+    { "type": "textarea", "id": "intro", "label": "Kurzer Absatz darunter", "default": "Ein Platz, an dem sie kratzen, schlafen und spielen darf." },
+    { "type": "image_picker", "id": "bild", "label": "Produktbild (freigestellt)" },
+    { "type": "text", "id": "bild_url", "label": "Bild als Adresse (Rückfall)" },
+    { "type": "text", "id": "bild_alt", "label": "Bildbeschreibung" },
+    { "type": "text", "id": "rechts_titel", "label": "Überschrift rechts (fett in [Klammern])", "default": "Ein eigenes [Revier] statt deiner Couch" },
+    { "type": "richtext", "id": "rechts_text", "label": "Text rechts", "default": "<p>Sie kratzt nicht aus Trotz. Sie markiert, was ihr gehört.</p>" }
+  ],
+  "blocks": [
+    {
+      "type": "punkt",
+      "name": "Punkt",
+      "settings": [
+        { "type": "text", "id": "fett", "label": "Fetter Anfang", "default": "Kratzen und schlafen" },
+        { "type": "text", "id": "text", "label": "Rest des Satzes", "default": "an einem Platz." }
+      ]
+    }
+  ],
+  "max_blocks": 4,
+  "presets": [{ "name": "Vorteildiagramm (Fokuwa)" }]
+}
+{% endschema %}

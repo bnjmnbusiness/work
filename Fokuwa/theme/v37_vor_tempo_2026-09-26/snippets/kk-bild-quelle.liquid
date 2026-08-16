@@ -1,0 +1,27 @@
+{% doc %}
+  Ein Bild aus einer Theme-Datei (assets, in zwei Groessen) ODER aus einer Shopify-CDN-Adresse.
+  Theme-Dateien liegen als `name.webp` (1200 px breit) und `name-700.webp` (700 px) vor; die Adresse
+  bleibt so in jedem Theme richtig (asset_url), auch nach dem Veroeffentlichen.
+
+  @param {string} [asset] - Dateiname in assets/, z. B. kk-mitohne-korb-mit.webp
+  @param {string} [url] - Rohe CDN-Adresse (Rueckfall), geht an kk-bild-satz
+  @param {string} [alt]
+  @param {string} [sizes]
+  @param {number} [width] / [height] - Seitenverhaeltnis
+  @param {string} [klasse]
+{% enddoc %}
+{%- if asset != blank -%}
+  {%- assign klein = asset | replace: '.webp', '-700.webp' -%}
+  <img
+    src="{{ asset | asset_url }}"
+    srcset="{{ klein | asset_url }} 700w, {{ asset | asset_url }} 1200w"
+    sizes="{{ sizes | default: '100vw' }}"
+    alt="{{ alt | escape }}"
+    {% if width %}width="{{ width }}" height="{{ height }}"{% endif %}
+    {% if klasse %}class="{{ klasse }}"{% endif %}
+    loading="lazy"
+    decoding="async"
+  >
+{%- elsif url != blank -%}
+  {%- render 'kk-bild-satz', url: url, alt: alt, sizes: sizes, widths: '400,600,800,1000,1200', max: 1200, width: width, height: height, klasse: klasse -%}
+{%- endif -%}

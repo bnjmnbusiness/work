@@ -1,0 +1,281 @@
+{%- comment -%}
+  🍂 AKTIONSLEISTE OBEN (Datei heisst aus historischen Gruenden kk-herbst-leiste).
+  24.09.2026 (v34), Inhaber: „den banner oben mit dem herbst sale schöner customizen /
+  mit nem herbst bild oder korb im herbst". Neu: Herbstlaub auf tannengruener Strickdecke
+  als Bild (Higgsfield nano_banana_pro, 21:9, eigene Erzeugung, zugeschnitten in
+  assets/kk-herbst-leiste.webp und -handy.webp), darueber ein gruener Verlauf fuer die
+  Lesbarkeit. Die ganze Leiste ist EIN Link. Am Handy zwei kurze Zeilen statt drei
+  (vorher 97 px hoch, der Knopf allein 40 px), am Desktop eine Zeile mit Knopf rechts.
+
+  Verlauf der Anweisungen: 11.09.2026 „auch oben in der leiste muss jetzt herbst special
+  stehen das läuft dann ende september ab genau um 0 uhr dann", „entferne sekunden aus dem
+  timer"; seit 18.09. heisst die Aktion Herbst-Sale.
+
+  🔑 Das Ende steht ZWEIMAL: in Liquid (die Leiste wird nach dem Ende gar nicht mehr
+  ausgeliefert) und in JS (prueft sekuendlich und entfernt sie in der offenen Seite bei 0).
+  Das Enddatum traegt die Zeitzone (+02:00 = Sommerzeit in Berlin).
+{%- endcomment -%}
+{%- liquid
+  assign ende_roh = section.settings.ende | default: '2026-10-01T00:00:00+02:00'
+  assign ende_ts = ende_roh | date: '%s' | plus: 0
+  assign jetzt_ts = 'now' | date: '%s' | plus: 0
+  assign rest = ende_ts | minus: jetzt_ts
+  assign tage = rest | divided_by: 86400
+  assign stunden = rest | modulo: 86400 | divided_by: 3600
+  assign minuten = rest | modulo: 3600 | divided_by: 60
+  assign ziel = section.settings.link | default: '/collections/shop'
+-%}
+
+{%- if ende_ts > 0 and rest > 0 and section.settings.titel != blank -%}
+<div class="kkhl" data-kkhl data-ende="{{ ende_roh }}" style="--kkhl-bg: {{ section.settings.background_color }}; --kkhl-fg: {{ section.settings.text_color }}; --kkhl-knopf: {{ section.settings.button_color }};">
+  {%- if section.settings.bild_an -%}
+    <picture class="kkhl__bild" aria-hidden="true">
+      <source media="(max-width: 749px)" srcset="{{ 'kk-herbst-leiste-handy.webp' | asset_url }}" width="720" height="120">
+      <img src="{{ 'kk-herbst-leiste.webp' | asset_url }}" alt="" width="1920" height="320" decoding="async" fetchpriority="low" onload="this.parentNode.classList.add('kkhl__bild--da')">
+    </picture>
+  {%- endif -%}
+  <a class="kkhl__in" href="{{ ziel }}">
+    <span class="kkhl__titel">{{ section.settings.titel }}</span>
+    <span class="kkhl__uhr" role="timer" aria-live="off">
+      <span class="kkhl__endet">{{ section.settings.endet_text }}</span>
+      <span class="kkhl__feld"><span class="kkhl__wert" data-kkhl-t>{{ tage }}</span><span class="kkhl__einheit" data-kkhl-t-einheit>{% if tage == 1 %}Tag{% else %}Tage{% endif %}</span></span>
+      <span class="kkhl__feld"><span class="kkhl__wert" data-kkhl-h>{{ stunden | prepend: '0' | slice: -2, 2 }}</span><span class="kkhl__einheit">Std.</span></span>
+      <span class="kkhl__feld"><span class="kkhl__wert" data-kkhl-m>{{ minuten | prepend: '0' | slice: -2, 2 }}</span><span class="kkhl__einheit">Min.</span></span>
+    </span>
+    {%- if section.settings.cta_label != blank -%}
+      <span class="kkhl__knopf">{{ section.settings.cta_label }}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span>
+    {%- endif -%}
+  </a>
+</div>
+{%- endif -%}
+
+{% stylesheet %}
+/* Sternifys eigener Banner (falls die App ihn je wieder einblendet) bleibt aus. */
+#sternify-banner-container { display: none !important; }
+
+.kkhl {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  background: var(--kkhl-bg, #1f3d30);
+  color: var(--kkhl-fg, #ffffff);
+  font-family: var(--font-body--family, inherit);
+  line-height: 1.2;
+}
+
+.kkhl__bild,
+.kkhl__bild img {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+}
+
+.kkhl__bild {
+  z-index: -2;
+  opacity: 0;
+  transition: opacity 0.8s ease;
+}
+
+.kkhl__bild--da { opacity: 1; }
+
+.kkhl__bild img {
+  object-fit: cover;
+  object-position: 70% 50%;
+}
+
+/* Gruener Verlauf: links dicht fuer die Schrift, rechts frei fuer das Laub */
+.kkhl::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(90deg, rgba(22, 46, 35, 0.94) 0%, rgba(22, 46, 35, 0.86) 38%, rgba(22, 46, 35, 0.55) 68%, rgba(22, 46, 35, 0.25) 100%);
+}
+
+.kkhl__in {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem 1.6rem;
+  max-inline-size: 1400px;
+  min-block-size: 54px;
+  margin-inline: auto;
+  padding: 0.55rem 1.25rem;
+  color: inherit;
+  text-decoration: none;
+  text-align: center;
+}
+
+.kkhl__titel {
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.25);
+}
+
+.kkhl__uhr {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.8125rem;
+}
+
+.kkhl__endet {
+  margin-inline-end: 0.15rem;
+  opacity: 0.85;
+}
+
+.kkhl__feld {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.2rem;
+  padding: 0.18rem 0.45rem;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.1);
+  white-space: nowrap;
+}
+
+.kkhl__wert {
+  font-size: 0.95rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.kkhl__einheit {
+  font-size: 0.72rem;
+  opacity: 0.9;
+}
+
+.kkhl__knopf {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.45rem 0.95rem 0.45rem 1.05rem;
+  border-radius: 999px;
+  background: var(--kkhl-knopf, #ffffff);
+  color: #1d3a2d;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  white-space: nowrap;
+  transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.25s ease;
+}
+
+.kkhl__knopf svg {
+  inline-size: 15px;
+  block-size: 15px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+@media (hover: hover) {
+  .kkhl__in:hover .kkhl__knopf {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.22);
+  }
+
+  .kkhl__in:hover .kkhl__knopf svg { transform: translateX(3px); }
+}
+
+.kkhl__in:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: -4px;
+}
+
+@media screen and (max-width: 749px) {
+  .kkhl::before {
+    background: linear-gradient(90deg, rgba(22, 46, 35, 0.9) 0%, rgba(22, 46, 35, 0.78) 55%, rgba(22, 46, 35, 0.5) 100%);
+  }
+
+  .kkhl__bild img { object-position: 60% 50%; }
+
+  .kkhl__in {
+    flex-wrap: wrap;
+    gap: 0.25rem 0.6rem;
+    min-block-size: 0;
+    padding: 0.5rem 0.85rem 0.55rem;
+  }
+
+  .kkhl__titel {
+    flex: 1 1 100%;
+    font-size: 0.9rem;
+  }
+
+  .kkhl__uhr { gap: 0.3rem; font-size: 0.75rem; }
+  .kkhl__feld { padding: 0.1rem 0.35rem; }
+  .kkhl__wert { font-size: 0.85rem; }
+  .kkhl__einheit { font-size: 0.66rem; }
+
+  /* Am Handy ist die ganze Leiste der Knopf: nur der Pfeil bleibt */
+  .kkhl__knopf {
+    padding: 0.28rem;
+    font-size: 0;
+    gap: 0;
+  }
+
+  .kkhl__knopf svg { inline-size: 14px; block-size: 14px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kkhl__bild,
+  .kkhl__knopf,
+  .kkhl__knopf svg { transition: none; }
+}
+{% endstylesheet %}
+
+{% javascript %}
+// Countdown in Tagen, Stunden und Minuten (Sekunden auf Anweisung vom 11.09.2026 weg).
+// 🔴 16.09.2026: nur schreiben, wenn sich ein Wert WIRKLICH aendert (jedes textContent= ist eine
+//    Mutation, und Beobachter auf document.body loesten sonst jede Sekunde ein Layout aus).
+//    Sekuendlich pruefen ist billig, sekuendlich SCHREIBEN war es nicht.
+(function () {
+  var leiste = document.querySelector('[data-kkhl]');
+  if (!leiste) return;
+  var ende = new Date(leiste.getAttribute('data-ende')).getTime();
+  if (!ende) return;
+  var t = leiste.querySelector('[data-kkhl-t]');
+  var te = leiste.querySelector('[data-kkhl-t-einheit]');
+  var h = leiste.querySelector('[data-kkhl-h]');
+  var m = leiste.querySelector('[data-kkhl-m]');
+  function zwei(n) { return n < 10 ? '0' + n : String(n); }
+  function setze(el, wert) { if (el && el.textContent !== wert) el.textContent = wert; }
+  function tick() {
+    var rest = ende - Date.now();
+    if (rest <= 0) { leiste.remove(); clearInterval(timer); return; }
+    var tage = Math.floor(rest / 86400000);
+    var std = Math.floor(rest % 86400000 / 3600000);
+    var min = Math.floor(rest % 3600000 / 60000);
+    setze(t, String(tage));
+    setze(te, tage === 1 ? 'Tag' : 'Tage');
+    setze(h, zwei(std));
+    setze(m, zwei(min));
+  }
+  var timer = setInterval(tick, 1000);
+  tick();
+})();
+{% endjavascript %}
+
+{% schema %}
+{
+  "name": "Aktionsleiste oben",
+  "settings": [
+    { "type": "paragraph", "content": "Die Leiste verschwindet nach dem Ende von selbst, serverseitig und per JavaScript." },
+    { "type": "text", "id": "titel", "label": "Zeile", "default": "Herbst-Sale 🍂 Bis zu 30 € gespart" },
+    { "type": "text", "id": "endet_text", "label": "Vor dem Countdown", "default": "Endet in" },
+    { "type": "text", "id": "cta_label", "label": "Knopftext", "default": "Zum Herbst-Sale" },
+    { "type": "url", "id": "link", "label": "Ziel der Leiste" },
+    { "type": "text", "id": "ende", "label": "Ende (JJJJ-MM-TTThh:mm:ss+02:00)", "default": "2026-10-01T00:00:00+02:00" },
+    { "type": "checkbox", "id": "bild_an", "label": "Herbstbild im Hintergrund", "default": true },
+    { "type": "header", "content": "Farben" },
+    { "type": "color", "id": "background_color", "label": "Hintergrund", "default": "#1f3d30" },
+    { "type": "color", "id": "text_color", "label": "Text", "default": "#ffffff" },
+    { "type": "color", "id": "button_color", "label": "Knopf", "default": "#ffffff" }
+  ],
+  "presets": [{ "name": "Aktionsleiste oben" }]
+}
+{% endschema %}

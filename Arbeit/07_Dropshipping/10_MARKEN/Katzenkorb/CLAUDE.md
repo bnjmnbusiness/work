@@ -110,9 +110,9 @@ war sie dort unsichtbar — gefunden über *Seiten, die Benjamin Zänker verwalt
 🔑 **Am 16.08.2026 aufgeräumt:** Fokuwa ins Portfolio `1760415518470831` geholt, **die Seiten der
 aufgegebenen Marken entfernt** — Entscheidung des Inhabers: *„verlorene Ideen, die ich nicht mehr
 anfassen werde"*. Im Portfolio steht jetzt **nur noch Fokuwa**.
-⚠️ **Ein Werbekonto einer aufgegebenen Marke liegt weiterhin im Portfolio** —
-`1059216810416062`, seinerzeit für Ordvik angelegt, und damit das einzige vorhandene. Seine Seite
-ist raus: wer darüber Anzeigen schaltet, hat keine Seite mehr dafür.
+⚠️ **Das einzige Werbekonto im Portfolio gehört nicht dieser Marke:**
+`1059216810416062`, angelegt für Ordvik. Eine Facebook-Seite hat es nicht: wer darüber
+Anzeigen schaltet, hat keine Seite dafür.
 Für Katzenkorb wird ohnehin ein eigenes Werbekonto gebraucht (EUR, Europe/Berlin, USt-IdNr.).
 ⚠️ Beim Entfernen verlangt Meta einen **Bestätigungscode per WhatsApp** und beim Hinzufügen die
 Zustimmung zu den **Commercial Terms** — beides macht der Inhaber selbst.
@@ -137,7 +137,7 @@ Vertrauen, als der Link bringt. **Sobald drei bis fünf Beiträge stehen, kommen
 | Was | Wert |
 |---|---|
 | Business-Portfolio (aktiv) | **`1760415518470831`**, Konto `bnjmn.business0` |
-| Werbekonto (aus der aufgegebenen Marke Ordvik) | `1059216810416062` · Eigentümer `bnjmn.business0` · Benjamin uneingeschränkt |
+| Werbekonto (gehört zu Ordvik, nicht zu dieser Marke) | `1059216810416062` · Eigentümer `bnjmn.business0` · Benjamin uneingeschränkt |
 | Werbekonto Katzenkorb | ⬜ **existiert nicht** |
 | Meta-Ads-MCP (offiziell) | `https://mcp.facebook.com/ads` · in Claude Code als `meta-ads` eingetragen, Geltungsbereich `user` |
 

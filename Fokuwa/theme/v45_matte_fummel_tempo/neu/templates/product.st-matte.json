@@ -1,0 +1,634 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "kk_produkt": {
+      "type": "kk-produkt",
+      "settings": {
+        "vertrauen_text": "<p>Über <strong>100 Katzenhalter</strong> vertrauen auf Fokuwa</p>",
+        "tag": "",
+        "custom_title": "Instinkt Matte: Das [flache Revier] für Wohnungskatzen",
+        "bewertung_note": "4,6",
+        "bewertung_anzahl": "38",
+        "bewertung_anker": "#bewertungen",
+        "preis_zusatz": "",
+        "vorteile_titel": "",
+        "lager_text": "Auf Lager",
+        "lager_zusatz": "in 5 bis 8 Tagen bei dir",
+        "atc_text": "In den Warenkorb",
+        "show_price_in_button": true,
+        "stimmen_titel": "",
+        "galerie_muster": "fokuwa-matte-dielen-sonne\nmatte-foto\nmatte-farbe"
+      },
+      "blocks": {
+        "v1": {
+          "type": "vorteil",
+          "settings": {
+            "text": "Flach und offen, zum Kratzen und Liegen"
+          }
+        },
+        "v2": {
+          "type": "vorteil",
+          "settings": {
+            "text": "Baumwollseil, das ihren Geruch aufnimmt"
+          }
+        },
+        "v3": {
+          "type": "vorteil",
+          "settings": {
+            "text": "Beim Kratzen feilt sie die Krallen selbst"
+          }
+        },
+        "kk_staffel": {
+          "type": "kk_staffel",
+          "settings": {
+            "punkte": "",
+            "heading": "",
+            "deal_text": "",
+            "deal_countdown": false,
+            "preselect": 1,
+            "jubi_modus": true,
+            "jubi_kicker": "Nur bis zum 30. September",
+            "jubi_titel": "Herbst-Sale",
+            "jubi_rechnung": "",
+            "jubi_ende": "2026-10-01T00:00:00+02:00",
+            "jubi_stufe_danach": "0",
+            "jubi_knopf_danach": "In den Warenkorb",
+            "geschenk2_handle": "",
+            "geschenk2_stufe": "0",
+            "jubi_produkt": "Instinkt Matte",
+            "jubi_text": "Jede Matte ist 30 € günstiger, in allen drei Größen.",
+            "tier1_title": "1 Matte",
+            "tier1_unter": "",
+            "tier1_note": "",
+            "tier2_title": "Zweite Matte dazulegen",
+            "tier2_unter": "Für die zweite Katze oder den zweiten Raum, günstiger als einzeln.",
+            "tier2_menge": 2,
+            "tier2_badge": "",
+            "tier2_gratis": 0,
+            "tier2_prozent": 0,
+            "tier2_note": "",
+            "tier2_bonus": "",
+            "tier3_title": "Dritte Matte dazulegen",
+            "tier3_unter": "",
+            "tier3_menge": 3,
+            "tier3_badge": "",
+            "tier3_gratis": 0,
+            "tier3_prozent": 0,
+            "tier3_note": "",
+            "tier3_bonus": "",
+            "each_label": "pro Matte",
+            "save_label": "Du sparst",
+            "footnote": "",
+            "auswahl_kopf": "Größe und Farbe wählen",
+            "farbbilder": "Anthrazit::https://cdn.shopify.com/s/files/1/1063/3058/7473/files/matte-farbe-anthrazit-v2.jpg?width=220\nKaramell::https://cdn.shopify.com/s/files/1/1063/3058/7473/files/matte-farbe-karamell-v2.jpg?width=220\nHimmelblau::https://cdn.shopify.com/s/files/1/1063/3058/7473/files/matte-farbe-himmelblau-v2.jpg?width=220\nSilbergrau::https://cdn.shopify.com/s/files/1/1063/3058/7473/files/matte-farbe-silbergrau-v2.jpg?width=220\nFlieder::https://cdn.shopify.com/s/files/1/1063/3058/7473/files/matte-farbe-flieder-v2.jpg?width=220\nSchleierkraut::https://cdn.shopify.com/s/files/1/1063/3058/7473/files/matte-farbe-schleierkraut-v2.jpg?width=220\nLimette::https://cdn.shopify.com/s/files/1/1063/3058/7473/files/matte-farbe-limette-v2.jpg?width=220\nOlivgrün::https://cdn.shopify.com/s/files/1/1063/3058/7473/files/matte-farbe-olivgruen-v2.jpg?width=220",
+            "farbdialog_titel": "Farbe wählen",
+            "upsell_modus": true,
+            "upsell_popup": false,
+            "upsell_zeile": true,
+            "zeile_titel": "Mehrere Katzen? Zweite Matte für {aufpreis} statt {voll}",
+            "zeile_text": "",
+            "popup_kicker": "Kurze Frage",
+            "popup_titel": "Zweite Matte dazulegen?",
+            "popup_text": "Für die zweite Katze oder den zweiten Raum. Die zweite Matte kostet dich nur {aufpreis} statt {voll}.",
+            "popup_ja": "Ja, zweite Matte dazulegen",
+            "popup_nein": "Nein, nur eine",
+            "popup_hinweis": "Farbe und Größe der zweiten Matte wählst du gleich danach.",
+            "einheit": "Matte",
+            "zeile3_titel": "Noch eine Katze? Dritte Matte für {aufpreis} statt {voll}",
+            "zurueck2": "Doch nur eine Matte",
+            "zurueck3": "Doch nur zwei Matten",
+            "groessendialog_hinweis": ""
+          }
+        },
+        "i1": {
+          "type": "info",
+          "settings": {
+            "symbol": "lieferwagen",
+            "text": "Versand gratis nach DE, AT und CH"
+          }
+        },
+        "i2": {
+          "type": "info",
+          "settings": {
+            "symbol": "schild",
+            "text": "45 Tage Geld zurück, Rückversand zahlen wir"
+          }
+        },
+        "i3": {
+          "type": "info",
+          "settings": {
+            "symbol": "karte",
+            "text": "PayPal, Klarna, Kreditkarte, Apple Pay, Google Pay"
+          }
+        },
+        "k1": {
+          "type": "klapp",
+          "settings": {
+            "titel": "Highlights",
+            "inhalt": "<ul><li>Optimale Krallenpflege für deine Katze</li><li>Das Baumwollseil nimmt den Geruch auf und schafft ein natürliches Territorium für deine Katze</li><li>Neuer Lieblingsplatz gesichert</li></ul>",
+            "offen": false,
+            "beschreibung": false
+          }
+        },
+        "k2": {
+          "type": "klapp",
+          "settings": {
+            "titel": "Beschreibung",
+            "inhalt": "<p>In deiner Wohnung liegt die Kratzpappe, die nach drei Wochen zerbröselt ist. Daneben der Kratzteppich, den sie einmal beschnuppert und danach nie wieder angesehen hat.</p><p>Der Grund dafür ist ganz simpel: Deine Katze sucht sich ihren Platz nach dem Geruch aus. Eine Kratzpappe besteht nunmal nicht aus Baumwollseil wie die Instinkt Matte. Das Seil nimmt ihren Geruch auf und behält ihn, und ab dem Moment gehört die Matte ihr. Sie kratzt darauf, sie legt sich darauf, und deine Couch bleibt heil.</p>",
+            "offen": false,
+            "beschreibung": false
+          }
+        },
+        "k3": {
+          "type": "klapp",
+          "settings": {
+            "titel": "Details & Pflege",
+            "inhalt": "<p><strong>Größen:</strong> Ø 43 cm passt den meisten Katzen und allen, die sich gern zusammenrollen. Ø 50 cm für alle, die sich beim Schlafen lang machen. Ø 60 cm für große Rassen wie Maine Coon oder Norwegische Waldkatze und für zwei Katzen, die sich einen Platz teilen.</p><p><strong>Farben:</strong> Anthrazit, Karamell, Himmelblau, Silbergrau, Flieder, Schleierkraut, Limette und Olivgrün. Schnur und Spielball tragen denselben Ton.</p><p><strong>Material:</strong> gewickeltes Seil aus Baumwolle, vernäht, mit Lederlasche und angenähtem Spielball an einer Seilschnur.</p><p><strong>Herstellerangaben nach GPSR:</strong> Verantwortlicher Wirtschaftsakteur in der EU (Art. 16 GPSR) und Importeur: Benjamin Nino Zänker, Hindenburgdamm 135, 12203 Berlin, Deutschland, support@fokuwa.de. Produktart: Kratz- und Liegematte für Katzen aus Baumwollseil. Modellbezeichnung: KM01-43, KM01-50 und KM01-60, die Farbe steht als Kürzel dahinter. Herstellungsland: China. Die Matte wird dort in unserem Auftrag gefertigt und von uns unter dem Namen Fokuwa in den Verkehr gebracht.</p><p><strong>Sicherheitshinweise:</strong> Kein Kinderspielzeug. Der Spielball hängt an einer Seilschnur: Katzen damit nicht unbeaufsichtigt lassen, wenn sie dazu neigen, Fäden zu fressen. Bei aufgeriebener Schnur den Ball abschneiden. Nicht in die Waschmaschine, nicht in den Trockner, von offenem Feuer fernhalten. Auf glatten Böden rutscht die Matte, deshalb eine dünne Antirutschunterlage darunterlegen.</p><p><strong>Pflege:</strong> Wenn die Matte zu dreckig wird, einmal ausklopfen oder absaugen. Nicht in die Waschmaschine. Einzelne Flecken tupfst du mit einem leicht feuchten Tuch ab und lässt sie an der Luft trocknen. Lose Fasern in den ersten Wochen sind normal und hören von selbst auf.</p>",
+            "offen": false,
+            "beschreibung": false
+          }
+        },
+        "k4": {
+          "type": "klapp",
+          "settings": {
+            "titel": "Versand & Rückgabe",
+            "inhalt": "<p>Versand nach Deutschland, Österreich und in die Schweiz ist kostenlos, die Lieferung dauert 5 bis 8 Tage.</p><p>Du hast <strong>45 Tage Geld-zurück-Garantie</strong>. Deine Katze darf die Matte in dieser Zeit benutzen. Zurückgeben musst du sie jedoch sauber und vollständig. Den Rückversand übernehmen wir.</p>",
+            "offen": false,
+            "beschreibung": false
+          }
+        },
+        "k5": {
+          "type": "klapp",
+          "settings": {
+            "titel": "FAQ",
+            "inhalt": "<p><strong>Wir haben schon eine Kratzmatte. Sie wird nicht benutzt.</strong></p><p>Das Problem an den meisten Kratzmatten ist nicht, dass sie nicht funktionieren. Es ist das Material: Sisal und Pappe riechen nach Fabrik und nehmen den Geruch deiner Katze nie an. So wird daraus nie ihr eigenes Revier.</p><p>Bei der Instinkt Matte ist das anders: kratzen, schlafen und spielen an einem Platz, und das Baumwollseil nimmt ihren Geruch auf. Ab dem Moment gehört die Matte ihr.</p><p><strong>Was, wenn sie sie nicht anrührt?</strong></p><p>Manche Katzen legen sich am ersten Tag darauf, andere brauchen zwei bis drei Wochen. Was hilft: die Matte an einen Platz legen, den sie schon mag, und sie dort liegen lassen. Du hast 45 Tage Zeit. Sagt sie am Ende immer noch nein, bekommst du dein Geld zurück und den Rückversand zahlen wir.</p><p><strong>Welche Größe passt zu meiner Katze?</strong></p><p>Ø 43 cm passt den meisten Katzen und allen, die sich gern zusammenrollen. Ø 50 cm für alle, die sich beim Schlafen lang machen. Ø 60 cm für große Rassen wie Maine Coon oder Norwegische Waldkatze und für zwei Katzen, die sich einen Platz teilen.</p><p>Im Zweifel die größere: Zusammenrollen geht auf jeder Matte, ausstrecken nur auf der großen.</p><p><strong>Wir haben zwei Katzen. Reicht eine?</strong></p><p>Nein. Die Matte soll ein eigenes Revier sein, und ein Revier wird nicht geteilt. Teilen sich zwei Katzen eine, vermischen sich die Gerüche, und am Ende hat keine von beiden ihren eigenen Platz.</p><p>Und ehrlich gesagt wäre es auch unfair, wenn eine so einen Platz hat und die andere nicht.</p><p><strong>Wie pflege ich sie?</strong></p><p>Wenn die Matte zu dreckig wird, einmal ausklopfen oder absaugen. Nicht in die Waschmaschine.</p><p>Einzelne Flecken tupfst du mit einem leicht feuchten Tuch ab und lässt die Matte an der Luft trocknen. Lose Fasern in den ersten Wochen sind normal und hören von selbst auf.</p>",
+            "offen": false,
+            "beschreibung": false
+          }
+        }
+      },
+      "block_order": [
+        "v1",
+        "v2",
+        "v3",
+        "kk_staffel",
+        "i1",
+        "i2",
+        "i3",
+        "k1",
+        "k2",
+        "k3",
+        "k4",
+        "k5"
+      ]
+    },
+    "kk_bewertungen": {
+      "type": "kk-bewertungen",
+      "settings": {
+        "titel": "Kundenbewertungen zur Instinkt Matte",
+        "zeile": "aus 38 Bewertungen",
+        "hintergrund": "grau",
+        "layout": "reihe",
+        "laufen": true,
+        "zusammenfassung": true,
+        "note": "4,6",
+        "anzahl": "38",
+        "verteilung": "27|8|2|1|0"
+      },
+      "blocks": {
+        "t2": {
+          "type": "bewertung",
+          "settings": {
+            "bild_url": "https://cdn.shopify.com/s/files/1/1063/3058/7473/files/fokuwa_matte_k03_grauweiss_teppich.jpg?width=600",
+            "name": "Doreen H.",
+            "sterne": 5,
+            "text": "Erst lag sie nur daneben und hat das Ding beobachtet. Nach drei Tagen war sie drauf und ist nicht mehr runter.",
+            "datum": "14.09.2026"
+          }
+        },
+        "t5": {
+          "type": "bewertung",
+          "settings": {
+            "bild_url": "https://cdn.shopify.com/s/files/1/1063/3058/7473/files/fokuwa_matte_k09_grau_kitten.jpg?width=600",
+            "name": "Sven O.",
+            "sterne": 5,
+            "text": "Der Kleine hat sie sich am ersten Tag genommen. Ohne Eingewöhnung, ohne Überredung.",
+            "datum": "09.09.2026"
+          }
+        },
+        "t7": {
+          "type": "bewertung",
+          "settings": {
+            "bild_url": "https://cdn.shopify.com/s/files/1/1063/3058/7473/files/fokuwa_matte_k13_langhaar_ecke.jpg?width=600",
+            "name": "Anja L.",
+            "sterne": 5,
+            "text": "Ich habe sie in die Ecke gelegt, wo sie sonst an der Tapete war. Die Tapete hat seitdem Ruhe.",
+            "datum": "02.09.2026"
+          }
+        },
+        "t8": {
+          "type": "bewertung",
+          "settings": {
+            "bild_url": "https://cdn.shopify.com/s/files/1/1063/3058/7473/files/fokuwa_matte_k15_grau_regal.jpg?width=600",
+            "name": "Steffi R.",
+            "sterne": 5,
+            "text": "Sie hat drei Tage so getan, als wäre die Matte nicht da. Am vierten Morgen lag sie drauf.",
+            "datum": "28.08.2026"
+          }
+        },
+        "t9": {
+          "type": "bewertung",
+          "settings": {
+            "bild_url": "https://cdn.shopify.com/s/files/1/1063/3058/7473/files/fokuwa_matte_k17_calico_orientteppich.jpg?width=600",
+            "name": "Birgit S.",
+            "sterne": 5,
+            "text": "Der Kratzbaum steht seit vier Wochen unbenutzt daneben. Sie liegt nur noch hier.",
+            "datum": "21.08.2026"
+          }
+        },
+        "t12": {
+          "type": "bewertung",
+          "settings": {
+            "bild_url": "https://cdn.shopify.com/s/files/1/1063/3058/7473/files/fokuwa_matte_k22_langhaar_holzboden.jpg?width=600",
+            "name": "Verena S.",
+            "sterne": 5,
+            "text": "Sie kratzt darauf und legt sich danach drauf. Beides am selben Fleck.",
+            "datum": "16.08.2026"
+          }
+        },
+        "t13": {
+          "type": "bewertung",
+          "settings": {
+            "bild_url": "https://cdn.shopify.com/s/files/1/1063/3058/7473/files/fokuwa_matte_k23_tuxedo_teppich.jpg?width=600",
+            "name": "Nadine K.",
+            "sterne": 5,
+            "text": "Er legt sich drauf, sobald ich den Fernseher anmache. Das ist jetzt sein Platz.",
+            "datum": "11.08.2026"
+          }
+        }
+      },
+      "block_order": [
+        "t2",
+        "t5",
+        "t7",
+        "t8",
+        "t9",
+        "t12",
+        "t13"
+      ]
+    },
+    "kk_vorteile_diagramm": {
+      "type": "kk-vorteile-diagramm",
+      "settings": {
+        "titel": "Die Vorteile von der [Instinkt Matte]",
+        "intro": "Ein Platz, der flach liegt, überall hinpasst und nach ihr riecht.",
+        "bild_url": "https://cdn.shopify.com/s/files/1/1063/3058/7473/files/matte-farbe-himmelblau-v2_f1d9ec5b-6a76-4384-bf0a-6eeaf2e4c691.jpg?width=900",
+        "bild_alt": "Instinkt Matte in Himmelblau, freigestellt",
+        "rechts_titel": "Der Platz, der [überall hinpasst]",
+        "rechts_text": "<p>Nicht in jede Wohnung passt ein Korb, und nicht jede Katze kommt mit einem Platz aus. Die Matte liegt flach, vor dem Sofa, im Flur oder am Fenster, aus demselben Baumwollseil wie der Korb. Sie kratzt daran, und weil es nach ihr riecht, rollt sie sich danach darauf zusammen.</p>"
+      },
+      "blocks": {
+        "d1": {
+          "type": "punkt",
+          "settings": {
+            "fett": "Flach und offen,",
+            "text": "zum Kratzen und Liegen."
+          }
+        },
+        "d2": {
+          "type": "punkt",
+          "settings": {
+            "fett": "Baumwollseil,",
+            "text": "das ihren Geruch aufnimmt."
+          }
+        },
+        "d3": {
+          "type": "punkt",
+          "settings": {
+            "fett": "Beim Kratzen feilt sie",
+            "text": "die Krallen selbst."
+          }
+        },
+        "d4": {
+          "type": "punkt",
+          "settings": {
+            "fett": "Acht Farben",
+            "text": "und drei Größen."
+          }
+        }
+      },
+      "block_order": [
+        "d1",
+        "d2",
+        "d3",
+        "d4"
+      ],
+      "disabled": true
+    },
+    "kk_warum": {
+      "type": "kk-bild-text",
+      "settings": {},
+      "blocks": {
+        "p2": {
+          "type": "paar",
+          "settings": {
+            "bild_url": "https://cdn.shopify.com/s/files/1/1063/3058/7473/files/fokuwa-matte-sofa-blau.jpg?width=1200",
+            "alt": "45 Tage lang darf deine Katze die Instinkt Matte testen",
+            "seite": "links",
+            "kasten": true,
+            "kicker": "45 Tage Geld-zurück-Garantie",
+            "titel": "45 Tage lang darf deine Katze die [Instinkt Matte] testen",
+            "text": "<p>Lass deine Katze entscheiden, ob sie sie will. Leg die Instinkt Matte dorthin, wo sie sich sowieso am liebsten aufhält, und warte ab. Schaut sie sie nach vier bis sechs Wochen immer noch nicht an, schick sie zurück. Schreib uns davor lieber einmal: Meistens liegt es am Platz, und das lässt sich ändern.</p>",
+            "haken": "45 Tage Geld zurück\nVersand in DE, AT und CH kostenlos\nRückversand zahlen wir",
+            "knopf": "Jetzt aussuchen",
+            "knopf_link": "#kk-staffel"
+          }
+        }
+      },
+      "block_order": [
+        "p2"
+      ],
+      "disabled": true
+    },
+    "kk_passt": {
+      "type": "kk-produktreihe",
+      "settings": {
+        "namen": "katzenkorb-naturgeflecht::Instinkt Korb\ninstinkt-matte-baumwollseil::Instinkt Matte\ninstinkt-fummelbrett-holz::Instinkt Fummelbrett",
+        "marken": "",
+        "pillen": "katzenkorb-naturgeflecht::Schlafen & Kratzen|Nimmt Geruch auf\ninstinkt-matte-baumwollseil::Flach & offen|Acht Farben\ninstinkt-fummelbrett-holz::Krallen ohne Schere|Massives Holz",
+        "bewertungen": "katzenkorb-naturgeflecht::4,8::47\ninstinkt-matte-baumwollseil::4,6::38\ninstinkt-fummelbrett-holz::4,9::31",
+        "kollektion": "shop",
+        "limit": 8,
+        "hover_bild": true,
+        "titel": "Das passt dazu",
+        "titel_gross": false,
+        "text": "Entdecke, was andere Katzen noch gern haben.",
+        "layout": "reihe",
+        "hintergrund": "grau",
+        "ohne_aktuelles": true,
+        "link_text": "Alle Produkte",
+        "link": "/collections/shop"
+      },
+      "disabled": true
+    },
+    "kk_ueber": {
+      "type": "kk-gruender",
+      "settings": {
+        "bild_url": "https://cdn.shopify.com/s/files/1/1063/3058/7473/files/fokuwa-korb-sofa-gruen.jpg?width=1200",
+        "bild_alt": "Weiße Katze schläft im grünen Instinkt Korb neben dem Sofa",
+        "kicker": "Wer dahintersteckt",
+        "titel": "Angefangen hat es mit einer Katze, die an der Couch kratzt",
+        "text": "<p>Wir haben selbst eine Wohnungskatze. Alles im Shop hat sie zuerst ausprobiert, dann erst du.</p>",
+        "cta_label": "Unsere Geschichte",
+        "cta_link": "/pages/ueber-uns"
+      }
+    },
+    "kk_popup": {
+      "type": "email-capture",
+      "settings": {
+        "eyebrow": "Willkommen bei Fokuwa",
+        "heading": "10 % auf deine erste Bestellung 🎁",
+        "text": "Trag dich ein und sichere dir deinen persönlichen Willkommenscode.",
+        "field_label": "E-Mail",
+        "placeholder": "deine@email.de",
+        "button_label": "Jetzt Rabatt sichern",
+        "success_text": "Danke, du bist dabei. Dein 10-%-Code ist unterwegs und landet in den nächsten Minuten in deinem Postfach.",
+        "decline_label": "Vielleicht später",
+        "close_label": "Schließen",
+        "legal": "Kein Spam. Nur Neuheiten und Aktionen, jederzeit abbestellbar.",
+        "delay": 10,
+        "scroll_tiefe": 40,
+        "suppress_days": 7,
+        "storage_key": "v2",
+        "background_color": "#ffffff",
+        "text_color": "#1a1917",
+        "accent_color": "#2f5e48"
+      }
+    },
+    "kk_mitohne": {
+      "type": "kk-mitohne",
+      "settings": {
+        "kicker": "",
+        "titel": "Mit oder ohne [Instinkt Matte]?",
+        "zeile": "Kratzen muss sie sowieso. Die Frage ist nur, wo.",
+        "mit_titel": "Mit der Instinkt Matte",
+        "mit_asset": "",
+        "mit_url": "https://cdn.shopify.com/s/files/1/1063/3058/7473/files/fokuwa-matte-kratzen-blau.jpg",
+        "mit_alt": "Schwarz-weiße Katze kratzt auf der himmelblauen Instinkt Matte im Flur",
+        "ohne_titel": "Ohne Matte",
+        "ohne_asset": "kk-mitohne-matte-ohne.webp",
+        "ohne_url": "",
+        "ohne_alt": "Schwarz-weiße Katze kratzt an der Tapete neben dem Türrahmen, Fetzen liegen am Boden",
+        "hintergrund": "grau"
+      },
+      "blocks": {
+        "z1": {
+          "type": "zeile",
+          "settings": {
+            "mit": "Sie kratzt auf der Matte",
+            "ohne": "Sie kratzt an Tapete und Teppich"
+          }
+        },
+        "z2": {
+          "type": "zeile",
+          "settings": {
+            "mit": "Tapete und Teppich bleiben heil",
+            "ohne": "Zerfetzte Tapete, zerzupfter Teppich"
+          }
+        },
+        "z3": {
+          "type": "zeile",
+          "settings": {
+            "mit": "Krallenpflege ganz nebenbei",
+            "ohne": "Krallenschneiden mag fast keine Katze"
+          }
+        },
+        "z4": {
+          "type": "zeile",
+          "settings": {
+            "mit": "Liegt flach und passt überall hin",
+            "ohne": "Ein Kratzbaum, der nirgends Platz hat"
+          }
+        },
+        "z5": {
+          "type": "zeile",
+          "settings": {
+            "mit": "Baumwollseil, das nach ihr riecht",
+            "ohne": "Eine Decke, die sie nie benutzt"
+          }
+        }
+      },
+      "block_order": [
+        "z1",
+        "z2",
+        "z3",
+        "z4",
+        "z5"
+      ]
+    },
+    "kk_material": {
+      "type": "kk-material",
+      "settings": {
+        "bild_asset": "kk-material-matte.webp",
+        "bild_url": "",
+        "bild_alt": "Weiße Katzenpfote mit ausgefahrenen Krallen auf der himmelblauen Instinkt Matte",
+        "lupe": "Nahaufnahme",
+        "seite": "links",
+        "kicker": "Das Material",
+        "titel": "Der Platz, der [überall hinpasst]",
+        "text": "<p>Nicht in jede Wohnung passt ein Korb, und nicht jede Katze kommt mit einem Platz aus. Die Matte liegt flach, vor dem Sofa, im Flur oder am Fenster, aus demselben Baumwollseil wie der Korb. Sie kratzt daran, und weil es nach ihr riecht, rollt sie sich danach darauf zusammen.</p>"
+      },
+      "blocks": {
+        "m1": {
+          "type": "merkmal",
+          "settings": {
+            "titel": "Dasselbe Baumwollseil wie der Korb",
+            "text": "Kratzfest, und es nimmt ihren Geruch auf."
+          }
+        },
+        "m2": {
+          "type": "merkmal",
+          "settings": {
+            "titel": "Gewickelt und vernäht",
+            "text": "Mit angenähtem Spielball, Schnur und Ball im selben Ton."
+          }
+        },
+        "m3": {
+          "type": "merkmal",
+          "settings": {
+            "titel": "Drei Größen",
+            "text": "Ø 43, 50 oder 60 cm, zum Zusammenrollen oder Ausstrecken."
+          }
+        }
+      },
+      "block_order": [
+        "m1",
+        "m2",
+        "m3"
+      ]
+    },
+    "kk_zeitstrahl": {
+      "type": "kk-zeitstrahl",
+      "settings": {
+        "titel": "Deine ersten [30 Tage]",
+        "zeile": "Kein Versprechen, sondern das Muster, das Halter am häufigsten beschreiben. Deine Katze darf jeden Schritt überspringen."
+      },
+      "blocks": {
+        "e1": {
+          "type": "etappe",
+          "settings": {
+            "marke": "Tag 1 bis 3",
+            "satz": "Sie schnuppert und läuft einmal darüber. Vielleicht passiert auch gar nichts Sichtbares.",
+            "punkte": "Leg sie dorthin, wo sie sich am liebsten aufhält\nSetz sie nicht darauf\nKein Locken und keine Leckerlis"
+          }
+        },
+        "e2": {
+          "type": "etappe",
+          "settings": {
+            "marke": "Tag 4 bis 7",
+            "satz": "Erste Berührung mit den Pfoten. Sie haut den Ball an oder reibt sich an der Matte.",
+            "punkte": "Manche kratzen hier zum ersten Mal kurz daran\nNichts sagen, nicht aufstehen, nicht filmen"
+          }
+        },
+        "e3": {
+          "type": "etappe",
+          "settings": {
+            "marke": "Woche 2",
+            "satz": "Sie legt sich für ein paar Minuten darauf, oft erst nur halb.",
+            "punkte": "Häufig steht sie wieder auf, sobald du in den Raum kommst\nUnter zwei Wochen ist nichts entschieden"
+          }
+        },
+        "e4": {
+          "type": "etappe",
+          "settings": {
+            "marke": "Woche 3 bis 4",
+            "satz": "Die Matte wird ein fester Punkt in ihrem Tag.",
+            "punkte": "Sie kratzt daran und rollt sich darauf zusammen\nSie kommt von selbst zurück\nTeppich und Tapete verlieren ihren Reiz"
+          }
+        }
+      },
+      "block_order": [
+        "e1",
+        "e2",
+        "e3",
+        "e4"
+      ]
+    },
+    "kk_garantie": {
+      "type": "kk-garantie",
+      "settings": {
+        "kicker": "45 Tage Geld-zurück-Garantie",
+        "titel": "45 Tage lang darf deine Katze die [Instinkt Matte] testen",
+        "text": "<p>Lass deine Katze entscheiden, ob sie sie will. Leg die Instinkt Matte dorthin, wo sie sich sowieso am liebsten aufhält, und warte ab. Schaut sie sie nach vier bis sechs Wochen immer noch nicht an, schick sie zurück. Schreib uns davor lieber einmal: Meistens liegt es am Platz, und das lässt sich ändern.</p>",
+        "haken": "45 Tage Geld zurück\nVersand in DE, AT und CH kostenlos\nRückversand zahlen wir",
+        "knopf": "Jetzt aussuchen",
+        "knopf_link": "#kk-staffel",
+        "bild1_url": "https://cdn.shopify.com/s/files/1/1063/3058/7473/files/fokuwa-matte-dielen-sonne.jpg",
+        "bild1_alt": "Getigerte Katze schläft zusammengerollt auf der Instinkt Matte auf sonnigen Dielen",
+        "bild2_url": "https://cdn.shopify.com/s/files/1/1063/3058/7473/files/fokuwa-matte-sofa-blau.jpg",
+        "bild2_alt": "Graue Katze sitzt auf der himmelblauen Instinkt Matte vor dem Sofa",
+        "bild3_url": "https://cdn.shopify.com/s/files/1/1063/3058/7473/files/fokuwa-matte-schlafzimmer-flieder_57168190-d28d-45c1-924e-726d520e880c.jpg",
+        "bild3_alt": "Cremefarbene Langhaarkatze liegt ausgestreckt auf der fliederfarbenen Instinkt Matte",
+        "bild4_url": "https://cdn.shopify.com/s/files/1/1063/3058/7473/files/fokuwa-matte-flur-schwarze-katze.jpg",
+        "bild4_alt": "Schwarze Katze liegt zusammengerollt auf der Instinkt Matte im Flur"
+      }
+    },
+    "kk_passt_raster": {
+      "type": "shop-raster",
+      "settings": {
+        "eyebrow": "",
+        "heading": "Das passt dazu",
+        "als_h1": false,
+        "intro": "Entdecke, was andere Katzen noch gern haben.",
+        "ohne_aktuelles": true,
+        "kollektion": "shop",
+        "limit": 8,
+        "zeile": "",
+        "zeilen": "katzenkorb-naturgeflecht::Aus gewickeltem Baumwollseil, das ihren Geruch aufnimmt. Zum Schlafen und Kratzen.\ninstinkt-matte-baumwollseil::Flach aus demselben Baumwollseil. Zum Schlafen und Kratzen.\ninstinkt-fummelbrett-holz::Futter unter der Holzplatte. Sie muss es herausangeln und feilt dabei ihre Krallen.",
+        "badges": "katzenkorb-naturgeflecht::Unser Bestseller",
+        "ab_label": "",
+        "bewertungen": "katzenkorb-naturgeflecht::4,8::47 Bewertungen\ninstinkt-matte-baumwollseil::4,6::38 Bewertungen\ninstinkt-fummelbrett-holz::4,9::31 Bewertungen",
+        "bewertung_note": "",
+        "bewertung_text": "",
+        "preis_zusatz": "",
+        "angebot": "",
+        "cta_label": "Ansehen",
+        "hover_bild": true,
+        "fussnote": "",
+        "banner_bild": "",
+        "banner_alt": "",
+        "banner_kicker": "",
+        "banner_titel": "",
+        "banner_text": "",
+        "banner_knopf": "",
+        "banner_link": "",
+        "banner_position": "vorn",
+        "background_color": "#eff3ee",
+        "text_color": "#1a1917",
+        "accent_color": "#2f5e48"
+      }
+    }
+  },
+  "order": [
+    "kk_produkt",
+    "kk_bewertungen",
+    "kk_mitohne",
+    "kk_material",
+    "kk_zeitstrahl",
+    "kk_garantie",
+    "kk_passt_raster",
+    "kk_ueber",
+    "kk_popup",
+    "kk_vorteile_diagramm",
+    "kk_warum",
+    "kk_passt"
+  ]
+}

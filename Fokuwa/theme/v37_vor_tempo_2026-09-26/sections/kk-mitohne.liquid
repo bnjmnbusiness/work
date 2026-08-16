@@ -1,0 +1,217 @@
+{%- comment -%}
+  MIT ODER OHNE (24.09.2026, v35). Inhaber: „baue zudem noch eine session ein zu MIT dem Korb und ohne
+  Korb was auch so krallenpflege und auch couch angeht mit passenden bilder". Aufbau nach dem Vergleich
+  im Ordvik-Shop: zwei Bilder nebeneinander, darunter Zeile fuer Zeile links der Haken, rechts das Kreuz.
+  Die Mitte ist die Achse: links steht der Text am Haken rechtsbuendig, rechts am Kreuz linksbuendig.
+  Am Handy bleiben es zwei Spalten, die Schrift wird kleiner (weniger Inhalt statt weniger Spalten).
+{%- endcomment -%}
+{%- liquid
+  assign titel = section.settings.titel | replace: '[', '<strong>' | replace: ']', '</strong>'
+  assign zeilen = section.blocks | where: 'type', 'zeile'
+-%}
+<section class="kkmo{% if section.settings.hintergrund == 'grau' %} kkmo--grau{% endif %}">
+  <div class="kk-innen">
+    <div class="kkmo__kopf">
+      {%- if section.settings.kicker != blank -%}<p class="kkmo__kicker">{{ section.settings.kicker }}</p>{%- endif -%}
+      <h2 class="kk-titel-gross kkmo__titel">{{ titel }}</h2>
+      {%- if section.settings.zeile != blank -%}<p class="kkmo__zeile">{{ section.settings.zeile }}</p>{%- endif -%}
+    </div>
+    <div class="kkmo__raster">
+      <figure class="kkmo__bild kkmo__bild--mit">
+        <span class="kkmo__rahmen">
+          {%- render 'kk-bild-quelle', asset: section.settings.mit_asset, url: section.settings.mit_url, alt: section.settings.mit_alt, sizes: '(max-width: 749px) 46vw, 600px', width: 1200, height: 900 -%}
+        </span>
+        <figcaption class="kkmo__marke kkmo__marke--mit">{{ section.settings.mit_titel }}</figcaption>
+      </figure>
+      <figure class="kkmo__bild kkmo__bild--ohne">
+        <span class="kkmo__rahmen">
+          {%- render 'kk-bild-quelle', asset: section.settings.ohne_asset, url: section.settings.ohne_url, alt: section.settings.ohne_alt, sizes: '(max-width: 749px) 46vw, 600px', width: 1200, height: 900 -%}
+        </span>
+        <figcaption class="kkmo__marke kkmo__marke--ohne">{{ section.settings.ohne_titel }}</figcaption>
+      </figure>
+      {%- for block in zeilen -%}
+        <div class="kkmo__zelle kkmo__zelle--mit" {{ block.shopify_attributes }}>
+          <span class="kkmo__text">{{ block.settings.mit }}</span>
+          <svg class="kkmo__zeichen" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.5"/><path d="m7.5 12.2 3 3 6-6.4"/></svg>
+        </div>
+        <div class="kkmo__zelle kkmo__zelle--ohne">
+          <svg class="kkmo__zeichen" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.5"/><path d="m8.5 8.5 7 7m0-7-7 7"/></svg>
+          <span class="kkmo__text">{{ block.settings.ohne }}</span>
+        </div>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+<style>{% raw %}
+  .kkmo {
+    padding-block: clamp(3rem, 6vw, 5rem);
+    background: var(--kk-bg, #faf9f7);
+  }
+
+  .kkmo--grau { background: var(--kk-flaeche, #eff3ee); }
+
+  .kkmo__kopf {
+    max-inline-size: 44rem;
+    margin: 0 auto clamp(1.75rem, 3.5vw, 2.5rem);
+    text-align: center;
+  }
+
+  .kkmo__kicker {
+    margin: 0 0 0.5rem;
+    color: var(--kk-primaer, #2f5e48);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+
+  .kkmo__titel { margin: 0; }
+
+  .kkmo__zeile {
+    margin: 0.75rem 0 0;
+    color: var(--kk-text-2);
+    font-size: 1rem;
+    line-height: 1.6;
+  }
+
+  .kkmo__raster {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem clamp(0.75rem, 2vw, 1.25rem);
+    max-inline-size: 58rem;
+    margin-inline: auto;
+  }
+
+  .kkmo__bild {
+    margin: 0 0 0.5rem;
+    display: grid;
+    gap: 0.75rem;
+  }
+
+  .kkmo__rahmen {
+    display: block;
+    position: relative;
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    border-radius: var(--kk-radius-gross, 12px);
+    background: var(--kk-flaeche, #eff3ee);
+  }
+
+  .kkmo__bild--mit .kkmo__rahmen { box-shadow: 0 0 0 2px var(--kk-primaer, #2f5e48); }
+  .kkmo__bild--ohne .kkmo__rahmen { box-shadow: 0 0 0 1px var(--kk-linie, rgba(26, 25, 23, 0.1)); }
+
+  .kkmo__rahmen img {
+    position: absolute;
+    inset: 0;
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  @media (hover: hover) {
+    .kkmo__bild:hover .kkmo__rahmen img { transform: scale(1.04); }
+  }
+
+  .kkmo__marke {
+    text-align: center;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .kkmo__marke--mit { color: var(--kk-primaer, #2f5e48); }
+  .kkmo__marke--ohne { color: var(--kk-text-2); }
+
+  .kkmo__zelle {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    min-block-size: 3rem;
+    padding: 0.6rem 0.9rem;
+    border-radius: var(--kk-radius-gross, 12px);
+    font-size: 0.9375rem;
+    font-weight: 600;
+    line-height: 1.35;
+  }
+
+  .kkmo__zelle--mit {
+    justify-content: flex-end;
+    text-align: end;
+    background: var(--kk-primaer, #2f5e48);
+    color: #fff;
+  }
+
+  .kkmo__zelle--ohne {
+    background: #fff;
+    color: var(--kk-text);
+    box-shadow: 0 0 0 1px var(--kk-linie, rgba(26, 25, 23, 0.1));
+  }
+
+  .kkmo__zeichen {
+    flex: 0 0 auto;
+    inline-size: 1.35rem;
+    block-size: 1.35rem;
+    fill: none;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .kkmo__zelle--mit .kkmo__zeichen { stroke: #fff; }
+
+  .kkmo__zelle--ohne .kkmo__zeichen {
+    fill: var(--kk-rot, #c8102e);
+    stroke: #fff;
+  }
+
+  .kkmo__zelle--ohne .kkmo__zeichen circle { stroke: none; }
+
+  @media screen and (max-width: 749px) {
+    .kkmo__raster { gap: 0.5rem; }
+    .kkmo__zelle {
+      gap: 0.4rem;
+      min-block-size: 2.75rem;
+      padding: 0.5rem 0.6rem;
+      font-size: 0.78rem;
+      line-height: 1.3;
+    }
+    .kkmo__zeichen { inline-size: 1.1rem; block-size: 1.1rem; }
+    .kkmo__marke { font-size: 0.6875rem; letter-spacing: 0.08em; }
+  }
+{% endraw %}</style>
+
+{% schema %}
+{
+  "name": "Mit oder ohne",
+  "tag": "div",
+  "settings": [
+    { "type": "text", "id": "kicker", "label": "Kicker (optional)" },
+    { "type": "text", "id": "titel", "label": "Überschrift ([fett])", "default": "Mit oder ohne [Instinkt Korb]?" },
+    { "type": "text", "id": "zeile", "label": "Zeile darunter", "default": "Kratzen muss sie sowieso. Die Frage ist nur, wo." },
+    { "type": "text", "id": "mit_titel", "label": "Beschriftung links", "default": "Mit dem Instinkt Korb" },
+    { "type": "text", "id": "mit_asset", "label": "Bild links: Datei in assets" },
+    { "type": "text", "id": "mit_url", "label": "Bild links: Adresse (Rückfall)" },
+    { "type": "text", "id": "mit_alt", "label": "Bild links: Beschreibung" },
+    { "type": "text", "id": "ohne_titel", "label": "Beschriftung rechts", "default": "Ohne Korb" },
+    { "type": "text", "id": "ohne_asset", "label": "Bild rechts: Datei in assets" },
+    { "type": "text", "id": "ohne_url", "label": "Bild rechts: Adresse (Rückfall)" },
+    { "type": "text", "id": "ohne_alt", "label": "Bild rechts: Beschreibung" },
+    { "type": "select", "id": "hintergrund", "label": "Hintergrund", "options": [ { "value": "hell", "label": "Hell" }, { "value": "grau", "label": "Salbei" } ], "default": "hell" }
+  ],
+  "blocks": [
+    {
+      "type": "zeile",
+      "name": "Zeile",
+      "settings": [
+        { "type": "text", "id": "mit", "label": "Mit (Haken)" },
+        { "type": "text", "id": "ohne", "label": "Ohne (Kreuz)" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Mit oder ohne" }]
+}
+{% endschema %}

@@ -360,11 +360,17 @@ raten — etwa Elektro ohne WEEE zu verkaufen.
 |---|---|---|---|
 | **Katzenkorb** — Kratzkorb für Katzen | `10_MARKEN\Katzenkorb` | `w1yc0q-6q` | **live** — Details in der Marken-`CLAUDE.md` |
 
-⛔ **Ordvik, Sipra und Kelnora sind gelöscht** (Ordvik am 16.08.2026, 367 Dateien) und werden
-nicht zurückgeholt — auch nicht teilweise, auch nicht als Vorlage.
+⛔ **Sipra und Kelnora sind gelöscht** und werden nicht zurückgeholt, auch nicht teilweise,
+auch nicht als Vorlage.
 
-⛔ **Aufgegebene Namen — nicht wiederbeleben:** Ordvik, Kurogane, Lyftra, NORDWOLKE, OVANDA,
-Mysvik, Kvistra, Sipra, Kelnora, Fokuwa.
+🆕 **Ordvik wird seit 23.09.2026 als neue Marke aufgebaut.** Anderes Produkt, anderer Markt,
+eigener Ordner.
+⛔ **Das alte Ordvik (Reise-Organizer, gelöscht am 16.08.2026, 367 Dateien) ist keine Vorlage.**
+Weder Produkt noch Texte, Bilder, Preise, Positionierung oder Bildaufträge werden aus der
+Git-Historie zurückgeholt. Wer dort nachschlägt, baut die aufgegebene Marke nach.
+
+⛔ **Aufgegebene Namen, nicht wiederbeleben:** Kurogane, Lyftra, NORDWOLKE, OVANDA,
+Mysvik, Kvistra, Sipra, Kelnora.
 
 ⚠️ **Fokuwa wurde am 13.08.2026 für die Katzenkorb-Marke geprüft und verworfen** — nicht wegen
 der alten Sperrliste, sondern wegen `EM 018313728 „FUKUMARU"` (Kl. 20, Wortlaut „Kratzbäume für
@@ -393,12 +399,13 @@ sich und dürfen nicht an zwei Stellen stehen.
 - Business-Portfolio **`1760415518470831`** (`bnjmn.business0`) — am 15.08.2026 im Konto gemessen.
   ⛔ Die früher notierte ID `1391439959572545` („Zänker Brands") **leitet dorthin um**; die
   Notiz „Konto ohne Adminrechte" gilt für das aktive Portfolio **nicht**.
-- Werbekonto **`1059216810416062`** — trägt noch den Namen der aufgegebenen Marke **Ordvik** und
-  ist das **einzige** im Portfolio. Für Katzenkorb existiert **keines**.
+- Werbekonto **`1059216810416062`** heißt **Ordvik** und ist das **einzige** im Portfolio.
+  Der Name stammt aus dem alten Ordvik und passt seit 23.09.2026 wieder zur neuen Marke. Für Katzenkorb existiert **keines**.
   ⛔ Ein Werbekonto lässt sich nicht mehr aus einem Portfolio entfernen. Es bleibt, wie es ist.
 - **Seiten im Portfolio, Stand 16.08.2026: nur noch `Fokuwa` (`61593237397220`).** Ordvik und
-  sipra.shop wurden entfernt — Entscheidung des Inhabers, beide Marken sind aufgegeben.
-  ⚠️ Das Werbekonto liegt weiter im Portfolio, die Ordvik-Seite nicht mehr.
+  sipra.shop wurden am 16.08.2026 entfernt, Entscheidung des Inhabers.
+  ⚠️ Das Werbekonto liegt weiter im Portfolio, eine Ordvik-Seite nicht.
+  `[OFFEN: das neue Ordvik braucht eine eigene Facebook-Seite, bevor dort Anzeigen laufen]`
 - **Meta-Ads-MCP (offiziell): `https://mcp.facebook.com/ads`** — Claude Code ist unterstützt,
   eingetragen als `meta-ads`. Berechtigungsstufe **nur lesen**. Details im Skill `meta-setup`.
 - Pixel **`2475060593004232`** — angelegt für Ordvik, existiert weiter und ist das einzige.
@@ -407,8 +414,9 @@ sich und dürfen nicht an zwei Stellen stehen.
 - **§ 13b UStG** trifft Meta, Shopify (Irland) und jedes Auslandsabo. Ohne USt-IdNr. schlägt der
   Anbieter 19 % auf **und** die Schuld besteht trotzdem → Doppelbelastung ohne Vorsteuerabzug.
 
-**DSers** — verbunden ist `jn0udw-04` (der Store der aufgegebenen Marke Ordvik unter dem
-Ur-Handle — **die Verbindung besteht weiter und wird nicht gelöscht**).
+**DSers** — verbunden ist `jn0udw-04`, der Shopify-Store des **alten** Ordvik unter seinem
+Ur-Handle. **Die Verbindung besteht weiter und wird nicht gelöscht.**
+⚠️ Das ist nicht der Store der neuen Marke Ordvik. Nicht verwechseln.
 ⛔ Die Bestands-Automatik ist eine Bezahlfunktion (19,90 $/Monat). Alle Regeln stehen auf
 „Nichts tun". Kein Abo ohne Freigabe.
 `[OFFEN: der zweite verbundene Store `pnucva-jn` gehörte zu Kelnora — Verbindung prüfen und lösen]`

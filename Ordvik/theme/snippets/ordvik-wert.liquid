@@ -1,0 +1,5 @@
+{%- case w -%}
+{%- when 'ja' -%}<span class="ok-ja">{% render 'ordvik-icon', name: 'haken', groesse: 14, strich: 2.6 %}</span><span class="ok-sr">Ja</span>
+{%- when 'nein' -%}<span class="ok-nein">{% render 'ordvik-icon', name: 'kreuz', groesse: 12, strich: 2.4 %}</span><span class="ok-sr">Nein</span>
+{%- else -%}<span class="ok-vgl__wort">{{ w }}</span>
+{%- endcase -%}

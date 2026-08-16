@@ -1,0 +1,40 @@
+{%- liquid
+  assign s = section.settings
+  assign hell = false
+  if s.ton == 'dunkel' or s.ton == 'walnuss' or s.ton == 'bronze'
+    assign hell = true
+  endif
+-%}
+<section class="ok-sec ok-ton-{{ s.ton }}" {% render 'ordvik-abstand', oben: s.oben, unten: s.unten %}>
+  <div class="ok-wrap ok-garantie">
+    <div class="ok-siegel" aria-hidden="true"><div><div class="ok-siegel__zahl">{{ s.zahl }}</div><div class="ok-siegel__wort">{{ s.wort }}</div></div></div>
+    <div>
+      {%- if s.auge != blank -%}<p class="ok-auge">{{ s.auge }}</p>{%- endif -%}
+      <h2 class="ok-d2">{{ s.titel }}{% if s.titel_akzent != blank %} <span class="ok-akzent ok-block">{{ s.titel_akzent }}</span>{% endif %}</h2>
+      {%- if s.text != blank -%}<div class="ok-text ok-lead">{{ s.text }}</div>{%- endif -%}
+      {%- if s.link_text != blank -%}<div class="ok-aktionen"><a class="ok-link" href="{{ s.link_link | default: '#' }}">{{ s.link_text }}</a></div>{%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Ordvik Garantie",
+  "settings": [
+    { "type": "select", "id": "ton", "label": "Farbe", "default": "dunkel", "options": [
+      { "value": "creme", "label": "Creme" }, { "value": "sand", "label": "Sand" }, { "value": "dunkel", "label": "Espresso" },
+      { "value": "walnuss", "label": "Walnuss" }, { "value": "bronze", "label": "Bronze" } ] },
+    { "type": "text", "id": "zahl", "label": "Zahl im Siegel", "default": "30" },
+    { "type": "text", "id": "wort", "label": "Wort im Siegel", "default": "Tage" },
+    { "type": "text", "id": "auge", "label": "Kleine Zeile oben" },
+    { "type": "text", "id": "titel", "label": "Überschrift, groß", "default": "30 Tage testen." },
+    { "type": "text", "id": "titel_akzent", "label": "Überschrift, kursiv", "default": "Sonst Geld zurück." },
+    { "type": "richtext", "id": "text", "label": "Text" },
+    { "type": "text", "id": "link_text", "label": "Link" },
+    { "type": "url", "id": "link_link", "label": "Linkziel" },
+    { "type": "range", "id": "oben", "label": "Abstand oben", "min": 0, "max": 160, "step": 8, "unit": "px", "default": 104 },
+    { "type": "range", "id": "unten", "label": "Abstand unten", "min": 0, "max": 160, "step": 8, "unit": "px", "default": 104 }
+  ],
+  "presets": [{ "name": "Ordvik Garantie" }]
+}
+{% endschema %}

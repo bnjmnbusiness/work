@@ -1,0 +1,38 @@
+{%- liquid
+  assign s = section.settings
+  assign hell = false
+  if s.ton == 'dunkel' or s.ton == 'walnuss' or s.ton == 'bronze'
+    assign hell = true
+  endif
+-%}
+<section class="ok-sec ok-ton-{{ s.ton }}{% if s.mitte %} ok-mitte{% endif %}" {% render 'ordvik-abstand', oben: s.oben, unten: s.unten %}>
+  <div class="ok-wrap" style="max-width: {{ s.breite }}px;">
+    {%- if s.auge != blank -%}<p class="ok-auge">{{ s.auge }}</p>{%- endif -%}
+    {%- if s.titel != blank -%}<h2 class="ok-d2">{{ s.titel }}{% if s.titel_akzent != blank %} <span class="ok-akzent ok-block">{{ s.titel_akzent }}</span>{% endif %}</h2>{%- endif -%}
+    {%- if s.text != blank -%}<div class="ok-text ok-lead" style="max-width: none;">{{ s.text }}</div>{%- endif -%}
+    {%- if s.knopf_text != blank -%}<div class="ok-aktionen"><a class="ok-btn{% if hell %} ok-btn--hell{% endif %}" href="{{ s.knopf_link | default: routes.all_products_collection_url }}">{{ s.knopf_text }}{% render 'ordvik-icon', name: 'pfeil', groesse: 18 %}</a></div>{%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Ordvik Text",
+  "settings": [
+    { "type": "select", "id": "ton", "label": "Farbe", "default": "creme", "options": [
+      { "value": "creme", "label": "Creme" }, { "value": "papier", "label": "Papier" }, { "value": "sand", "label": "Sand" },
+      { "value": "dunkel", "label": "Espresso" }, { "value": "walnuss", "label": "Walnuss" }, { "value": "bronze", "label": "Bronze" } ] },
+    { "type": "checkbox", "id": "mitte", "label": "Mittig", "default": true },
+    { "type": "select", "id": "breite", "label": "Breite", "default": "860", "options": [
+      { "value": "700", "label": "Schmal" }, { "value": "860", "label": "Mittel" }, { "value": "1240", "label": "Breit" } ] },
+    { "type": "text", "id": "auge", "label": "Kleine Zeile oben" },
+    { "type": "text", "id": "titel", "label": "Überschrift, groß" },
+    { "type": "text", "id": "titel_akzent", "label": "Überschrift, kursiv" },
+    { "type": "richtext", "id": "text", "label": "Text" },
+    { "type": "text", "id": "knopf_text", "label": "Knopf" },
+    { "type": "url", "id": "knopf_link", "label": "Knopfziel" },
+    { "type": "range", "id": "oben", "label": "Abstand oben", "min": 0, "max": 160, "step": 8, "unit": "px", "default": 112 },
+    { "type": "range", "id": "unten", "label": "Abstand unten", "min": 0, "max": 160, "step": 8, "unit": "px", "default": 112 }
+  ],
+  "presets": [{ "name": "Ordvik Text" }]
+}
+{% endschema %}

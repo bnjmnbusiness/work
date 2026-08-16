@@ -1,0 +1,172 @@
+{%- comment -%}
+  GARANTIE MIT VIER BILDERN (24.09.2026, v35). Inhaber zum Abschnitt „45 Tage lang darf deine Katze …":
+  „das auf dem 3. screen fande ich auch vor dem redesign besser mit den 4 bildern 2 links 2 rechts /
+  das gilt auch für instinkt matte / bei dem kratzbrett nur 14 tage normale gesetzliche".
+  Aufbau wie vor dem Redesign (v29): zwei Bilder links, Text in der Mitte, zwei Bilder rechts; die vier
+  Bilder sind dieselben wie damals. Am Handy: zwei Bilder, Text, zwei Bilder. Eigener Code, ohne Sternify.
+{%- endcomment -%}
+{%- liquid
+  assign titel = section.settings.titel | replace: '[', '<strong>' | replace: ']', '</strong>'
+  assign haken = section.settings.haken | newline_to_br | split: '<br />'
+-%}
+<section class="kkga">
+  <div class="kk-innen kkga__raster">
+    <div class="kkga__spalte kkga__spalte--links">
+      {%- for i in (1..2) -%}
+        {%- capture u -%}bild{{ i }}_url{%- endcapture -%}
+        {%- capture a -%}bild{{ i }}_alt{%- endcapture -%}
+        {%- if section.settings[u] != blank -%}
+          <span class="kkga__bild kkga__bild--{{ i }}">{%- render 'kk-bild-satz', url: section.settings[u], alt: section.settings[a], sizes: '(max-width: 749px) 46vw, 280px', widths: '300,400,600,800', max: 800, width: 600, height: 600 -%}</span>
+        {%- endif -%}
+      {%- endfor -%}
+    </div>
+    <div class="kkga__text">
+      {%- if section.settings.kicker != blank -%}<p class="kkga__kicker">{{ section.settings.kicker }}</p>{%- endif -%}
+      <h2 class="kk-titel-gross kkga__titel">{{ titel }}</h2>
+      {%- if section.settings.text != blank -%}<div class="kkga__satz">{{ section.settings.text }}</div>{%- endif -%}
+      {%- if section.settings.haken != blank -%}
+        <ul class="kk-haken kkga__haken">
+          {%- for h in haken -%}{%- assign h = h | strip -%}{%- if h != blank -%}<li>{{ h }}</li>{%- endif -%}{%- endfor -%}
+        </ul>
+      {%- endif -%}
+      {%- if section.settings.knopf != blank -%}
+        <a class="kk-knopf kk-knopf--pille kkga__knopf" href="{{ section.settings.knopf_link | default: '#kk-staffel' }}">{{ section.settings.knopf }}</a>
+      {%- endif -%}
+    </div>
+    <div class="kkga__spalte kkga__spalte--rechts">
+      {%- for i in (3..4) -%}
+        {%- capture u -%}bild{{ i }}_url{%- endcapture -%}
+        {%- capture a -%}bild{{ i }}_alt{%- endcapture -%}
+        {%- if section.settings[u] != blank -%}
+          <span class="kkga__bild kkga__bild--{{ i }}">{%- render 'kk-bild-satz', url: section.settings[u], alt: section.settings[a], sizes: '(max-width: 749px) 46vw, 280px', widths: '300,400,600,800', max: 800, width: 600, height: 600 -%}</span>
+        {%- endif -%}
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+<style>{% raw %}
+  .kkga {
+    padding-block: clamp(3rem, 6vw, 5rem);
+    background: var(--kk-bg, #faf9f7);
+  }
+
+  .kkga__raster {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr) minmax(0, 1fr);
+    gap: clamp(1rem, 3vw, 2.5rem);
+    align-items: center;
+  }
+
+  .kkga__spalte {
+    display: grid;
+    gap: clamp(0.75rem, 1.5vw, 1.25rem);
+  }
+
+  /* Leicht versetzt, damit es nicht wie ein Raster aus dem Katalog aussieht */
+  .kkga__spalte--links { transform: translateY(-1.5rem); }
+  .kkga__spalte--rechts { transform: translateY(1.5rem); }
+
+  .kkga__bild {
+    display: block;
+    position: relative;
+    aspect-ratio: 1 / 1;
+    overflow: hidden;
+    border-radius: var(--kk-radius-gross, 12px);
+    background: var(--kk-flaeche, #eff3ee);
+    box-shadow: 0 8px 26px rgba(26, 25, 23, 0.08);
+  }
+
+  .kkga__bild img {
+    position: absolute;
+    inset: 0;
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  @media (hover: hover) {
+    .kkga__bild:hover img { transform: scale(1.05); }
+  }
+
+  .kkga__text {
+    text-align: center;
+    padding: clamp(1.5rem, 3vw, 2.5rem) clamp(1.25rem, 2.5vw, 2rem);
+    border-radius: var(--kk-radius-gross, 12px);
+    background: var(--kk-flaeche, #eff3ee);
+  }
+
+  .kkga__kicker {
+    margin: 0 0 0.5rem;
+    color: var(--kk-primaer, #2f5e48);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+
+  .kkga__titel { margin: 0 0 1rem; }
+
+  .kkga__satz {
+    color: var(--kk-text-2);
+    font-size: 0.975rem;
+    line-height: 1.75;
+    text-align: start;
+  }
+
+  .kkga__satz p { margin: 0 0 0.75rem; }
+
+  .kkga__haken {
+    justify-items: start;
+    max-inline-size: 22rem;
+    margin: 1.1rem auto 0;
+    text-align: start;
+  }
+
+  .kkga__knopf { margin-block-start: 1.5rem; }
+
+  @media screen and (max-width: 989px) {
+    .kkga__raster { grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr) minmax(0, 1fr); }
+  }
+
+  @media screen and (max-width: 749px) {
+    .kkga__raster {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0.75rem;
+    }
+    .kkga__spalte {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.6rem;
+    }
+    .kkga__spalte--links,
+    .kkga__spalte--rechts { transform: none; }
+    .kkga__text { order: 1; padding: 1.5rem 1.1rem; }
+    .kkga__spalte--rechts { order: 2; }
+  }
+{% endraw %}</style>
+
+{% schema %}
+{
+  "name": "Garantie, vier Bilder",
+  "tag": "div",
+  "settings": [
+    { "type": "text", "id": "kicker", "label": "Kicker", "default": "45 Tage Geld-zurück-Garantie" },
+    { "type": "text", "id": "titel", "label": "Überschrift ([fett])" },
+    { "type": "richtext", "id": "text", "label": "Text" },
+    { "type": "textarea", "id": "haken", "label": "Haken-Zeilen (eine je Zeile)" },
+    { "type": "text", "id": "knopf", "label": "Knopf (optional)" },
+    { "type": "text", "id": "knopf_link", "label": "Ziel des Knopfs", "default": "#kk-staffel" },
+    { "type": "text", "id": "bild1_url", "label": "Bild 1 (links oben)" },
+    { "type": "text", "id": "bild1_alt", "label": "Bild 1: Beschreibung" },
+    { "type": "text", "id": "bild2_url", "label": "Bild 2 (links unten)" },
+    { "type": "text", "id": "bild2_alt", "label": "Bild 2: Beschreibung" },
+    { "type": "text", "id": "bild3_url", "label": "Bild 3 (rechts oben)" },
+    { "type": "text", "id": "bild3_alt", "label": "Bild 3: Beschreibung" },
+    { "type": "text", "id": "bild4_url", "label": "Bild 4 (rechts unten)" },
+    { "type": "text", "id": "bild4_alt", "label": "Bild 4: Beschreibung" }
+  ],
+  "presets": [{ "name": "Garantie, vier Bilder" }]
+}
+{% endschema %}

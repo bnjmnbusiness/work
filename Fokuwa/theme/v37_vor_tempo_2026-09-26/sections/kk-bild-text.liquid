@@ -1,0 +1,158 @@
+{%- comment -%}
+  Bild und Text im Wechsel (v30, 17.09.2026), wie „Optimale Beschaeftigung / Hygienisch
+  und langlebig" in der Vorlage: grosses Foto mit 6 px Radius, daneben Ueberschrift
+  24 px (ein Teil fett, in eckigen Klammern), Absatz, optional Haken-Zeilen und Knopf.
+  Jeder Block ist ein Paar; ungerade Paare tragen das Bild links, gerade rechts.
+  Mit `kasten` liegt das Paar in einem hellgrauen Kasten („Wusstest du schon?").
+{%- endcomment -%}
+<section class="kkbt">
+  <div class="kk-innen">
+    {%- for block in section.blocks -%}
+      {%- assign titel = block.settings.titel | replace: '[', '<strong>' | replace: ']', '</strong>' -%}
+      {%- assign haken = block.settings.haken | newline_to_br | split: '<br />' -%}
+      {%- assign rechts = false -%}
+      {%- assign rest = forloop.index | modulo: 2 -%}
+      {%- if rest == 0 -%}{%- assign rechts = true -%}{%- endif -%}
+      {%- if block.settings.seite == 'links' -%}{%- assign rechts = false -%}{%- elsif block.settings.seite == 'rechts' -%}{%- assign rechts = true -%}{%- endif -%}
+      <div class="kkbt__paar{% if rechts %} kkbt__paar--rechts{% endif %}{% if block.settings.kasten %} kkbt__paar--kasten{% endif %}" {{ block.shopify_attributes }}>
+        <div class="kkbt__bild">
+          {%- if block.settings.bild != blank -%}
+            {{ block.settings.bild | image_url: width: 1400 | image_tag: loading: 'lazy', widths: '500, 700, 900, 1200, 1400', sizes: '(max-width: 989px) 100vw, 600px', alt: block.settings.alt }}
+          {%- elsif block.settings.bild_url != blank -%}
+            {%- render 'kk-bild-satz', url: block.settings.bild_url, alt: block.settings.alt, sizes: '(max-width: 989px) 100vw, 640px', widths: '400,600,800,1000,1200', max: 1200, width: 800, height: 800 -%}
+          {%- endif -%}
+        </div>
+        <div class="kkbt__text">
+          {%- if block.settings.kicker != blank -%}
+            <p class="kkbt__kicker">{{ block.settings.kicker }}</p>
+          {%- endif -%}
+          <h2 class="kkbt__titel">{{ titel }}</h2>
+          {%- if block.settings.text != blank -%}
+            <div class="kkbt__absatz">{{ block.settings.text }}</div>
+          {%- endif -%}
+          {%- if block.settings.haken != blank -%}
+            <ul class="kk-haken kkbt__haken">
+              {%- for h in haken -%}
+                {%- assign hs = h | strip -%}
+                {%- if hs != blank -%}<li>{{ hs }}</li>{%- endif -%}
+              {%- endfor -%}
+            </ul>
+          {%- endif -%}
+          {%- if block.settings.knopf != blank -%}
+            <a class="kk-knopf kkbt__knopf" href="{{ block.settings.knopf_link | default: '#kk-staffel' }}">{{ block.settings.knopf }}</a>
+          {%- endif -%}
+        </div>
+      </div>
+    {%- endfor -%}
+  </div>
+</section>
+
+{% stylesheet %}
+  .kkbt {
+    padding-block: 1.5rem;
+    font-family: var(--kk-schrift, inherit);
+  }
+
+  .kkbt__paar {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 4rem;
+    align-items: center;
+    padding-block: 1.75rem;
+  }
+
+  .kkbt__paar--rechts .kkbt__bild { order: 2; }
+
+  .kkbt__paar--kasten {
+    background: var(--kk-flaeche, #eff3ee);
+    border-radius: var(--kk-radius, 6px);
+    padding: 2.5rem;
+    gap: 3rem;
+    margin-block: 0.5rem;
+  }
+
+  .kkbt__bild {
+    aspect-ratio: 1;
+    border-radius: var(--kk-radius, 6px);
+    overflow: hidden;
+    background: var(--kk-flaeche, #eff3ee);
+  }
+
+  .kkbt__bild img {
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .kkbt__text {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .kkbt__kicker {
+    margin: 0;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--kk-text-3);
+  }
+
+  .kkbt__titel {
+    margin: 0;
+    font-size: clamp(1.375rem, 2.2vw, 1.625rem);
+    font-weight: 400;
+    line-height: 1.35;
+  }
+
+  .kkbt__titel strong { font-weight: 700; }
+
+  .kkbt__absatz {
+    color: var(--kk-text-2);
+    font-size: 0.9375rem;
+    line-height: 1.8;
+  }
+
+  .kkbt__absatz p { margin: 0 0 0.75rem; }
+  .kkbt__absatz p:last-child { margin: 0; }
+
+  .kkbt__haken li { color: var(--kk-text); }
+
+  .kkbt__knopf { align-self: flex-start; margin-block-start: 0.25rem; }
+
+  @media screen and (max-width: 989px) {
+    .kkbt__paar { grid-template-columns: 1fr; gap: 1.5rem; padding-block: 1.25rem; }
+    .kkbt__paar--rechts .kkbt__bild { order: 0; }
+    .kkbt__paar--kasten { padding: 1.25rem; }
+    .kkbt__knopf { align-self: stretch; }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Bild und Text (Fokuwa)",
+  "tag": "section",
+  "blocks": [
+    {
+      "type": "paar",
+      "name": "Paar",
+      "settings": [
+        { "type": "image_picker", "id": "bild", "label": "Bild" },
+        { "type": "text", "id": "bild_url", "label": "Bild als Adresse (Rückfall)" },
+        { "type": "text", "id": "alt", "label": "Bildbeschreibung" },
+        { "type": "select", "id": "seite", "label": "Bild", "options": [ { "value": "auto", "label": "Im Wechsel" }, { "value": "links", "label": "Links" }, { "value": "rechts", "label": "Rechts" } ], "default": "auto" },
+        { "type": "checkbox", "id": "kasten", "label": "Im hellgrauen Kasten", "default": false },
+        { "type": "text", "id": "kicker", "label": "Kicker (optional)" },
+        { "type": "text", "id": "titel", "label": "Überschrift ([fett])", "default": "Auch der beste Kratzbaum verliert gegen [den Instinkt Korb]" },
+        { "type": "richtext", "id": "text", "label": "Text", "default": "<p>Text</p>" },
+        { "type": "textarea", "id": "haken", "label": "Haken-Zeilen (eine je Zeile)" },
+        { "type": "text", "id": "knopf", "label": "Knopf (optional)" },
+        { "type": "url", "id": "knopf_link", "label": "Ziel des Knopfs" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Bild und Text (Fokuwa)" }]
+}
+{% endschema %}

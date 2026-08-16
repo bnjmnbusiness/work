@@ -1,0 +1,12 @@
+{%- comment -%} Produktkarte. Preis ist der Preis der vorgewaehlten Variante, kein "ab". {%- endcomment -%}
+<a class="ok-karte" href="{{ p.url }}">
+  <div class="ok-karte__bild">
+    {%- if p.featured_image -%}
+      {{ p.featured_image | image_url: width: 800 | image_tag: loading: 'lazy', sizes: '(min-width: 990px) 25vw, 50vw', widths: '300, 450, 600, 800', alt: p.featured_image.alt | default: p.title }}
+    {%- else -%}<span class="ok-leer">Bild folgt</span>{%- endif -%}
+    {%- if p.metafields.ordvik.plakette != blank -%}<span class="ok-karte__plakette">{{ p.metafields.ordvik.plakette.value }}</span>{%- endif -%}
+  </div>
+  <p class="ok-karte__name">{{ p.title | remove_first: 'ORDVIK ' }}</p>
+  {%- if p.metafields.ordvik.kurz != blank -%}<p class="ok-karte__unter">{{ p.metafields.ordvik.kurz.value }}</p>{%- endif -%}
+  <p class="ok-karte__preis">{{ p.selected_or_first_available_variant.price | money_without_currency }} &euro;</p>
+</a>

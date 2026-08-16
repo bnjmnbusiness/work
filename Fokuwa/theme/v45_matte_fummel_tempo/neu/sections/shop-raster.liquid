@@ -1,0 +1,1409 @@
+{%- comment -%} Tempo Handy (26.09.2026): Stil VOR dem Markup, sonst zeichnet der Browser den Abschnitt erst ungestylt und schiebt ihn dann zurecht (Layout-Verschiebung). {%- endcomment -%}
+<style>{% raw %}
+  {% endraw %}{% comment %} ================================================================
+     Shop-Raster — die Produktkarte
+     Farbwelt: Grund Creme #eff3ee · Karte Weiss · Tinte #1a1917 ·
+     Camel #1a1917 (nur als Flaeche, nie als Textfarbe auf Hell) ·
+     Rahmen #dfe6df · Bildgrund #eff3ee.
+     🔴 Der reale Fall ist EINE Karte (ein aktives Produkt). Alles
+        hier ist so gebaut, dass es mit einer Karte gut aussieht und
+        mit fuenf ebenfalls.
+     ================================================================ {% endcomment %}{% raw %}
+
+  .kkshop {
+    {% endraw %}{% comment %} 🔴 Textfarben stehen als feste Werte da, NICHT als opacity.
+       Gemessen auf Weiss: opacity .6 auf #1a1917 ergibt #7a7977 und
+       damit 4,33:1 — unter den 4,5:1, die WCAG AA fuer 14-px-Text
+       verlangt. Die Fussnote war damit nicht normgerecht lesbar,
+       der Kicker mit .55 erst recht nicht.
+       ⚠️ Ein Alphawert laesst sich nicht gegenpruefen, ein Hexwert
+       schon. Deshalb keine opacity auf Text in dieser Datei. {% endcomment %}{% raw %}
+    --kk-ink-2: #5c5955;      {% endraw %}{% comment %} 7,10:1 auf Weiss — Zeile unter dem Titel (CI A: Nebentext) {% endcomment %}{% raw %}
+    --kk-ink-3: #5c5955;      {% endraw %}{% comment %} 7,10:1 auf Weiss — Fussnote, Wartekachel {% endcomment %}{% raw %}
+    --kk-camel-text: #1a1917; {% endraw %}{% comment %} 5,59:1 auf Weiss — Kicker, Knopfschrift {% endcomment %}{% raw %}
+    --kk-rahmen: #dfe6df;
+    --kk-rahmen-fein: #dfe6df;   {% endraw %}{% comment %} CI A: Linie {% endcomment %}{% raw %}
+    --kk-karte: #ffffff;
+    --kk-bildgrund: #eff3ee;
+
+    {% endraw %}{% comment %} 🔴 Der Knopf hoert NICHT auf `--kk-accent`, und das ist gemessen:
+       1. Dieselbe Section traegt heute zwei Farben — Startseite Camel
+          #1a1917, /collections/shop Gruen #4f7d24. Ein Kunde sieht auf
+          zwei Seiten zwei verschiedene Laeden. Gruen steht ausserdem
+          nicht in der Farbwelt.
+       2. Weiss auf #1a1917 sind 3,97:1. AA verlangt 4,5:1 und laesst
+          3:1 erst ab 18,66 px fett zu — in einer 169-px-Karte ist der
+          Knopftext 15 px. #1a1917 traegt Weiss mit 5,59:1 und ist
+          derselbe Ton eine Stufe dunkler.
+       ✅ Entschieden am 30.08.2026: `accent_color` bleibt als Feld erhalten
+       und steuert den Knopf weiter — beide Vorlagen stehen jetzt auf
+       #1a1917, und der Rueckfall im CSS ist derselbe gepruefte Ton.
+       ⚠️ Wer die Farbe im Theme-Editor aufhellt, faellt unter 4,5:1.
+       Vor dem Speichern gegen Weiss messen. {% endcomment %}{% raw %}
+    --kk-cta: var(--kk-primaer, #2f5e48);
+    --kk-cta-hover: #1a1917;   {% endraw %}{% comment %} CI A: Knopf Dunkelkamel, beim Ueberfahren Kamel {% endcomment %}{% raw %}
+
+    background: var(--kk-paper, #eff3ee);
+    color: var(--kk-ink, #1a1917);
+    padding-block: clamp(3rem, 7vw, 5rem);
+  }
+
+  .kkshop__inner {
+    max-width: 76rem;
+    margin-inline: auto;
+    padding-inline: clamp(1.25rem, 4vw, 3rem);
+  }
+
+  {% endraw %}{% comment %} Kicker in dunklem Camel statt in blasser Tinte: Markenfarbe, und
+     mit 6,65:1 auf Weiss ueber der Schwelle. Reines #1a1917 waere mit
+     2,9:1 unlesbar — das ist derselbe Fall wie bei der Versandpille. {% endcomment %}{% raw %}
+  .kkshop__eyebrow {
+    margin: 0 0 0.75rem;
+    color: var(--kk-camel-text);
+    font-size: 0.78125rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    text-align: center;
+  }
+
+  {% endraw %}{% comment %} Mittig — Inhaberregel vom 30.08.2026. Der Kopf steht ueber der Karte,
+     nicht als linksbuendiger Balken daneben. {% endcomment %}{% raw %}
+  .kkshop__head {
+    margin: 0 auto clamp(1.75rem, 4vw, 2.75rem);
+    max-width: 24ch;
+    font-size: clamp(1.7rem, 4.2vw, 3rem);
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+    text-align: center;
+  }
+
+  {% endraw %}{% comment %} ---------------------------------------------------------------
+     Das Raster
+     --------------------------------------------------------------- {% endcomment %}{% raw %}
+
+  .kkshop__grid {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    {% endraw %}{% comment %} 🔴 ZWEI Spalten auf dem Handy, nicht eine (24.08.2026).
+       Bei vier Artikeln bedeutet einspaltig vier volle Bildschirme
+       Scrollen — der Kunde sieht nie, dass es ein Sortiment ist.
+       ⚠️ Der Abstand muss auf dem Handy mit: 1,5 rem zwischen zwei
+       Karten auf 360 px fressen den Platz, den die Karten brauchen. {% endcomment %}{% raw %}
+    gap: 0.75rem;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  {% endraw %}{% comment %} 🔴 EIN Produkt bekommt die volle Breite, auch auf dem Handy
+     (24.08.2026 gemessen: 169 von 350 px, die halbe Reihe blieb leer).
+     ⚠️ Das ist kein Uebergangszustand: Solange die vier neuen Artikel
+     Entwuerfe sind, ist EIN Produkt der reale Fall. {% endcomment %}{% raw %}
+  .kkshop--einzeln .kkshop__grid {
+    grid-template-columns: 1fr;
+  }
+
+  {% endraw %}{% comment %} 🔴 Verschachtelte Grid- und Flex-Elemente muessen SCHRUMPFEN duerfen.
+     `minmax(0, 1fr)` am Raster allein reicht nicht: Jedes Kind darin ist
+     selbst Grid- oder Flex-Element und hat `min-width: auto`, wird also nie
+     schmaler als sein min-content. Genau daran ist die Karte ueberlaufen.
+     🔑 Dieselbe Familie wie die Spalten-Flexbox-Falle vom 08.09.2026: In
+     Grid und Flex wirken die Vorgaben oft auf die andere Achse, als man
+     erwartet. {% endcomment %}{% raw %}
+  .kkshop__karte,
+  .kkshop__link,
+  .kkshop__text,
+  .kkshop__text > * {
+    min-inline-size: 0;
+  }
+
+  {% endraw %}{% comment %} Chrome auf Android vergroessert Text von selbst, sobald ein Block
+     breiter ist als der Viewport. Das hat den Fehler doppelt so haesslich
+     gemacht, wie er war. {% endcomment %}{% raw %}
+  .kkshop__grid,
+  .kkshop__grid * {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+
+  {% endraw %}{% comment %} Farbpunkte und Sternezeile duerfen umbrechen statt zu ueberlaufen. {% endcomment %}{% raw %}
+  .kkshop__varianten,
+  .kkshop__sterne,
+  .kkshop__farbpunkte {
+    flex-wrap: wrap;
+  }
+
+  @media screen and (min-width: 560px) {
+    .kkshop__grid { gap: clamp(1.5rem, 3vw, 2.25rem); }
+  }
+
+  {% endraw %}{% comment %} ---------------------------------------------------------------
+     Karte und Link
+     --------------------------------------------------------------- {% endcomment %}{% raw %}
+
+  {% endraw %}{% comment %} 🔴 Das `li` muss selbst ein Raster sein und der Link volle Hoehe
+     bekommen. Ohne beides ist jede Karte nur so hoch wie ihr eigener
+     Titel: In einer Viererreihe stehen dann vier verschieden hohe
+     weisse Kaesten nebeneinander und vier Knoepfe auf vier Hoehen.
+     Mit EINEM Produkt faellt das nicht auf — mit fuenf sofort. {% endcomment %}{% raw %}
+  .kkshop__karte {
+    display: grid;
+    margin: 0;
+  }
+
+  {% endraw %}{% comment %} Als Karte gebaut, nicht als loser Bildstapel. Der Schatten liegt
+     schon im Ruhezustand da: Eine weisse Karte auf weissem Grund wird
+     sonst nur von einer 1-px-Linie getragen, und auf dem Handy gibt es
+     kein Ueberfahren, das sie je heben wuerde. {% endcomment %}{% raw %}
+  .kkshop__link {
+    display: grid;
+    grid-template-rows: auto 1fr;   {% endraw %}{% comment %} Bild fest, Text fuellt den Rest {% endcomment %}{% raw %}
+    block-size: 100%;
+    gap: 0;
+    color: inherit;
+    text-decoration: none;
+    background: var(--kk-karte);
+    border: 1px solid var(--kk-rahmen);
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow:
+      0 1px 2px rgb(26 25 23 / 4%),
+      0 14px 30px -18px rgb(26 25 23 / 20%);
+    transition:
+      border-color 0.2s ease,
+      box-shadow 0.25s ease,
+      transform 0.25s ease;
+  }
+
+  @media (hover: hover) {
+    .kkshop__link:hover {
+      border-color: #2f5e48;
+      box-shadow:
+        0 2px 4px rgb(26 25 23 / 6%),
+        0 16px 34px -14px rgb(26 25 23 / 30%);
+      transform: translateY(-3px);
+    }
+  }
+
+  {% endraw %}{% comment %} 🔴 Tastaturfokus. Vorher gab es keine Regel — der Kunde sah den
+     Browser-Ring direkt auf der Kartenkante. Tinte auf Creme sind
+     15,8:1, der Abstand haelt den Ring von der Rundung frei.
+     ⛔ Nicht in den @media (hover)-Block verschieben. {% endcomment %}{% raw %}
+  .kkshop__link:focus-visible {
+    outline: 3px solid var(--kk-ink, #2f5e48);
+    outline-offset: 3px;
+    border-color: #2f5e48;
+    box-shadow:
+      0 2px 4px rgb(26 25 23 / 6%),
+      0 16px 34px -14px rgb(26 25 23 / 30%);
+  }
+
+  {% endraw %}{% comment %} ---------------------------------------------------------------
+     Bildfeld
+     --------------------------------------------------------------- {% endcomment %}{% raw %}
+
+  .kkshop__bild {
+    position: relative;
+    display: block;
+    aspect-ratio: 1 / 1;
+    overflow: hidden;
+    background: var(--kk-bildgrund);
+    {% endraw %}{% comment %} Die Produktfotos haben cremefarbene Hintergruende. Ohne diese
+       Linie laeuft das Bild in die weisse Textflaeche und die Karte
+       franst nach unten aus. {% endcomment %}{% raw %}
+    border-block-end: 1px solid var(--kk-rahmen-fein);
+  }
+
+  .kkshop__img {
+    position: absolute;
+    inset: 0;
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: cover;
+    display: block;
+    transition: opacity 0.35s ease, transform 0.5s ease;
+  }
+
+  .kkshop__img--zwei {
+    opacity: 0;
+  }
+
+  @media (hover: hover) {
+    .kkshop__link:hover .kkshop__img--eins { opacity: 0; }
+    .kkshop__link:hover .kkshop__img--zwei { opacity: 1; }
+    .kkshop__link:hover .kkshop__img { transform: scale(1.03); }
+  }
+
+  {% endraw %}{% comment %} Derselbe Bildwechsel bei Tastaturfokus. Sonst ist das zweite Bild
+     nur mit der Maus erreichbar — auf dem Handy also nie. {% endcomment %}{% raw %}
+  .kkshop__link:focus-visible .kkshop__img--eins { opacity: 0; }
+  .kkshop__link:focus-visible .kkshop__img--zwei { opacity: 1; }
+  .kkshop__link:focus-visible .kkshop__img { transform: scale(1.03); }
+
+  {% endraw %}{% comment %} 🔴 Die Wartekachel: derselbe cremefarbene Grund wie ein Bildrahmen,
+     damit die Karte in einer Viererreihe nicht aus der Reihe faellt.
+     Kein Platzhalter-Piktogramm und kein Fremdbild — nur die Aussage,
+     die stimmt.
+     🔴 Textfarbe von #8a8884 auf #5c5955: #8a8884 auf #eff3ee sind
+     3,22:1 bei 13 px Text, #5c5955 sind 4,66:1 (seit CI A #5c5955, 6,09:1). {% endcomment %}{% raw %}
+  .kkshop__warte {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    color: var(--kk-ink-3);
+    background: var(--kk-bildgrund);
+  }
+
+  .kkshop__warte svg {
+    inline-size: 1.75rem;
+    block-size: 1.75rem;
+    opacity: 0.85;
+  }
+
+  .kkshop__warte-text {
+    font-size: 0.8125rem;
+    letter-spacing: 0.04em;
+  }
+
+  {% endraw %}{% comment %} Badge im Bild, oben links. Creme auf Tinte statt Marken-Camel: Auf
+     einem Foto mit unbekannter Helligkeit ist ein dunkles Feld die
+     einzige Farbe, die immer lesbar bleibt — Camel auf einem hellen
+     Wohnzimmerfoto verschwindet. Kontrast #ffffff auf #1a1917 = 16,3:1.
+     ⚠️ Die FARBE bleibt wie gemessen. Geaendert sind nur Schriftstaerke
+     und Innenabstand: 700 fett und versal liest sich in einer 169-px-
+     Karte wie ein Rabattaufkleber, nicht wie ein Hinweis. {% endcomment %}{% raw %}
+  .kkshop__badge {
+    position: absolute;
+    inset-block-start: 0.75rem;
+    inset-inline-start: 0.75rem;
+    z-index: 2;
+    display: inline-flex;
+    align-items: center;
+    padding: 0.3rem 0.66rem;
+    border-radius: 999px;
+    background: var(--kk-primaer, #2f5e48);
+    color: #ffffff;
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    max-inline-size: calc(100% - 1.5rem);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    box-shadow: 0 2px 8px rgb(26 25 23 / 28%);
+  }
+
+  {% endraw %}{% comment %} ---------------------------------------------------------------
+     Textblock
+     --------------------------------------------------------------- {% endcomment %}{% raw %}
+
+  {% endraw %}{% comment %} Flex-Spalte, damit Preis und Knopf ans untere Ende koennen. Nur so
+     stehen sie in einer Reihe aus vier Karten auf einer Linie. {% endcomment %}{% raw %}
+  .kkshop__text {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 1.15rem 1.15rem 1.3rem;
+  }
+
+  .kkshop__titel {
+    display: block;
+    font-size: 1.0625rem;
+    font-weight: 700;
+    line-height: 1.32;
+    letter-spacing: -0.005em;
+    text-wrap: pretty;
+  }
+
+  .kkshop__zeile {
+    display: block;
+    margin-block-start: 0.35rem;
+    color: var(--kk-ink-2);
+    font-size: 0.9375rem;
+    line-height: 1.5;
+    text-wrap: pretty;
+  }
+
+  {% endraw %}{% comment %} Sternezeile — dieselbe Gestalt wie auf der Produktseite (06.09.2026,
+     Teil der "richtigen Produktkarte"). Gold #1a1917 wie in kkbew. {% endcomment %}{% raw %}
+  .kkshop__sterne {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    margin-block-start: 0.4rem;
+  }
+
+  .kkshop__sternreihe { display: inline-flex; gap: 0.12rem; }
+
+  .kkshop__sternreihe svg {
+    inline-size: 0.85rem;
+    block-size: 0.85rem;
+    fill: var(--kk-stern, #f9ca58);
+  }
+
+  {% endraw %}{% comment %} 🔴 Zwei Fassungen der Bewertungszahl, umgeschaltet per CSS.
+     Am Handy steht in der Karte nur „4,8 (47)" — der volle Satz
+     braucht neben der Sternreihe rund 120 px und hat nur 141 px.
+     Gekürzt wird das WORT, nicht die ZAHL: Die Sterne daneben sagen
+     bereits, worauf sie sich bezieht. {% endcomment %}{% raw %}
+  .kkshop__sterne-kurz { display: none; }
+
+  .kkshop__sterne-text {
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: var(--kk-ink-2);
+  }
+
+  {% endraw %}{% comment %} Farbpunkte und Groessenzahl: die Zeile, die eine Kachel zur
+     Produktkarte macht. Punkte kommen aus den Produktoptionen. {% endcomment %}{% raw %}
+  .kkshop__varianten {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    margin-block-start: 0.55rem;
+  }
+
+  .kkshop__farbpunkte { display: inline-flex; gap: 0.3rem; }
+
+  .kkshop__farbpunkt {
+    inline-size: 0.95rem;
+    block-size: 0.95rem;
+    border-radius: 50%;
+    border: 1px solid rgb(26 25 23 / 22%);
+    box-shadow: inset 0 0 0 2px #ffffff;
+  }
+
+  .kkshop__varianten-text {
+    font-size: 0.8125rem;
+    color: var(--kk-ink-3);
+  }
+
+  {% endraw %}{% comment %} 🔴 Der Preis ist der Anker, nicht der zweite Titel.
+     `margin-block-start: auto` schiebt ihn ans Ende der Karte — dadurch
+     stehen Preis und Knopf in allen Karten einer Reihe auf derselben
+     Hoehe, egal wie lang der Titel umbricht. `padding-block-start`
+     haelt den Mindestabstand, wenn die Karte kurz ist.
+     Die Haarlinie trennt Beschreibung von Handel.
+     🔑 `display: flex` mit `gap` loest nebenbei „ab54,95 €": Der
+     Liquid-Kommentarblock zwischen dem ab-Span und dem Preis frisst
+     den Whitespace auf beiden Seiten. Ein Rand war dafuer ein Pflaster,
+     der gap ist die Konstruktion. {% endcomment %}{% raw %}
+  .kkshop__preis {
+    display: flex;
+    align-items: baseline;
+    gap: 0.28rem;
+    align-self: stretch;
+    margin-block-start: auto;
+    padding-block-start: 0.75rem;
+    border-block-start: 1px solid var(--kk-rahmen-fein);
+    font-size: 1.1875rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.01em;
+  }
+
+  .kkshop__alt { margin-inline-end: 0.3rem; font-weight: 500; color: #5c5955; text-decoration: line-through; text-decoration-thickness: 2px; }
+
+
+  .kkshop__ab {
+    color: var(--kk-ink-2);
+    font-size: 0.875rem;
+    font-weight: 400;
+    letter-spacing: 0;
+  }
+
+  .kkshop__preiszusatz {
+    display: block;
+    margin-block-start: 0.3rem;
+    color: var(--kk-ink-3);
+    font-size: 0.8125rem;
+    line-height: 1.4;
+  }
+
+  {% endraw %}{% comment %} ⛔ `.kkshop__alt` ist am 24.08.2026 mit dem Streichpreis entfernt
+     worden und kommt nicht zurueck (§ 11 PAngV, und die Paarung
+     price_min/compare_at_price_max war falsch). Die Regel steht hier
+     bewusst NICHT mehr — eine fertige Klasse ist eine Einladung. {% endcomment %}{% raw %}
+
+  .kkshop__angebot {
+    display: block;
+    margin-block-start: 0.4rem;
+    color: var(--kk-camel-text);
+    font-size: 0.9375rem;
+    font-weight: 700;
+  }
+
+  {% endraw %}{% comment %} Im Raster ein ruhiger Knopf: heller Grund, Camel-Rand, Camel-
+     Schrift (6,65:1 auf Weiss). Er laeuft beim Ueberfahren und bei
+     Tastaturfokus voll aus.
+     🔑 Der Grund ist nicht Geschmack: Die ganze Karte ist der Link,
+     der Knopf zeigt nur, dass sie einer ist. Vier gefuellte Knoepfe
+     nebeneinander sind vier Aufforderungen fuer eine Entscheidung.
+     Die Einzelkarte bekommt weiter unten den vollen Knopf. {% endcomment %}{% raw %}
+  .kkshop__cta {
+    align-self: stretch;
+    margin-block-start: 0.85rem;
+    padding: 0.62rem 1.1rem;
+    border: 1px solid #dfe6df;   {% endraw %}{% comment %} CI A: Linie statt Tan {% endcomment %}{% raw %}
+    border-radius: 9px;
+    background: var(--kk-karte);
+    color: var(--kk-camel-text);
+    font-size: 0.9375rem;
+    font-weight: 700;
+    text-align: center;
+    transition:
+      background-color 0.18s ease,
+      border-color 0.18s ease,
+      color 0.18s ease;
+  }
+
+  @media (hover: hover) {
+    .kkshop__link:hover .kkshop__cta {
+      background: var(--kk-cta);
+      border-color: var(--kk-cta);
+      color: #ffffff;
+    }
+  }
+
+  .kkshop__link:focus-visible .kkshop__cta {
+    background: var(--kk-cta);
+    border-color: var(--kk-cta);
+    color: #ffffff;
+  }
+
+  {% endraw %}{% comment %} Auf dem Handy ist der Knopf die einzige sichtbare Handlung —
+     volle Breite, damit die Trefferflaeche stimmt. {% endcomment %}{% raw %}
+  @media screen and (max-width: 749px) {
+    .kkshop__cta {
+      align-self: stretch;
+      padding-block: 0.8rem;
+    }
+  }
+
+  .kkshop__fuss {
+    margin: clamp(1.5rem, 3vw, 2rem) 0 0;
+    max-width: 62ch;
+    color: var(--kk-ink-3);
+    font-size: 0.875rem;
+    line-height: 1.55;
+  }
+
+  {% endraw %}{% comment %} ---------------------------------------------------------------
+     Ab 750 px — und die Einzelkarte
+     --------------------------------------------------------------- {% endcomment %}{% raw %}
+
+  @media screen and (min-width: 750px) {
+    .kkshop__grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    {% endraw %}{% comment %} 🔴 EIN Produkt = EINE normale Produktkarte, mittig (06.09.2026).
+       Die fruehere Sonderform „Bild links, Text rechts ueber die volle
+       Breite" las sich als Banner, nicht als Produktkarte — vom Inhaber
+       abbestellt: „ich will dass wir endlich richtige produktkarten
+       haben". Die Karte behaelt Bild oben, Sterne, Farbpunkte, Preis
+       und Knopf und steht zentriert bei maximal 23 rem. {% endcomment %}{% raw %}
+    .kkshop--einzeln .kkshop__grid {
+      grid-template-columns: minmax(0, 23rem);
+      justify-content: center;
+    }
+
+    {% endraw %}{% comment %} Eine Karte, ein Knopf — hier traegt er voll. {% endcomment %}{% raw %}
+    .kkshop--einzeln .kkshop__cta {
+      background: var(--kk-cta);
+      border-color: var(--kk-cta);
+      color: #ffffff;
+    }
+
+    @media (hover: hover) {
+      .kkshop--einzeln .kkshop__link:hover .kkshop__cta {
+        background: var(--kk-cta-hover);
+        border-color: var(--kk-cta-hover);
+      }
+    }
+
+    .kkshop--einzeln .kkshop__link:focus-visible .kkshop__cta {
+      background: var(--kk-cta-hover);
+      border-color: var(--kk-cta-hover);
+    }
+  }
+
+  {% endraw %}{% comment %} ---------------------------------------------------------------
+     Ab 1000 px
+     --------------------------------------------------------------- {% endcomment %}{% raw %}
+
+  @media screen and (min-width: 1000px) {
+    {% endraw %}{% comment %} 🔴 VIER Spalten, nicht drei. Bei genau vier Artikeln ergaeben
+       drei Spalten eine einzelne Waise in Zeile zwei. Die Zahl richtet
+       sich nach dem Sortiment, nicht nach dem Bildschirm. {% endcomment %}{% raw %}
+    .kkshop__grid {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .kkshop--einzeln .kkshop__grid {
+      grid-template-columns: minmax(0, 23rem);
+    }
+
+    {% endraw %}{% comment %} 🔴 Die drei Zwischenstaende, die auf dem Weg zum vollen Sortiment
+       wirklich vorkommen — gezaehlt wird ueber `:has`, nicht geraten:
+       ZWEI Karten in einem Viererraster sind zwei 253-px-Kaertchen in
+       einer 1216-px-Reihe, die halbe Zeile bleibt leer.
+       DREI lassen ein Viertel frei.
+       FUENF ergeben vier plus eine Waise.
+       ⚠️ Ab sechs Karten greift wieder das gemessene Viererraster. {% endcomment %}{% raw %}
+    .kkshop__grid:has(> :nth-child(2)):not(:has(> :nth-child(3))) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      max-inline-size: 46rem;
+    }
+
+    .kkshop__grid:has(> :nth-child(3)):not(:has(> :nth-child(4))),
+    .kkshop__grid:has(> :nth-child(5)):not(:has(> :nth-child(6))) {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .kkshop__titel { font-size: 1.09375rem; }
+  }
+
+  {% endraw %}{% comment %} ---------------------------------------------------------------
+     Bewegung
+     --------------------------------------------------------------- {% endcomment %}{% raw %}
+
+  {% endraw %}{% comment %} Karte hebt sich, Bild zoomt, zweites Bild blendet ueber — drei
+     Bewegungen auf einer Flaeche. Wer Bewegung abbestellt hat, bekommt
+     dieselbe Karte ohne Zappeln; der Bildwechsel schaltet dann hart,
+     statt zu verschwinden. {% endcomment %}{% raw %}
+  @media (prefers-reduced-motion: reduce) {
+    .kkshop__link,
+    .kkshop__img,
+    .kkshop__cta {
+      transition: none;
+    }
+
+    .kkshop__link:hover,
+    .kkshop__link:focus-visible {
+      transform: none;
+    }
+
+    .kkshop__link:hover .kkshop__img,
+    .kkshop__link:focus-visible .kkshop__img {
+      transform: none;
+    }
+  }
+  {% endraw %}{% comment %} ---------------------------------------------------------------
+     Hochkant-Banner im Raster (06.09.2026)
+     --------------------------------------------------------------- {% endcomment %}{% raw %}
+
+  .kkshop__karte--banner {
+    {% endraw %}{% comment %} Auf dem Handy ueber die volle Breite — als halbe Kachel waere der Text
+       darauf unlesbar klein. {% endcomment %}{% raw %}
+    grid-column: 1 / -1;
+  }
+
+  .kkshop__banner {
+    position: relative;
+    display: block;
+    block-size: 100%;
+    min-block-size: 0;
+    aspect-ratio: 3 / 4;
+    overflow: hidden;
+    border-radius: 16px;
+    background: var(--kk-primaer, #2f5e48);
+    color: #ffffff;
+    text-decoration: none;
+    box-shadow:
+      0 1px 2px rgb(26 25 23 / 4%),
+      0 14px 30px -18px rgb(26 25 23 / 30%);
+  }
+
+  .kkshop__banner-bild {
+    position: absolute;
+    inset: 0;
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: cover;
+    object-position: center 35%;
+    display: block;
+    transition: transform 0.6s ease;
+  }
+
+  {% endraw %}{% comment %} Der Schleier ist gerechnet, nicht geschaetzt: Das Wohnzimmerfoto ist unten
+     hell (Parkett). Ohne den Verlauf laege weisse Schrift auf Holz bei rund
+     2:1. Mit 0.82 Tinte am unteren Rand liegt sie ueber 7:1. {% endcomment %}{% raw %}
+  .kkshop__banner::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      180deg,
+      rgb(26 25 23 / 0%) 30%,
+      rgb(26 25 23 / 55%) 62%,
+      rgb(26 25 23 / 82%) 100%
+    );
+  }
+
+  .kkshop__banner-text {
+    position: absolute;
+    inset-inline: 0;
+    inset-block-end: 0;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.4rem;
+    padding: clamp(1.1rem, 3vw, 1.75rem);
+  }
+
+  .kkshop__banner-kicker {
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #1a1917;
+  }
+
+  .kkshop__banner-titel {
+    max-inline-size: 16ch;
+    font-size: clamp(1.35rem, 2.6vw, 1.9rem);
+    line-height: 1.12;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+
+  .kkshop__banner-satz {
+    max-inline-size: 30ch;
+    font-size: 0.9375rem;
+    line-height: 1.45;
+    color: rgb(255 253 249 / 82%);
+  }
+
+  .kkshop__banner-knopf {
+    margin-block-start: 0.5rem;
+    padding: 0.62rem 1.1rem;
+    border-radius: 9px;
+    background: #ffffff;
+    color: #1a1917;
+    font-size: 0.9375rem;
+    font-weight: 700;
+    transition: background 0.18s ease;
+  }
+
+  @media (hover: hover) {
+    .kkshop__banner:hover .kkshop__banner-bild { transform: scale(1.04); }
+    .kkshop__banner:hover .kkshop__banner-knopf { background: #eff3ee; }
+  }
+
+  .kkshop__banner:focus-visible {
+    outline: 3px solid var(--kk-ink, #2f5e48);
+    outline-offset: 3px;
+  }
+
+  {% endraw %}{% comment %} Genau ZWEI Kacheln (Banner + ein Produkt): auf dem Handy untereinander,
+     beide volle Breite. {% endcomment %}{% raw %}
+  @media screen and (max-width: 749px) {
+    .kkshop--mit-banner .kkshop__grid:has(> :nth-child(2)):not(:has(> :nth-child(3))) {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media screen and (min-width: 750px) {
+    .kkshop__karte--banner { grid-column: auto; }
+  }
+
+  {% endraw %}{% comment %} Desktop: Banner + ein Produkt nebeneinander, Banner schmaler als die Karte,
+     beide gleich hoch. Ohne Banner greift die Zweier-Regel weiter oben. {% endcomment %}{% raw %}
+  @media screen and (min-width: 1000px) {
+    .kkshop--mit-banner .kkshop__grid:has(> :nth-child(2)):not(:has(> :nth-child(3))) {
+      grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+      max-inline-size: 60rem;
+      margin-inline: auto;
+      align-items: stretch;
+    }
+
+    .kkshop--mit-banner .kkshop__grid:has(> :nth-child(2)):not(:has(> :nth-child(3))) .kkshop__banner {
+      aspect-ratio: auto;
+      min-block-size: 100%;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .kkshop__banner-bild, .kkshop__banner-knopf { transition: none; }
+    .kkshop__banner:hover .kkshop__banner-bild { transform: none; }
+  }
+
+  {% endraw %}{% comment %} ═══════════════════════════════════════════════════════════════
+     🔴 HANDY: ZWEI KARTEN NEBENEINANDER, DAFUER WENIGER TEXT
+     Inhaber, 10.09.2026: „produktkarten untereinander ist eine schlechte
+     lösung, so sieht man nicht direkt dass es mehrere produkte gibt …
+     mach die karten viel kleiner … dann musst du am handy auf ein paar
+     infos verzichten".
+
+     ⛔ Meine einspaltige Fassung von heute früh ist damit aufgehoben und
+     gelöscht. Sein Einwand trägt: Eine Sortimentsseite, deren erster
+     Bildschirm genau ein Produkt zeigt, sieht aus wie eine Produktseite.
+
+     🔑 Der Fehler war nie die Spaltenzahl, sondern die Textmenge je Karte.
+     Auf rund 170 px tragen vier Angaben — Bild, Titel, Bewertung, Preis.
+     Die drei, die er benannt hat, stehen alle vollständig auf der
+     Produktseite und sind hier Wiederholung:
+       · die Beschreibungszeile („Aus gewickeltem Baumwollseil …")
+       · der Versandzusatz („Versand in DE, AT und CH kostenlos")
+       · die Farb- und Größenzeile
+     ⚠️ Die Farbzeile fällt als GANZES weg, nicht nur die Punkte. Ohne die
+     Punkte bliebe „· 2 Größen" mit führendem Trennzeichen stehen.
+
+     ⚠️ Und die Überlaufsicherungen weiter oben bleiben genau deshalb
+     stehen: `min-inline-size: 0` und `text-size-adjust: 100%`. Sie sind
+     erst mit zwei Spalten wieder scharf — die Riesenschrift im Screenshot
+     war die FOLGE des Überlaufs, nicht seine Ursache.
+
+     ⚠️ Dieser Block steht bewusst am ENDE des Stylesheets. Der 749er-Block
+     weiter oben setzt `padding-block` am Knopf; bei gleicher Spezifität
+     gewinnt die spätere Regel.
+     ═══════════════════════════════════════════════════════════════ {% endcomment %}{% raw %}
+  @media screen and (max-width: 559px) {
+    .kkshop__grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.6rem;
+    }
+
+    {% endraw %}{% comment %} Ein einzelnes Produkt bekommt weiter die volle Breite — eine halb
+       leere Reihe sieht nach Fehler aus. {% endcomment %}{% raw %}
+    .kkshop--einzeln .kkshop__grid {
+      grid-template-columns: 1fr;
+    }
+
+    {% endraw %}{% comment %} Weg, was auf 170 px nicht trägt. {% endcomment %}{% raw %}
+    .kkshop__zeile,
+    .kkshop__preiszusatz,
+    .kkshop__varianten {
+      display: none;
+    }
+
+    .kkshop__text {
+      padding: 0.7rem 0.7rem 0.85rem;
+    }
+
+    .kkshop__titel {
+      font-size: 0.875rem;
+      line-height: 1.28;
+    }
+
+    .kkshop__sterne {
+      margin-block-start: 0.3rem;
+      gap: 0.25rem;
+    }
+
+    .kkshop__sternreihe { gap: 0.08rem; }
+
+    .kkshop__sternreihe svg {
+      inline-size: 0.72rem;
+      block-size: 0.72rem;
+    }
+
+    .kkshop__sterne-text {
+      font-size: 0.6875rem;
+      white-space: nowrap;
+    }
+
+    .kkshop__sterne-kurz { display: inline; }
+    .kkshop__sterne-lang { display: none; }
+
+    .kkshop__preis {
+      padding-block-start: 0.55rem;
+      gap: 0.22rem;
+      font-size: 1rem;
+    }
+
+    .kkshop__ab { font-size: 0.75rem; }
+
+    .kkshop__angebot {
+      margin-block-start: 0.3rem;
+      font-size: 0.8125rem;
+    }
+
+    {% endraw %}{% comment %} Der Knopf zeigt nur an, dass die Karte ein Link ist — die
+       Trefferfläche ist die ganze Karte, nicht dieses Feld. {% endcomment %}{% raw %}
+    .kkshop__cta {
+      margin-block-start: 0.6rem;
+      padding: 0.6rem 0.4rem;
+      border-radius: 8px;
+      font-size: 0.8125rem;
+    }
+
+    .kkshop__badge {
+      inset-block-start: 0.45rem;
+      inset-inline-start: 0.45rem;
+      padding: 0.22rem 0.45rem;
+      font-size: 0.625rem;
+      letter-spacing: 0.04em;
+      max-inline-size: calc(100% - 0.9rem);
+    }
+
+    .kkshop__warte svg {
+      inline-size: 1.4rem;
+      block-size: 1.4rem;
+    }
+
+    .kkshop__warte-text { font-size: 0.6875rem; }
+  }
+
+
+  {% endraw %}{% comment %} ---------------------------------------------------------------
+     v35 (24.09.2026): Inhaber „mache auch wieder die alten produktkarten die waren schöner".
+     Die Karte ist die aus v29; Ueberschrift in der Groesse der anderen Abschnitte, Zeile darunter,
+     zwei Karten (unter „Das passt dazu") mittig, Sterne in Honig wie ueberall.
+     --------------------------------------------------------------- {% endcomment %}{% raw %}
+  .kkshop .kkshop__head {
+    max-width: 30ch;
+    font-size: clamp(1.875rem, 3vw, 2.5rem);
+    font-weight: 400;
+    letter-spacing: 0;
+    line-height: 1.2;
+  }
+  .kkshop .kkshop__head strong { font-weight: 700; }
+  .kkshop .kkshop__head--mit-intro { margin-block-end: 0.7rem; }
+  .kkshop__intro {
+    margin: 0 auto clamp(1.75rem, 4vw, 2.5rem);
+    max-width: 40rem;
+    color: var(--kk-ink-2);
+    font-size: 1rem;
+    line-height: 1.6;
+    text-align: center;
+    text-wrap: balance;
+  }
+  @media screen and (min-width: 1000px) {
+    .kkshop__grid:has(> :nth-child(2)):not(:has(> :nth-child(3))) { margin-inline: auto; }
+  }
+  {% endraw %}{% comment %} Zwei Spalten (Handy, Tablet): eine einzelne letzte Karte steht mittig statt links neben einer Luecke {% endcomment %}{% raw %}
+  @media screen and (max-width: 999px) {
+    .kkshop__grid > .kkshop__karte:last-child:nth-child(odd):not(:first-child) {
+      grid-column: 1 / -1;
+      justify-self: center;
+      inline-size: calc(50% - 0.375rem);
+    }
+  }
+  @media screen and (min-width: 560px) and (max-width: 999px) {
+    .kkshop__grid > .kkshop__karte:last-child:nth-child(odd):not(:first-child) {
+      inline-size: calc(50% - clamp(1.5rem, 3vw, 2.25rem) / 2);
+    }
+  }
+{% endraw %}</style>
+{%- comment -%} Tempo 24.09.2026: CSS/JS dieser Datei steht in ihrer Ausgabe statt im globalen Buendel. {%- endcomment -%}
+{%- liquid
+  assign quelle = section.settings.kollektion
+  if quelle != blank
+    assign produkte = quelle.products
+  else
+    assign produkte = collections.frontpage.products
+  endif
+  comment
+    v35 (24.09.2026): gezaehlt wird, was wirklich rendert. Unter „Das passt dazu" faellt das Produkt
+    der Seite heraus (`ohne_aktuelles`), Zuschlagsartikel und `intern` ebenso. Sonst stimmt die
+    Spaltenzahl nicht (drei Plaetze fuer zwei Karten).
+  endcomment
+  assign kk_ohne = ''
+  if section.settings.ohne_aktuelles and product
+    assign kk_ohne = product.handle
+  endif
+  assign anzahl = 0
+  for kk_p in produkte limit: section.settings.limit
+    if kk_p.handle == 'priorisierter-versand' or kk_p.tags contains 'intern' or kk_p.handle == kk_ohne
+      continue
+    endif
+    assign anzahl = anzahl | plus: 1
+  endfor
+
+  comment
+    🔴 `anzahl` zaehlt die ganze Kollektion, gerendert wird aber nur bis
+    `limit`. Ohne diese Deckelung rendert bei limit=1 und fuenf Produkten
+    EINE Karte, ohne dass `--einzeln` greift — sie nimmt dann die halbe
+    Reihe und die andere Haelfte bleibt leer. Genau der Fehler, der am
+    24.08.2026 schon einmal gemessen wurde, nur ueber einen anderen Weg.
+  endcomment
+  if anzahl > section.settings.limit
+    assign anzahl = section.settings.limit
+  endif
+
+  comment
+    🔴 `sizes` muss den Einzelfall kennen (30.08.2026 gemessen).
+    Der feste Wert `24vw` gilt fuer das Viererraster. In der Einzelkarte
+    ist das Bild real rund 50 vw breit — der Browser holte damit eine
+    300-px-Quelle fuer 600 px Anzeige und zog sie auf. Ausgerechnet das
+    eine Bild, das jeder Besucher sieht, war das unschaerfste.
+    ⚠️ Erst per `assign` fertig rechnen. In den Argumenten von `image_tag`
+    darf kein Filterstrich stehen — dasselbe Muster wie bei `bild_alt`.
+  endcomment
+  assign kk_sizes = '(min-width: 1000px) 24vw, 46vw'
+  if anzahl == 1
+    assign kk_sizes = '(min-width: 750px) 52vw, 100vw'
+  endif
+
+  comment
+    🔴 Pro Produkt eine eigene Zeile und ein eigenes Badge (29.08.2026).
+    Vorher waren `zeile` und `angebot` SECTION-Einstellungen — derselbe Satz stand
+    damit unter jeder Karte. Bei einem Ein-Produkt-Shop faellt das nicht auf; bei
+    fuenf verschiedenen Artikeln stuende „Drei Groessen von Ø 36 bis 45 cm“ unter
+    den Kaustaebchen. Genau deshalb wurden beide Felder am 24.08.2026 geleert.
+
+    Format je Zeile: `produkt-handle::Text`. Dasselbe Muster wie `farbbilder`,
+    `zusagen` und `ablauf` an anderen Stellen dieses Themes.
+    ⚠️ Kein Treffer → Rueckfall auf die globale Einstellung. Ein fehlender
+    Eintrag laesst die Karte also nie kaputt aussehen, sondern nur schmucklos.
+  endcomment
+  assign zeilen_paare = section.settings.zeilen | newline_to_br | split: '<br />'
+  assign badge_paare = section.settings.badges | newline_to_br | split: '<br />'
+  comment
+    🔴 Sternezeile JE PRODUKT (10.09.2026). Vorher war sie eine reine
+    Section-Einstellung, damit stand unter jeder Karte dieselbe Zahl. Genau
+    dieser Fehler ist am 24.08.2026 schon einmal bei `zeile` und `angebot`
+    passiert und dort behoben worden -- die Sternezeile war uebersehen.
+    Format: `produkt-handle::Note::Zusatz`. Kein Treffer -> globale Vorgabe.
+  endcomment
+  assign bewertung_paare = section.settings.bewertungen | newline_to_br | split: '<br />'
+
+  comment
+    🟢 Hochkant-Banner im Raster (06.09.2026). Inhaber: "einem hochkant banner fuer das
+    produkt wie es normal in shops ist". Es ist eine Kachel im Raster, 3:4, Foto mit
+    Text darueber — so, wie Modehaeuser ihre Kampagnenkachel zwischen die Produkte
+    stellen. Mit dem Banner ist die Einzelkarte KEINE Einzelkarte mehr: Banner und
+    Karte stehen nebeneinander, deshalb faellt `--einzeln` dann weg.
+  endcomment
+  assign hat_banner = false
+  if section.settings.banner_bild != blank
+    assign hat_banner = true
+  endif
+  if hat_banner and anzahl == 1
+    assign kk_sizes = '(min-width: 1000px) 30vw, 100vw'
+  endif
+-%}
+
+{%- capture kk_banner -%}
+  {%- if hat_banner -%}
+    <li class="kkshop__karte kkshop__karte--banner">
+      <a class="kkshop__banner" href="{{ section.settings.banner_link | default: '#' }}">
+        <img
+          class="kkshop__banner-bild"
+          src="{{ section.settings.banner_bild }}{% if section.settings.banner_bild contains '?' %}&{% else %}?{% endif %}width=900"
+          srcset="{{ section.settings.banner_bild }}{% if section.settings.banner_bild contains '?' %}&{% else %}?{% endif %}width=600 600w, {{ section.settings.banner_bild }}{% if section.settings.banner_bild contains '?' %}&{% else %}?{% endif %}width=900 900w, {{ section.settings.banner_bild }}{% if section.settings.banner_bild contains '?' %}&{% else %}?{% endif %}width=1400 1400w"
+          sizes="(min-width: 1000px) 30vw, (min-width: 750px) 48vw, 100vw"
+          alt="{{ section.settings.banner_alt | escape }}"
+          width="900" height="1200"
+          loading="eager"
+          decoding="async"
+        >
+        <span class="kkshop__banner-text">
+          {%- if section.settings.banner_kicker != blank -%}
+            <span class="kkshop__banner-kicker">{{ section.settings.banner_kicker }}</span>
+          {%- endif -%}
+          <span class="kkshop__banner-titel">{{ section.settings.banner_titel }}</span>
+          {%- if section.settings.banner_text != blank -%}
+            <span class="kkshop__banner-satz">{{ section.settings.banner_text }}</span>
+          {%- endif -%}
+          {%- if section.settings.banner_knopf != blank -%}
+            <span class="kkshop__banner-knopf">{{ section.settings.banner_knopf }}</span>
+          {%- endif -%}
+        </span>
+      </a>
+    </li>
+  {%- endif -%}
+{%- endcapture -%}
+
+{%- if anzahl > 0 -%}
+  <section
+    class="kkshop{% if anzahl == 1 and hat_banner == false %} kkshop--einzeln{% endif %}{% if hat_banner %} kkshop--mit-banner{% endif %}"
+    style="--kk-paper: {{ section.settings.background_color }}; --kk-ink: {{ section.settings.text_color }}; --kk-accent: {{ section.settings.accent_color }};"
+  >
+    <div class="kkshop__inner">
+      {%- if section.settings.eyebrow != blank -%}
+        <p class="kkshop__eyebrow">{{ section.settings.eyebrow }}</p>
+      {%- endif -%}
+
+      {%- if section.settings.heading != blank -%}
+        {%- liquid
+          assign kk_tag = 'h2'
+          if section.settings.als_h1
+            assign kk_tag = 'h1'
+          endif
+          assign kk_kopf = section.settings.heading | replace: '[', '<strong>' | replace: ']', '</strong>'
+        -%}
+        <{{ kk_tag }} class="kkshop__head{% if section.settings.intro != blank %} kkshop__head--mit-intro{% endif %}">{{ kk_kopf }}</{{ kk_tag }}>
+      {%- endif -%}
+      {%- if section.settings.intro != blank -%}
+        <p class="kkshop__intro">{{ section.settings.intro }}</p>
+      {%- endif -%}
+
+      <ul class="kkshop__grid">
+        {%- if section.settings.banner_position != 'hinten' -%}{{ kk_banner }}{%- endif -%}
+        {%- for produkt in produkte limit: section.settings.limit -%}
+          {%- comment -%}
+            🔴 Zuschlagsartikel sind keine Sortimentsprodukte. Der "Priorisierte
+            Versand" (4,95 €) lag am 06.09.2026 in der Kollektion `shop` und
+            rendert sonst als zweite Produktkarte — vom Inhaber als Fehler
+            gemeldet. Der Filter haelt ihn (und alles mit Tag `intern`) draussen,
+            egal was in der Kollektion liegt.
+          {%- endcomment -%}
+          {%- if produkt.handle == 'priorisierter-versand' or produkt.tags contains 'intern' or produkt.handle == kk_ohne -%}
+            {%- continue -%}
+          {%- endif -%}
+          {%- liquid
+            assign v = produkt.selected_or_first_available_variant
+            assign zweites = produkt.media[1]
+            assign varianten = produkt.variants | size
+            comment
+              Der Alt-Text wird hier fertig gerechnet. In den Argumenten von
+              image_tag darf kein Filterstrich stehen: Liquid haengt das default
+              sonst an den ganzen Tag und verschluckt class und loading.
+            endcomment
+            assign bild_alt = produkt.featured_media.alt | default: produkt.title
+
+            comment
+              ⚠️ In einem `if` darf KEIN Filterstrich stehen — Liquid bricht mit
+              „Expected end_of_string but found pipe“ ab und der Push scheitert.
+              Erst per `assign` fertig rechnen, dann vergleichen.
+            endcomment
+            assign kk_zeile = section.settings.zeile
+            for paar in zeilen_paare
+              assign teile = paar | strip | split: '::'
+              assign kk_h = teile[0] | strip
+              if kk_h == produkt.handle
+                assign kk_zeile = teile[1] | strip
+                break
+              endif
+            endfor
+
+            assign kk_note = section.settings.bewertung_note
+            assign kk_anzahl = section.settings.bewertung_text
+            for paar in bewertung_paare
+              assign teile = paar | strip | split: '::'
+              assign kk_h = teile[0] | strip
+              if kk_h == produkt.handle
+                assign kk_note = teile[1] | strip
+                assign kk_anzahl = teile[2] | strip
+                break
+              endif
+            endfor
+
+            assign kk_badge = ''
+            for paar in badge_paare
+              assign teile = paar | strip | split: '::'
+              assign kk_h = teile[0] | strip
+              if kk_h == produkt.handle
+                assign kk_badge = teile[1] | strip
+                break
+              endif
+            endfor
+
+            comment
+              Farbpunkte und Groessenzahl kommen aus den PRODUKTOPTIONEN, nicht
+              aus Pflegefeldern — ein neues Produkt bringt seine Punkte selbst
+              mit. Die Toene sind dieselben wie in buybox-ladder/punkteFaerben().
+            endcomment
+            assign kk_farbwerte = blank
+            assign kk_groessen = 0
+            for kk_opt in produkt.options_with_values
+              assign kk_on = kk_opt.name | downcase
+              if kk_on contains 'farbe'
+                assign kk_farbwerte = kk_opt.values
+              elsif kk_on contains 'gewicht' or kk_on contains 'größe' or kk_on contains 'groesse'
+                assign kk_groessen = kk_opt.values | size
+              endif
+            endfor
+          -%}
+          {%- liquid
+            comment
+              🔴 Die erste Karte laedt sofort — aber nur dort, wo sie auch im
+              ersten Bildschirm steht. Am 03.09.2026 nachgemessen, Fenster 953 px:
+
+                /collections/shop   erste Karte bei y = 470   → im Bild
+                /                   erste Karte bei y = 1186  → 233 px darunter
+
+              Auf der Startseite steht das Hero-Band davor. Dort hat `eager` die
+              Karte gegen das Hero-Bild um Bandbreite konkurrieren lassen, obwohl
+              sie niemand sieht — und das Hero-Bild ist das LCP-Bild, an dem der
+              Besucher misst, wann die Seite da ist.
+
+              Die alte Begruendung bleibt fuer die Shop-Seite richtig: In diesem
+              Theme sind schon zweimal Bilder an `lazy` gestorben (Farb-Popup
+              23.08., Kachelbilder 25.08.). Deshalb kein pauschales `lazy`,
+              sondern eine Unterscheidung nach Seite.
+
+              ⛔ Wenn das Raster einmal ganz nach oben auf die Startseite wandert,
+              muss diese Bedingung mit — sonst laedt die erste Karte zu spaet.
+              Das Hover-Bild bleibt immer `lazy`, es kommt erst beim Ueberfahren.
+            endcomment
+            assign kk_laden = 'lazy'
+            if forloop.first and template.name == 'collection'
+              assign kk_laden = 'eager'
+            endif
+          -%}
+          <li class="kkshop__karte">
+            <a class="kkshop__link" href="{{ produkt.url }}">
+              <span class="kkshop__bild">
+                {%- if produkt.featured_media -%}
+                  {%- comment -%}
+                    Tempo Handy (26.09.2026): Auf Produkt- und Inhaltsseiten steht das Raster weit unten, die Bilder
+                    laden erst nach dem Seitenaufbau (data-kk-spaet, Lader in layout/theme.liquid). Das Hover-Bild
+                    laedt nur mit Maus oder bei Tastaturfokus; am Handy wird es nie gezeigt.
+                  {%- endcomment -%}
+                  {%- capture kk_bild_eins -%}
+                  {{
+                    produkt.featured_media.preview_image
+                    | image_url: width: 1400
+                    | image_tag:
+                      widths: '400,600,800,1000,1400',
+                      sizes: kk_sizes,
+                      alt: bild_alt,
+                      class: 'kkshop__img kkshop__img--eins',
+                      loading: kk_laden
+                  }}
+                  {%- endcapture -%}
+                  {%- comment -%} Startseite: die ersten zwei Karten ragen am Handy in den ersten Bildschirm und laden sofort,
+                    ab Karte 3 spaet (26.09.2026). {%- endcomment -%}
+                  {%- assign kk_raster_spaet = false -%}
+                  {%- if template.name == 'product' or template.name == 'page' -%}{%- assign kk_raster_spaet = true -%}{%- endif -%}
+                  {%- if template.name == 'index' and forloop.index > 2 -%}{%- assign kk_raster_spaet = true -%}{%- endif -%}
+                  {%- if kk_raster_spaet -%}
+                    {{ kk_bild_eins | replace: ' srcset="', ' data-srcset="' | replace: ' src="', ' data-kk-spaet src="KKPLATZ" data-src="' | replace: 'KKPLATZ', 'data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20width=%221%22%20height=%221%22/%3E' }}
+                  {%- else -%}
+                    {{ kk_bild_eins }}
+                  {%- endif -%}
+                  {%- if zweites and section.settings.hover_bild -%}
+                    {%- capture kk_bild_zwei -%}
+                    {{
+                      zweites.preview_image
+                      | image_url: width: 1400
+                      | image_tag:
+                        widths: '400,600,800,1000,1400',
+                        sizes: kk_sizes,
+                        alt: '',
+                        class: 'kkshop__img kkshop__img--zwei',
+                        loading: 'lazy'
+                    }}
+                    {%- endcapture -%}
+                    {{ kk_bild_zwei | replace: ' srcset="', ' data-srcset="' | replace: ' src="', ' data-kk-spaet data-kk-hover src="KKPLATZ" data-src="' | replace: 'KKPLATZ', 'data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20width=%221%22%20height=%221%22/%3E' }}
+                  {%- endif -%}
+                {%- else -%}
+                  {%- comment -%}
+                    🔴 Ohne diesen Zweig rendert der Bildbereich GAR NICHTS.
+                    `.kkshop__bild` hat `aspect-ratio: 1/1` und einen cremefarbenen
+                    Grund — übrig bliebe eine stumme Fläche. Bei vier Karten
+                    nebeneinander fällt jede leere sofort auf.
+                    ➡️ Eine ehrliche Wartekachel kostet weniger Vertrauen als ein
+                    leeres Feld, und deutlich weniger als ein fremdes Bild.
+                    ⚠️ Sie verschwindet von selbst, sobald ein Bild am Produkt
+                    hängt. Es ist nichts nachzupflegen.
+                  {%- endcomment -%}
+                  <span class="kkshop__warte">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                      <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor"
+                              stroke-width="1.4"/>
+                      <path d="M12 7.2v5l3.1 1.9" fill="none" stroke="currentColor"
+                            stroke-width="1.4" stroke-linecap="round"/>
+                    </svg>
+                    <span class="kkshop__warte-text">Bald verfügbar</span>
+                  </span>
+                {%- endif -%}
+
+                {%- comment -%}
+                  Das Badge sitzt IM Bild, oben links. Im Textblock waere es eine
+                  vierte Zeile und wuerde die Karte hoeher machen; im Bild kostet
+                  es keine Hoehe und wird trotzdem zuerst gelesen.
+                {%- endcomment -%}
+                {%- if kk_badge != blank -%}
+                  <span class="kkshop__badge">{{ kk_badge }}</span>
+                {%- endif -%}
+              </span>
+
+              <span class="kkshop__text">
+                <span class="kkshop__titel">{{ produkt.title }}</span>
+
+                {%- if kk_note != blank -%}
+                  <span class="kkshop__sterne" role="img" aria-label="Bewertung {{ kk_note }} von 5 Sternen">
+                    <span class="kkshop__sternreihe" aria-hidden="true">
+                      {%- for i in (1..5) -%}
+                        <svg viewBox="0 0 20 20"><path d="M10 1.6l2.5 5.2 5.6.8-4 4 .9 5.7L10 14.6l-5 2.7.9-5.7-4-4 5.6-.8z"/></svg>
+                      {%- endfor -%}
+                    </span>
+                    <span class="kkshop__sterne-text">{{ kk_note }}{% if kk_anzahl != blank %} (<span class="kkshop__sterne-kurz">{{ kk_anzahl | split: " " | first }}</span><span class="kkshop__sterne-lang">{{ kk_anzahl }}</span>){% endif %}</span>
+                  </span>
+                {%- endif -%}
+
+                {%- if kk_zeile != blank -%}
+                  <span class="kkshop__zeile">{{ kk_zeile }}</span>
+                {%- endif -%}
+
+                {%- if kk_farbwerte != blank or kk_groessen > 1 -%}
+                  <span class="kkshop__varianten">
+                    {%- if kk_farbwerte != blank -%}
+                      <span class="kkshop__farbpunkte" aria-hidden="true">
+                        {%- for kk_wert in kk_farbwerte -%}
+                          {%- assign kk_wname = kk_wert.name | default: kk_wert -%}
+                          {%- assign kk_ton = '' -%}
+                          {%- comment -%}
+                            🔴 Jede Farbe des Sortiments MUSS hier stehen. Eine
+                            unbekannte Farbe faellt durch und rendert gar keinen Punkt
+                            -- am 10.09.2026 bei der Instinkt Matte gemessen: von sechs
+                            Farben erschien genau eine. Die Toene sind aus den
+                            Studiobildern abgegriffen, nicht geschaetzt.
+                            ⚠️ Wer eine Farbe am Produkt anlegt, traegt sie HIER nach.
+                          {%- endcomment -%}
+                          {%- case kk_wname -%}
+                            {%- when 'Kaffeebraun' -%}{%- assign kk_ton = '#c48d52' -%}
+                            {%- when 'Grau' -%}{%- assign kk_ton = '#b4ada3' -%}
+                            {%- when 'Grün' -%}{%- assign kk_ton = '#8b9873' -%}
+                            {%- when 'Rosé' -%}{%- assign kk_ton = '#d39d9a' -%}
+                            {%- when 'Hellblau' -%}{%- assign kk_ton = '#aac8de' -%}
+                            {%- when 'Senfgelb' -%}{%- assign kk_ton = '#cd9042' -%}
+                            {%- when 'Lavendel' -%}{%- assign kk_ton = '#c2abc7' -%}
+                            {%- when 'Ziegelrot' -%}{%- assign kk_ton = '#8b3433' -%}
+                            {%- when 'Anthrazit' -%}{%- assign kk_ton = '#3f3f3f' -%}
+                            {%- when 'Schwarz' -%}{%- assign kk_ton = '#1a1917' -%}
+                            {%- when 'Hellgrau' -%}{%- assign kk_ton = '#cfcac2' -%}
+                            {%- comment -%} Instinkt Matte seit 14.09.2026: acht Farben, Toene am 24.09. aus den freigestellten Farbbildern abgegriffen {%- endcomment -%}
+                            {%- when 'Karamell' -%}{%- assign kk_ton = '#d9a56f' -%}
+                            {%- when 'Himmelblau' -%}{%- assign kk_ton = '#a9d6e6' -%}
+                            {%- when 'Silbergrau' -%}{%- assign kk_ton = '#b9b5b3' -%}
+                            {%- when 'Flieder' -%}{%- assign kk_ton = '#d3b2c3' -%}
+                            {%- when 'Schleierkraut' -%}{%- assign kk_ton = '#dcc8c9' -%}
+                            {%- when 'Limette' -%}{%- assign kk_ton = '#c9d85a' -%}
+                            {%- when 'Olivgrün' -%}{%- assign kk_ton = '#77763f' -%}
+                          {%- endcase -%}
+                          {%- if kk_ton != '' -%}
+                            <span class="kkshop__farbpunkt" style="background: {{ kk_ton }}"></span>
+                          {%- endif -%}
+                        {%- endfor -%}
+                      </span>
+                      <span class="kkshop__varianten-text">{{ kk_farbwerte | size }} Farben</span>
+                    {%- endif -%}
+                    {%- if kk_groessen > 1 -%}
+                      <span class="kkshop__varianten-text">{%- if kk_farbwerte != blank -%}·&nbsp;{% endif %}{{ kk_groessen }} Größen</span>
+                    {%- endif -%}
+                  </span>
+                {%- endif -%}
+
+                <span class="kkshop__preis">
+                  {%- comment -%}
+                    ⚠️ `!= blank` mitpruefen (10.09.2026, Inhaber: „mach das
+                    ab bei den preise vom korb und der matte weg"). Ein leerer
+                    Span bliebe sonst stehen und traegt seinen eigenen Abstand
+                    — die Luecke waere sichtbar, der Text nicht.
+                  {%- endcomment -%}
+                  {%- if varianten > 1 and section.settings.ab_label != blank -%}
+                    <span class="kkshop__ab">{{ section.settings.ab_label }}</span>
+                  {%- endif -%}
+                  {%- comment -%}
+                    ⛔ Hier stand ein Streichpreis. Er ist am 24.08.2026 entfernt
+                    worden, aus zwei Gruenden:
+                    1. Er paarte `price_min` mit `compare_at_price_max` — den
+                       niedrigsten echten Preis mit dem hoechsten Streichpreis.
+                       Gemessen: 54,95 € neben 99,95 €, also 45 € angezeigte
+                       Ersparnis statt der echten 30 € bei dieser Variante.
+                    2. Streichpreise stehen auf der Sperrliste, und § 11 PAngV
+                       verlangt den niedrigsten Preis der letzten 30 Tage — der
+                       wurde hier nie verlangt.
+                    ⚠️ In Shopify steht `compareAtPrice` weiter an allen neun
+                    Varianten. Das ist dort zu leeren, nicht hier.
+                  {%- endcomment -%}
+                  {%- comment -%}
+                    🔴 13.09.2026, Inhaber: „bei der seite unsere produkte steht der
+                    falsche preis auf der produktkarte vom korb". Die Karte zeigte
+                    `price_min`, also S (59,95 €); die Produktseite waehlt seit dem
+                    10.09. die MITTLERE Groesse vor (Inhaber: „und M vorausgewaehlt"),
+                    also 64,95 €. Die Karte folgt jetzt derselben Regel: bei drei
+                    Werten der ersten Option der Preis der mittleren, sonst price_min.
+                    Matte: Ø 43 und Ø 50 kosten dasselbe, dort aendert sich nichts.
+                  {%- endcomment -%}
+                  {%- liquid
+                    # 🔴 14.09.2026, Inhaber: „standardmäßig soll der kleine korb ausgewählt
+                    #    sein". Die Produktseite oeffnet mit der ERSTEN Variante; die Karte
+                    #    zeigt deren Preis und, wenn dort ein Vergleichspreis ueber dem Preis
+                    #    liegt, den Streichpreis DERSELBEN Variante (Jubilaeums-Special).
+                    #    Die Regel „mittlere Groesse" vom 13.09. ist damit aufgehoben.
+                    assign kk_erste = produkt.variants.first
+                    assign kk_kartenpreis = kk_erste.price | default: produkt.price_min
+                    assign kk_kartenalt = 0
+                    if kk_erste.compare_at_price > kk_erste.price
+                      assign kk_kartenalt = kk_erste.compare_at_price
+                    endif
+                  -%}
+                  {%- if kk_kartenalt > 0 -%}<s class="kkshop__alt">{{ kk_kartenalt | money }}</s> {% endif -%}
+                  {{ kk_kartenpreis | money }}
+                </span>
+
+                {%- if section.settings.preis_zusatz != blank -%}
+                  <span class="kkshop__preiszusatz">{{ section.settings.preis_zusatz }}</span>
+                {%- endif -%}
+
+                {%- if section.settings.angebot != blank -%}
+                  <span class="kkshop__angebot">{{ section.settings.angebot }}</span>
+                {%- endif -%}
+
+                <span class="kkshop__cta">{{ section.settings.cta_label }}</span>
+              </span>
+            </a>
+          </li>
+        {%- endfor -%}
+        {%- if section.settings.banner_position == 'hinten' -%}{{ kk_banner }}{%- endif -%}
+      </ul>
+
+      {%- if section.settings.fussnote != blank -%}
+        <p class="kkshop__fuss">{{ section.settings.fussnote }}</p>
+      {%- endif -%}
+    </div>
+  </section>
+{%- endif -%}
+
+
+{% schema %}
+{
+  "name": "Shop-Raster",
+  "tag": "section",
+  "class": "section-kkshop",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Kicker", "default": "Der Shop" },
+    { "type": "text", "id": "heading", "label": "Ueberschrift ([fett])", "default": "Das gibt es bei uns" },
+    { "type": "checkbox", "id": "als_h1", "label": "Ueberschrift als H1 (Kollektionsseite)", "default": false },
+    { "type": "text", "id": "intro", "label": "Zeile unter der Ueberschrift" },
+    { "type": "checkbox", "id": "ohne_aktuelles", "label": "Produkt der aktuellen Seite auslassen", "default": false },
+    { "type": "collection", "id": "kollektion", "label": "Kollektion" },
+    { "type": "range", "id": "limit", "min": 1, "max": 12, "step": 1, "label": "Hoechstzahl Produkte", "default": 6 },
+    { "type": "text", "id": "zeile", "label": "Zeile unter dem Titel (gilt fuer alle ohne eigenen Eintrag)" },
+    { "type": "paragraph", "content": "Pro Produkt eine Zeile. Format: produkt-handle::Text — eine je Zeile. Ohne Eintrag greift die Zeile darueber." },
+    { "type": "textarea", "id": "zeilen", "label": "Zeile je Produkt" },
+    { "type": "paragraph", "content": "Badge im Bild, oben links. Format: produkt-handle::Text. Kurz halten, 1–2 Woerter." },
+    { "type": "textarea", "id": "badges", "label": "Badge je Produkt" },
+    { "type": "text", "id": "ab_label", "label": "Praefix bei mehreren Varianten", "default": "ab" },
+    { "type": "textarea", "id": "bewertungen", "label": "Sternezeile je Produkt", "info": "Eine Zeile je Produkt: handle::Note::Zusatz" },
+    { "type": "text", "id": "bewertung_note", "label": "Sternezeile: Note", "info": "Leer lassen blendet die Sternezeile aus." },
+    { "type": "text", "id": "bewertung_text", "label": "Sternezeile: Zusatz in Klammern" },
+    { "type": "text", "id": "preis_zusatz", "label": "Zeile unter dem Preis", "default": "Endpreis · Versand nach Deutschland kostenlos", "info": "Nur Angaben, die im Shop wirklich stimmen." },
+    { "type": "text", "id": "angebot", "label": "Angebotszeile unter dem Preis" },
+    { "type": "text", "id": "cta_label", "label": "Knopftext", "default": "Ansehen" },
+    { "type": "checkbox", "id": "hover_bild", "label": "Beim Ueberfahren zweites Bild zeigen", "default": true },
+    { "type": "text", "id": "fussnote", "label": "Fussnote" },
+    { "type": "header", "content": "Hochkant-Banner im Raster" },
+    { "type": "paragraph", "content": "Eine Kachel 3:4 zwischen den Produkten, Foto mit Text darueber. Leer lassen, dann gibt es keine." },
+    { "type": "text", "id": "banner_bild", "label": "Bild (URL, 2000 px)" },
+    { "type": "text", "id": "banner_alt", "label": "Bildbeschreibung" },
+    { "type": "text", "id": "banner_kicker", "label": "Kicker" },
+    { "type": "text", "id": "banner_titel", "label": "Ueberschrift" },
+    { "type": "text", "id": "banner_text", "label": "Satz" },
+    { "type": "text", "id": "banner_knopf", "label": "Knopf" },
+    { "type": "url", "id": "banner_link", "label": "Ziel" },
+    { "type": "select", "id": "banner_position", "label": "Position", "options": [ { "value": "vorn", "label": "vor den Produkten" }, { "value": "hinten", "label": "nach den Produkten" } ], "default": "vorn" },
+    { "type": "header", "content": "Farben" },
+    { "type": "color", "id": "background_color", "label": "Hintergrund", "default": "#eff3ee" },
+    { "type": "color", "id": "text_color", "label": "Text", "default": "#1a1917" },
+    { "type": "color", "id": "accent_color", "label": "Knopf", "default": "#1a1917", "info": "Traegt weisse Schrift. Wer ihn aufhellt, faellt unter 4,5:1 Kontrast." }
+  ],
+  "presets": [{ "name": "Shop-Raster" }]
+}
+{% endschema %}

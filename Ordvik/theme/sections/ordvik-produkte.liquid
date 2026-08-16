@@ -1,0 +1,40 @@
+{%- assign s = section.settings -%}
+<section class="ok-sec ok-ton-{{ s.ton }}" {% render 'ordvik-abstand', oben: s.oben, unten: s.unten %}>
+  <div class="ok-wrap">
+    <div class="ok-kopfzeile">
+      <div>
+        {%- if s.auge != blank -%}<p class="ok-auge">{{ s.auge }}</p>{%- endif -%}
+        <h2 class="ok-d2">{{ s.titel }}{% if s.titel_akzent != blank %} <span class="ok-akzent ok-block">{{ s.titel_akzent }}</span>{% endif %}</h2>
+        {%- if s.text != blank -%}<p class="ok-lead">{{ s.text }}</p>{%- endif -%}
+      </div>
+      {%- if s.link_text != blank -%}<a class="ok-link" href="{{ s.link_link | default: routes.all_products_collection_url }}">{{ s.link_text }}</a>{%- endif -%}
+    </div>
+    <div class="ok-karten" style="--ok-spalten: {{ s.spalten }};">
+      {%- for p in s.produkte -%}
+        {%- if p.tags contains 'versteckt' -%}{%- continue -%}{%- endif -%}
+        {% render 'ordvik-karte', p: p %}
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Ordvik Produkte",
+  "settings": [
+    { "type": "product_list", "id": "produkte", "label": "Produkte", "limit": 12 },
+    { "type": "range", "id": "spalten", "label": "Spalten am Desktop", "min": 2, "max": 5, "step": 1, "default": 4 },
+    { "type": "select", "id": "ton", "label": "Farbe", "default": "creme", "options": [
+      { "value": "creme", "label": "Creme" }, { "value": "papier", "label": "Papier" }, { "value": "sand", "label": "Sand" } ] },
+    { "type": "text", "id": "auge", "label": "Kleine Zeile oben" },
+    { "type": "text", "id": "titel", "label": "Überschrift, groß" },
+    { "type": "text", "id": "titel_akzent", "label": "Überschrift, kursiv" },
+    { "type": "textarea", "id": "text", "label": "Text" },
+    { "type": "text", "id": "link_text", "label": "Link rechts" },
+    { "type": "url", "id": "link_link", "label": "Linkziel" },
+    { "type": "range", "id": "oben", "label": "Abstand oben", "min": 0, "max": 160, "step": 8, "unit": "px", "default": 112 },
+    { "type": "range", "id": "unten", "label": "Abstand unten", "min": 0, "max": 160, "step": 8, "unit": "px", "default": 112 }
+  ],
+  "presets": [{ "name": "Ordvik Produkte" }]
+}
+{% endschema %}

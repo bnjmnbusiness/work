@@ -1,0 +1,16 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": { "type": "ordvik-kollektion", "settings": { "auge": "Shop", "spalten": 3, "oben": 72, "unten": 104 } },
+    "schluss": { "type": "ordvik-text", "settings": { "ton": "walnuss", "mitte": true, "breite": "860", "auge": "Ordvik", "titel": "Der Griff bleibt.", "titel_akzent": "Das Nikotin nicht.", "text": "<p>Den Stick kaufst du einmal. Die Kerne wechselst du, wenn sie leer sind.</p>", "knopf_text": "Zum Aroma-Stick", "knopf_link": "shopify://products/ordvik-aroma-stick", "oben": 104, "unten": 104 } }
+  },
+  "order": ["main", "schluss"]
+}

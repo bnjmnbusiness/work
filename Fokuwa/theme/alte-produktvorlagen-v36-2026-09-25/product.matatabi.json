@@ -1,0 +1,454 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */{
+  "sections": {
+    "main": {
+      "type": "product-information",
+      "blocks": {
+        "disclosures_g9mWze": {
+          "type": "disclosures",
+          "name": "t:names.disclosures",
+          "settings": {
+            "padding-block-start": 0,
+            "padding-block-end": 0,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0,
+            "heading": "Disclosures",
+            "heading_preset": "h5",
+            "open_by_default": false,
+            "icon": "caret",
+            "disclosure_heading_preset": "h6",
+            "text_color": "",
+            "dividers": true,
+            "divider_color": "{{ settings.color_palette.color2 }}"
+          },
+          "blocks": {}
+        },
+        "media-gallery": {
+          "type": "_product-media-gallery",
+          "static": true,
+          "settings": {
+            "padding-block-start": 0,
+            "padding-block-end": 0,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0,
+            "media_presentation": "carousel",
+            "media_columns": "two",
+            "image_gap": 4,
+            "large_first_image": false,
+            "icons_style": "arrow",
+            "slideshow_controls_style": "thumbnails",
+            "slideshow_mobile_controls_style": "dots",
+            "thumbnail_position": "bottom",
+            "thumbnail_width": 56,
+            "thumbnail_radius": 0,
+            "aspect_ratio": "square",
+            "constrain_to_viewport": true,
+            "media_fit": "cover",
+            "media_radius": 0,
+            "extend_media": false,
+            "zoom": true,
+            "video_loop": false,
+            "hide_variants": false
+          },
+          "blocks": {}
+        },
+        "product-details": {
+          "type": "_product-details",
+          "static": true,
+          "settings": {
+            "width": "fill",
+            "custom_width": 100,
+            "width_mobile": "fill",
+            "custom_width_mobile": 100,
+            "height": "fit",
+            "details_position": "flex-start",
+            "gap": 20,
+            "sticky_details_desktop": true,
+            "background_media": "none",
+            "background_color": "",
+            "video_position": "cover",
+            "background_image_position": "cover",
+            "border": "none",
+            "border_width": 1,
+            "border_opacity": 100,
+            "border_color": "",
+            "border_radius": 0,
+            "padding-block-start": 16,
+            "padding-block-end": 24,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0
+          },
+          "blocks": {
+            "group_icgrde": {
+              "type": "group",
+              "name": "t:names.header",
+              "settings": {
+                "padding-block-start": 0,
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0,
+                "content_direction": "column",
+                "vertical_on_mobile": true,
+                "horizontal_alignment": "flex-start",
+                "vertical_alignment": "center",
+                "align_baseline": false,
+                "horizontal_alignment_flex_direction_column": "flex-start",
+                "vertical_alignment_flex_direction_column": "center",
+                "gap": 8,
+                "width": "fill",
+                "custom_width": 100,
+                "width_mobile": "fill",
+                "custom_width_mobile": 100,
+                "height": "fit",
+                "custom_height": 100,
+                "background_media": "none",
+                "background_color": "",
+                "video_position": "cover",
+                "background_image_position": "cover",
+                "toggle_overlay": false,
+                "overlay_color": "#00000026",
+                "overlay_style": "solid",
+                "gradient_direction": "to top",
+                "border": "none",
+                "border_width": 1,
+                "border_opacity": 100,
+                "border_color": "",
+                "border_radius": 0,
+                "link": "",
+                "open_in_new_tab": false,
+                "placeholder": ""
+              },
+              "blocks": {
+                "text_xrnftG": {
+                  "type": "text",
+                  "name": "t:names.product_title",
+                  "settings": {
+                    "padding-block-start": 0,
+                    "padding-block-end": 0,
+                    "padding-inline-start": 0,
+                    "padding-inline-end": 0,
+                    "text": "<h1>Matatabi Kaustäbchen — 20 Stück</h1>",
+                    "width": "100%",
+                    "max_width": "normal",
+                    "alignment": "left",
+                    "type_preset": "h3",
+                    "font": "var(--font-body--family)",
+                    "font_size": "1rem",
+                    "line_height": "normal",
+                    "letter_spacing": "normal",
+                    "case": "none",
+                    "wrap": "pretty",
+                    "text_color": "",
+                    "background": false,
+                    "background_color": "#00000026",
+                    "corner_radius": 0
+                  },
+                  "blocks": {}
+                }
+              },
+              "block_order": [
+                "text_xrnftG"
+              ]
+            },
+            "kk_kopf": {
+              "type": "buybox-kopf",
+              "settings": {
+                "empfehlung": "",
+                "empfehlung_bild": "",
+                "bewertung_zeigen": false,
+                "bewertung_note": "",
+                "bewertung_text": "",
+                "punkte": "Keine Katzenminze::sondern Actinidia polygama, auf Deutsch Silberwein oder japanischer Strahlengriffel, eine andere Pflanze mit einem eigenen Duftstoff\n20 Stück für 12,90 €::das sind rund 65 Cent je Stäbchen, Packungspreis geteilt durch Stückzahl, du kannst es nachrechnen",
+                "farb_label": "",
+                "farben": "",
+                "preis_zeigen": false,
+                "preis_hinweis": "Versand in DE, AT und CH kostenlos · Bald erhältlich",
+                "preis_hinweis_stark": "kostenlos",
+                "bewertung_anker": "#bewertungen",
+                "knopf_text": "",
+                "knopf_text_kurz": "Bewerten",
+                "knopf_url": ""
+              },
+              "blocks": {}
+            },
+            "variant_picker_R3rGDr": {
+              "type": "variant-picker",
+              "settings": {
+                "padding-block-start": 0,
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0,
+                "variant_style": "buttons",
+                "show_swatches": false,
+                "option_label_text_color": "",
+                "variant_style_class": "default",
+                "custom_variant_background": "{{ settings.color_palette.background }}",
+                "custom_variant_text": "{{ settings.color_palette.foreground }}",
+                "custom_variant_border": "{{ settings.color_palette.foreground }}",
+                "selected_variant_style_class": "default",
+                "custom_selected_variant_background": "{{ settings.color_palette.foreground }}",
+                "custom_selected_variant_text": "{{ settings.color_palette.background }}",
+                "custom_selected_variant_border": "{{ settings.color_palette.foreground }}",
+                "alignment": "left"
+              },
+              "blocks": {}
+            },
+            "buy_buttons_eYQEYi": {
+              "type": "buy-buttons",
+              "settings": {
+                "padding-block-start": 0,
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0,
+                "stacking": true,
+                "text_color": "",
+                "show_pickup_availability": false,
+                "gift_card_form": true,
+                "recipient_button_style": "default",
+                "recipient_button_background": "{{ settings.color_palette.background }}",
+                "recipient_button_text": "{{ settings.color_palette.foreground }}",
+                "recipient_button_border": "{{ settings.color_palette.foreground }}",
+                "selected_recipient_button_style": "default",
+                "selected_recipient_button_background": "{{ settings.color_palette.foreground }}",
+                "selected_recipient_button_text": "{{ settings.color_palette.background }}",
+                "selected_recipient_button_border": "{{ settings.color_palette.foreground }}",
+                "input_style": "default",
+                "input_background_color": "{{ settings.color_palette.background }}",
+                "input_text_color": "{{ settings.color_palette.foreground }}",
+                "input_border_color": "{{ settings.color_palette.foreground }}",
+                "border_width": 1,
+                "border_radius": 0
+              },
+              "blocks": {
+                "quantity": {
+                  "type": "quantity",
+                  "disabled": true,
+                  "static": true,
+                  "settings": {
+                    "input_style": "default",
+                    "input_background_color": "{{ settings.color_palette.background }}",
+                    "input_text_color": "{{ settings.color_palette.foreground }}",
+                    "input_border_color": "{{ settings.color_palette.foreground }}",
+                    "border_width": 1,
+                    "border_radius": 0
+                  },
+                  "blocks": {}
+                },
+                "add-to-cart": {
+                  "type": "add-to-cart",
+                  "static": true,
+                  "settings": {
+                    "style_class": "button",
+                    "custom_button_background": "{{ settings.color_palette.foreground }}",
+                    "custom_button_text": "{{ settings.color_palette.background }}",
+                    "custom_button_border": "{{ settings.color_palette.background }}"
+                  },
+                  "blocks": {}
+                },
+                "accelerated-checkout": {
+                  "type": "accelerated-checkout",
+                  "disabled": true,
+                  "static": true,
+                  "settings": {},
+                  "blocks": {}
+                }
+              },
+              "block_order": []
+            },
+            "kk_zahlung": {
+              "type": "buybox-zahlung",
+              "settings": {
+                "show_icons": true,
+                "note": "Die Rückgabe setzt voraus, dass der Artikel sauber, vollständig und unbeschädigt ist. Dein gesetzliches Widerrufsrecht bleibt davon unberührt. Bei Zahlung mit PayPal oder Klarna gelten zusätzlich deren eigene Käuferschutzbedingungen.",
+                "ablauf": "Sofort::Bestätigung per E-Mail | 1–2 Werktage::Wir versenden | Unterwegs::Sendungsverfolgung | 5 bis 8 Tage::Paket ist da",
+                "zusagen": "zeit::Lieferung in 5 bis 8 Tagen\nversand::Versand nach Deutschland kostenlos, ohne Mindestbestellwert\nrueckgabe::30 Tage Widerrufsrecht, ohne Bedingungen"
+              },
+              "blocks": {}
+            },
+            "kk_details": {
+              "type": "buybox-details",
+              "settings": {
+                "t1": "Was dabei ist",
+                "i1": "<p>20 getrocknete Zweigstücke von Actinidia polygama (Matatabi) im verschlossenen Beutel.</p><p>[OFFEN: Länge, Durchmesser und Füllgewicht am Muster nachmessen.]</p><p>Die Stücke sind gewachsene Zweige und keine Formteile, deshalb fallen Dicke, Länge und Farbe unterschiedlich aus; einzelne Stücke sind krumm oder haben einen Astansatz.</p>",
+                "t2": "Pflanze, Maße und Kennzeichnung",
+                "i2": "<p><strong>Das ist keine Katzenminze.</strong> Katzenminze heißt Nepeta cataria. Hier liegt <strong>Actinidia polygama</strong> im Beutel, auf Deutsch Silberwein oder japanischer Strahlengriffel, eine andere Pflanze mit einem eigenen Duftstoff.</p><p><strong>Eine Ausführung:</strong> 20 Stück im Beutel · Modellbezeichnung MT01-20 · 12,90 € · rund 0,65 € je Stäbchen · Grundpreis [OFFEN] € je Kilogramm.</p><p><strong>Bezeichnung:</strong> Matatabi-Kaustäbchen für Katzen. <strong>Zusammensetzung:</strong> getrocknete Zweigstücke von Actinidia polygama, ohne Zusätze. <strong>Nettofüllmenge:</strong> [OFFEN] g. <strong>Maße:</strong> [OFFEN] cm lang, [OFFEN] mm dick. <strong>Erntejahr:</strong> [OFFEN]. <strong>Herkunft:</strong> [OFFEN] (Anbauland).</p><p><strong>Verantwortlicher Futtermittelunternehmer:</strong> Benjamin Nino Zänker, Hindenburgdamm 135, 12203 Berlin, Deutschland. Mindesthaltbarkeitsdatum und Chargennummer stehen auf dem Beutel.</p>",
+                "t3": "Wie du sie gibst",
+                "i3": "<p>Ein Stäbchen auf den Boden legen, dorthin, wo deine Katze ohnehin liegt. Die einen kauen darauf herum, die anderen reiben die Wange daran oder wickeln sich im Liegen darum. Beides kommt vor. Ist die Oberfläche abgekaut, kannst du sie mit dem Fingernagel kurz anrauen, dann riecht sie wieder frisch.</p><p><strong>Nur unter Aufsicht.</strong> Ein Zweig, an dem lange gekaut wird, franst an den Enden aus und kann splittern; ausgefranste Stäbchen wirfst du weg, statt sie zurück in den Beutel zu legen. Das gilt besonders für Katzen, die Fäden und Fasern verschlucken.</p><p><strong>Wir werben mit dem Geruch.</strong> Zu Zähnen, Zahnbelag und Zahnstein sagen wir nichts: Dafür haben wir keinen Nachweis, und ein getrockneter Zweig ist kein Zahnpflegemittel.</p><p>Ob deine Katze auf Matatabi anspricht, lässt sich vorher nicht sagen. Es gibt Katzen, die daran vorbeigehen, und wir behaupten dir nichts anderes.</p>",
+                "t4": "Aufbewahrung und Haltbarkeit",
+                "i4": "<p>Trocken, dunkel und verschlossen aufbewahren, am besten im Originalbeutel. Feuchtigkeit ist das Hauptproblem: Nasse Zweige schimmeln, und verschimmelte Stäbchen gehören in den Müll. Deshalb werden die Stäbchen nicht gewaschen, nicht abgespült und nicht eingeweicht; ein Stäbchen, das nass geworden ist, wirfst du weg.</p><p>Lagere den Beutel außer Reichweite, denn Katzen, die einmal wissen, wo er liegt, gehen dort wieder hin.</p><p>Mindesthaltbarkeitsdatum und Chargennummer stehen auf dem Beutel, das Erntejahr ist [OFFEN].</p>",
+                "t5": "Lieferung und Rücknahme",
+                "i5": "<p><strong>Versand nach Deutschland kostenlos</strong>, ohne Mindestbestellwert. Von der Bestellung bis zur Lieferung dauert es 5 bis 8 Tage. Wir versenden nach Deutschland, Österreich und in die Schweiz.</p><p><strong>45 Tage Rücknahme</strong> — sauber, trocken, vollständig und unbeschädigt zurück, ohne Angabe von Gründen. Nicht zurückgenommen werden können Artikel mit Flecken oder Gerüchen sowie beschädigte Artikel. Dein Widerrufsrecht bleibt davon unberührt: 30 Tage, ohne Bedingungen.</p><p>Mit Gerüchen sind fremde Gerüche wie Rauch oder Reinigungsmittel gemeint, der Eigengeruch der Zweige ist kein Rücknahmegrund. Angekaute Stäbchen kommen nicht zurück.</p><p>Die Einzelheiten stehen in unserer <a href=\"/policies/refund-policy\">Widerrufsbelehrung</a>.</p>"
+              },
+              "blocks": {}
+            },
+            "preis": {
+              "type": "price",
+              "settings": {
+                "show_sale_price_first": true,
+                "show_installments": false,
+                "show_tax_info": false,
+                "width": "100%",
+                "alignment": "left",
+                "font": "var(--font-body--family)",
+                "font_size": "1.75rem",
+                "line_height": "normal",
+                "letter_spacing": "normal",
+                "case": "none",
+                "padding-block-start": 0,
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
+              }
+            }
+          },
+          "block_order": [
+            "group_icgrde",
+            "preis",
+            "kk_kopf",
+            "variant_picker_R3rGDr",
+            "buy_buttons_eYQEYi",
+            "kk_zahlung",
+            "kk_details"
+          ]
+        }
+      },
+      "block_order": [
+        "disclosures_g9mWze"
+      ],
+      "settings": {
+        "content_width": "content-center-aligned",
+        "desktop_media_position": "left",
+        "equal_columns": false,
+        "limit_details_width": false,
+        "gap": 40,
+        "enable_sticky_add_to_cart": true,
+        "background_color": "{{ settings.color_palette.background }}",
+        "padding-block-start": 0,
+        "padding-block-end": 0
+      }
+    },
+    "kk_faq": {
+      "type": "objection-faq",
+      "blocks": {
+        "q1": {
+          "type": "qa",
+          "settings": {
+            "question": "Ist das Katzenminze?",
+            "answer": "<p>Nein. Katzenminze ist Nepeta cataria. Hier liegt Actinidia polygama im Beutel, auf Deutsch Silberwein oder japanischer Strahlengriffel, eine andere Pflanze mit einem eigenen Duftstoff. Wenn deine Katze auf Katzenminze nicht angesprochen hat, sagt das über Matatabi nichts aus, und umgekehrt genauso wenig.</p>"
+          }
+        },
+        "q2": {
+          "type": "qa",
+          "settings": {
+            "question": "Meine Katze reagiert überhaupt nicht. Woran liegt das?",
+            "answer": "<p>Das kommt vor, und wir können dir vorher nicht sagen, ob deine Katze dazugehört. Zwei Dinge kannst du probieren: die Oberfläche mit dem Fingernagel kurz anrauen, damit sie wieder frisch riecht, und das Stäbchen dorthin legen, wo deine Katze ohnehin liegt, statt es ihr hinzuhalten. Geht sie dann immer noch nicht hin, spricht sie eben nicht darauf an; vorhersagen lässt sich das nicht, und wir behaupten es auch nicht.</p>"
+          }
+        },
+        "q3": {
+          "type": "qa",
+          "settings": {
+            "question": "Wie oft darf sie daran kauen?",
+            "answer": "<p>Dazu gibt es keine feste Regel, die wir dir guten Gewissens nennen könnten. Üblich ist, ein Stäbchen zu geben und es danach wieder einzusammeln, statt es dauerhaft liegen zu lassen. Ein Stäbchen ersetzt weder eine Mahlzeit noch Wasser, frisches Wasser muss immer verfügbar sein. Bei Katzen mit bekannten Zahn-, Kau- oder Magen-Darm-Problemen frag vorher in deiner Tierarztpraxis nach.</p>"
+          }
+        },
+        "q4": {
+          "type": "qa",
+          "settings": {
+            "question": "Können abgekaute Stäbchen gefährlich werden?",
+            "answer": "<p>Ein Zweig, an dem lange gekaut wird, franst an den Enden aus und kann splittern. Deshalb gibst du die Stäbchen nur unter Aufsicht und wirfst ausgefranste Stücke weg, statt sie weiter liegen zu lassen. Das gilt besonders für Katzen, die Fasern und Fäden verschlucken. Ein Kinderspielzeug ist es ebenfalls nicht, der Beutel gehört für Kinder unzugänglich aufbewahrt.</p>"
+          }
+        },
+        "q5": {
+          "type": "qa",
+          "settings": {
+            "question": "Wie lange dauert die Lieferung?",
+            "answer": "<p>5 bis 8 Tage nach dem Kauf. Versand nach Deutschland, Österreich und in die Schweiz ist kostenlos, ohne Mindestbestellwert; ins Ausland versenden wir nicht.</p>"
+          }
+        },
+        "q6": {
+          "type": "qa",
+          "settings": {
+            "question": "Was, wenn es nicht passt?",
+            "answer": "<p>45 Tage Rücknahme — sauber, trocken, vollständig und unbeschädigt zurück, ohne Angabe von Gründen. Nicht zurückgenommen werden können Artikel mit Flecken oder Gerüchen sowie beschädigte Artikel. Dein Widerrufsrecht bleibt davon unberührt: 30 Tage, ohne Bedingungen. Die Einzelheiten stehen in unserer Widerrufsbelehrung.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "q1",
+        "q2",
+        "q3",
+        "q4",
+        "q5",
+        "q6"
+      ],
+      "settings": {
+        "eyebrow": "Bevor du fragst",
+        "heading": "Häufige Fragen",
+        "open_first": false,
+        "background_color": "#f2f5f1",
+        "text_color": "#1a1917",
+        "accent_color": "#2f5e48"
+      }
+    },
+    "kk_trust": {
+      "type": "trust-strip",
+      "blocks": {
+        "g0": {
+          "type": "siegel",
+          "settings": {
+            "label": "Versand kostenlos",
+            "detail": "Nach Deutschland ohne Mindestbestellwert, 5 bis 8 Tage"
+          }
+        },
+        "g3": {
+          "type": "siegel",
+          "settings": {
+            "label": "45 Tage Rückgabe",
+            "detail": "Sauber, vollständig und unbeschädigt zurück — ohne Angabe von Gründen. Gesetzliches Widerrufsrecht bleibt unberührt."
+          }
+        },
+        "g4": {
+          "type": "siegel",
+          "settings": {
+            "label": "PayPal und Klarna",
+            "detail": "Bei Zahlung darüber gelten zusätzlich deren eigene Käuferschutzbedingungen"
+          }
+        },
+        "gpsr": {
+          "type": "hersteller",
+          "settings": {
+            "titel": "Hersteller und Produktsicherheit",
+            "inhalt": "<p><strong>Verantwortliche Person in der EU und Importeur:</strong> Benjamin Nino Zänker, Hindenburgdamm 135, 12203 Berlin, Deutschland · support@fokuwa.de</p><p><strong>Hersteller:</strong> [OFFEN: Name und vollständige Anschrift beim Lieferanten erfragen]</p><p><strong>Produktart:</strong> Kauartikel für Katzen aus getrockneten Zweigen. <strong>Modellbezeichnung:</strong> MT01 (Ausführung MT01-20). <strong>Botanische Art:</strong> Actinidia polygama (Matatabi, Silberwein, japanischer Strahlengriffel). <strong>Zusammensetzung:</strong> getrocknete Zweigstücke von Actinidia polygama, ohne Zusätze.</p><p><strong>Kennzeichnung:</strong> Bezeichnung Matatabi-Kaustäbchen für Katzen · Nettofüllmenge [OFFEN] g · Grundpreis [OFFEN] € je Kilogramm · Erntejahr [OFFEN] · Herkunft [OFFEN] (Anbauland) · verantwortlicher Futtermittelunternehmer Benjamin Nino Zänker, Hindenburgdamm 135, 12203 Berlin, Deutschland. Mindesthaltbarkeitsdatum und Chargennummer stehen auf dem Beutel.</p><p><strong>Sicherheitshinweise:</strong> Kein Kinderspielzeug, für Kinder unzugänglich aufbewahren. Nicht für den menschlichen Verzehr. Nur unter Aufsicht geben; ausgefranste oder splitternde Stäbchen sofort entfernen und entsorgen, besonders bei Katzen, die Fasern oder Fäden verschlucken. Kein Alleinfuttermittel und kein Ersatz für Futter oder Wasser, frisches Wasser muss immer verfügbar sein. Bei bekannten Zahn-, Kau- oder Magen-Darm-Problemen vor der Gabe die Tierarztpraxis fragen. Trocken und verschlossen lagern, feucht gewordene Stäbchen wegwerfen.</p><p><strong>Abbildungen:</strong> [OFFEN: noch keine Bilder vorhanden. Kennzeichnung nach AI Act Art. 50 nachtragen, sobald welche hochgeladen sind.]</p>"
+          }
+        }
+      },
+      "block_order": [
+        "g0",
+        "g3",
+        "g4",
+        "gpsr"
+      ],
+      "settings": {
+        "show_timeline": false,
+        "timeline_heading": "",
+        "show_payments": false,
+        "payment_label": "Zahlung",
+        "background_color": "#e9f0ea",
+        "text_color": "#1a1917",
+        "accent_color": "#2f5e48"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "kk_faq",
+    "kk_trust"
+  ]
+}

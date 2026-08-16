@@ -1,0 +1,15 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": { "type": "ordvik-produkte", "settings": { "produkte": ["ordvik-aroma-stick", "ordvik-aroma-stick-2er-set", "ordvik-aromakerne", "ordvik-aromakerne-3er-set", "ordvik-aromakerne-5er-set"], "spalten": 3, "ton": "creme", "auge": "Shop", "titel": "Alles von Ordvik", "titel_akzent": "", "text": "", "link_text": "", "link_link": "", "oben": 72, "unten": 112 } }
+  },
+  "order": ["main"]
+}

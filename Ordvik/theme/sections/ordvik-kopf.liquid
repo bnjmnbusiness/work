@@ -1,0 +1,84 @@
+{%- liquid
+  assign menue = section.settings.menue
+-%}
+<header class="ok-kopf">
+  <div class="ok-wrap ok-kopf__innen">
+    <div class="ok-kopf__links">
+      <button type="button" class="ok-iconbtn ok-burger" data-ok-oeffne="ok-menue" aria-controls="ok-menue" aria-label="Menü öffnen">{% render 'ordvik-icon', name: 'menue' %}</button>
+    </div>
+    <a class="ok-logo" href="{{ routes.root_url }}" aria-label="ORDVIK Startseite">
+      {%- if section.settings.logo != blank -%}
+        {{ section.settings.logo | image_url: width: 400 | image_tag: alt: 'ORDVIK', loading: 'eager' }}
+      {%- else -%}
+        {{ section.settings.logo_text | default: 'ORDVIK' }}
+      {%- endif -%}
+    </a>
+    <nav class="ok-nav" aria-label="Hauptmenü">
+      {%- for link in menue.links -%}
+        <a href="{{ link.url }}"{% if link.current %} aria-current="page"{% endif %}>{{ link.title }}</a>
+      {%- endfor -%}
+    </nav>
+    <div class="ok-kopf__rechts">
+      <a class="ok-iconbtn ok-nur-desktop" href="{{ routes.account_url }}" aria-label="Kundenkonto">{% render 'ordvik-icon', name: 'konto' %}</a>
+      <a class="ok-iconbtn" href="{{ routes.cart_url }}" data-ok-oeffne="ok-korb" aria-label="Warenkorb öffnen">
+        {% render 'ordvik-icon', name: 'tasche' %}
+        <span class="ok-zahl" data-ok-zahl{% if cart.item_count == 0 %} data-leer{% endif %}>{{ cart.item_count }}</span>
+      </a>
+    </div>
+  </div>
+</header>
+
+<dialog id="ok-menue" class="ok-leiste ok-leiste--links" aria-label="Menü">
+  <div class="ok-leiste__panel">
+    <div class="ok-leiste__kopf">
+      <span class="ok-leiste__titel">Menü</span>
+      <button type="button" class="ok-iconbtn" data-ok-schliesse="ok-menue" aria-label="Menü schließen">{% render 'ordvik-icon', name: 'kreuz' %}</button>
+    </div>
+    <div class="ok-leiste__koerper">
+      <nav class="ok-menue__liste" aria-label="Hauptmenü mobil">
+        {%- for link in menue.links -%}
+          <a href="{{ link.url }}">{{ link.title }}{% render 'ordvik-icon', name: 'pfeil', groesse: 22 %}</a>
+        {%- endfor -%}
+      </nav>
+      <div class="ok-menue__fuss">
+        {%- if section.settings.cta_text != blank -%}
+          <a class="ok-btn ok-btn--breit" href="{{ section.settings.cta_link | default: routes.all_products_collection_url }}">{{ section.settings.cta_text }}</a>
+        {%- endif -%}
+        <a class="ok-link" href="{{ routes.account_url }}">Kundenkonto</a>
+      </div>
+    </div>
+  </div>
+</dialog>
+
+{%- if section.settings.geschenk_aktiv and section.settings.geschenk_produkt != blank -%}
+<script>
+  window.ordvikGeschenk = {
+    aktiv: true,
+    variante: {{ section.settings.geschenk_produkt.selected_or_first_available_variant.id | json }},
+    typ: {{ section.settings.geschenk_typ | json }},
+    textDrin: {{ section.settings.geschenk_text_drin | json }},
+    textFehlt: {{ section.settings.geschenk_text_fehlt | json }}
+  };
+</script>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Ordvik Kopf",
+  "tag": "div",
+  "enabled_on": { "groups": ["header"] },
+  "settings": [
+    { "type": "link_list", "id": "menue", "label": "Menü", "default": "main-menu" },
+    { "type": "text", "id": "logo_text", "label": "Logo als Text", "default": "ORDVIK" },
+    { "type": "image_picker", "id": "logo", "label": "Logo als Bild, ersetzt den Text" },
+    { "type": "text", "id": "cta_text", "label": "Knopf im Handymenü", "default": "Zum Aroma-Stick" },
+    { "type": "url", "id": "cta_link", "label": "Ziel des Knopfes" },
+    { "type": "header", "content": "Gratiszugabe im Warenkorb" },
+    { "type": "checkbox", "id": "geschenk_aktiv", "label": "Zugabe aktiv", "default": true },
+    { "type": "product", "id": "geschenk_produkt", "label": "Produkt zu 0 Euro" },
+    { "type": "text", "id": "geschenk_typ", "label": "Bedingung: Produkttyp im Warenkorb", "default": "Aroma-Stick" },
+    { "type": "text", "id": "geschenk_text_drin", "label": "Hinweis, wenn Zugabe drin ist", "default": "Herbstgeschenk: Zimt-Kerne liegen gratis bei." },
+    { "type": "text", "id": "geschenk_text_fehlt", "label": "Hinweis, solange kein Stick drin ist", "default": "Zu jedem Aroma-Stick gibt es im Herbst einen Beutel Zimt-Kerne gratis." }
+  ]
+}
+{% endschema %}

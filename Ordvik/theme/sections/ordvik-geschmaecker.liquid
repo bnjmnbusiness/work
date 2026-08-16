@@ -1,0 +1,57 @@
+{%- liquid
+  assign s = section.settings
+  assign p = s.produkt
+  assign anzahl = 0
+  for v in p.variants
+    if v.available
+      assign anzahl = anzahl | plus: 1
+    endif
+  endfor
+-%}
+<section class="ok-sec ok-ton-{{ s.ton }}" {% render 'ordvik-abstand', oben: s.oben, unten: s.unten %}>
+  <div class="ok-wrap">
+    <div class="ok-kopfzeile">
+      <div>
+        {%- if s.auge != blank -%}<p class="ok-auge">{{ s.auge }}</p>{%- endif -%}
+        <h2 class="ok-d2">{{ s.titel }}{% if s.titel_akzent != blank %} <span class="ok-akzent ok-block">{{ s.titel_akzent }}</span>{% endif %}</h2>
+        {%- if s.text != blank -%}<p class="ok-lead">{{ s.text }}</p>{%- endif -%}
+      </div>
+      {%- if s.knopf_text != blank and p != blank -%}<a class="ok-btn ok-btn--linie" href="{{ s.knopf_link | default: p.url }}">{{ s.knopf_text }}</a>{%- endif -%}
+    </div>
+    {%- if p != blank -%}
+    <div class="ok-sorten" style="--ok-spalten: {{ anzahl | at_least: 1 | at_most: 6 }};">
+      {%- for v in p.variants -%}
+        {%- unless v.available -%}{%- continue -%}{%- endunless -%}
+        <a class="ok-sorte" href="{{ v.url }}" style="--ok-sorte: {{ v.metafields.ordvik.farbe.value | default: '#EBDFCC' }};">
+          <div class="ok-sorte__bild">
+            {%- if v.image -%}{{ v.image | image_url: width: 600 | image_tag: loading: 'lazy', sizes: '(min-width: 990px) 20vw, 72vw', widths: '300, 450, 600', alt: v.title }}{%- endif -%}
+          </div>
+          <p class="ok-sorte__name">{{ v.title }}</p>
+          {%- if v.metafields.ordvik.profil != blank -%}<p class="ok-sorte__profil">{{ v.metafields.ordvik.profil.value }}</p>{%- endif -%}
+        </a>
+      {%- endfor -%}
+    </div>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Ordvik Geschmäcker",
+  "settings": [
+    { "type": "product", "id": "produkt", "label": "Produkt mit den Geschmacksvarianten" },
+    { "type": "paragraph", "content": "Es erscheinen nur lieferbare Varianten. Farbe und Profil kommen aus den Varianten-Metafeldern ordvik.farbe und ordvik.profil." },
+    { "type": "select", "id": "ton", "label": "Farbe", "default": "creme", "options": [
+      { "value": "creme", "label": "Creme" }, { "value": "papier", "label": "Papier" }, { "value": "sand", "label": "Sand" } ] },
+    { "type": "text", "id": "auge", "label": "Kleine Zeile oben" },
+    { "type": "text", "id": "titel", "label": "Überschrift, groß" },
+    { "type": "text", "id": "titel_akzent", "label": "Überschrift, kursiv" },
+    { "type": "textarea", "id": "text", "label": "Text" },
+    { "type": "text", "id": "knopf_text", "label": "Knopf" },
+    { "type": "url", "id": "knopf_link", "label": "Knopfziel" },
+    { "type": "range", "id": "oben", "label": "Abstand oben", "min": 0, "max": 160, "step": 8, "unit": "px", "default": 112 },
+    { "type": "range", "id": "unten", "label": "Abstand unten", "min": 0, "max": 160, "step": 8, "unit": "px", "default": 112 }
+  ],
+  "presets": [{ "name": "Ordvik Geschmäcker" }]
+}
+{% endschema %}

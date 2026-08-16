@@ -1,0 +1,239 @@
+{%- comment -%} Tempo 24.09.2026: CSS/JS dieser Datei steht in ihrer Ausgabe statt im globalen Buendel. {%- endcomment -%}
+{%- comment -%}
+  Aktionsbanner auf der Startseite (v30b, 18.09.2026), wie „HERBST SPECIAL" in der Vorlage:
+  Foto ueber die Innenbreite, grosse weisse Ueberschrift in Versalien, weisser Kasten mit
+  dem Satz, links eine runde weisse Marke mit Pfeil („bis zu 30 € gespart"), Knopf.
+  Rendert nur bis `ende` (Liquid), danach faellt der Abschnitt weg wie die Leiste im Kopf.
+{%- endcomment -%}
+{%- liquid
+  assign ende_roh = section.settings.ende | strip
+  assign ende_ts = 0
+  if ende_roh != blank
+    assign ende_ts = ende_roh | date: '%s' | plus: 0
+  endif
+  assign jetzt_ts = 'now' | date: '%s' | plus: 0
+  assign aktiv = true
+  if ende_ts > 0 and ende_ts <= jetzt_ts
+    assign aktiv = false
+  endif
+-%}
+{%- if aktiv and section.settings.titel != blank -%}
+<section class="kkab" style="--kkab-schleier: {{ section.settings.schleier | divided_by: 100.0 }}; --kkab-fokus: {{ section.settings.fokus | default: 'center' }};">
+  <div class="kk-innen">
+    <a class="kkab__flaeche" href="{{ section.settings.cta_link | default: '/collections/shop' }}">
+      <div class="kkab__bild">
+        {%- if section.settings.bild != blank -%}
+          {{ section.settings.bild | image_url: width: 2000 | image_tag: loading: 'lazy', widths: '800, 1200, 1600, 2000', sizes: '(max-width: 1340px) 100vw, 1300px', alt: section.settings.bild_alt }}
+        {%- elsif section.settings.bild_url != blank -%}
+          <img src="{{ section.settings.bild_url }}" alt="{{ section.settings.bild_alt | escape }}" loading="lazy" width="2000" height="2000">
+        {%- endif -%}
+      </div>
+      <div class="kkab__innen">
+        <div class="kkab__marke" aria-hidden="true">
+          <span class="kkab__marke-gross">{{ section.settings.marke_zeile1 }}</span>
+          <span class="kkab__marke-klein">{{ section.settings.marke_zeile2 }}</span>
+          <svg class="kkab__pfeil" viewBox="0 0 60 60"><path d="M8 6c6 18 18 30 38 40M40 36l7 11-13 2" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <div class="kkab__text">
+          {%- comment -%} Kicker und Versalzeile auf einer dunklen Glasplatte: auf dem hellen Seil war die weisse Schrift sonst unlesbar (gemessen 18.09.2026 mit drei Fotos) {%- endcomment -%}
+          <div class="kkab__kopf">
+            {%- if section.settings.kicker != blank -%}<p class="kkab__kicker">{{ section.settings.kicker }}</p>{%- endif -%}
+            <h2 class="kkab__titel">{{ section.settings.titel }}</h2>
+          </div>
+          {%- if section.settings.text != blank -%}
+            <div class="kkab__kasten">{{ section.settings.text }}</div>
+          {%- endif -%}
+          {%- if section.settings.cta_label != blank -%}
+            <span class="kk-knopf kkab__knopf">{{ section.settings.cta_label }}</span>
+          {%- endif -%}
+        </div>
+      </div>
+    </a>
+  </div>
+</section>
+{%- endif -%}
+
+<style>{% raw %}
+  .kkab {
+    padding-block: 1.25rem;
+    font-family: var(--kk-schrift, inherit);
+  }
+
+  .kkab__flaeche {
+    position: relative;
+    display: block;
+    min-block-size: 26rem;
+    border-radius: var(--kk-radius-gross, 12px);
+    overflow: hidden;
+    color: #fff;
+    text-decoration: none;
+    background: var(--kk-flaeche, #eff3ee);
+  }
+
+  .kkab__bild {
+    position: absolute;
+    inset: 0;
+  }
+
+  .kkab__bild img {
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: cover;
+    object-position: var(--kkab-fokus, center);
+    display: block;
+  }
+
+  .kkab__bild::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    /* Unter Marke und Text (linke drei Viertel) dunkler, rechts bleibt das Foto offen:
+       die weisse Versalzeile stand sonst auf dem Katzengesicht (gemessen 18.09.2026). */
+    background: linear-gradient(90deg, rgba(26, 25, 23, calc(var(--kkab-schleier, 0.35) + 0.2)) 0%, rgba(26, 25, 23, calc(var(--kkab-schleier, 0.35) + 0.25)) 40%, rgba(26, 25, 23, calc(var(--kkab-schleier, 0.35) + 0.15)) 70%, rgba(26, 25, 23, calc(var(--kkab-schleier, 0.35) * 0.5)) 100%);
+  }
+
+  .kkab__innen {
+    position: relative;
+    display: grid;
+    grid-template-columns: 15rem minmax(0, 1fr);
+    gap: 2rem;
+    align-items: center;
+    min-block-size: 26rem;
+    padding: 2.5rem 3rem;
+  }
+
+  .kkab__marke {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    inline-size: 12rem;
+    block-size: 12rem;
+    border-radius: 50%;
+    background: #fff;
+    color: var(--kk-text);
+    text-align: center;
+    box-shadow: 0 14px 40px rgba(26, 25, 23, 0.25);
+  }
+
+  .kkab__marke-gross {
+    font-size: 2.25rem;
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -0.01em;
+  }
+
+  .kkab__marke-klein {
+    margin-block-start: 0.35rem;
+    font-size: 1.05rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+
+  .kkab__pfeil {
+    position: absolute;
+    inset-inline-end: -2.6rem;
+    inset-block-end: -2rem;
+    inline-size: 3.5rem;
+    block-size: 3.5rem;
+  }
+
+  .kkab__text {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+    max-inline-size: 36rem;
+  }
+
+  .kkab__kopf {
+    display: inline-flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    padding: 0.9rem 1.25rem 1rem;
+    border-radius: var(--kk-radius, 6px);
+    background: rgba(26, 25, 23, 0.58);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+  }
+
+  .kkab__kicker {
+    margin: 0;
+    color: #fff;
+    font-size: 0.875rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+
+  .kkab__titel {
+    margin: 0;
+    color: #fff; /* die allgemeine h2-Regel setzt sonst Schwarz */
+    font-size: clamp(2.25rem, 4.8vw, 4rem);
+    font-weight: 800;
+    line-height: 0.95;
+    letter-spacing: -0.02em;
+    text-transform: uppercase;
+    text-shadow: 0 2px 8px rgba(26, 25, 23, 0.35);
+  }
+
+  .kkab__kasten {
+    padding: 1rem 1.4rem;
+    border-radius: var(--kk-radius, 6px);
+    background: #fff;
+    color: var(--kk-text);
+    font-size: 1.125rem;
+    line-height: 1.45;
+  }
+
+  .kkab__kasten p { margin: 0; }
+  .kkab__kasten strong { font-weight: 700; }
+
+  .kkab__knopf { margin-block-start: 0.25rem; }
+
+  @media screen and (max-width: 989px) {
+    .kkab__innen { grid-template-columns: 11rem minmax(0, 1fr); padding: 2rem; gap: 1.25rem; }
+    .kkab__marke { inline-size: 9.5rem; block-size: 9.5rem; }
+    .kkab__marke-gross { font-size: 1.75rem; }
+    .kkab__marke-klein { font-size: 0.85rem; }
+  }
+
+  @media screen and (max-width: 749px) {
+    .kkab__bild::after { background: linear-gradient(180deg, rgba(26, 25, 23, calc(var(--kkab-schleier, 0.35) + 0.1)) 0%, rgba(26, 25, 23, calc(var(--kkab-schleier, 0.35) + 0.3)) 100%); }
+    .kkab { padding-block: 0.5rem; }
+    .kkab__flaeche { min-block-size: 0; }
+    .kkab__innen { grid-template-columns: 1fr; min-block-size: 0; padding: 1.5rem 1.25rem 1.5rem; gap: 1rem; }
+    /* Am Handy sitzt die Marke rechts oben, der Pfeil zeigt nach links unten auf den Text */
+    .kkab__marke { inline-size: 7.5rem; block-size: 7.5rem; justify-self: end; margin-inline-end: 0.25rem; }
+    .kkab__pfeil { inset-inline-start: -2.6rem; inset-inline-end: auto; inset-block-end: -1.2rem; inline-size: 3rem; block-size: 3rem; transform: scaleX(-1); }
+    .kkab__kopf { padding: 0.75rem 1rem 0.85rem; }
+    .kkab__titel { font-size: 2rem; }
+    .kkab__kasten { font-size: 1rem; }
+    .kkab__knopf { inline-size: 100%; text-align: center; }
+  }
+{% endraw %}</style>
+
+{% schema %}
+{
+  "name": "Aktionsbanner (Fokuwa)",
+  "tag": "section",
+  "settings": [
+    { "type": "image_picker", "id": "bild", "label": "Foto" },
+    { "type": "text", "id": "bild_url", "label": "Foto als Adresse (Rückfall)" },
+    { "type": "text", "id": "bild_alt", "label": "Bildbeschreibung" },
+    { "type": "text", "id": "fokus", "label": "Bildausschnitt (object-position)", "default": "center" },
+    { "type": "range", "id": "schleier", "label": "Abdunkeln (%)", "min": 0, "max": 70, "step": 5, "default": 35 },
+    { "type": "text", "id": "kicker", "label": "Kicker", "default": "Nur bis zum 30. September" },
+    { "type": "text", "id": "titel", "label": "Überschrift", "default": "Herbst-Sale" },
+    { "type": "richtext", "id": "text", "label": "Satz im weißen Kasten", "default": "<p>Zum ersten Geburtstag ist <strong>jeder Korb 30 € günstiger</strong>, nur bis zum 30. September.</p>" },
+    { "type": "text", "id": "marke_zeile1", "label": "Runde Marke, Zeile 1", "default": "30 €" },
+    { "type": "text", "id": "marke_zeile2", "label": "Runde Marke, Zeile 2", "default": "günstiger" },
+    { "type": "text", "id": "cta_label", "label": "Knopf", "default": "Zum Herbst-Sale" },
+    { "type": "url", "id": "cta_link", "label": "Ziel" },
+    { "type": "text", "id": "ende", "label": "Ende (z. B. 2026-10-01T00:00:00+02:00), danach ist der Banner weg", "info": "Format ISO 8601 mit Zeitzone." }
+  ],
+  "presets": [{ "name": "Aktionsbanner (Fokuwa)" }]
+}
+{% endschema %}

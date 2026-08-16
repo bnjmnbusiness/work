@@ -1,0 +1,41 @@
+{
+  "type": "header",
+  "name": "Kopfbereich",
+  "sections": {
+    "ankuendigung": {
+      "type": "ordvik-ankuendigung",
+      "blocks": {
+        "a1": {
+          "type": "text",
+          "settings": {
+            "text": "<strong>Herbstgeschenk:</strong> Zimt-Kerne gratis zum Stick"
+          }
+        }
+      },
+      "block_order": [
+        "a1"
+      ],
+      "settings": {
+        "ausblenden": "lp-angebot"
+      }
+    },
+    "kopf": {
+      "type": "ordvik-kopf",
+      "settings": {
+        "menue": "main-menu",
+        "logo_text": "ORDVIK",
+        "cta_text": "Zum Aroma-Stick",
+        "cta_link": "shopify://products/ordvik-aroma-stick",
+        "geschenk_aktiv": true,
+        "geschenk_produkt": "ordvik-aromakerne-zimt-herbstgeschenk",
+        "geschenk_typ": "Aroma-Stick",
+        "geschenk_text_drin": "Herbstgeschenk: Zimt-Kerne liegen gratis bei.",
+        "geschenk_text_fehlt": "Zu jedem Aroma-Stick gibt es im Herbst einen Beutel Zimt-Kerne gratis."
+      }
+    }
+  },
+  "order": [
+    "ankuendigung",
+    "kopf"
+  ]
+}

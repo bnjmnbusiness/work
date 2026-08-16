@@ -1,0 +1,55 @@
+{%- comment -%}
+  ↪️ Weiterleitung für Produkte ohne eigene Seite (25.09.2026).
+  Benjamin: „Wenn ich im Warenkorb den Upsell hinzufüge, dann das Produkt öffne, komme ich auf eine falsche
+  Produktseite.“ Die versteckten Angebots- und Geschenkprodukte liefen über die alte Standardvorlage
+  (alte Korbseite mit „1 Korb + 1 Gratis“). templates/product.json zeigt deshalb keine Seite mehr, sondern
+  schickt sofort zum passenden Hauptprodukt, mit derselben Variante (gleicher Variantentitel).
+  ⚠️ Ein neues echtes Produkt braucht eine eigene Vorlage (wie product.st-pet.json), sonst landet es hier.
+{%- endcomment -%}
+{%- liquid
+  assign ziel_handle = ''
+  case product.handle
+    when 'instinkt-fummelbrett-angebot-matte', 'geschenk-fummelbrett-zur-bestellung'
+      assign ziel_handle = 'instinkt-fummelbrett-holz'
+    when 'instinkt-matte-angebot-fummelbrett', 'geschenk-matte-zur-bestellung', 'instinkt-matte-im-jubilaeums-set'
+      assign ziel_handle = 'instinkt-matte-baumwollseil'
+    when 'katzenkorb-angebot-warenkorb'
+      assign ziel_handle = 'katzenkorb-naturgeflecht'
+  endcase
+  # 💶 Folgeprodukte der Staffel (…-zweiter, …-dritter; Matte …-zweite, …-dritte) gehören zu ihrem Hauptprodukt
+  if ziel_handle == blank
+    assign ohne_folge = product.handle | remove: '-zweiter' | remove: '-dritter' | remove: '-zweite' | remove: '-dritte'
+    if ohne_folge != product.handle
+      assign ziel_handle = ohne_folge
+    endif
+  endif
+
+  assign ziel = routes.all_products_collection_url
+  assign ziel_name = 'Unsere Produkte'
+  if ziel_handle != blank
+    assign haupt = all_products[ziel_handle]
+    if haupt.url != blank
+      assign ziel = haupt.url
+      assign ziel_name = haupt.title | split: ':' | first | strip
+      assign v = product.selected_or_first_available_variant
+      for hv in haupt.variants
+        if hv.title == v.title
+          assign ziel = hv.url
+          break
+        endif
+      endfor
+    endif
+  endif
+-%}
+<script>window.location.replace({{ ziel | json }});</script>
+<div class="kk-innen" style="padding:96px 20px;text-align:center;font-family:var(--kk-schrift, sans-serif)">
+  <p style="margin:0 0 20px">Einen Moment, es geht weiter zu {{ ziel_name }}.</p>
+  <a href="{{ ziel }}" style="display:inline-block;padding:14px 26px;border-radius:10px;background:var(--kk-gruen, #2f5e48);color:#fff;text-decoration:none;font-weight:700">Weiter zu {{ ziel_name }}</a>
+</div>
+
+{% schema %}
+{
+  "name": "Weiterleitung",
+  "settings": []
+}
+{% endschema %}

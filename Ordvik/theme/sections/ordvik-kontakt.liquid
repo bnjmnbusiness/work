@@ -1,0 +1,30 @@
+{%- assign s = section.settings -%}
+<section class="ok-sec ok-ton-creme" {% render 'ordvik-abstand', oben: 80, unten: 112 %}>
+  <div class="ok-wrap" style="max-width: 780px;">
+    <p class="ok-auge">Kontakt</p>
+    <h1 class="ok-d2">{{ s.titel }}{% if s.titel_akzent != blank %} <span class="ok-akzent ok-block">{{ s.titel_akzent }}</span>{% endif %}</h1>
+    {%- if s.text != blank -%}<div class="ok-lead">{{ s.text }}</div>{%- endif -%}
+    {%- form 'contact', class: 'ok-formular' -%}
+      {%- if form.posted_successfully? -%}<p class="ok-meldung" role="status">Danke, deine Nachricht ist angekommen. Wir melden uns.</p>{%- endif -%}
+      {%- if form.errors -%}<p class="ok-meldung" role="alert">{{ form.errors | default_errors }}</p>{%- endif -%}
+      <label>Name<input class="ok-feld" type="text" name="contact[name]" autocomplete="name" value="{{ form.name }}"></label>
+      <label>E-Mail<input class="ok-feld" type="email" name="contact[email]" autocomplete="email" required value="{{ form.email }}"></label>
+      <label>Nachricht<textarea class="ok-feld" name="contact[body]" required>{{ form.body }}</textarea></label>
+      <p class="ok-klein">Wir verwenden deine Angaben nur, um dir zu antworten. Mehr dazu in der {% if shop.privacy_policy.url %}<a href="{{ shop.privacy_policy.url }}">Datenschutzerklärung</a>{% else %}Datenschutzerklärung{% endif %}.</p>
+      <div><button class="ok-btn" type="submit">Nachricht senden</button></div>
+    {%- endform -%}
+    {%- if s.mail != blank -%}<p class="ok-klein ok-abstand-oben">Oder direkt per Mail: <a href="mailto:{{ s.mail }}">{{ s.mail }}</a></p>{%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Ordvik Kontakt",
+  "settings": [
+    { "type": "text", "id": "titel", "label": "Überschrift, groß", "default": "Schreib uns." },
+    { "type": "text", "id": "titel_akzent", "label": "Überschrift, kursiv", "default": "Wir antworten selbst." },
+    { "type": "richtext", "id": "text", "label": "Text" },
+    { "type": "text", "id": "mail", "label": "E-Mail-Adresse zum Anzeigen", "default": "support@ordvik.de" }
+  ]
+}
+{% endschema %}

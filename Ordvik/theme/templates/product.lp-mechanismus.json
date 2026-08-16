@@ -1,0 +1,321 @@
+{
+  "sections": {
+    "main": {
+      "type": "ordvik-kaufbox",
+      "blocks": {
+        "a2": {
+          "type": "aufklapper",
+          "settings": {
+            "titel": "Im Karton",
+            "beschreibung": false,
+            "offen": false,
+            "inhalt": "<ul><li>Aroma-Stick im gewählten Holz</li><li>Ein Beutel Aromakerne zum Start</li><li>Reinigungstuch</li><li>Geschenkbox</li></ul>"
+          }
+        },
+        "a3": {
+          "type": "aufklapper",
+          "settings": {
+            "titel": "Material und Pflege",
+            "beschreibung": false,
+            "offen": false,
+            "inhalt": "<p>Holz und Metall. Holz ist ein Naturmaterial: Maserung und Farbton fallen bei jedem Stick etwas anders aus. Zum Reinigen genügt ein trockenes Tuch.</p>"
+          }
+        },
+        "a4": {
+          "type": "aufklapper",
+          "settings": {
+            "titel": "Rückgabe und Garantie",
+            "beschreibung": false,
+            "offen": false,
+            "inhalt": "<p>Du kannst innerhalb von 14 Tagen ohne Angabe von Gründen widerrufen. Zusätzlich gilt unsere Garantie für den Stick. Alles Weitere steht auf der Seite <a href=\"/pages/garantie\">Garantie und Rückgabe</a>.</p>"
+          }
+        },
+        "t1": {
+          "type": "vertrauen",
+          "settings": {
+            "icon": "blatt-aus",
+            "text": "Ohne Nikotin"
+          }
+        },
+        "t2": {
+          "type": "vertrauen",
+          "settings": {
+            "icon": "schild",
+            "text": "30 Tage testen"
+          }
+        },
+        "t3": {
+          "type": "vertrauen",
+          "settings": {
+            "icon": "zyklus",
+            "text": "Kerne einzeln nachkaufbar"
+          }
+        }
+      },
+      "block_order": [
+        "t1",
+        "t2",
+        "t3",
+        "a2",
+        "a3",
+        "a4"
+      ],
+      "settings": {
+        "modus": "stick",
+        "auge": "Das Griff-Prinzip",
+        "unterzeile": "Etwas in der Hand. Ein Zug. Ein Geschmack.",
+        "ausverkauft_zeigen": false,
+        "titel_holz": "Holz wählen",
+        "titel_kerne": "Kerne dazu",
+        "set3": "ordvik-aromakerne-3er-set",
+        "set5": "ordvik-aromakerne-5er-set",
+        "geschenk_text": "",
+        "kerne_produkt": "ordvik-aromakerne",
+        "anzahl": 3,
+        "titel_auswahl": "[n] Geschmäcker wählen",
+        "vorschlag": "Minze, Kaffee, Zitrone",
+        "titel_abo": "Nachschub für die Kerne"
+      }
+    },
+    "prinzip": {
+      "type": "ordvik-ohne",
+      "blocks": {
+        "p1": {
+          "type": "punkt",
+          "settings": {
+            "icon": "hand",
+            "titel": "Etwas in der Hand",
+            "text": "Holz, das warm wird, und ein Mundstück aus Metall. Die Finger haben wieder etwas zu tun."
+          }
+        },
+        "p2": {
+          "type": "punkt",
+          "settings": {
+            "icon": "rauch-aus",
+            "titel": "Ein Zug",
+            "text": "Du ziehst Luft durch den Aromakern, so wie du es kennst. Ohne Rauch, ohne Dampf."
+          }
+        },
+        "p3": {
+          "type": "punkt",
+          "settings": {
+            "icon": "blatt",
+            "titel": "Ein Geschmack",
+            "text": "Minze, Kaffee, Zitrone, Pfirsich oder Blaubeere. Du wechselst, wann du willst."
+          }
+        }
+      },
+      "block_order": [
+        "p1",
+        "p2",
+        "p3"
+      ],
+      "settings": {
+        "ton": "dunkel",
+        "auge": "Warum ein Stick",
+        "titel": "Drei Dinge,",
+        "titel_akzent": "die die Hand vermisst.",
+        "text": "",
+        "oben": 104,
+        "unten": 104
+      }
+    },
+    "schritte": {
+      "type": "ordvik-schritte",
+      "blocks": {
+        "s1": {
+          "type": "schritt",
+          "settings": {
+            "titel": "Kern einsetzen",
+            "text": "Mundstück abziehen, Aromakern hineinlegen, Mundstück wieder aufsetzen."
+          }
+        },
+        "s2": {
+          "type": "schritt",
+          "settings": {
+            "titel": "Ziehen",
+            "text": "Luft durch den Stick ziehen, wie du es kennst. Das ist alles."
+          }
+        },
+        "s3": {
+          "type": "schritt",
+          "settings": {
+            "titel": "Kern wechseln",
+            "text": "Wenn das Aroma nachlässt, kommt der nächste Kern rein. Der Stick bleibt."
+          }
+        }
+      },
+      "block_order": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "settings": {
+        "ton": "creme",
+        "mitte": false,
+        "auge": "So geht's",
+        "titel": "Drei Handgriffe.",
+        "titel_akzent": "Mehr nicht.",
+        "text": "",
+        "oben": 104,
+        "unten": 104
+      }
+    },
+    "vergleich": {
+      "type": "ordvik-vergleich",
+      "blocks": {
+        "v1": {
+          "type": "zeile",
+          "settings": {
+            "merkmal": "Ohne Nikotin",
+            "w1": "nein",
+            "w2": "je nach Liquid",
+            "wir": "ja"
+          }
+        },
+        "v2": {
+          "type": "zeile",
+          "settings": {
+            "merkmal": "Ohne Rauch und Dampf",
+            "w1": "nein",
+            "w2": "nein",
+            "wir": "ja"
+          }
+        },
+        "v3": {
+          "type": "zeile",
+          "settings": {
+            "merkmal": "Ohne Asche und Stummel",
+            "w1": "nein",
+            "w2": "ja",
+            "wir": "ja"
+          }
+        },
+        "v4": {
+          "type": "zeile",
+          "settings": {
+            "merkmal": "Ohne Akku und Laden",
+            "w1": "ja",
+            "w2": "nein",
+            "wir": "ja"
+          }
+        },
+        "v5": {
+          "type": "zeile",
+          "settings": {
+            "merkmal": "Ohne Feuerzeug",
+            "w1": "nein",
+            "w2": "ja",
+            "wir": "ja"
+          }
+        },
+        "v6": {
+          "type": "zeile",
+          "settings": {
+            "merkmal": "Etwas in der Hand",
+            "w1": "ja",
+            "w2": "ja",
+            "wir": "ja"
+          }
+        }
+      },
+      "block_order": [
+        "v1",
+        "v2",
+        "v3",
+        "v4",
+        "v5",
+        "v6"
+      ],
+      "settings": {
+        "ton": "sand",
+        "auge": "Im Vergleich",
+        "titel": "Zigarette, E-Zigarette,",
+        "titel_akzent": "Aroma-Stick.",
+        "text": "",
+        "spalte_1": "Zigarette",
+        "spalte_2": "E-Zigarette",
+        "spalte_wir": "Ordvik",
+        "fussnote": "",
+        "oben": 104,
+        "unten": 104
+      }
+    },
+    "garantie": {
+      "type": "ordvik-garantie",
+      "settings": {
+        "ton": "dunkel",
+        "zahl": "30",
+        "wort": "Tage",
+        "auge": "Unser Versprechen",
+        "titel": "Erst testen.",
+        "titel_akzent": "Dann entscheiden.",
+        "text": "<p>Probier den Stick in Ruhe aus. Passt er nicht zu dir, schreib uns, und du bekommst den Kaufpreis zurück. Zusätzlich zu deinem gesetzlichen Widerrufsrecht.</p>",
+        "link_text": "Bedingungen lesen",
+        "link_link": "shopify://pages/garantie",
+        "oben": 96,
+        "unten": 96
+      }
+    },
+    "fragen": {
+      "type": "ordvik-faq",
+      "blocks": {
+        "f1": {
+          "type": "frage",
+          "settings": {
+            "frage": "Welches Holz soll ich nehmen?",
+            "antwort": "<p>Reine Geschmackssache. Hell hat ein silbernes Mundstück, Dunkel ein schwarzes mit sichtbarer Maserung. Funktion und Preis sind gleich.</p>"
+          }
+        },
+        "f2": {
+          "type": "frage",
+          "settings": {
+            "frage": "Muss ich Kerne gleich mitbestellen?",
+            "antwort": "<p>Nein. Ein Beutel liegt jedem Stick bei. Wenn du gleich mehr Auswahl willst, nimm drei oder alle fünf Geschmäcker dazu.</p>"
+          }
+        },
+        "f3": {
+          "type": "frage",
+          "settings": {
+            "frage": "Wie lange hält ein Kern?",
+            "antwort": "<p>Das hängt davon ab, wie oft du ziehst. Sobald das Aroma schwächer wird, ist es Zeit für den nächsten Kern.</p>"
+          }
+        },
+        "f4": {
+          "type": "frage",
+          "settings": {
+            "frage": "Kann ich Geschmäcker mischen?",
+            "antwort": "<p>Ja. Im 3er-Set wählst du frei aus allen lieferbaren Geschmäckern, auch dreimal denselben. Im 5er-Set ist jeder einmal dabei.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "f1",
+        "f2",
+        "f3",
+        "f4"
+      ],
+      "settings": {
+        "ton": "creme",
+        "auge": "Fragen",
+        "titel": "Gute Fragen.",
+        "titel_akzent": "Klare Antworten.",
+        "text": "",
+        "erste_offen": false,
+        "strukturdaten": false,
+        "link_text": "Alle Fragen",
+        "link_link": "shopify://pages/faq",
+        "oben": 104,
+        "unten": 104
+      }
+    }
+  },
+  "order": [
+    "main",
+    "prinzip",
+    "schritte",
+    "vergleich",
+    "garantie",
+    "fragen"
+  ]
+}

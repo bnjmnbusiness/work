@@ -1,0 +1,197 @@
+{%- liquid
+  assign v = product.selected_or_first_available_variant
+  assign hat_optionen = false
+  if product.has_only_default_variant == false
+    assign hat_optionen = true
+  endif
+-%}
+
+<style>
+  #ok-ps-{{ section.id }} {
+    background: {{ section.settings.grundfarbe }};
+    color: {{ section.settings.schriftfarbe }};
+    padding: 32px 16px {{ section.settings.abstand_unten }}px;
+  }
+  #ok-ps-{{ section.id }} .ok-ps__innen {
+    max-width: 1180px; margin: 0 auto;
+    display: grid; grid-template-columns: minmax(0, 1fr); gap: 32px;
+  }
+  #ok-ps-{{ section.id }} .ok-ps__gal { min-inline-size: 0; }
+  #ok-ps-{{ section.id }} .ok-ps__haupt {
+    aspect-ratio: 1; background: {{ section.settings.bildgrund }};
+    border-radius: 12px; overflow: hidden; margin-bottom: 10px;
+  }
+  #ok-ps-{{ section.id }} .ok-ps__haupt img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  #ok-ps-{{ section.id }} .ok-ps__mini {
+    display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; scrollbar-width: none;
+  }
+  #ok-ps-{{ section.id }} .ok-ps__mini::-webkit-scrollbar { display: none; }
+  #ok-ps-{{ section.id }} .ok-ps__mini button {
+    flex: 0 0 68px; inline-size: 68px; block-size: 68px; padding: 0;
+    border: 1px solid transparent; border-radius: 8px; overflow: hidden;
+    background: {{ section.settings.bildgrund }}; cursor: pointer;
+  }
+  #ok-ps-{{ section.id }} .ok-ps__mini button[aria-current="true"] { border-color: {{ section.settings.schriftfarbe }}; }
+  #ok-ps-{{ section.id }} .ok-ps__mini img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+  #ok-ps-{{ section.id }} .ok-ps__kauf { min-inline-size: 0; }
+  #ok-ps-{{ section.id }} .ok-ps__titel {
+    font-family: var(--font-heading--family); font-weight: var(--font-heading--weight);
+    margin: 0 0 6px; line-height: 1.15;
+    font-size: clamp(1.75rem, 4.5vw, 2.375rem); text-wrap: balance;
+  }
+  #ok-ps-{{ section.id }} .ok-ps__unter { margin: 0 0 18px; opacity: 0.75; line-height: 1.5; }
+  #ok-ps-{{ section.id }} .ok-ps__preis { font-family: var(--font-heading--family); font-size: 1.5rem; margin: 0 0 4px; }
+  #ok-ps-{{ section.id }} .ok-ps__steuer { margin: 0 0 24px; font-size: 0.8125rem; opacity: 0.6; }
+  #ok-ps-{{ section.id }} .ok-ps__gruppe { margin-bottom: 22px; }
+  #ok-ps-{{ section.id }} .ok-ps__label {
+    display: block; margin-bottom: 10px; font-size: 0.875rem;
+    letter-spacing: 0.04em; text-transform: uppercase; opacity: 0.65;
+  }
+  #ok-ps-{{ section.id }} .ok-ps__kacheln { display: flex; flex-wrap: wrap; gap: 8px; }
+  #ok-ps-{{ section.id }} .ok-ps__kachel {
+    padding: 12px 18px; border-radius: 12px; cursor: pointer;
+    border: 1px solid color-mix(in srgb, {{ section.settings.schriftfarbe }} 25%, transparent);
+    background: transparent; font-size: 0.9375rem; line-height: 1;
+    color: inherit; transition: background 0.15s ease, border-color 0.15s ease;
+  }
+  #ok-ps-{{ section.id }} .ok-ps__kachel[aria-pressed="true"] {
+    background: {{ section.settings.schriftfarbe }};
+    color: {{ section.settings.grundfarbe }};
+    border-color: {{ section.settings.schriftfarbe }};
+  }
+  #ok-ps-{{ section.id }} .ok-ps__kachel[disabled] {
+    opacity: 0.32; cursor: not-allowed; text-decoration: line-through;
+  }
+  #ok-ps-{{ section.id }} .ok-ps__knopf {
+    inline-size: 100%; padding: 17px 24px; border: 0; border-radius: 14px;
+    background: {{ section.settings.knopffarbe }}; color: {{ section.settings.knopfschrift }};
+    font-size: 1.0625rem; line-height: 1; cursor: pointer;
+  }
+  #ok-ps-{{ section.id }} .ok-ps__knopf:disabled { opacity: 0.45; cursor: not-allowed; }
+  #ok-ps-{{ section.id }} .ok-ps__hinweis { margin: 12px 0 0; font-size: 0.875rem; min-block-size: 1.2em; }
+  #ok-ps-{{ section.id }} .ok-ps__zusagen {
+    margin: 26px 0 0; padding: 0; list-style: none;
+    display: grid; gap: 8px; font-size: 0.9375rem; opacity: 0.85;
+  }
+  #ok-ps-{{ section.id }} .ok-ps__zusagen li { display: flex; gap: 8px; align-items: baseline; }
+  #ok-ps-{{ section.id }} .ok-ps__text {
+    margin-top: 44px; padding-top: 32px;
+    border-top: 1px solid color-mix(in srgb, {{ section.settings.schriftfarbe }} 15%, transparent);
+    line-height: 1.7; font-size: 1.0625rem;
+  }
+  #ok-ps-{{ section.id }} .ok-ps__text h3 { font-family: var(--font-heading--family); font-size: 1.1875rem; margin: 26px 0 8px; }
+  #ok-ps-{{ section.id }} .ok-ps__text ul { padding-left: 1.1em; margin: 0 0 14px; }
+  @media screen and (min-width: 900px) {
+    #ok-ps-{{ section.id }} .ok-ps__innen {
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+      gap: 56px; align-items: start;
+    }
+    #ok-ps-{{ section.id }} .ok-ps__gal { position: sticky; top: 90px; }
+    #ok-ps-{{ section.id }} .ok-ps__text { grid-column: 1 / -1; margin-top: 8px; }
+  }
+</style>
+
+<section id="ok-ps-{{ section.id }}" data-ok-produktseite>
+  <div class="ok-ps__innen">
+
+    <div class="ok-ps__gal">
+      <div class="ok-ps__haupt">
+        {%- if product.featured_media -%}
+          {{ product.featured_media | image_url: width: 1200 | image_tag:
+             loading: 'eager', fetchpriority: 'high', sizes: '(min-width: 900px) 50vw, 100vw',
+             widths: '400, 600, 900, 1200', data-ok-haupt: '',
+             alt: product.featured_media.alt | default: product.title }}
+        {%- endif -%}
+      </div>
+      {%- if product.media.size > 1 -%}
+        <div class="ok-ps__mini">
+          {%- for medium in product.media -%}
+            <button type="button" data-ok-mini="{{ medium | image_url: width: 1200 }}"
+                    aria-current="{% if medium.id == product.featured_media.id %}true{% else %}false{% endif %}"
+                    aria-label="Bild {{ forloop.index }} anzeigen">
+              {{ medium | image_url: width: 160 | image_tag: loading: 'lazy', widths: '80, 160', alt: '' }}
+            </button>
+          {%- endfor -%}
+        </div>
+      {%- endif -%}
+    </div>
+
+    <div class="ok-ps__kauf">
+      <h1 class="ok-ps__titel">{{ product.title | remove: 'ORDVIK ' }}</h1>
+      {%- if section.settings.unterzeile != blank -%}
+        <p class="ok-ps__unter">{{ section.settings.unterzeile }}</p>
+      {%- endif -%}
+
+      <p class="ok-ps__preis" data-ok-preis>{{ v.price | money }}</p>
+      <p class="ok-ps__steuer">Inkl. MwSt. Versandkosten werden an der Kasse berechnet.</p>
+
+      {%- form 'product', product, id: 'ok-form', novalidate: 'novalidate' -%}
+        <input type="hidden" name="id" value="{{ v.id }}" data-ok-variante>
+
+        {%- if hat_optionen -%}
+          {%- for option in product.options_with_values -%}
+            <div class="ok-ps__gruppe" data-ok-option="{{ forloop.index0 }}">
+              <span class="ok-ps__label">{{ option.name }}</span>
+              <div class="ok-ps__kacheln">
+                {%- for wert in option.values -%}
+                  <button type="button" class="ok-ps__kachel" data-ok-wert="{{ wert | escape }}"
+                          aria-pressed="{% if option.selected_value == wert %}true{% else %}false{% endif %}">
+                    {{ wert }}
+                  </button>
+                {%- endfor -%}
+              </div>
+            </div>
+          {%- endfor -%}
+        {%- endif -%}
+
+        <button type="submit" name="add" class="ok-ps__knopf" data-ok-kaufen
+                {% unless v.available %}disabled{% endunless %}>
+          {%- if v.available -%}In den Warenkorb{%- else -%}Zur Zeit ausverkauft{%- endif -%}
+        </button>
+        <p class="ok-ps__hinweis" data-ok-hinweis role="status"></p>
+      {%- endform -%}
+
+      {%- if section.blocks.size > 0 -%}
+        <ul class="ok-ps__zusagen">
+          {%- for block in section.blocks -%}
+            <li {{ block.shopify_attributes }}><span aria-hidden="true">&middot;</span>{{ block.settings.zusage }}</li>
+          {%- endfor -%}
+        </ul>
+      {%- endif -%}
+    </div>
+
+    <div class="ok-ps__text">{{ product.description }}</div>
+  </div>
+
+  <script type="application/json" data-ok-daten>{{ product.variants | json }}</script>
+</section>
+
+<script src="{{ 'ordvik-produktseite.js' | asset_url }}" defer></script>
+
+{% schema %}
+{
+  "name": "Ordvik Produktseite",
+  "tag": "section",
+  "blocks": [
+    {
+      "type": "zusage",
+      "name": "Zusage",
+      "settings": [
+        { "type": "text", "id": "zusage", "label": "Zeile" }
+      ]
+    }
+  ],
+  "max_blocks": 4,
+  "settings": [
+    { "type": "text", "id": "unterzeile", "label": "Zeile unter dem Titel" },
+    { "type": "color", "id": "grundfarbe", "label": "Hintergrund", "default": "#F7F2EA" },
+    { "type": "color", "id": "schriftfarbe", "label": "Schrift", "default": "#2E2320" },
+    { "type": "color", "id": "bildgrund", "label": "Fläche hinter dem Bild", "default": "#FFFFFF" },
+    { "type": "color", "id": "knopffarbe", "label": "Kaufknopf", "default": "#2E2320" },
+    { "type": "color", "id": "knopfschrift", "label": "Schrift im Knopf", "default": "#F7F2EA" },
+    { "type": "range", "id": "abstand_unten", "label": "Abstand unten", "min": 0, "max": 160, "step": 4, "unit": "px", "default": 80 }
+  ],
+  "presets": [{ "name": "Ordvik Produktseite" }]
+}
+{% endschema %}

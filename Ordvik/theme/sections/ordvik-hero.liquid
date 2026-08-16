@@ -1,0 +1,69 @@
+{%- liquid
+  assign s = section.settings
+  assign bild = s.bild
+  if bild == blank and s.produkt != blank
+    assign nr = s.bild_nr | minus: 1
+    assign bild = s.produkt.media[nr].preview_image | default: s.produkt.featured_image
+  endif
+  assign hell = false
+  if s.ton == 'dunkel' or s.ton == 'walnuss' or s.ton == 'bronze'
+    assign hell = true
+  endif
+-%}
+<section class="ok-sec ok-hero ok-ton-{{ s.ton }}{% if s.bild_links %} ok-hero--bild-links{% endif %}" {% render 'ordvik-abstand', oben: s.oben, unten: s.unten %}>
+  <div class="ok-wrap ok-hero__raster">
+    <div class="ok-hero__text">
+      {%- if s.auge != blank -%}<p class="ok-auge">{{ s.auge }}</p>{%- endif -%}
+      <h1 class="ok-d1">{{ s.titel }}{% if s.titel_akzent != blank %} <span class="ok-akzent ok-block">{{ s.titel_akzent }}</span>{% endif %}</h1>
+      {%- if s.text != blank -%}<p class="ok-lead">{{ s.text }}</p>{%- endif -%}
+      {%- if s.haken != blank -%}
+        {%- assign haken = s.haken | split: ',' -%}
+        <ul class="ok-haken">{%- for h in haken -%}<li>{% render 'ordvik-icon', name: 'haken', groesse: 16, strich: 2.2 %}{{ h | strip }}</li>{%- endfor -%}</ul>
+      {%- endif -%}
+      <div class="ok-aktionen">
+        {%- if s.knopf_text != blank -%}<a class="ok-btn ok-btn--gross{% if hell %} ok-btn--hell{% endif %}" href="{{ s.knopf_link | default: routes.all_products_collection_url }}">{{ s.knopf_text }}{% render 'ordvik-icon', name: 'pfeil', groesse: 18 %}</a>{%- endif -%}
+        {%- if s.link_text != blank -%}<a class="ok-link" href="{{ s.link_link | default: '#' }}">{{ s.link_text }}</a>{%- endif -%}
+      </div>
+      {%- if s.zusatz != blank -%}<p class="ok-hero__zusatz">{% render 'ordvik-icon', name: 'geschenk' %}<span>{{ s.zusatz }}</span></p>{%- endif -%}
+    </div>
+    {%- if bild != blank -%}
+    <div class="ok-hero__bild" style="--ok-bildformat: {{ s.format }};">
+      {{ bild | image_url: width: 1400 | image_tag: loading: 'eager', fetchpriority: 'high', sizes: '(min-width: 990px) 45vw, 100vw', widths: '400, 600, 800, 1000, 1200, 1400', alt: bild.alt }}
+      {%- if s.siegel != blank -%}<span class="ok-hero__siegel">{{ s.siegel }}</span>{%- endif -%}
+    </div>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Ordvik Hero",
+  "settings": [
+    { "type": "select", "id": "ton", "label": "Farbe", "default": "dunkel", "options": [
+      { "value": "creme", "label": "Creme" }, { "value": "papier", "label": "Papier" }, { "value": "sand", "label": "Sand" },
+      { "value": "dunkel", "label": "Espresso" }, { "value": "walnuss", "label": "Walnuss" }, { "value": "bronze", "label": "Bronze" } ] },
+    { "type": "text", "id": "auge", "label": "Kleine Zeile oben" },
+    { "type": "text", "id": "titel", "label": "Überschrift, groß", "default": "Der Griff bleibt." },
+    { "type": "text", "id": "titel_akzent", "label": "Überschrift, kursiv", "default": "Das Nikotin nicht." },
+    { "type": "textarea", "id": "text", "label": "Text" },
+    { "type": "text", "id": "haken", "label": "Haken-Liste, mit Komma getrennt" },
+    { "type": "text", "id": "knopf_text", "label": "Knopf", "default": "Zum Aroma-Stick" },
+    { "type": "url", "id": "knopf_link", "label": "Knopfziel" },
+    { "type": "text", "id": "link_text", "label": "Zweiter Link" },
+    { "type": "url", "id": "link_link", "label": "Ziel des zweiten Links" },
+    { "type": "text", "id": "zusatz", "label": "Zeile mit Geschenksymbol" },
+    { "type": "header", "content": "Bild" },
+    { "type": "image_picker", "id": "bild", "label": "Bild" },
+    { "type": "product", "id": "produkt", "label": "Ohne Bild: Bild aus diesem Produkt" },
+    { "type": "range", "id": "bild_nr", "label": "Welches Produktbild", "min": 1, "max": 6, "step": 1, "default": 1 },
+    { "type": "select", "id": "format", "label": "Bildformat", "default": "4 / 3", "options": [
+      { "value": "4 / 3", "label": "4:3" }, { "value": "1 / 1", "label": "Quadrat" }, { "value": "4 / 5", "label": "Hochformat" }, { "value": "16 / 10", "label": "Breit" } ] },
+    { "type": "checkbox", "id": "bild_links", "label": "Bild links", "default": false },
+    { "type": "text", "id": "siegel", "label": "Plakette auf dem Bild" },
+    { "type": "header", "content": "Abstände" },
+    { "type": "range", "id": "oben", "label": "Oben", "min": 0, "max": 160, "step": 8, "unit": "px", "default": 96 },
+    { "type": "range", "id": "unten", "label": "Unten", "min": 0, "max": 160, "step": 8, "unit": "px", "default": 96 }
+  ],
+  "presets": [{ "name": "Ordvik Hero" }]
+}
+{% endschema %}

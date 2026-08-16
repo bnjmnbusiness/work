@@ -1,0 +1,45 @@
+{%- assign s = section.settings -%}
+<section class="ok-sec ok-ton-{{ s.ton }} ok-mitte" {% render 'ordvik-abstand', oben: s.oben, unten: s.unten %}>
+  <div class="ok-wrap">
+    {%- if s.auge != blank -%}<p class="ok-auge">{{ s.auge }}</p>{%- endif -%}
+    <h2 class="ok-d2">{{ s.titel }}{% if s.titel_akzent != blank %} <span class="ok-akzent ok-block">{{ s.titel_akzent }}</span>{% endif %}</h2>
+    {%- if s.text != blank -%}<p class="ok-lead">{{ s.text }}</p>{%- endif -%}
+    <div class="ok-trio">
+      {%- for block in section.blocks -%}
+        <div class="ok-trio__karte" {{ block.shopify_attributes }}>
+          <div class="ok-trio__icon">{% render 'ordvik-icon', name: block.settings.icon, groesse: 36, strich: 1.4 %}</div>
+          <h3 class="ok-trio__titel">{{ block.settings.titel }}</h3>
+          <p class="ok-trio__text">{{ block.settings.text }}</p>
+        </div>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Ordvik Dreier",
+  "max_blocks": 6,
+  "blocks": [
+    { "type": "punkt", "name": "Punkt", "settings": [
+      { "type": "select", "id": "icon", "label": "Symbol", "default": "blatt-aus", "options": [
+        { "value": "blatt-aus", "label": "Kein Nikotin" }, { "value": "rauch-aus", "label": "Kein Rauch" }, { "value": "akku-aus", "label": "Kein Akku" },
+        { "value": "hand", "label": "Hand" }, { "value": "schild", "label": "Garantie" }, { "value": "zyklus", "label": "Nachschub" },
+        { "value": "paket", "label": "Paket" }, { "value": "geschenk", "label": "Geschenk" }, { "value": "blatt", "label": "Blatt" } ] },
+      { "type": "text", "id": "titel", "label": "Titel" },
+      { "type": "textarea", "id": "text", "label": "Text" } ] }
+  ],
+  "settings": [
+    { "type": "select", "id": "ton", "label": "Farbe", "default": "creme", "options": [
+      { "value": "creme", "label": "Creme" }, { "value": "papier", "label": "Papier" }, { "value": "sand", "label": "Sand" },
+      { "value": "dunkel", "label": "Espresso" }, { "value": "walnuss", "label": "Walnuss" } ] },
+    { "type": "text", "id": "auge", "label": "Kleine Zeile oben" },
+    { "type": "text", "id": "titel", "label": "Überschrift, groß" },
+    { "type": "text", "id": "titel_akzent", "label": "Überschrift, kursiv" },
+    { "type": "textarea", "id": "text", "label": "Text" },
+    { "type": "range", "id": "oben", "label": "Abstand oben", "min": 0, "max": 160, "step": 8, "unit": "px", "default": 112 },
+    { "type": "range", "id": "unten", "label": "Abstand unten", "min": 0, "max": 160, "step": 8, "unit": "px", "default": 112 }
+  ],
+  "presets": [{ "name": "Ordvik Dreier", "blocks": [ { "type": "punkt" }, { "type": "punkt" }, { "type": "punkt" } ] }]
+}
+{% endschema %}

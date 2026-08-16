@@ -1,0 +1,454 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */{
+  "sections": {
+    "main": {
+      "type": "product-information",
+      "blocks": {
+        "disclosures_g9mWze": {
+          "type": "disclosures",
+          "name": "t:names.disclosures",
+          "settings": {
+            "padding-block-start": 0,
+            "padding-block-end": 0,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0,
+            "heading": "Disclosures",
+            "heading_preset": "h5",
+            "open_by_default": false,
+            "icon": "caret",
+            "disclosure_heading_preset": "h6",
+            "text_color": "",
+            "dividers": true,
+            "divider_color": "{{ settings.color_palette.color2 }}"
+          },
+          "blocks": {}
+        },
+        "media-gallery": {
+          "type": "_product-media-gallery",
+          "static": true,
+          "settings": {
+            "padding-block-start": 0,
+            "padding-block-end": 0,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0,
+            "media_presentation": "carousel",
+            "media_columns": "two",
+            "image_gap": 4,
+            "large_first_image": false,
+            "icons_style": "arrow",
+            "slideshow_controls_style": "thumbnails",
+            "slideshow_mobile_controls_style": "dots",
+            "thumbnail_position": "bottom",
+            "thumbnail_width": 56,
+            "thumbnail_radius": 0,
+            "aspect_ratio": "square",
+            "constrain_to_viewport": true,
+            "media_fit": "cover",
+            "media_radius": 0,
+            "extend_media": false,
+            "zoom": true,
+            "video_loop": false,
+            "hide_variants": false
+          },
+          "blocks": {}
+        },
+        "product-details": {
+          "type": "_product-details",
+          "static": true,
+          "settings": {
+            "width": "fill",
+            "custom_width": 100,
+            "width_mobile": "fill",
+            "custom_width_mobile": 100,
+            "height": "fit",
+            "details_position": "flex-start",
+            "gap": 20,
+            "sticky_details_desktop": true,
+            "background_media": "none",
+            "background_color": "",
+            "video_position": "cover",
+            "background_image_position": "cover",
+            "border": "none",
+            "border_width": 1,
+            "border_opacity": 100,
+            "border_color": "",
+            "border_radius": 0,
+            "padding-block-start": 16,
+            "padding-block-end": 24,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0
+          },
+          "blocks": {
+            "group_icgrde": {
+              "type": "group",
+              "name": "t:names.header",
+              "settings": {
+                "padding-block-start": 0,
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0,
+                "content_direction": "column",
+                "vertical_on_mobile": true,
+                "horizontal_alignment": "flex-start",
+                "vertical_alignment": "center",
+                "align_baseline": false,
+                "horizontal_alignment_flex_direction_column": "flex-start",
+                "vertical_alignment_flex_direction_column": "center",
+                "gap": 8,
+                "width": "fill",
+                "custom_width": 100,
+                "width_mobile": "fill",
+                "custom_width_mobile": 100,
+                "height": "fit",
+                "custom_height": 100,
+                "background_media": "none",
+                "background_color": "",
+                "video_position": "cover",
+                "background_image_position": "cover",
+                "toggle_overlay": false,
+                "overlay_color": "#00000026",
+                "overlay_style": "solid",
+                "gradient_direction": "to top",
+                "border": "none",
+                "border_width": 1,
+                "border_opacity": 100,
+                "border_color": "",
+                "border_radius": 0,
+                "link": "",
+                "open_in_new_tab": false,
+                "placeholder": ""
+              },
+              "blocks": {
+                "text_xrnftG": {
+                  "type": "text",
+                  "name": "t:names.product_title",
+                  "settings": {
+                    "padding-block-start": 0,
+                    "padding-block-end": 0,
+                    "padding-inline-start": 0,
+                    "padding-inline-end": 0,
+                    "text": "<h1>Instinkt Matte: runde Kratzfläche zum Draufliegen</h1>",
+                    "width": "100%",
+                    "max_width": "normal",
+                    "alignment": "left",
+                    "type_preset": "h3",
+                    "font": "var(--font-body--family)",
+                    "font_size": "1rem",
+                    "line_height": "normal",
+                    "letter_spacing": "normal",
+                    "case": "none",
+                    "wrap": "pretty",
+                    "text_color": "",
+                    "background": false,
+                    "background_color": "#00000026",
+                    "corner_radius": 0
+                  },
+                  "blocks": {}
+                }
+              },
+              "block_order": [
+                "text_xrnftG"
+              ]
+            },
+            "kk_kopf": {
+              "type": "buybox-kopf",
+              "settings": {
+                "empfehlung": "",
+                "empfehlung_bild": "",
+                "bewertung_zeigen": false,
+                "bewertung_note": "",
+                "bewertung_text": "",
+                "punkte": "Flach und ohne hochgezogene Kante::deine Katze liegt oben auf der Fläche und kratzt im Stehen, so wie auf dem Fußabtreter\nGewickeltes Baumwollseil::Lage für Lage vernäht, mit einem Spielball an der Matte angebunden",
+                "farb_label": "",
+                "farben": "",
+                "preis_zeigen": false,
+                "preis_hinweis": "Versand in DE, AT und CH kostenlos · Bald erhältlich",
+                "preis_hinweis_stark": "kostenlos",
+                "bewertung_anker": "#bewertungen",
+                "knopf_text": "",
+                "knopf_text_kurz": "Bewerten",
+                "knopf_url": ""
+              },
+              "blocks": {}
+            },
+            "variant_picker_R3rGDr": {
+              "type": "variant-picker",
+              "settings": {
+                "padding-block-start": 0,
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0,
+                "variant_style": "buttons",
+                "show_swatches": false,
+                "option_label_text_color": "",
+                "variant_style_class": "default",
+                "custom_variant_background": "{{ settings.color_palette.background }}",
+                "custom_variant_text": "{{ settings.color_palette.foreground }}",
+                "custom_variant_border": "{{ settings.color_palette.foreground }}",
+                "selected_variant_style_class": "default",
+                "custom_selected_variant_background": "{{ settings.color_palette.foreground }}",
+                "custom_selected_variant_text": "{{ settings.color_palette.background }}",
+                "custom_selected_variant_border": "{{ settings.color_palette.foreground }}",
+                "alignment": "left"
+              },
+              "blocks": {}
+            },
+            "buy_buttons_eYQEYi": {
+              "type": "buy-buttons",
+              "settings": {
+                "padding-block-start": 0,
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0,
+                "stacking": true,
+                "text_color": "",
+                "show_pickup_availability": false,
+                "gift_card_form": true,
+                "recipient_button_style": "default",
+                "recipient_button_background": "{{ settings.color_palette.background }}",
+                "recipient_button_text": "{{ settings.color_palette.foreground }}",
+                "recipient_button_border": "{{ settings.color_palette.foreground }}",
+                "selected_recipient_button_style": "default",
+                "selected_recipient_button_background": "{{ settings.color_palette.foreground }}",
+                "selected_recipient_button_text": "{{ settings.color_palette.background }}",
+                "selected_recipient_button_border": "{{ settings.color_palette.foreground }}",
+                "input_style": "default",
+                "input_background_color": "{{ settings.color_palette.background }}",
+                "input_text_color": "{{ settings.color_palette.foreground }}",
+                "input_border_color": "{{ settings.color_palette.foreground }}",
+                "border_width": 1,
+                "border_radius": 0
+              },
+              "blocks": {
+                "quantity": {
+                  "type": "quantity",
+                  "disabled": true,
+                  "static": true,
+                  "settings": {
+                    "input_style": "default",
+                    "input_background_color": "{{ settings.color_palette.background }}",
+                    "input_text_color": "{{ settings.color_palette.foreground }}",
+                    "input_border_color": "{{ settings.color_palette.foreground }}",
+                    "border_width": 1,
+                    "border_radius": 0
+                  },
+                  "blocks": {}
+                },
+                "add-to-cart": {
+                  "type": "add-to-cart",
+                  "static": true,
+                  "settings": {
+                    "style_class": "button",
+                    "custom_button_background": "{{ settings.color_palette.foreground }}",
+                    "custom_button_text": "{{ settings.color_palette.background }}",
+                    "custom_button_border": "{{ settings.color_palette.background }}"
+                  },
+                  "blocks": {}
+                },
+                "accelerated-checkout": {
+                  "type": "accelerated-checkout",
+                  "disabled": true,
+                  "static": true,
+                  "settings": {},
+                  "blocks": {}
+                }
+              },
+              "block_order": []
+            },
+            "kk_zahlung": {
+              "type": "buybox-zahlung",
+              "settings": {
+                "show_icons": true,
+                "note": "Die Rückgabe setzt voraus, dass der Artikel sauber, vollständig und unbeschädigt ist. Dein gesetzliches Widerrufsrecht bleibt davon unberührt. Bei Zahlung mit PayPal oder Klarna gelten zusätzlich deren eigene Käuferschutzbedingungen.",
+                "ablauf": "Sofort::Bestätigung per E-Mail | 1–2 Werktage::Wir versenden | Unterwegs::Sendungsverfolgung | 5 bis 8 Tage::Paket ist da",
+                "zusagen": "zeit::Sobald bestellbar: Lieferung in 5 bis 8 Tagen\nversand::Versand nach Deutschland kostenlos, ohne Mindestbestellwert\nrueckgabe::45 Tage Rücknahme — sauber, trocken, vollständig und unbeschädigt zurück, ohne Angabe von Gründen. Dein Widerrufsrecht bleibt davon unberührt: 30 Tage, ohne Bedingungen."
+              },
+              "blocks": {}
+            },
+            "kk_details": {
+              "type": "buybox-details",
+              "settings": {
+                "t1": "Was dabei ist",
+                "i1": "<p>Eine runde Matte aus gewickeltem Baumwollseil, zweifarbig. Dazu ein Spielball an einer Seilschnur, an der Matte angebunden.</p><p><strong>Ein Kissen, eine Polsterung oder eine Antirutschunterlage gehören nicht dazu.</strong> Deine Katze liegt direkt auf dem Seil. Wenn du es weicher haben möchtest, leg ihre eigene Decke darauf.</p>",
+                "t2": "Material und Maße",
+                "i2": "<p><strong>Material:</strong> gewickeltes Seil aus Baumwolle. Die genaue Faserzusammensetzung nennen wir hier, sobald sie uns der Hersteller schriftlich bestätigt hat.</p><p><strong>Durchmesser:</strong> ca. 42 cm oder ca. 50 cm. Die Preise stehen oben an der Auswahl. Versand in DE, AT und CH kostenlos, ohne Mindestbestellwert.</p><p><strong>Farben:</strong> Welche Farben lieferbar sind, siehst du an der Auswahl, sobald die Matte bestellbar ist. Wir nennen hier keine Farbe, die wir nicht liefern können.</p><p>Höhe, Seilstärke und Gewicht tragen wir nach, sobald wir sie am Muster gemessen haben. Wir schreiben hier keine Zahl hin, die wir nicht selbst nachgemessen haben.</p><p><strong>Zur Größe:</strong> Es kommt darauf an, wie lang deine Katze ausgestreckt liegt. Miss den Platz nach, den sie heute schon benutzt, und nimm im Zweifel die größere Matte. Durchmesser und Wicklung fallen von Stück zu Stück leicht unterschiedlich aus, deshalb steht bei den Maßen „ca.“.</p>",
+                "t3": "Pflege und Reinigung",
+                "i3": "<p><strong>Im Alltag:</strong> ausklopfen oder absaugen. Haare gehen mit einer Fusselrolle oder einem angefeuchteten Gummihandschuh heraus.</p><p><strong>Wenn etwas danebengeht:</strong> Festes sofort mit Küchenpapier oder einem Löffel abnehmen. Den Rest abtupfen, damit nichts tiefer ins Seil gedrückt wird. Die Stelle punktuell mit lauwarmem Wasser und etwas Gallseife oder einem Enzymreiniger für Haustiere behandeln, dabei sparsam arbeiten: Die Matte darf nicht durchnässen. Danach mit einem sauberen, feuchten Tuch nachwischen und flach ausgebreitet an der Luft trocknen lassen, mit Abstand zur Heizung. Feucht weggeräumt bekommt die Matte Stockflecken.</p><p>Für den Restgeruch nimmst du einen Enzymreiniger für Haustiere und hältst dich an die Anwendung auf der Flasche. Duftreiniger legen einen eigenen Geruch darüber, statt den vorhandenen abzubauen.</p><p><strong>Nicht in die Waschmaschine, nicht in den Trockner</strong>, keine Nässe, keine scharfen Reiniger. Die Wicklung verzieht sich, und die Matte kommt wellig wieder heraus.</p><p><strong>Auf Parkett, Laminat und PVC</strong> gehört eine dünne Antirutschmatte darunter. Ohne hochgezogene Kante rutscht die Matte weg, sobald deine Katze sich abstößt. Gefärbtes Baumwollseil kann bei Feuchtigkeit abfärben.</p><p>Ist Urin bis in den Boden gezogen, bekommst du das Seil nicht mehr vollständig geruchsfrei.</p>",
+                "t4": "Lieferung und Rückgabe",
+                "i4": "<p><strong>Versand nach Deutschland kostenlos</strong>, ohne Mindestbestellwert. Von der Bestellung bis zur Lieferung sind es 5 bis 8 Tage. Wir versenden nach Deutschland, Österreich und in die Schweiz.</p><p><strong>45 Tage Rücknahme.</strong> Sauber, trocken, vollständig und unbeschädigt zurück, ohne Angabe von Gründen. Nicht zurückgenommen werden können Artikel mit Flecken oder Gerüchen sowie beschädigte Artikel.</p><p><strong>Dein Widerrufsrecht bleibt davon unberührt: 30 Tage, ohne Bedingungen.</strong></p>",
+                "t5": "Herstellung und Lieferzustand",
+                "i5": "<p>Das Seil wird in Lagen gewickelt und vernäht. Durchmesser und Wicklung fallen dabei leicht unterschiedlich aus, deshalb steht bei den Maßen „ca.“.</p><p>Die Matte ist flach und kommt flach an. Ab dem Auspacken ist sie in ihrer Endform. Der Korb richtet sich nach dem Auspacken erst noch auf.</p><p>Am Anfang lösen sich lose Fasern aus der Wicklung: Faserenden, die beim Wickeln im Seil zurückbleiben. Sie gehen mit dem Absaugen mit.</p>"
+              },
+              "blocks": {}
+            },
+            "preis": {
+              "type": "price",
+              "settings": {
+                "show_sale_price_first": true,
+                "show_installments": false,
+                "show_tax_info": false,
+                "width": "100%",
+                "alignment": "left",
+                "font": "var(--font-body--family)",
+                "font_size": "1.75rem",
+                "line_height": "normal",
+                "letter_spacing": "normal",
+                "case": "none",
+                "padding-block-start": 0,
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
+              }
+            }
+          },
+          "block_order": [
+            "group_icgrde",
+            "preis",
+            "kk_kopf",
+            "variant_picker_R3rGDr",
+            "buy_buttons_eYQEYi",
+            "kk_zahlung",
+            "kk_details"
+          ]
+        }
+      },
+      "block_order": [
+        "disclosures_g9mWze"
+      ],
+      "settings": {
+        "content_width": "content-center-aligned",
+        "desktop_media_position": "left",
+        "equal_columns": false,
+        "limit_details_width": false,
+        "gap": 40,
+        "enable_sticky_add_to_cart": true,
+        "background_color": "{{ settings.color_palette.background }}",
+        "padding-block-start": 0,
+        "padding-block-end": 0
+      }
+    },
+    "kk_faq": {
+      "type": "objection-faq",
+      "blocks": {
+        "q1": {
+          "type": "qa",
+          "settings": {
+            "question": "Welche Größe nehme ich?",
+            "answer": "<p>Es gibt <strong>ca. 42 cm</strong> und <strong>ca. 50 cm</strong> Durchmesser. Eine Gewichtstabelle geben wir dazu nicht an, weil sie bei einer flachen Matte nichts über die Liegefläche aussagt. Es kommt darauf an, wie lang deine Katze ausgestreckt liegt.</p><p>Miss den Platz nach, den sie heute schon benutzt, und vergleiche ihn mit dem Durchmesser. Im Zweifel die größere: 50 cm reichen auch für eine zusammengerollte Katze, 42 cm werden knapp, sobald sie sich streckt.</p>"
+          }
+        },
+        "q2": {
+          "type": "qa",
+          "settings": {
+            "question": "Was ist der Unterschied zum Instinkt Korb?",
+            "answer": "<p>Beide sind aus gewickeltem, vernähtem Baumwollseil und haben denselben angebundenen Spielball. Der Unterschied ist die Form: Der Korb ist eine Schale, deine Katze liegt darin und kratzt sitzend an der Innenseite. Die Matte hat keinen, deine Katze liegt oben auf der Fläche und kratzt im Stehen.</p><p>Welchen Platz deine Katze bevorzugt, hängt von ihr ab. Wenn du beides hinstellst, hat sie zwei verschiedene Plätze zur Auswahl.</p>"
+          }
+        },
+        "q3": {
+          "type": "qa",
+          "settings": {
+            "question": "Was, wenn meine Katze die Matte nicht zum Kratzen nutzt?",
+            "answer": "<p>Das kommt vor. Dann ist die Matte für sie kein Kratzplatz, sondern ein Liegeplatz mit rauer Oberfläche.</p><p>Leg die Matte an einen Platz, an dem sie ohnehin viel ist, und gib ihr Zeit. Das Baumwollseil nimmt ihren Geruch auf, und je vertrauter die Matte riecht, desto eher benutzt sie sie.</p>"
+          }
+        },
+        "q4": {
+          "type": "qa",
+          "settings": {
+            "question": "Rutscht die Matte auf Laminat?",
+            "answer": "<p>Ja. Ohne hochgezogene Kante hat sie nichts, woran sie sich festhält. Sobald deine Katze sich abstößt, wandert die Matte.</p><p>Eine dünne Antirutschmatte darunter löst das. Sie gehört nicht zum Lieferumfang. Auf Teppich brauchst du sie nicht.</p>"
+          }
+        },
+        "q5": {
+          "type": "qa",
+          "settings": {
+            "question": "Wie lange dauert die Lieferung?",
+            "answer": "<p>Sobald die Matte bestellbar ist: 5 bis 8 Tage von der Bestellung bis zur Lieferung. Versand nach Deutschland, Österreich und in die Schweiz ist kostenlos, ohne Mindestbestellwert. Wir versenden nach Deutschland, Österreich und in die Schweiz.</p>"
+          }
+        },
+        "q6": {
+          "type": "qa",
+          "settings": {
+            "question": "Was, wenn es nicht passt?",
+            "answer": "<p><strong>45 Tage Rücknahme.</strong> Sauber, trocken, vollständig und unbeschädigt zurück, ohne Angabe von Gründen. Nicht zurückgenommen werden können Artikel mit Flecken oder Gerüchen sowie beschädigte Artikel.</p><p><strong>Dein Widerrufsrecht bleibt davon unberührt: 30 Tage, ohne Bedingungen.</strong></p>"
+          }
+        }
+      },
+      "block_order": [
+        "q1",
+        "q2",
+        "q3",
+        "q4",
+        "q5",
+        "q6"
+      ],
+      "settings": {
+        "eyebrow": "Bevor du fragst",
+        "heading": "Häufige Fragen",
+        "open_first": false,
+        "background_color": "#f2f5f1",
+        "text_color": "#1a1917",
+        "accent_color": "#2f5e48"
+      }
+    },
+    "kk_trust": {
+      "type": "trust-strip",
+      "blocks": {
+        "g0": {
+          "type": "siegel",
+          "settings": {
+            "label": "Versand kostenlos",
+            "detail": "Nach Deutschland ohne Mindestbestellwert, 5 bis 8 Tage"
+          }
+        },
+        "g3": {
+          "type": "siegel",
+          "settings": {
+            "label": "45 Tage Rückgabe",
+            "detail": "Sauber, vollständig und unbeschädigt zurück — ohne Angabe von Gründen. Gesetzliches Widerrufsrecht bleibt unberührt."
+          }
+        },
+        "g4": {
+          "type": "siegel",
+          "settings": {
+            "label": "PayPal und Klarna",
+            "detail": "Bei Zahlung darüber gelten zusätzlich deren eigene Käuferschutzbedingungen"
+          }
+        },
+        "gpsr": {
+          "type": "hersteller",
+          "settings": {
+            "titel": "Hersteller und Produktsicherheit",
+            "inhalt": "<p><strong>Verantwortlicher Wirtschaftsakteur in der EU (Art. 16 GPSR) und Importeur:</strong> Benjamin Nino Zänker, Hindenburgdamm 135, 12203 Berlin, Deutschland · support@fokuwa.de</p><p><strong>Produktart:</strong> Kratz- und Liegematte für Katzen aus Baumwollseil. <strong>Modellbezeichnung:</strong> KM01-42 und KM01-50. Die Farbe steht als Kürzel dahinter, zum Beispiel KM01-50-GR. <strong>Material:</strong> gewickeltes Seil aus Baumwolle. Die genaue Faserzusammensetzung nennen wir hier, sobald sie uns der Hersteller schriftlich bestätigt hat.</p><p><strong>Sicherheitshinweise:</strong> Kein Kinderspielzeug. Der Spielball hängt an einer Seilschnur: Katzen damit nicht unbeaufsichtigt lassen, wenn sie dazu neigen, Fäden zu fressen. Bei aufgeriebener Schnur den Ball abschneiden. Nicht in die Waschmaschine, nicht in den Trockner, von offenem Feuer fernhalten. Auf glatten Böden rutscht die Matte, deshalb eine dünne Antirutschunterlage darunterlegen. Reagiert jemand im Haushalt empfindlich auf Baumwollfasern: Aus der Wicklung lösen sich anfangs lose Fasern. Das bitte vor dem Kauf bedenken.</p><p><strong>Hinweis zu den Abbildungen:</strong> [OFFEN: Für dieses Produkt liegen noch keine Bilder vor. Sobald welche hochgeladen sind, wird hier vermerkt, ob und welche davon mit künstlicher Intelligenz erzeugt wurden — Pflicht nach AI Act Art. 50.] Maße, Farbe und Machart richten sich immer nach den Angaben in diesem Abschnitt, nicht nach dem Bild.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "g0",
+        "g3",
+        "g4",
+        "gpsr"
+      ],
+      "settings": {
+        "show_timeline": false,
+        "timeline_heading": "",
+        "show_payments": false,
+        "payment_label": "Zahlung",
+        "background_color": "#e9f0ea",
+        "text_color": "#1a1917",
+        "accent_color": "#2f5e48"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "kk_faq",
+    "kk_trust"
+  ]
+}

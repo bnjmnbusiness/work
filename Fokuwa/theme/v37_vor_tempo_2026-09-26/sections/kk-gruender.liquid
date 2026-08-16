@@ -1,0 +1,158 @@
+{%- comment -%}
+  Ueber-uns-Karte (v30, 17.09.2026), wie „Familiengefuehrtes Start-Up" in der Vorlage:
+  hellgrauer Kasten, Foto links ueber die volle Hoehe, rechts Kicker, Ueberschrift
+  24 px fett, Text und Sand-Knopf. Auf der Startseite und, wenn gewuenscht, auf jeder
+  Produktseite. Der Satz unter der Ueberschrift ist `text`.
+{%- endcomment -%}
+<section class="kkgr{% if section.settings.stil == 'band' %} kkgr--band{% endif %}">
+  <div class="kk-innen">
+    <div class="kkgr__karte{% if section.settings.bild_rechts %} kkgr__karte--rechts{% endif %}">
+      <div class="kkgr__bild">
+        {%- if section.settings.bild != blank -%}
+          {{ section.settings.bild | image_url: width: 1200 | image_tag: loading: 'lazy', widths: '400, 600, 900, 1200', sizes: '(max-width: 989px) 100vw, 600px', alt: section.settings.bild_alt }}
+        {%- elsif section.settings.bild_url != blank -%}
+          {%- render 'kk-bild-satz', url: section.settings.bild_url, alt: section.settings.bild_alt, sizes: '(max-width: 989px) 100vw, 640px', widths: '400,600,800,1000,1200', max: 1200, width: 1000, height: 750 -%}
+        {%- endif -%}
+      </div>
+      <div class="kkgr__text">
+        {%- if section.settings.kicker != blank -%}
+          <p class="kkgr__kicker">{{ section.settings.kicker }}</p>
+        {%- endif -%}
+        <h2 class="kkgr__titel">{{ section.settings.titel }}</h2>
+        {%- if section.settings.text != blank -%}
+          <div class="kkgr__satz">{{ section.settings.text }}</div>
+        {%- endif -%}
+        {%- if section.settings.cta_label != blank -%}
+          <a class="kk-knopf kk-knopf--sand kkgr__knopf" href="{{ section.settings.cta_link | default: '/pages/ueber-uns' }}">{{ section.settings.cta_label }}</a>
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+</section>
+
+{% stylesheet %}
+  .kkgr {
+    padding-block: 1.25rem;
+    font-family: var(--kk-schrift, inherit);
+  }
+
+  .kkgr__karte {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    background: var(--kk-flaeche, #eff3ee);
+    border-radius: var(--kk-radius, 6px);
+    overflow: hidden;
+  }
+
+  .kkgr__karte--rechts .kkgr__bild { order: 2; }
+
+  .kkgr__bild {
+    min-height: 100%;
+    aspect-ratio: 4 / 3;
+    background: #e8e5df;
+  }
+
+  .kkgr__bild img {
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .kkgr__text {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 1rem;
+    padding: 3rem 3.5rem;
+  }
+
+  .kkgr__kicker {
+    margin: 0;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--kk-text-3);
+  }
+
+  .kkgr__titel {
+    margin: 0;
+    font-size: clamp(1.375rem, 2vw, 1.5rem);
+    font-weight: 700;
+    line-height: 1.3;
+  }
+
+  .kkgr__satz {
+    color: var(--kk-text-2);
+    font-size: 0.9375rem;
+    line-height: 1.7;
+  }
+
+  .kkgr__satz p { margin: 0 0 0.6rem; }
+  .kkgr__satz p:last-child { margin: 0; }
+
+  .kkgr__knopf {
+    align-self: flex-start;
+    margin-block-start: 0.5rem;
+  }
+
+  /* Band: graue Flaeche ueber die volle Breite, weisser Textkasten neben dem Bild (Vorlage „Wissenswert") */
+  .kkgr--band {
+    padding-block: 3rem;
+    background: var(--kk-flaeche, #eff3ee);
+  }
+
+  .kkgr--band .kkgr__karte {
+    background: transparent;
+    overflow: visible;
+    gap: 2.5rem;
+    align-items: center;
+  }
+
+  .kkgr--band .kkgr__bild {
+    aspect-ratio: 1 / 1;
+    min-height: auto;
+    border-radius: var(--kk-radius-gross, 12px);
+    overflow: hidden;
+  }
+
+  .kkgr--band .kkgr__text {
+    background: #fff;
+    border-radius: var(--kk-radius-gross, 12px);
+    padding: 2.75rem 3rem;
+    box-shadow: 0 10px 30px rgba(26, 25, 23, 0.06);
+  }
+
+  .kkgr--band .kkgr__kicker { text-transform: none; letter-spacing: 0; font-size: 0.9375rem; font-weight: 400; color: var(--kk-text-2); }
+
+  @media screen and (max-width: 989px) {
+    .kkgr--band { padding-block: 2rem; }
+    .kkgr--band .kkgr__text { padding: 1.75rem 1.5rem; }
+    .kkgr__karte { grid-template-columns: 1fr; }
+    .kkgr__karte--rechts .kkgr__bild { order: 0; }
+    .kkgr__bild { aspect-ratio: 16 / 10; min-height: auto; }
+    .kkgr__text { padding: 1.75rem 1.25rem; }
+    .kkgr__knopf { align-self: stretch; }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Ueber-uns-Karte (Fokuwa)",
+  "tag": "section",
+  "settings": [
+    { "type": "image_picker", "id": "bild", "label": "Bild" },
+    { "type": "text", "id": "bild_url", "label": "Bild als Adresse (Rückfall)" },
+    { "type": "text", "id": "bild_alt", "label": "Bildbeschreibung" },
+    { "type": "checkbox", "id": "bild_rechts", "label": "Bild rechts", "default": false },
+    { "type": "select", "id": "stil", "label": "Darstellung", "options": [ { "value": "karte", "label": "Graue Karte" }, { "value": "band", "label": "Graues Band mit weißem Kasten" } ], "default": "karte" },
+    { "type": "text", "id": "kicker", "label": "Kicker", "default": "Wer dahintersteckt" },
+    { "type": "text", "id": "titel", "label": "Überschrift", "default": "Angefangen hat es mit einer Katze, die an der Couch kratzt" },
+    { "type": "richtext", "id": "text", "label": "Text", "default": "<p>Wir haben selbst eine Wohnungskatze. Alles im Shop hat sie zuerst ausprobiert, dann erst du.</p>" },
+    { "type": "text", "id": "cta_label", "label": "Knopf", "default": "Unsere Geschichte" },
+    { "type": "url", "id": "cta_link", "label": "Ziel" }
+  ],
+  "presets": [{ "name": "Ueber-uns-Karte (Fokuwa)" }]
+}
+{% endschema %}

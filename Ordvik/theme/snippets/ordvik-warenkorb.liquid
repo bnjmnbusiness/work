@@ -1,0 +1,24 @@
+{%- comment -%} Warenkorb-Leiste. Wird von assets/ordvik.js gefuellt. {%- endcomment -%}
+<dialog id="ok-korb" class="ok-leiste ok-leiste--rechts" aria-label="Warenkorb">
+  <div class="ok-leiste__panel">
+    <div class="ok-leiste__kopf">
+      <span class="ok-leiste__titel">Warenkorb <span data-ok-korb-anzahl></span></span>
+      <button type="button" class="ok-iconbtn" data-ok-schliesse="ok-korb" aria-label="Warenkorb schließen">{% render 'ordvik-icon', name: 'kreuz' %}</button>
+    </div>
+    <div class="ok-leiste__koerper">
+      <div class="ok-korb__hinweis" data-ok-korb-hinweis hidden>{% render 'ordvik-icon', name: 'geschenk' %}<span></span></div>
+      <div class="ok-korb__liste" data-ok-korb-liste aria-live="polite"></div>
+      <div class="ok-korb__leer" data-ok-korb-leer hidden>
+        <p class="ok-d3">Noch leer.</p>
+        <p>Der Griff wartet schon.</p>
+        <a class="ok-btn" href="{{ routes.root_url }}products/ordvik-aroma-stick">Zum Aroma-Stick</a>
+      </div>
+    </div>
+    <div class="ok-korb__fuss" data-ok-korb-fuss hidden>
+      <div class="ok-korb__summe"><span>Zwischensumme</span><span data-ok-korb-summe></span></div>
+      <p class="ok-korb__klein">Endpreis, keine Umsatzsteuer nach § 19 UStG. Versand wird an der Kasse berechnet.</p>
+      <a class="ok-btn ok-btn--breit ok-btn--gross" href="{{ routes.root_url }}checkout">Zur Kasse</a>
+      <div class="ok-bezahl">{%- for typ in shop.enabled_payment_types -%}{{ typ | payment_type_svg_tag }}{%- endfor -%}</div>
+    </div>
+  </div>
+</dialog>

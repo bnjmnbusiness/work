@@ -1,0 +1,30 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "ordvik-text",
+      "settings": {
+        "ton": "sand",
+        "mitte": true,
+        "breite": "860",
+        "auge": "Herbstgeschenk",
+        "titel": "Diese Kerne",
+        "titel_akzent": "gibt es gratis dazu.",
+        "text": "<p>Die Zimt-Kerne gibt es nicht einzeln. Sie kommen automatisch in deinen Warenkorb, sobald ein Aroma-Stick drin ist.</p>",
+        "knopf_text": "Zum Aroma-Stick",
+        "knopf_link": "shopify://products/ordvik-aroma-stick",
+        "oben": 120,
+        "unten": 120
+      }
+    }
+  },
+  "order": ["main"]
+}

@@ -1,0 +1,184 @@
+{
+  "sections": {
+    "produkt": {
+      "type": "ordvik-faq",
+      "blocks": {
+        "p1": {
+          "type": "frage",
+          "settings": {
+            "frage": "Ist Nikotin im Stick oder in den Kernen?",
+            "antwort": "<p>Nein. Weder im Stick noch in den Aromakernen ist Nikotin.</p>"
+          }
+        },
+        "p2": {
+          "type": "frage",
+          "settings": {
+            "frage": "Brauche ich Strom oder einen Akku?",
+            "antwort": "<p>Nein. Der Stick hat keine Elektronik. Du ziehst Luft durch den Aromakern, mehr passiert nicht.</p>"
+          }
+        },
+        "p3": {
+          "type": "frage",
+          "settings": {
+            "frage": "Entsteht Rauch oder Dampf?",
+            "antwort": "<p>Nein. Nichts wird verbrannt oder erhitzt. Es gibt keinen Rauch in der Wohnung und keine Asche.</p>"
+          }
+        },
+        "p4": {
+          "type": "frage",
+          "settings": {
+            "frage": "Wie benutze ich den Stick?",
+            "antwort": "<p>Mundstück abziehen, Aromakern einsetzen, Mundstück wieder aufsetzen. Dann ziehst du Luft durch den Stick, wie du es kennst.</p>"
+          }
+        },
+        "p5": {
+          "type": "frage",
+          "settings": {
+            "frage": "Was ist ein Aromakern?",
+            "antwort": "<p>Der Aromakern trägt das Aroma. Du setzt ihn in den Stick und wechselst ihn, wenn das Aroma nachlässt. In jedem Beutel liegen drei Kerne desselben Geschmacks.</p>"
+          }
+        },
+        "p6": {
+          "type": "frage",
+          "settings": {
+            "frage": "Wie lange hält ein Kern?",
+            "antwort": "<p>Das hängt davon ab, wie oft du ziehst. Sobald das Aroma schwächer wird, ist es Zeit für den nächsten Kern.</p>"
+          }
+        },
+        "p7": {
+          "type": "frage",
+          "settings": {
+            "frage": "Kann ich Geschmäcker mischen?",
+            "antwort": "<p>Ja. Im 3er-Set wählst du frei aus allen lieferbaren Geschmäckern, auch mehrfach denselben. Im 5er-Set ist jeder einmal dabei.</p>"
+          }
+        },
+        "p8": {
+          "type": "frage",
+          "settings": {
+            "frage": "Welches Holz soll ich nehmen?",
+            "antwort": "<p>Reine Geschmackssache. Hell hat ein silbernes Mundstück, Dunkel ein schwarzes mit sichtbarer Maserung. Funktion und Preis sind gleich.</p>"
+          }
+        },
+        "p9": {
+          "type": "frage",
+          "settings": {
+            "frage": "Wie stark ist der Geschmack?",
+            "antwort": "<p>Dezent. Eher wie ein Tee als wie eine Limonade. Wer vom Dampfen kommt, ist kräftigere Aromen gewohnt und empfindet ihn am Anfang oft als leicht.</p>"
+          }
+        },
+        "p10": {
+          "type": "frage",
+          "settings": {
+            "frage": "Werde ich vom Stick abhängig?",
+            "antwort": "<p>Im Stick ist kein Nikotin, also nichts, wovon dein Körper abhängig werden kann. Er ist ein Gegenstand für die Hand. Du legst ihn weg, wann du willst.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "p1",
+        "p2",
+        "p3",
+        "p4",
+        "p5",
+        "p6",
+        "p9",
+        "p7",
+        "p8",
+        "p10"
+      ],
+      "settings": {
+        "ton": "creme",
+        "auge": "Fragen und Antworten",
+        "titel": "Zum Stick",
+        "titel_akzent": "und zu den Kernen.",
+        "text": "",
+        "erste_offen": true,
+        "strukturdaten": true,
+        "link_text": "",
+        "link_link": "",
+        "oben": 80,
+        "unten": 72
+      }
+    },
+    "kauf": {
+      "type": "ordvik-faq",
+      "blocks": {
+        "k1": {
+          "type": "frage",
+          "settings": {
+            "frage": "Was ist im Karton?",
+            "antwort": "<p>Der Aroma-Stick im gewählten Holz, ein Beutel Aromakerne zum Start, ein Reinigungstuch und eine Geschenkbox.</p>"
+          }
+        },
+        "k2": {
+          "type": "frage",
+          "settings": {
+            "frage": "Muss ich Kerne gleich mitbestellen?",
+            "antwort": "<p>Nein. Ein Beutel liegt jedem Stick bei. Wenn du gleich mehr Auswahl willst, nimm drei oder alle fünf Geschmäcker dazu.</p>"
+          }
+        },
+        "k3": {
+          "type": "frage",
+          "settings": {
+            "frage": "Was ist das Herbstgeschenk?",
+            "antwort": "<p>Im Herbst liegt jedem Aroma-Stick ein Beutel Zimt-Kerne gratis bei. Er kommt automatisch in deinen Warenkorb.</p>"
+          }
+        },
+        "k4": {
+          "type": "frage",
+          "settings": {
+            "frage": "Was ist, wenn mir der Stick nicht gefällt?",
+            "antwort": "<p>Dann schreib uns innerhalb von 30 Tagen nach Erhalt. Du bekommst den Kaufpreis des Sticks zurück. Die Bedingungen stehen auf der Seite <a href=\"/pages/garantie\">Garantie und Rückgabe</a>.</p>"
+          }
+        },
+        "k5": {
+          "type": "frage",
+          "settings": {
+            "frage": "Kann ich Kerne zurückgeben?",
+            "antwort": "<p>Ungeöffnete Beutel ja, innerhalb von 14 Tagen. Geöffnete Beutel nehmen wir aus hygienischen Gründen nicht zurück.</p>"
+          }
+        },
+        "k6": {
+          "type": "frage",
+          "settings": {
+            "frage": "Wer steckt hinter Ordvik?",
+            "antwort": "<p>Ein kleines Unternehmen aus Berlin. Deine Fragen beantworten wir selbst, per Mail an <a href=\"mailto:support@ordvik.de\">support@ordvik.de</a>.</p>"
+          }
+        },
+        "k7": {
+          "type": "frage",
+          "settings": {
+            "frage": "Was kostet der Versand?",
+            "antwort": "<p>In Deutschland 5,99 €, ab 55 € Bestellwert versandfrei. Express kostet 9,99 €.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "k1",
+        "k2",
+        "k7",
+        "k3",
+        "k4",
+        "k5",
+        "k6"
+      ],
+      "settings": {
+        "ton": "creme",
+        "auge": "",
+        "titel": "Zu Kauf",
+        "titel_akzent": "und Rückgabe.",
+        "text": "",
+        "erste_offen": false,
+        "strukturdaten": false,
+        "link_text": "Noch eine Frage? Schreib uns",
+        "link_link": "shopify://pages/contact",
+        "oben": 48,
+        "unten": 112
+      }
+    }
+  },
+  "order": [
+    "produkt",
+    "kauf"
+  ]
+}

@@ -1,0 +1,180 @@
+{%- comment -%} Tempo 24.09.2026: CSS/JS dieser Datei steht in ihrer Ausgabe statt im globalen Buendel. {%- endcomment -%}
+{%- comment -%}
+  Sand-Leiste unter der Aktionsleiste (v30, 17.09.2026): drei Zusagen, die im
+  Wechsel durchlaufen, wie „30 Tage Akzeptanz-Garantie / +30.000 zufriedene
+  Kunden" in der Vorlage. Am Handy eine Zeile, am Desktop Pfeile links und rechts.
+{%- endcomment -%}
+{%- assign kk_vl_anzahl = section.blocks.size -%}
+{%- if kk_vl_anzahl > 0 -%}
+<div class="kkvl" style="--kkvl-bg: {{ section.settings.hintergrund }}; --kkvl-text: {{ section.settings.textfarbe }};" data-kkvl>
+  <div class="kkvl__innen">
+    {%- if kk_vl_anzahl > 1 -%}
+      <button type="button" class="kkvl__pfeil" data-kkvl-zurueck aria-label="Vorherige Zusage">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>
+      </button>
+    {%- endif -%}
+    <ul class="kkvl__liste" aria-live="polite">
+      {%- for block in section.blocks -%}
+        <li class="kkvl__punkt{% if forloop.first %} kkvl__punkt--an{% endif %}" {{ block.shopify_attributes }}>
+          {%- if block.settings.link != blank -%}
+            <a href="{{ block.settings.link }}">{{ block.settings.text }}</a>
+          {%- else -%}
+            {{ block.settings.text }}
+          {%- endif -%}
+        </li>
+      {%- endfor -%}
+    </ul>
+    {%- if kk_vl_anzahl > 1 -%}
+      <button type="button" class="kkvl__pfeil" data-kkvl-weiter aria-label="Nächste Zusage">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+      </button>
+    {%- endif -%}
+  </div>
+</div>
+{%- endif -%}
+
+<style>{% raw %}
+  .kkvl {
+    background: var(--kkvl-bg, #dce8df);
+    color: var(--kkvl-text, #ffffff);
+    font-family: var(--kk-schrift, inherit);
+  }
+
+  .kkvl__innen {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    max-width: var(--kk-breite, 1300px);
+    margin-inline: auto;
+    padding-inline: var(--kk-rand, 50px);
+    min-height: 39px;
+  }
+
+  .kkvl__liste {
+    position: relative;
+    flex: 1 1 auto;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    text-align: center;
+    min-height: 39px;
+  }
+
+  .kkvl__punkt {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.4rem 0;
+    font-size: 0.8125rem;
+    letter-spacing: 0.04em;
+    opacity: 0;
+    transition: opacity 0.4s ease;
+    pointer-events: none;
+  }
+
+  .kkvl__punkt--an {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .kkvl__punkt a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .kkvl__pfeil {
+    flex: 0 0 auto;
+    inline-size: 32px;
+    block-size: 32px;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    opacity: 0.7;
+    cursor: pointer;
+    display: grid;
+    place-items: center;
+  }
+
+  .kkvl__pfeil svg {
+    inline-size: 14px;
+    block-size: 14px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+  }
+
+  @media screen and (max-width: 749px) {
+    .kkvl__pfeil { display: none; }
+    .kkvl__innen { min-height: 36px; }
+    .kkvl__liste { min-height: 36px; }
+    .kkvl__punkt { font-size: 0.75rem; }
+  }
+{% endraw %}</style>
+
+<script>
+  (function () {
+    var kkLauf = function () {
+      try {
+{% raw %}
+  (function () {
+    document.querySelectorAll('[data-kkvl]').forEach(function (leiste) {
+      var punkte = leiste.querySelectorAll('.kkvl__punkt');
+      if (punkte.length < 2) return;
+      var i = 0, timer;
+      function zeigen(n) {
+        i = (n + punkte.length) % punkte.length;
+        punkte.forEach(function (p, k) { p.classList.toggle('kkvl__punkt--an', k === i); });
+      }
+      function starten() {
+        clearInterval(timer);
+        timer = setInterval(function () { zeigen(i + 1); }, 3800);
+      }
+      leiste.querySelector('[data-kkvl-weiter]').addEventListener('click', function () { zeigen(i + 1); starten(); });
+      leiste.querySelector('[data-kkvl-zurueck]').addEventListener('click', function () { zeigen(i - 1); starten(); });
+      starten();
+    });
+  })();
+{% endraw %}
+      } catch (e) { console.error(e); }
+    };
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', kkLauf, { once: true });
+    else kkLauf();
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "Zusagen-Leiste (Fokuwa)",
+  "tag": "div",
+  "settings": [
+    { "type": "color", "id": "hintergrund", "label": "Hintergrund", "default": "#dce8df" },
+    { "type": "color", "id": "textfarbe", "label": "Textfarbe", "default": "#ffffff" }
+  ],
+  "blocks": [
+    {
+      "type": "zusage",
+      "name": "Zusage",
+      "settings": [
+        { "type": "text", "id": "text", "label": "Text", "default": "Versand gratis in DE, AT und CH" },
+        { "type": "url", "id": "link", "label": "Link (optional)" }
+      ]
+    }
+  ],
+  "max_blocks": 6,
+  "presets": [
+    {
+      "name": "Zusagen-Leiste (Fokuwa)",
+      "blocks": [
+        { "type": "zusage", "settings": { "text": "Versand gratis in DE, AT und CH" } },
+        { "type": "zusage", "settings": { "text": "45 Tage Geld-zurück-Garantie" } },
+        { "type": "zusage", "settings": { "text": "Lieferung in 5 bis 8 Tagen" } }
+      ]
+    }
+  ],
+  "enabled_on": { "groups": ["header"] }
+}
+{% endschema %}

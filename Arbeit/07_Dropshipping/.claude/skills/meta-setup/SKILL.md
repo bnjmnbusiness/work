@@ -28,8 +28,8 @@ Das aktive Portfolio ist **`1760415518470831`** (Konto `bnjmn.business0`). Ein A
 früher notierten ID `1391439959572545` („Zänker Brands") **leitet dorthin um.**
 ⛔ **Die alte Notiz „Zugang über ein Konto ohne Adminrechte" gilt für dieses Portfolio nicht.**
 `bnjmn.business0` ist dort Eigentümer des einzigen vorhandenen Werbekontos
-(**`1059216810416062`**, unter dem Namen Ordvik angelegt — die Marke ist aufgegeben, **das Konto
-besteht weiter und ist das einzige im Portfolio**), und die Einstellungsseite „MCP-Server für
+(**`1059216810416062`**, heißt Ordvik, **besteht durchgehend und ist das
+einzige im Portfolio**), und die Einstellungsseite „MCP-Server für
 Werbung" wird angezeigt — Meta blendet sie ohne Zugriff aus.
 ⚠️ Was daran stimmte: Beim **Umhängen eines Shopify-Vertriebskanals** ist das am 30.07.2026 an
 fehlenden Rechten gescheitert. Das ist ein Rechte-Problem am *verknüpften Unternehmen*, nicht am
@@ -117,8 +117,8 @@ Mechanik, dieselbe Anmeldepflicht.
    Pixel umgeht genau diese Sperre und wäre ein Datenschutzverstoß, kein Feature.
 
 **Pixel-IDs je Marke** stehen in `07_Dropshipping\CLAUDE.md`. Stand 08/2026 existiert genau ein
-Pixel: **`2475060593004232`** (unter dem Namen Ordvik angelegt, die Marke ist aufgegeben —
-**der Datensatz besteht weiter**). Für Katzenkorb ist noch keiner angelegt.
+Pixel: **`2475060593004232`** (unter dem Namen Ordvik angelegt,
+**der Datensatz besteht durchgehend**). Für Katzenkorb ist noch keiner angelegt.
 ⚠️ Die alte ID `1695156551761856` ist **tot und im Konto nicht mehr vorhanden** — sie
 taucht in älteren Notizen noch auf. **Nicht wiederbeleben, keinen Kanal deswegen deinstallieren.**
 

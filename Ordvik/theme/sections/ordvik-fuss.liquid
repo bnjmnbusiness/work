@@ -1,0 +1,50 @@
+<footer class="ok-fuss">
+  <div class="ok-wrap">
+    <div class="ok-fuss__raster">
+      <div>
+        <div class="ok-fuss__marke-klein">ORDVIK</div>
+        {%- if section.settings.text != blank -%}<p class="ok-fuss__text">{{ section.settings.text }}</p>{%- endif -%}
+      </div>
+      {%- if section.settings.menue_1 != blank -%}
+      <div>
+        <p class="ok-fuss__titel">{{ section.settings.titel_1 }}</p>
+        <ul class="ok-fuss__links">{%- for link in section.settings.menue_1.links -%}<li><a href="{{ link.url }}">{{ link.title }}</a></li>{%- endfor -%}</ul>
+      </div>
+      {%- endif -%}
+      {%- if section.settings.menue_2 != blank -%}
+      <div>
+        <p class="ok-fuss__titel">{{ section.settings.titel_2 }}</p>
+        <ul class="ok-fuss__links">{%- for link in section.settings.menue_2.links -%}<li><a href="{{ link.url }}">{{ link.title }}</a></li>{%- endfor -%}</ul>
+      </div>
+      {%- endif -%}
+      <div>
+        <p class="ok-fuss__titel">Rechtliches</p>
+        <ul class="ok-fuss__links">
+          {%- for policy in shop.policies -%}<li><a href="{{ policy.url }}">{{ policy.title }}</a></li>{%- endfor -%}
+          <li><a href="{{ routes.root_url }}pages/contact">Kontakt</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="ok-fuss__marke" aria-hidden="true">ORDVIK</div>
+    <div class="ok-fuss__unten">
+      <span>&copy; {{ 'now' | date: '%Y' }} ORDVIK{% if section.settings.ort != blank %} &middot; {{ section.settings.ort }}{% endif %}</span>
+      <div class="ok-bezahl">{%- for typ in shop.enabled_payment_types -%}{{ typ | payment_type_svg_tag }}{%- endfor -%}</div>
+    </div>
+  </div>
+</footer>
+
+{% schema %}
+{
+  "name": "Ordvik Fuß",
+  "tag": "div",
+  "enabled_on": { "groups": ["footer"] },
+  "settings": [
+    { "type": "textarea", "id": "text", "label": "Kurzer Text unter dem Logo" },
+    { "type": "text", "id": "titel_1", "label": "Titel erste Spalte", "default": "Shop" },
+    { "type": "link_list", "id": "menue_1", "label": "Menü erste Spalte" },
+    { "type": "text", "id": "titel_2", "label": "Titel zweite Spalte", "default": "Hilfe" },
+    { "type": "link_list", "id": "menue_2", "label": "Menü zweite Spalte" },
+    { "type": "text", "id": "ort", "label": "Ort in der Fußzeile", "default": "Berlin" }
+  ]
+}
+{% endschema %}

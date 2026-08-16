@@ -1,0 +1,35 @@
+{%- assign s = section.settings -%}
+<section class="ok-sec ok-ton-creme" {% render 'ordvik-abstand', oben: s.oben, unten: s.unten %}>
+  <div class="ok-wrap">
+    <div class="ok-kopfzeile">
+      <div>
+        {%- if s.auge != blank -%}<p class="ok-auge">{{ s.auge }}</p>{%- endif -%}
+        <h1 class="ok-d2">{% if collection.handle == 'all' %}Alle Produkte{% else %}{{ collection.title }}{% endif %}</h1>
+        {%- if collection.description != blank -%}<div class="ok-lead">{{ collection.description }}</div>{%- endif -%}
+      </div>
+    </div>
+    {%- paginate collection.products by 24 -%}
+      <div class="ok-karten" style="--ok-spalten: {{ s.spalten }};">
+        {%- for p in collection.products -%}
+          {%- if p.tags contains 'versteckt' -%}{%- continue -%}{%- endif -%}
+          {% render 'ordvik-karte', p: p %}
+        {%- else -%}
+          <p class="ok-lead">Hier ist gerade nichts.</p>
+        {%- endfor -%}
+      </div>
+      {%- if paginate.pages > 1 -%}<nav class="ok-aktionen" aria-label="Seiten">{{ paginate | default_pagination }}</nav>{%- endif -%}
+    {%- endpaginate -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Ordvik Kollektion",
+  "settings": [
+    { "type": "text", "id": "auge", "label": "Kleine Zeile oben", "default": "Shop" },
+    { "type": "range", "id": "spalten", "label": "Spalten am Desktop", "min": 2, "max": 5, "step": 1, "default": 3 },
+    { "type": "range", "id": "oben", "label": "Abstand oben", "min": 0, "max": 160, "step": 8, "unit": "px", "default": 72 },
+    { "type": "range", "id": "unten", "label": "Abstand unten", "min": 0, "max": 160, "step": 8, "unit": "px", "default": 112 }
+  ]
+}
+{% endschema %}

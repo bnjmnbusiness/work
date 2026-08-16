@@ -1,0 +1,23 @@
+{%- assign teile = section.settings.woerter | split: ',' -%}
+<div class="ok-lauf ok-ton-{{ section.settings.ton }}" style="--ok-dauer: {{ section.settings.dauer }}s;">
+  <p class="ok-sr">{{ section.settings.woerter }}</p>
+  <div class="ok-lauf__band" aria-hidden="true">
+    {%- for n in (1..4) -%}
+      {%- for w in teile -%}<span>{{ w | strip }}</span>{% render 'ordvik-icon', name: 'stern', groesse: 14 %}{%- endfor -%}
+    {%- endfor -%}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Ordvik Laufband",
+  "settings": [
+    { "type": "text", "id": "woerter", "label": "Wörter, mit Komma getrennt", "default": "Ohne Nikotin, Ohne Dampf, Ohne Akku, Ohne Asche, Ohne Feuerzeug" },
+    { "type": "select", "id": "ton", "label": "Farbe", "default": "bronze", "options": [
+      { "value": "creme", "label": "Creme" }, { "value": "sand", "label": "Sand" }, { "value": "dunkel", "label": "Espresso" },
+      { "value": "walnuss", "label": "Walnuss" }, { "value": "bronze", "label": "Bronze" } ] },
+    { "type": "range", "id": "dauer", "label": "Tempo, Sekunden je Durchlauf", "min": 20, "max": 80, "step": 2, "default": 40 }
+  ],
+  "presets": [{ "name": "Ordvik Laufband" }]
+}
+{% endschema %}

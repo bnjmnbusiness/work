@@ -1,0 +1,39 @@
+{%- assign s = section.settings -%}
+<section class="ok-sec ok-ton-{{ s.ton }}{% if s.mitte %} ok-mitte{% endif %}" {% render 'ordvik-abstand', oben: s.oben, unten: s.unten %}>
+  <div class="ok-wrap">
+    {%- if s.auge != blank -%}<p class="ok-auge">{{ s.auge }}</p>{%- endif -%}
+    <h2 class="ok-d2">{{ s.titel }}{% if s.titel_akzent != blank %} <span class="ok-akzent ok-block">{{ s.titel_akzent }}</span>{% endif %}</h2>
+    {%- if s.text != blank -%}<p class="ok-lead">{{ s.text }}</p>{%- endif -%}
+    <ol class="ok-schritte">
+      {%- for block in section.blocks -%}
+        <li class="ok-schritt" {{ block.shopify_attributes }}>
+          <h3 class="ok-schritt__titel">{{ block.settings.titel }}</h3>
+          <p class="ok-schritt__text">{{ block.settings.text }}</p>
+        </li>
+      {%- endfor -%}
+    </ol>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Ordvik Schritte",
+  "max_blocks": 4,
+  "blocks": [ { "type": "schritt", "name": "Schritt", "settings": [
+    { "type": "text", "id": "titel", "label": "Titel" },
+    { "type": "textarea", "id": "text", "label": "Text" } ] } ],
+  "settings": [
+    { "type": "select", "id": "ton", "label": "Farbe", "default": "creme", "options": [
+      { "value": "creme", "label": "Creme" }, { "value": "papier", "label": "Papier" }, { "value": "sand", "label": "Sand" },
+      { "value": "dunkel", "label": "Espresso" }, { "value": "walnuss", "label": "Walnuss" } ] },
+    { "type": "checkbox", "id": "mitte", "label": "Überschrift mittig", "default": false },
+    { "type": "text", "id": "auge", "label": "Kleine Zeile oben" },
+    { "type": "text", "id": "titel", "label": "Überschrift, groß", "default": "Drei Handgriffe" },
+    { "type": "text", "id": "titel_akzent", "label": "Überschrift, kursiv" },
+    { "type": "textarea", "id": "text", "label": "Text" },
+    { "type": "range", "id": "oben", "label": "Abstand oben", "min": 0, "max": 160, "step": 8, "unit": "px", "default": 112 },
+    { "type": "range", "id": "unten", "label": "Abstand unten", "min": 0, "max": 160, "step": 8, "unit": "px", "default": 112 }
+  ],
+  "presets": [{ "name": "Ordvik Schritte", "blocks": [ { "type": "schritt" }, { "type": "schritt" }, { "type": "schritt" } ] }]
+}
+{% endschema %}

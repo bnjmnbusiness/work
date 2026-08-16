@@ -43,8 +43,8 @@ PayPal Business: 🔴 „Setup unvollständig".
 |---|---|---|
 | Business-Portfolio | **`1760415518470831`**, Konto `bnjmn.business0` | 🟢 aktiv, am 15.08.2026 im Konto gemessen |
 | ⛔ alte Portfolio-ID | `1391439959572545` | leitet auf das aktive Portfolio um — **nicht mehr verwenden** |
-| Werbekonto | **`1059216810416062`** — trägt weiterhin den Namen „Ordvik" | 🟢 **das einzige Werbekonto im Portfolio.** Es existiert und funktioniert; der Name stammt aus einer aufgegebenen Marke. Umbenennen oder neu anlegen ist eine offene Entscheidung `[USER]` |
-| Datensatz / Pixel | **`2475060593004232`** | 🟢 **der einzige im Portfolio**, am 16.08.2026 unter Datenquellen → Datensätze nachgezählt. Meta Pixel + Conversions API, empfängt Events. Unter dem Namen Ordvik angelegt — die Marke ist aufgegeben, der Datensatz besteht. ⚠️ Für die laufende Marke ist **keiner** angelegt |
+| Werbekonto | **`1059216810416062`** — trägt weiterhin den Namen „Ordvik" | 🟢 **das einzige Werbekonto im Portfolio.** Es existiert und funktioniert. Der Name stammt aus dem alten Ordvik und passt seit 23.09.2026 wieder zur neuen Marke, also bleibt er. Fokuwa hat weiterhin keins `[USER]` |
+| Datensatz / Pixel | **`2475060593004232`** | 🟢 **der einzige im Portfolio**, am 16.08.2026 unter Datenquellen → Datensätze nachgezählt. Meta Pixel + Conversions API, empfängt Events. Unter dem Namen Ordvik angelegt, Datensatz besteht durchgehend. ⚠️ Für die laufende Marke ist **keiner** angelegt |
 | ⛔ toter Pixel | `1695156551761856` | 🔴 **nicht wiederbeleben** |
 | Facebook-Seite im Portfolio | **Fokuwa** `61593237397220` | 🟢 am 16.08.2026 ins Portfolio geholt. Die Seiten der aufgegebenen Marken wurden am selben Tag entfernt — im Portfolio liegt jetzt **nur noch diese eine** |
 | Shopify↔Meta-Vertriebskanal | `[OFFEN: für den laufenden Store prüfen]` | 🟡 |

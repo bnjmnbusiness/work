@@ -1,0 +1,215 @@
+{%- comment -%} Tempo Handy (26.09.2026): Stil VOR dem Markup, sonst zeichnet der Browser den Abschnitt erst ungestylt und schiebt ihn dann zurecht (Layout-Verschiebung). {%- endcomment -%}
+<style>{% raw %}
+  .kkma {
+    padding-block: clamp(3rem, 6vw, 5rem);
+    background: var(--kk-bg, #faf9f7);
+  }
+
+  .kkma__raster {
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    gap: clamp(1.75rem, 5vw, 4.5rem);
+    align-items: center;
+  }
+
+  .kkma--rechts .kkma__bild { order: 2; }
+
+  .kkma__bild {
+    position: relative;
+    margin: 0;
+  }
+
+  .kkma__rahmen {
+    display: block;
+    position: relative;
+    aspect-ratio: 4 / 5;
+    overflow: hidden;
+    border-radius: var(--kk-radius-gross, 12px);
+    background: var(--kk-flaeche, #eff3ee);
+  }
+
+  .kkma__rahmen img {
+    position: absolute;
+    inset: 0;
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  @media (hover: hover) {
+    .kkma__bild:hover .kkma__rahmen img { transform: scale(1.05); }
+  }
+
+  .kkma__lupe {
+    position: absolute;
+    inset-block-start: 14px;
+    inset-inline-start: 14px;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.35rem 0.8rem 0.35rem 0.6rem;
+    border-radius: var(--kk-pille, 100px);
+    background: rgba(255, 255, 255, 0.92);
+    color: var(--kk-primaer-tief, #1d3a2d);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    -webkit-backdrop-filter: blur(4px);
+    backdrop-filter: blur(4px);
+  }
+
+  .kkma__lupe svg {
+    inline-size: 14px;
+    block-size: 14px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+  }
+
+  .kkma__kicker {
+    margin: 0 0 0.5rem;
+    color: var(--kk-primaer, #2f5e48);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+
+  .kkma__titel { margin: 0 0 1rem; }
+
+  .kkma__satz {
+    color: var(--kk-text-2);
+    font-size: 1rem;
+    line-height: 1.75;
+  }
+
+  .kkma__satz p { margin: 0 0 0.75rem; }
+
+  .kkma__merkmale {
+    list-style: none;
+    margin: 1.5rem 0 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
+  }
+
+  .kkma__merkmal {
+    display: grid;
+    gap: 0.2rem;
+    padding: 0.9rem 1rem 0.95rem;
+    border-radius: var(--kk-radius-gross, 12px);
+    background: #fff;
+    box-shadow: 0 0 0 1px var(--kk-linie, rgba(26, 25, 23, 0.1));
+    transition: box-shadow 0.3s ease, transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  @media (hover: hover) {
+    .kkma__merkmal:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 0 0 1px var(--kk-salbei, #8fae98), 0 10px 24px rgba(29, 58, 45, 0.1);
+    }
+  }
+
+  .kkma__merkmal strong {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-size: 0.9375rem;
+    color: var(--kk-text);
+  }
+
+  .kkma__merkmal strong::before {
+    content: '';
+    flex: 0 0 auto;
+    inline-size: 8px;
+    block-size: 8px;
+    border-radius: 50%;
+    background: var(--kk-primaer, #2f5e48);
+  }
+
+  .kkma__merkmal span {
+    color: var(--kk-text-2);
+    font-size: 0.875rem;
+    line-height: 1.5;
+  }
+
+  @media screen and (max-width: 749px) {
+    .kkma__raster { grid-template-columns: minmax(0, 1fr); }
+    .kkma--rechts .kkma__bild { order: 0; }
+    .kkma__rahmen { aspect-ratio: 1 / 1; }
+    .kkma__merkmale { grid-template-columns: minmax(0, 1fr); gap: 0.5rem; }
+  }
+{% endraw %}</style>
+{%- comment -%}
+  MATERIAL IN DER NAHAUFNAHME (24.09.2026, v35). Inhaber: „gerne auf der website nen bild mit nahaufnahme
+  einbauen aufs material eingehen das gut reden etc funktion erklären erkläre nirgendwo hier aus china".
+  Links (oder rechts) die Nahaufnahme mit Krallen im Seil bzw. der Pfote im Holz, daneben der Text des
+  Inhabers (vorher im Vorteile-Diagramm) und vier Merkmale aus den Produktangaben. Das Herstellungsland
+  steht bewusst NICHT hier; es gehoert nur in die GPSR-Angaben im Aufklapper „Details & Pflege".
+{%- endcomment -%}
+{%- liquid
+  assign titel = section.settings.titel | replace: '[', '<strong>' | replace: ']', '</strong>'
+  assign merkmale = section.blocks | where: 'type', 'merkmal'
+-%}
+<section class="kkma{% if section.settings.seite == 'rechts' %} kkma--rechts{% endif %}">
+  <div class="kk-innen kkma__raster">
+    <figure class="kkma__bild">
+      <span class="kkma__rahmen">
+        {%- render 'kk-bild-quelle', asset: section.settings.bild_asset, url: section.settings.bild_url, alt: section.settings.bild_alt, sizes: '(max-width: 749px) 100vw, 560px', width: 1200, height: 1500, spaet: true -%}
+      </span>
+      {%- if section.settings.lupe != blank -%}
+        <figcaption class="kkma__lupe">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>{{ section.settings.lupe }}
+        </figcaption>
+      {%- endif -%}
+    </figure>
+    <div class="kkma__text">
+      {%- if section.settings.kicker != blank -%}<p class="kkma__kicker">{{ section.settings.kicker }}</p>{%- endif -%}
+      <h2 class="kk-titel-gross kkma__titel">{{ titel }}</h2>
+      {%- if section.settings.text != blank -%}<div class="kkma__satz">{{ section.settings.text }}</div>{%- endif -%}
+      {%- if merkmale.size > 0 -%}
+        <ul class="kkma__merkmale">
+          {%- for block in merkmale -%}
+            <li class="kkma__merkmal" {{ block.shopify_attributes }}>
+              <strong>{{ block.settings.titel }}</strong>
+              <span>{{ block.settings.text }}</span>
+            </li>
+          {%- endfor -%}
+        </ul>
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+
+{% schema %}
+{
+  "name": "Material in Nahaufnahme",
+  "tag": "div",
+  "settings": [
+    { "type": "text", "id": "bild_asset", "label": "Bild: Datei in assets" },
+    { "type": "text", "id": "bild_url", "label": "Bild: Adresse (Rückfall)" },
+    { "type": "text", "id": "bild_alt", "label": "Bildbeschreibung" },
+    { "type": "text", "id": "lupe", "label": "Marke auf dem Bild", "default": "Nahaufnahme" },
+    { "type": "select", "id": "seite", "label": "Bild", "options": [ { "value": "links", "label": "Links" }, { "value": "rechts", "label": "Rechts" } ], "default": "links" },
+    { "type": "text", "id": "kicker", "label": "Kicker", "default": "Das Material" },
+    { "type": "text", "id": "titel", "label": "Überschrift ([fett])" },
+    { "type": "richtext", "id": "text", "label": "Text" }
+  ],
+  "blocks": [
+    {
+      "type": "merkmal",
+      "name": "Merkmal",
+      "settings": [
+        { "type": "text", "id": "titel", "label": "Merkmal" },
+        { "type": "text", "id": "text", "label": "Erklärung" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Material in Nahaufnahme" }]
+}
+{% endschema %}

@@ -1,0 +1,20 @@
+{
+  "type": "footer",
+  "name": "Fußbereich",
+  "sections": {
+    "fuss": {
+      "type": "ordvik-fuss",
+      "settings": {
+        "text": "Der Aroma-Stick aus Holz und Metall, mit Kernen zum Wechseln.",
+        "titel_1": "Shop",
+        "menue_1": "ordvik-shop",
+        "titel_2": "Hilfe",
+        "menue_2": "footer",
+        "ort": "Berlin"
+      }
+    }
+  },
+  "order": [
+    "fuss"
+  ]
+}

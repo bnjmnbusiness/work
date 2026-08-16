@@ -1,0 +1,117 @@
+{
+  "sections": {
+    "main": {
+      "type": "ordvik-kaufbox",
+      "blocks": {
+        "t1": {
+          "type": "vertrauen",
+          "settings": {
+            "icon": "blatt-aus",
+            "text": "Ohne Nikotin"
+          }
+        },
+        "t2": {
+          "type": "vertrauen",
+          "settings": {
+            "icon": "hand",
+            "text": "Passt in jeden Aroma-Stick"
+          }
+        },
+        "a1": {
+          "type": "aufklapper",
+          "settings": {
+            "titel": "Beschreibung",
+            "beschreibung": true,
+            "offen": true,
+            "inhalt": ""
+          }
+        },
+        "a2": {
+          "type": "aufklapper",
+          "settings": {
+            "titel": "Rückgabe",
+            "beschreibung": false,
+            "offen": false,
+            "inhalt": "<p>Du kannst innerhalb von 14 Tagen ohne Angabe von Gründen widerrufen. Ungeöffnete Beutel nehmen wir zurück, geöffnete aus hygienischen Gründen nicht. Für den Stick gilt zusätzlich unsere <a href=\"/pages/garantie\">30-Tage-Garantie</a>.</p>"
+          }
+        },
+        "t3": {
+          "type": "vertrauen",
+          "settings": {
+            "icon": "paket",
+            "text": "Drei Kerne je Beutel"
+          }
+        }
+      },
+      "block_order": [
+        "t1",
+        "t2",
+        "t3",
+        "a1",
+        "a2"
+      ],
+      "settings": {
+        "modus": "standard",
+        "auge": "",
+        "unterzeile": "",
+        "ausverkauft_zeigen": false,
+        "titel_holz": "Holz wählen",
+        "titel_kerne": "Kerne dazu",
+        "geschenk_text": "",
+        "kerne_produkt": "ordvik-aromakerne",
+        "anzahl": 3,
+        "titel_auswahl": "[n] Geschmäcker wählen",
+        "vorschlag": "",
+        "titel_abo": "Nachschub",
+        "titel_varianten": ""
+      }
+    },
+    "ohne": {
+      "type": "ordvik-ohne",
+      "blocks": {
+        "o1": {
+          "type": "punkt",
+          "settings": {
+            "icon": "blatt-aus",
+            "titel": "Kein Nikotin",
+            "text": "Weder im Stick noch in den Aromakernen."
+          }
+        },
+        "o2": {
+          "type": "punkt",
+          "settings": {
+            "icon": "rauch-aus",
+            "titel": "Kein Rauch, kein Dampf",
+            "text": "Nichts wird verbrannt, nichts verdampft. Du ziehst nur Luft durch einen Aromakern."
+          }
+        },
+        "o3": {
+          "type": "punkt",
+          "settings": {
+            "icon": "akku-aus",
+            "titel": "Kein Akku",
+            "text": "Kein Laden, kein Kabel, kein Knopf."
+          }
+        }
+      },
+      "block_order": [
+        "o1",
+        "o2",
+        "o3"
+      ],
+      "settings": {
+        "ton": "sand",
+        "auge": "Ordvik",
+        "titel": "Die Gewohnheit bleibt.",
+        "titel_akzent": "Der Rest geht.",
+        "text": "",
+        "oben": 104,
+        "unten": 104
+      }
+    }
+  },
+  "order": [
+    "main",
+    "ohne"
+  ]
+}

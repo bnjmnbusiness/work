@@ -1,0 +1,2550 @@
+/* Fokuwa Set-Box (buybox-ladder). Quelle: snippets/kk-staffel.liquid, seit 12.09.2026 als Asset. */
+
+/* ═══ CI A (14.09.2026): Tinte statt Schwarz in allen Sternify-Sections ═══════════════
+   Sternifys `st_reset.css` (App-Einbettung) setzt `.st_wrapper * { color: #000 }`. Das
+   wiegt nur 0,1,0, denn `*` zaehlt nichts; entschieden wird also die REIHENFOLGE. Jedes
+   Textstueck ohne eigene Farbregel rendert dort schwarz: Sternezeile „4,8 · 47 Bewertungen",
+   Farbnamen unter den Kacheln, „1 Matte", die Absaetze im Anleitungs-Banner (gemessen
+   14.09.2026: 12 bis 29 schwarze Textelemente je Produktseite).
+   Diese Datei laedt NACH dem Reset (Sheet 34 gegen 22), ein Block im Kopf von theme.liquid
+   laedt DAVOR (Sheet 15) und verliert; deshalb steht die Regel hier und ganz oben: gleiche
+   Spezifitaet, spaeter als der Reset, frueher als jede eigene Farbregel darunter. */
+.st_wrapper * { color: #1a1917; }
+  /* Obere Zeile der Karte: Radio · Titel · Preisblock */
+  .kkbb__oben {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.8rem;
+    inline-size: 100%;
+  }
+
+  /* Vorteile je Paket — dieselbe Sprache wie die Häkchen oben in der Kaufbox,
+     nur kleiner, damit sie die Karte nicht dominieren. */
+  /* ═══ Das Zugabe-Kaestchen ════════════════════════════════════════════
+     Eingebaut 09.09.2026. Es ersetzt den frueheren Block „Gratis dazu", der
+     unter der ganzen Kaufbox stand und fuer jede Stufe galt.
+     🔑 Der Unterschied ist nicht optisch, sondern inhaltlich: Eine Beigabe,
+     die jeder bekommt, ist kein Kaufgrund. Eine, die an der groessten Stufe
+     haengt, schon. */
+  .kkbb__zugabe {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.55rem;
+    margin-block-start: 0.6rem;
+    margin-inline-start: 2.05rem;
+    padding: 0.6rem 0.75rem;
+    border: 1px solid #d5e0d7;
+    border-radius: 10px;
+    background: #f2f5f1;
+    font-size: 0.8125rem;
+    line-height: 1.4;
+    text-align: start;
+  }
+
+  .kkbb__zugabe-haken {
+    flex: 0 0 auto;
+    inline-size: 1.05rem;
+    block-size: 1.05rem;
+    margin-block-start: 0.1rem;
+    padding: 0.1rem;
+    border-radius: 4px;
+    background: #2f5e48;
+    color: #ffffff;
+  }
+
+  .kkbb__zugabe-text {
+    flex: 1 1 auto;
+    color: #2f5e48;
+  }
+
+  .kkbb__vorteile {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    gap: 0.32rem;
+    padding-inline-start: 2.05rem;
+  }
+
+  .kkbb__vorteile li {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-size: 0.875rem;
+    line-height: 1.35;
+  }
+
+  .kkbb__vorteile svg {
+    flex: 0 0 auto;
+    inline-size: 0.95rem;
+    block-size: 0.95rem;
+    color: #3d7358;
+  }
+
+  @media (max-width: 480px) {
+    .kkbb__vorteile {
+      padding-inline-start: 0;
+    }
+
+    .kkbb__summe {
+      font-size: 1.375rem;
+    }
+
+    /* Auf 360 px braucht „Du sparst 41,19 € · 25 % Mengenrabatt" die volle
+       Zeile. Der Einzug bleibt (Bündigkeit mit dem Titel), die Schrift geht
+       eine Stufe zurück, damit die Pille einzeilig bleibt. */
+    .kkbb__sparen {
+      font-size: 0.78125rem;
+      padding-inline: 0.55rem;
+    }
+  }
+
+  /* 🔴 Der separate Größen-/Farbwähler wird AUSGEBLENDET, nicht entfernt.
+     Seit 17.08.2026 trägt die Staffel die Auswahl auch beim Einzelkauf — zwei
+     Stellen für dieselbe Entscheidung wären verwirrend und kosteten Höhe über
+     dem Kaufknopf.
+     ⛔ Er muss im Baum bleiben: `hauptAusZeileEins()` klickt seine Radios an,
+     und daran hängen Galerie, Preis und die Varianten-ID im Formular.
+     `visibility` oder `opacity` reichen NICHT — das Element belegt dann weiter
+     Platz, und genau den wollen wir zurück. */
+  /* 🔴 EINGEGRENZT am 23.08.2026, bevor die ersten Zusatzprodukte kamen.
+
+     Die Regel stand vorher ohne `:has()` da und traf damit JEDE Produktseite
+     des Shops — auch solche ohne Mengenstaffel. Weil die stylesheet-Bloecke des Themes
+     in EIN gemeinsames `compiled_assets/styles.css` kompiliert werden, gilt
+     eine Regel aus diesem Block auch dort, wo der Block gar nicht gerendert
+     wird. Ein zweites Produkt mit eigener Vorlage hätte dadurch einen
+     unsichtbaren Variantenwähler gehabt: keine Größe, keine Farbe wählbar,
+     und im Warenkorb landet stumm die erste Variante.
+
+     🔑 Der Fehler wäre nicht aufgefallen, weil er auf der Korbseite richtig
+     aussieht. Genau das ist die Falle bei geteilten Stylesheets: Der Block
+     bestimmt, wo sein CSS STEHT, nicht wo es WIRKT.
+
+     ➡️ `:has(buybox-ladder)` bindet die Regel an das eigene Element der
+     Staffel. Ohne Staffel bleibt der Wähler sichtbar. */
+  .product-details:has(buybox-ladder) variant-picker {
+    display: none !important;
+  }
+
+  .kkbb {
+    display: block;
+    inline-size: 100%;
+    margin-block: 0.25rem;
+  }
+
+  /* Beim Einzelkauf trägt die Zeile keine Nummer — „#1" ohne #2 ist sinnlos.
+     Seit dem 14.09.2026 stehen Farbe und Größe untereinander (siehe
+     `.kkbb__zeile`), die Spaltenzahl spielt hier keine Rolle mehr. */
+  .kkbb__auswahl[data-auswahl='1'] .kkbb__zeile {
+    margin-block-start: 0.5rem;
+  }
+
+  /* 🎨 Farbpunkt im Auswahlfeld. Er liegt ÜBER dem <select>, deshalb braucht das
+     Feld links Platz und der Punkt `pointer-events: none` — sonst frisst er den
+     Klick, und das Aufklappen geht an der Stelle nicht mehr. */
+  .kkbb__feld--farbe {
+    position: relative;
+  }
+
+  /* ⚠️ Spezifität, nicht `!important`: weiter unten steht `.kkbb__feld select`
+     mit der padding-KURZFORM. Beide Selektoren wiegen 0,1,1 — bei Gleichstand
+     gewinnt die spätere Regel, und die setzt padding komplett neu.
+     Gemessen am 17.08.2026: 8 px statt 1,75 rem, der Punkt lag auf dem Text
+     („rau" statt „Grau"). Ein Elternteil mehr im Selektor löst das sauber. */
+  .kkbb__zeile .kkbb__feld--farbe select {
+    padding-inline-start: 2rem;
+  }
+
+  /* 🎨 Farbfeld: zeigt die aktuelle Farbe und öffnet das Pop-up.
+     Sobald es da ist, verschwinden Auswahlfeld und Farbpunkt — sie sagen
+     dasselbe, nur schlechter. Beide bleiben im Baum, weil die gesamte
+     Varianten- und Preislogik daran hängt.
+     ⚠️ `:has()` statt einer Klasse am Elternteil: Ist die Einstellung
+     `farbbilder` leer, greift die Regel nicht und das Auswahlfeld erscheint
+     wieder. */
+  .kkbb__feld--farbe:has(.kkbb__farbfeld) > select,
+  .kkbb__feld--farbe:has(.kkbb__farbfeld) > .kkbb__punkt,
+  .kkbb__feld--farbe:has(.kkbb__farben) > select,
+  .kkbb__feld--farbe:has(.kkbb__farben) > .kkbb__punkt {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  .kkbb__farbfeld {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    inline-size: 100%;
+    box-sizing: border-box;
+    /* 44 px Mindesthöhe — dieselbe Touchfläche wie das Größenfeld daneben. */
+    min-block-size: 2.75rem;
+    padding: 0.28rem 0.45rem 0.28rem 0.32rem;
+    border: 1px solid #d5e0d7;
+    border-radius: 6px;
+    background: #ffffff;
+    color: inherit;
+    font: inherit;
+    font-size: 0.8125rem;
+    text-align: start;
+    cursor: pointer;
+  }
+
+  .kkbb__farbfeld:hover { border-color: #3d7358; }
+
+  .kkbb__farbfeld:focus-visible {
+    outline: 2px solid #3d7358;
+    outline-offset: 1px;
+  }
+
+  .kkbb__farbfeld-bild {
+    flex: 0 0 auto;
+    inline-size: 1.9rem;
+    block-size: 1.9rem;
+    border-radius: 50%;
+    object-fit: cover;
+    background: #e9f0ea;
+    display: block;
+  }
+
+  .kkbb__farbfeld-name {
+    flex: 1 1 auto;
+    min-inline-size: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .kkbb__farbfeld-pfeil {
+    flex: 0 0 auto;
+    inline-size: 0.85rem;
+    block-size: 0.85rem;
+    opacity: 0.5;
+  }
+
+  /* ═══ Das Pop-up ═════════════════════════════════════════════════════════
+     Grosse Bilder — das war der ganze Punkt: „so wie jetzt erkennt man ja
+     nichts, weil das viel zu klein ist". */
+  .kkbb__farbdialog {
+    inline-size: min(92vw, 26rem);
+    max-block-size: 86svh;
+    padding: 0;
+    border: 0;
+    border-radius: 14px;
+    background: #ffffff;
+    color: #1a1917;
+    box-shadow: 0 18px 50px rgb(20 18 16 / 28%);
+    overflow: auto;
+  }
+
+  .kkbb__farbdialog::backdrop {
+    background: rgb(20 18 16 / 45%);
+    backdrop-filter: blur(2px);
+  }
+
+  .kkbb__farbdialog-kopf {
+    position: sticky;
+    inset-block-start: 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1rem 1.1rem 0.7rem;
+    background: #ffffff;
+  }
+
+  .kkbb__farbdialog-titel {
+    margin: 0;
+    font-size: 1.0625rem;
+    font-weight: 700;
+  }
+
+  .kkbb__farbdialog-x {
+    inline-size: 2.5rem;
+    block-size: 2.5rem;
+    display: grid;
+    place-items: center;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    color: inherit;
+    cursor: pointer;
+  }
+
+  .kkbb__farbdialog-x:hover { background: rgb(34 32 29 / 8%); }
+  .kkbb__farbdialog-x svg { inline-size: 1.1rem; block-size: 1.1rem; }
+
+  .kkbb__farbdialog-liste {
+    display: grid;
+    gap: 0.7rem;
+    padding: 0 1.1rem 1.1rem;
+  }
+
+  .kkbb__farbkarte {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+    inline-size: 100%;
+    box-sizing: border-box;
+    padding: 0.55rem;
+    /* 🔴 Rahmen wie an der Groessenkarte (10.09.2026, Inhaberauftrag mit Bild:
+       „mache raender um die einzelnen auswahlen damit das besser aussieht, so
+       wie bei den groessen beim korb").
+       ⛔ Vorher 1.5px mit 14 Prozent Schwarz OHNE `!important` — und damit gar
+       kein Rahmen: Sternifys `st_reset.css` liegt auf einer fremden Domain,
+       ist fuer das CSSOM gesperrt und raeumt `border` und `color` auf jedem
+       `button` ab. Gemessen am 10.09.2026: `border-width: 0px`, obwohl die
+       Regel passt. Die Groessenkarte traegt das `!important` seit dem 09.09.
+       aus genau diesem Grund, die Farbkarte war vergessen worden.
+       🔑 Derselbe Linienton #d5e0d7 wie dort (CI A), nicht ein zweites Grau. */
+    border: 1.5px solid #d5e0d7 !important;
+    border-radius: 12px;
+    background: #ffffff;
+    box-shadow: 0 1px 0 rgb(34 32 29 / 5%);
+    color: #1a1917 !important;
+    font: inherit;
+    text-align: start;
+    cursor: pointer;
+    transition: border-color 0.15s ease, background 0.15s ease;
+  }
+
+  .kkbb__farbkarte:hover { border-color: #3d7358 !important; }
+
+  /* Gewaehlt: derselbe Zustand wie an der Groessenkarte — 2 px Kamel, warmer
+     Grund, feine Unterkante. `!important` aus demselben Grund wie oben. */
+  .kkbb__farbkarte[aria-pressed='true'] {
+    border-color: #3d7358 !important;
+    border-width: 2px !important;
+    background: #e9f0ea;
+    box-shadow: 0 1px 0 rgb(61 115 88 / 18%);
+    padding: calc(0.55rem - 0.5px);
+  }
+
+  .kkbb__farbkarte:focus-visible {
+    outline: 2px solid #3d7358;
+    outline-offset: 2px;
+  }
+
+  .kkbb__farbkarte img {
+    flex: 0 0 auto;
+    /* Gross genug, um Kaffeebraun von Grau zu unterscheiden — genau darum
+       ging es. 38 px waren es vorher. */
+    inline-size: 5.5rem;
+    block-size: 5.5rem;
+    border-radius: 9px;
+    object-fit: cover;
+    background: #e9f0ea;
+    display: block;
+  }
+
+  .kkbb__farbkarte-name {
+    font-size: 1rem;
+    font-weight: 600;
+  }
+
+  .kkbb__punkt {
+    position: absolute;
+    inset-block-start: 50%;
+    inset-inline-start: 0.6rem;
+    transform: translateY(-50%);
+    inline-size: 0.8rem;
+    block-size: 0.8rem;
+    border-radius: 50%;
+    box-shadow: 0 0 0 1px rgb(34 32 29 / 28%);
+    pointer-events: none;
+    transition: background 0.15s ease;
+  }
+
+  .kkbb__punkte {
+    margin: 0 0 1.4rem;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    gap: 0.6rem;
+  }
+
+  .kkbb__punkte li {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.6rem;
+    font-size: 0.9375rem;
+    line-height: 1.45;
+  }
+
+  .kkbb__haken {
+    flex: 0 0 auto;
+    inline-size: 1.15rem;
+    block-size: 1.15rem;
+    margin-block-start: 0.12rem;
+    color: #1a1917;
+  }
+
+  .kkbb__head {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin: 0 0 0.75rem;
+    font-size: 0.75rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    opacity: 0.55;
+  }
+
+  /* ═══ Das Deal-Band ═══════════════════════════════════════════════════
+     Aufbau wie die Ueberschrift darunter — Text mittig, Linien links und
+     rechts ueber ::before und ::after. Der Unterschied liegt im Gewicht:
+     Die Ueberschrift ist eine leise Frage (0,55 Deckkraft), das Band ist die
+     Ansage (volle Tinte, fett).
+     ⚠️ Es steht in derselben Datei wie `.kkbb__head` und benutzt bewusst
+     dieselbe Technik. Wer eines aendert, sieht beim anderen nach. */
+  .kkbb__deal {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    margin: 0 0 0.6rem;
+    font-size: 0.8125rem;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #1a1917;
+  }
+
+  .kkbb__deal::before,
+  .kkbb__deal::after {
+    content: "";
+    flex: 1 1 auto;
+    block-size: 1px;
+    background: rgb(34 32 29 / 22%);
+  }
+
+  /* Die Uhr sitzt direkt hinter dem Text, nicht in einer eigenen Zeile.
+     Tabellenziffern, damit die Zahl beim Herunterzaehlen nicht zappelt. */
+  .kkbb__deal-uhr {
+    flex: 0 0 auto;
+    margin-inline-start: 0.5rem;
+    padding: 0.12rem 0.45rem;
+    border-radius: 999px;
+    background: #1a1917;
+    color: #ffffff;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.04em;
+  }
+
+  .kkbb__deal-uhr:empty {
+    display: none;
+  }
+
+  .kkbb__head::before,
+  .kkbb__head::after {
+    content: "";
+    flex: 1 1 auto;
+    block-size: 1px;
+    background: rgb(34 32 29 / 18%);
+  }
+
+  .kkbb__wrap {
+    /* 🔑 Der Abstand steht als Variable da, weil der Auswahlkasten ihn
+       wieder aufheben muss. Er haengt unter der gewaehlten Karte und
+       bildet mit ihr EINEN Kasten: die Karte ist unten eckig, der Kasten
+       oben. Bleibt auch nur ein Pixel Luft dazwischen, stehen vier scharfe
+       Ecken frei im Bild. Wer den Abstand aendert, aendert hier. */
+    --kkbb-abstand: 0.6rem;
+    display: grid;
+    gap: var(--kkbb-abstand);
+    inline-size: 100%;
+  }
+
+  .kkbb__stufe {
+    display: block;
+    inline-size: 100%;
+    cursor: pointer;
+  }
+
+  .kkbb__radio {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  /* 🔴 Die Paketkarten sollen auf einen Blick als KAUFOPTIONEN lesbar sein.
+     Wunsch des Inhabers vom 17.08.2026: „dass man direkt sieht: ah hier kann
+     ich kaufen".
+     Dafür drei Mittel, in dieser Reihenfolge wirksam:
+     1. deutlicher Rahmen statt fast unsichtbarer 10-%-Linie
+     2. sichtbare Reaktion auf Zeigen und Antippen (Hover hebt an, Klick drückt)
+     3. die gewählte Karte trägt einen farbigen Rahmen, keinen grauen
+     ⚠️ `cursor: pointer` gehört auf die Karte, nicht nur aufs Radio — sonst
+     verrät nichts, dass die ganze Fläche klickbar ist. */
+  /* 🔴 Die Karten sind seit 23.08.2026 ruhig gesetzt.
+     Vorher: 2-px-Rahmen, grauer Grund, grüner Auswahlrahmen, Anheben beim
+     Überfahren, Ring in Grün. Zusammen las sich das wie ein Formular unter
+     Zeitdruck. Jetzt tragen die Karten einen 1-px-Rahmen auf hellem Grund;
+     ausgewählt wird über die Markenfarbe, nicht über eine zweite Farbe.
+     ⚠️ `cursor: pointer` bleibt auf der ganzen Karte — sonst verrät nichts,
+     dass die gesamte Fläche klickbar ist. */
+  .kkbb__box {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    inline-size: 100%;
+    box-sizing: border-box;
+    padding: 1rem 1.05rem;
+    border: 1px solid rgb(34 32 29 / 14%);
+    border-radius: 12px;
+    background: #ffffff;
+    cursor: pointer;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+  }
+
+  /* ⛔ Kein `transform: translateY(-1px)` mehr. Ein springender Kasten ist auf
+     dem Handy ohnehin unsichtbar (dort gibt es kein Hover) und auf dem Desktop
+     genau die Unruhe, die weg soll. */
+  .kkbb__stufe:hover .kkbb__box {
+    border-color: #3d7358;
+    background: #ffffff;
+  }
+
+  /* Tastaturbedienung sichtbar machen — sonst ist die Karte für alle, die nicht
+     mit der Maus arbeiten, ein blinder Fleck. */
+  .kkbb__radio:focus-visible + .kkbb__box {
+    outline: 3px solid #3d7358;
+    outline-offset: 2px;
+  }
+
+  /* Die gewählte Karte: Markenfarbe, zweiter Rahmenpixel, ein sehr weicher Ring.
+     ⚠️ Das Padding nimmt den zusätzlichen Rahmenpixel zurück, sonst wackelt die
+     Karte beim Umschalten um 2 px in der Höhe. */
+  /* 🔴 Am 08.09.2026 deutlich verstaerkt. Vorher unterschied sich die
+     gewaehlte Karte von der ungewaehlten durch einen Rahmen und `#fdf9f3`
+     gegen `#fffdf9` — zwei Cremetoene, die praktisch gleich hell sind. Auf
+     einem Handy im Tageslicht ist das kein Unterschied.
+     ✅ Jetzt vier Signale statt eines halben: warme Flaeche, 2 px volles
+     Camel, ein 3-px-Ring nach aussen und eine Schattenkante unten. */
+  .kkbb__radio:checked + .kkbb__box {
+    border-color: #3d7358;
+    border-width: 2px;
+    /* 🔴 Seit der Portierung am 09.09.2026 ist DIESE Datei die letzte
+     Instanz, nicht mehr theme.liquid. Als Theme-Block lag die CSS im
+     kompilierten styles.css im Kopf, theme.liquid kam danach und gewann.
+     Als Snippet steht sie als <style> im Body und gewinnt selbst.
+     ⚠️ Wer den Auswahlzustand aendert, aendert ihn HIER.
+     #e9f0ea ist Sternifys Ton, an deren Bundle gemessen. */
+    background: #e9f0ea;
+    /* 🔴 Kein Ring mehr (14.09.2026, „zu viele umrandungen"): der 2-px-Rahmen
+       in Kamel ist das eine Signal, dazu die warme Flaeche. */
+    box-shadow: none;
+    /* Unten eckig, damit der Kasten fugenlos anschliesst. */
+    border-end-start-radius: 0;
+    border-end-end-radius: 0;
+    padding: calc(1rem - 1px) calc(1.05rem - 1px);
+  }
+
+  /* 🔑 Ein echter Radio-Knopf: Ring außen, Punkt innen.
+     Vorher wurde der Ring bei Auswahl auf 6 px Rahmenstärke aufgeblasen — aus
+     der Nähe sieht das aus wie ein Ladezustand, nicht wie eine Auswahl. Ring
+     plus Punkt ist das Muster, das jeder Mensch kennt, und es braucht keine
+     Erklärung. */
+  .kkbb__kreis {
+    position: relative;
+    flex: 0 0 auto;
+    inline-size: 1.25rem;
+    block-size: 1.25rem;
+    margin-block-start: 0.15rem;
+    border: 1.5px solid rgb(34 32 29 / 32%);
+    border-radius: 50%;
+    background: #ffffff;
+    transition: border-color 0.15s ease;
+  }
+
+  .kkbb__kreis::after {
+    content: "";
+    position: absolute;
+    inset-block-start: 50%;
+    inset-inline-start: 50%;
+    translate: -50% -50%;
+    inline-size: 0.6rem;
+    block-size: 0.6rem;
+    border-radius: 50%;
+    background: #3d7358;
+    opacity: 0;
+    transition: opacity 0.12s ease;
+  }
+
+  /* Der Kreis ist das einzige Element, das den Zustand OHNE Farbe erklaert:
+     ungewaehlt duenn und grau, gewaehlt dick und Camel. */
+  .kkbb__radio:checked + .kkbb__box .kkbb__kreis {
+    border-color: #3d7358;
+    border-width: 2px;
+  }
+
+  .kkbb__radio:checked + .kkbb__box .kkbb__kreis::after {
+    opacity: 1;
+  }
+
+  .kkbb__mitte {
+    flex: 1 1 auto;
+    min-inline-size: 0;
+    display: block;
+  }
+
+  .kkbb__rechts {
+    flex: 0 0 auto;
+    display: block;
+    text-align: end;
+  }
+
+  /* ⛔ Hier stand bis 23.08.2026 `.kkbb__alt`, der Streichpreis der Karte.
+     Er ist samt Markup entfernt — UVP × Anzahl ergab beim Dreier −51 %, und
+     ein Nachlass in dieser Höhe liest sich als Fantasiepreis. */
+
+  /* Hierarchie auf der Karte, von schwer nach leicht:
+       Gesamtpreis (1,375 rem / 700)  >  Titel (1,0625 rem / 700)
+       >  Ersparnis (0,8125 rem, farbig)  >  Stückpreis (0,8125 rem, grau)
+     Der Gesamtpreis ist das, was abgebucht wird — er führt. Der Stückpreis ist
+     die Vergleichszahl und darf leise sein. */
+  /* Untertitel unter dem Kartentitel. Bewusst leiser als der Titel und
+     lauter als eine Fussnote — er beantwortet „wofuer zwei?" in einer Zeile. */
+  .kkbb__unter {
+    display: block;
+    margin-block-start: 0.15rem;
+    font-size: 0.8125rem;
+    font-weight: 500;
+    line-height: 1.35;
+    color: #5c5955;
+  }
+
+  .kkbb__stufe--gratis .kkbb__unter {
+    color: #2f5e48;
+    font-weight: 600;
+  }
+
+  .kkbb__titel {
+    display: block;
+    font-size: 1.0625rem;
+    font-weight: 700;
+    line-height: 1.3;
+  }
+
+  .kkbb__summe {
+    display: block;
+    font-size: 1.5rem;
+    font-weight: 700;
+    line-height: 1.2;
+    white-space: nowrap;
+  }
+
+  /* ⛔ Hier stand bis 23.08.2026 `.kkbb__unter`, die Pille „Sparen Sie 15 %".
+     Sie nannte den Nachlass in Prozent, während zwei Zeilen weiter derselbe
+     Nachlass in Euro stand. Beide Angaben stehen jetzt in EINER Zeile
+     (`.kkbb__sparen`) — eine Aussage, ein Ort. */
+
+  /* Die Ersparnis: hervorgehoben, aber kein Warnsignal.
+     🔑 Sandfarbene Fläche mit dunkelbrauner Schrift statt Rot oder Grün — sie
+     gehört zur Marke, nicht zu einer Ampel. Kontrast #2f5e48 auf #f2f5f1
+     beträgt 5,1:1 (CI A, 14.09.2026) und liegt damit über der AA-Schwelle von 4,5:1.
+     ⚠️ Der Einzug von 2,05 rem stellt die Zeile bündig unter den Titel: das ist
+     die Breite des Radio-Knopfes (1,25 rem) plus der Abstand (0,8 rem). */
+  .kkbb__sparen {
+    display: inline-flex;
+    align-items: center;
+    margin-block-start: 0.05rem;
+    margin-inline-start: 2.05rem;
+    padding: 0.24rem 0.62rem;
+    border-radius: 999px;
+    background: #f2f5f1;
+    color: #2f5e48;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    line-height: 1.35;
+  }
+
+  .kkbb__sparen:empty {
+    display: none;
+  }
+
+  .kkbb__notiz {
+    display: block;
+    margin-block-start: 0.4rem;
+    font-size: 0.8125rem;
+    line-height: 1.45;
+    opacity: 0.7;
+  }
+
+  /* Das Badge sitzt mittig AUF der oberen Kartenkante, damit es weder den
+     Preis noch den Titel verdecken kann — dort steht nichts als Rand.
+     🔴 Seit 23.08.2026 sandfarben statt tintenschwarz. Ein schwarzes Etikett
+     auf heller Karte ist ein Ausrufezeichen; „Bester Stückpreis" ist aber eine
+     nachprüfbare Feststellung (41,22 < 46,71 < 54,95) und keine Anpreisung.
+     ⛔ „Am beliebtesten" oder „Beliebt!" steht hier NICHT mehr: Es gibt keinen
+     einzigen Verkauf, der das belegen würde. Anhang Nr. 23b UWG. */
+  /* 🔴 Am 06.09.2026 auffaelliger gemacht. Inhaber: "mache das 'unsere empfehlung'
+     ein bisschen auffaelliger das versinkt etwas". Vorher hell auf hell
+     (#2f5e48 auf #f2f5f1), damit ging sie auf der cremefarbenen Karte unter.
+     Jetzt Tinte auf Creme: 15,8:1 statt 4,9:1, groesser, mit Tiefe.
+     ⚠️ Bewusst NICHT Camel: den traegt der Kaufknopf. Zwei Camel-Flaechen
+     uebereinander nehmen sich gegenseitig die Wirkung. */
+  /* 🔴 ECKFAHNE statt Pille (10.09.2026). Inhaber: „mache die kleinen banner
+     … kleiner und so als fahne ran".
+
+     🔑 Warum die Ecke funktioniert, wo die Pille störte: Sie liegt AUSSERHALB
+     der Textspalten. Titel links, Preis rechts, Fahne darüber — sie nimmt
+     keiner Angabe Platz weg. Eine Pille auf der Kartenkante muss sich ihren
+     Raum erzwingen.
+     ⚠️ Der Überstand nach rechts ist Absicht: Eine Auszeichnung INNERHALB der
+     Karte liest sich als weiteres Feld, eine überstehende als Auszeichnung
+     von außen. Begrenzt bleibt sie trotzdem (`max-inline-size`), sonst
+     überdeckt sie bei langem Text die Nachbarkarte. */
+  /* 🔴 Chrome auf Android vergrössert kleine Schrift VON SELBST (Font
+     Boosting). Am 10.09.2026 im echten 375-px-Viewport gemessen: Die Fahne
+     stand auf 0,5625 rem und wurde als 14 px ausgeliefert. Ohne diese Zeile
+     ist jede Schriftgrösse in der Kaufbox nur ein Vorschlag.
+     🔑 Dieselbe Ursache wie beim Produktraster am selben Tag. */
+  buybox-ladder,
+  buybox-ladder * {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+
+  .kkbb__badge {
+    position: absolute;
+    /* 🔴 AUF der Kante, nicht INNERHALB (10.09.2026 im Bild gemessen).
+       Bei `inset-block-start: 0.55rem` lag die Fahne ueber dem Preis rechts
+       und hat ihn durchgestrichen. Sie sitzt deshalb auf der Oberkante und
+       ragt nach oben heraus -- dort liegt kein Text.
+       ⚠️ Dafuer braucht die Stufe oben Platz, siehe `--fahne` weiter unten. */
+    inset-block-start: 0;
+    translate: 0 -58%;
+    inset-inline-end: -0.35rem;
+    z-index: 2;
+    padding: 0.16rem 0.5rem;
+    border: 0;
+    border-radius: 3px 0 0 3px;
+    background: #c8102e;
+    color: #ffffff;
+    font-size: 0.6875rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    line-height: 1.5;
+    text-transform: uppercase;
+    white-space: nowrap;
+    max-inline-size: calc(100% - 1.5rem);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    box-shadow: 0 2px 6px -2px rgb(148 12 34 / 45%);
+  }
+
+  /* Die Faltung: das dunklere Dreieck unter dem überstehenden Ende. Ohne sie
+     schwebt das Band, mit ihr liegt es an der Karte an. */
+  .kkbb__badge::after {
+    content: '';
+    position: absolute;
+    inset-block-start: 100%;
+    inset-inline-end: 0;
+    border-block-start: 0.35rem solid #940c22;
+    border-inline-end: 0.35rem solid transparent;
+  }
+
+  @media screen and (max-width: 749px) {
+    .kkbb__badge {
+      padding: 0.14rem 0.42rem;
+      font-size: 0.625rem;
+    }
+  }
+
+  /* Platz fuer die ueberstehende Fahne. Ohne das schiebt sie sich in die
+     Karte darueber. Gilt fuer JEDE Stufe mit Fahne -- die frueheren Regeln
+     hingen an `--gratis` und liefen bei ausgeschaltetem Gratis-Modus leer. */
+  .kkbb__stufe:has(.kkbb__badge) {
+    margin-block-start: 0.7rem;
+  }
+
+  /* Auswahl je Korb — nur unter der gewaehlten Stufe sichtbar. */
+  .kkbb__auswahl {
+    /* ⚠️ Hebt den Grid-Abstand VOLLSTAENDIG auf, nicht nur teilweise.
+       Bis zum 10.09.2026 standen hier feste -0.15rem, und am Handy blieben
+       davon 4,8 px Luft uebrig. Genau das hat der Inhaber gesehen:
+       „irgendwie bleiben nicht alle ecken abgerundet ganz komisch". */
+    margin: calc(-1 * var(--kkbb-abstand)) 0 0.2rem;
+    padding: 0.8rem 0.9rem 0.85rem;
+    border: 1px solid rgb(34 32 29 / 10%);
+    border-block-start: 0;
+    border-radius: 0 0 10px 10px;
+    background: #f2f5f1;
+    display: grid;
+    gap: 0.5rem;
+  }
+
+  .kkbb__auswahl[hidden] {
+    display: none;
+  }
+
+  /* 🔴 Der OFFENE Kasten gehoert sichtbar zur gewaehlten Stufe (10.09.2026,
+     Inhaberauftrag mit Bild: „kanst du beim 2er und 3er dieses ausklappbare
+     auffaelliger machen so dass man sicher weiss das das grade ausgewaehlt
+     ist").
+     🔑 `:not([hidden])` reicht als Merkmal fuer „gewaehlt" — sichtbar ist
+        immer genau der Kasten der gewaehlten Stufe. Kein `:has()`, kein JS.
+     ⚠️ Rahmen, Ring und Kante sind absichtlich DIESELBEN wie an der Karte
+        darueber. Ein eigener, huebscherer Zustand waere hier falsch: Er wuerde
+        wieder wie ein zweiter Baustein aussehen, und genau das war die
+        Beschwerde. */
+  .kkbb__auswahl:not([hidden]) {
+    margin-block-start: -2px;
+    border: 2px solid #3d7358;
+    border-block-start: 0;
+    border-radius: 0 0 12px 12px;
+    background: #f2f5f1;
+    box-shadow: none;
+    /* 1 px weniger innen, weil der Rahmen von 1 px auf 2 px waechst. */
+    padding: 0.8rem calc(0.9rem - 1px) 0.85rem;
+  }
+
+  .kkbb__auswahl-kopf {
+    margin: 0;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    /* 🔴 Vorher `opacity: 0.55` auf der Erbfarbe — die Zeile verschwand fast.
+       Jetzt der Kamelton der gewaehlten Stufe, damit sie zum Rahmen gehoert. */
+    color: #2f5e48;
+  }
+
+  /* 🔴 GESTAPELT statt nebeneinander (14.09.2026). Kaeuferauswertung, vom
+     Inhaber weitergegeben: Die Groesse war ein kleines Feld ohne Beschriftung
+     („3,5–6 kg ▾"), dahinter ein Dialog, und vier Kaeufer wussten nicht, ob
+     ihre Wahl angekommen ist. Jetzt: Beschriftung, Farbfeld, Beschriftung,
+     drei Groessenknoepfe mit Gewicht, Mass und Preis. Am Desktop (ab 750 px)
+     stehen Farbe und Groessen wieder nebeneinander, siehe unten.
+     ⛔ Die Fassung „nebeneinander am Handy" vom 10.09.2026 ist damit
+     aufgehoben: Drei Knoepfe passen nicht neben ein Farbfeld in 314 px. */
+  /* ⚠️ Spezifitaet 0,3,0 ist Pflicht: `blocks/buybox-ladder.liquid` (die alte
+     Kaufbox fuer product.json) traegt in Shopifys Buendel styles.css noch
+     `.kkbb__auswahl[data-auswahl="1"] .kkbb__zeile { 1fr 1.4fr }` und die
+     Handy-Fassung `1.5fr 1fr`. Ein Stylesheet-Block wirkt themeweit, und die
+     Regel schlaegt jedes `.kkbb__zeile` mit 0,1,0, egal in welcher Datei.
+     Am 14.09.2026 in der v17-Vorschau gemessen: zwei Spalten 206/137 px,
+     die drei Knoepfe je 42 px breit. Gleiche Spezifitaet, spaetere Datei
+     (kk-staffel.css laedt nach styles.css) gewinnt. */
+  .kkbb__zeile,
+  .kkbb__auswahl[data-auswahl] .kkbb__zeile {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+    gap: 0.55rem;
+  }
+
+  .kkbb__zeile + .kkbb__zeile {
+    margin-block-start: 0.35rem;
+    padding-block-start: 0.7rem;
+    border-block-start: 1px dashed rgb(34 32 29 / 14%);
+  }
+
+  .kkbb__nr {
+    font-size: 0.8125rem;
+    font-weight: 700;
+    opacity: 0.5;
+  }
+
+  /* Beschriftung ueber dem Feld: der Optionsname des Produkts („Farbe",
+     „Katzengewicht & Korbgroesse"), klein, versal, im Kamelton der Stufe. */
+  .kkbb__feldname {
+    display: block;
+    margin: 0 0 0.3rem;
+    font-size: 0.6875rem;
+    font-weight: 700;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    color: #2f5e48;
+  }
+
+  /* Rueckfall ohne Farbbilder: Der Farbpunkt liegt am <select>, das jetzt
+     unter der Beschriftung sitzt. Halbe Beschriftungshoehe tiefer setzen. */
+  .kkbb__feld--farbe .kkbb__feldname ~ .kkbb__punkt {
+    inset-block-start: calc(50% + 0.55rem);
+  }
+
+  /* Die gewaehlte Farbe steht hinter der Beschriftung, normal gesetzt. */
+  .kkbb__feldname-wahl {
+    margin-inline-start: 0.4rem;
+    font-weight: 600;
+    letter-spacing: 0;
+    text-transform: none;
+    color: #1a1917;
+  }
+
+  .kkbb__feldname-wahl:empty { display: none; }
+
+  /* ═══ Farbe als Bildkacheln (14.09.2026) ══════════════════════════════════
+     Gleiche Familie wie `.kkbb__groesse`: weisse Kachel, 1,5 px Rand, gewaehlt
+     mit Kamelrahmen, warmer Flaeche und Haken. Das Bild ist die Aussage,
+     der Name die Bestaetigung.
+     ⚠️ Die vier `!important` gegen Sternifys gesperrtes `st_reset.css`, das
+     `border`, `color`, `display` und `text-align` auf jedem `button` abraeumt. */
+  .kkbb__farben {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.4rem;
+  }
+
+  .kkbb__farbe {
+    display: flex !important;
+    flex-direction: column;
+    align-items: center !important;
+    justify-content: flex-start;
+    gap: 0.35rem;
+    inline-size: 100%;
+    padding: 0.5rem 0.3rem 0.45rem;
+    border: 1px solid rgb(34 32 29 / 9%) !important;
+    border-radius: 10px;
+    background: #ffffff;
+    color: #1a1917 !important;
+    font: inherit;
+    line-height: 1.2;
+    text-align: center !important;
+    cursor: pointer;
+    position: relative;
+    transition: border-color 0.15s ease, background 0.15s ease;
+  }
+
+  .kkbb__farbe:hover { border-color: #3d7358 !important; }
+
+  .kkbb__farbe:focus-visible {
+    outline: 2px solid #3d7358;
+    outline-offset: 2px;
+  }
+
+  /* 🔴 Weniger Rahmen (14.09.2026, Inhaber: „hier gibt es viel zu viele
+     umrandungen, verringere die etwas"). Ungewaehlt: eine Haarlinie zu 9 %,
+     kein Schatten. Gewaehlt: 2 px Kamel, warme Flaeche, Haken. Der 3-px-Ring
+     um die gewaehlte Kachel ist weg, er war der dritte Rahmen um ein Bild. */
+  .kkbb__farbe[aria-pressed='true'] {
+    border-color: #3d7358 !important;
+    border-width: 2px !important;
+    padding: calc(0.5rem - 1px) calc(0.3rem - 1px) calc(0.45rem - 1px);
+    background: #e9f0ea;
+  }
+
+  .kkbb__farbe[aria-pressed='true']::after {
+    content: '✓';
+    position: absolute;
+    inset-block-start: -0.45rem;
+    inset-inline-end: -0.35rem;
+    inline-size: 1.15rem;
+    block-size: 1.15rem;
+    border-radius: 50%;
+    background: #3d7358;
+    color: #ffffff;
+    font-size: 0.7rem;
+    font-weight: 700;
+    line-height: 1.15rem;
+    text-align: center;
+    box-shadow: 0 0 0 2px #f2f5f1;
+  }
+
+  .kkbb__farbe-bild {
+    display: block;
+    inline-size: 5rem;
+    block-size: 5rem;
+    max-inline-size: 100%;
+    border-radius: 8px;
+    object-fit: cover;
+    background: #e9f0ea;
+  }
+
+  .kkbb__farbe-name {
+    font-size: 0.8125rem;
+    font-weight: 700;
+    line-height: 1.2;
+  }
+
+  /* Vier Spalten ab vier Farben (Matte seit 14.09.2026: acht). Das Bild bleibt
+     quadratisch und ganz im Bild: Die neuen Mattenbilder sind freigestellt und
+     mittig, ein runder Ausschnitt haette sie wieder beschnitten. */
+  .kkbb__farben--vier {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.35rem;
+  }
+
+  .kkbb__farben--vier .kkbb__farbe {
+    padding: 0.4rem 0.15rem 0.35rem;
+    gap: 0.25rem;
+  }
+
+  .kkbb__farben--vier .kkbb__farbe[aria-pressed='true'] {
+    padding: calc(0.4rem - 1px) calc(0.15rem - 1px) calc(0.35rem - 1px);
+  }
+
+  .kkbb__farben--vier .kkbb__farbe-bild {
+    inline-size: 4.5rem;
+    block-size: 4.5rem;
+  }
+
+  .kkbb__farben--vier .kkbb__farbe-name {
+    font-size: 0.72rem;
+    font-weight: 600;
+    line-height: 1.15;
+    overflow-wrap: normal;
+    hyphens: auto;
+  }
+
+  /* Kompakt ab neun Farben: fuenf Spalten, rundes Bild,
+     kleiner Name, der auf zwei Zeilen umbrechen darf. */
+  .kkbb__farben--kompakt {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 0.35rem;
+  }
+
+  /* ⚠️ Am Handy VIER Spalten, nicht fuenf (14.09.2026 gemessen): In 66 px
+     brachen „Himmelblau" und „Schleierkraut" mitten im Wort um. Bei 86 px
+     passt das laengste Wort in einer Zeile, „Salz und Pfeffer" bricht am
+     Leerzeichen. */
+  @media screen and (max-width: 749px) {
+    .kkbb__farben--kompakt { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  }
+
+  .kkbb__farben--kompakt .kkbb__farbe {
+    padding: 0.4rem 0.15rem 0.35rem;
+    gap: 0.25rem;
+    border-radius: 9px;
+  }
+
+  .kkbb__farben--kompakt .kkbb__farbe[aria-pressed='true'] {
+    padding: calc(0.4rem - 1px) calc(0.15rem - 1px) calc(0.35rem - 1px);
+  }
+
+  .kkbb__farben--kompakt .kkbb__farbe-bild {
+    inline-size: 3.6rem;
+    block-size: 3.6rem;
+    border-radius: 50%;
+  }
+
+  .kkbb__farben--kompakt .kkbb__farbe-name {
+    font-size: 0.68rem;
+    font-weight: 600;
+    line-height: 1.15;
+    overflow-wrap: normal;
+    hyphens: auto;
+  }
+
+  .kkbb__feldname-hinweis {
+    display: block;
+    margin-block-start: 0.1rem;
+    font-size: 0.75rem;
+    font-weight: 400;
+    letter-spacing: 0;
+    text-transform: none;
+    color: #5c5955;
+  }
+
+  .kkbb__feld--groessen { position: relative; }
+
+  /* Das <select> bleibt im Baum (Logik), ist aber unsichtbar.
+     ⚠️ Spezifitaet 0,2,1: `.kkbb__feld select` weiter unten setzt Breite,
+     Rand und Innenabstand neu und wuerde bei Gleichstand gewinnen. */
+  .kkbb__zeile .kkbb__feld--groessen > select {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    padding: 0;
+    margin: 0;
+    border: 0;
+    opacity: 0;
+    pointer-events: none;
+    clip-path: inset(50%);
+  }
+
+  .kkbb__groessen {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.4rem;
+  }
+
+  /* 🔴 Die vier `!important` sind Pflicht, nicht Bequemlichkeit: Sternifys
+     `st_reset.css` (fremde Domain, im CSSOM gesperrt) raeumt `border`,
+     `color`, `display` und `text-align` auf jedem `button` mit `!important`
+     ab. Dieselbe Falle wie beim frueheren Groessenfeld, am 10.09.2026
+     gemessen. */
+  .kkbb__groesse {
+    display: flex !important;
+    flex-direction: column;
+    align-items: center !important;
+    justify-content: center;
+    gap: 0.1rem;
+    inline-size: 100%;
+    min-block-size: 4.5rem;
+    padding: 0.5rem 0.3rem;
+    border: 1px solid rgb(34 32 29 / 9%) !important;
+    border-radius: 10px;
+    background: #ffffff;
+    color: #1a1917 !important;
+    font: inherit;
+    line-height: 1.25;
+    text-align: center !important;
+    cursor: pointer;
+    position: relative;
+    transition: border-color 0.15s ease, background 0.15s ease;
+  }
+
+  .kkbb__groesse:hover { border-color: #3d7358 !important; }
+
+  .kkbb__groesse:focus-visible {
+    outline: 2px solid #3d7358;
+    outline-offset: 2px;
+  }
+
+  /* Der gewaehlte Knopf: Kamelrahmen, warme Flaeche, Haken oben rechts.
+     Dreifach gekennzeichnet, damit die Wahl auch ohne Farbe lesbar ist. */
+  .kkbb__groesse[aria-pressed='true'] {
+    border-color: #3d7358 !important;
+    border-width: 2px !important;
+    padding: calc(0.5rem - 1px) calc(0.3rem - 1px);
+    background: #e9f0ea;
+  }
+
+  .kkbb__groesse[aria-pressed='true']::after {
+    content: '✓';
+    position: absolute;
+    inset-block-start: -0.45rem;
+    inset-inline-end: -0.35rem;
+    inline-size: 1.15rem;
+    block-size: 1.15rem;
+    border-radius: 50%;
+    background: #3d7358;
+    color: #ffffff;
+    font-size: 0.7rem;
+    font-weight: 700;
+    line-height: 1.15rem;
+    text-align: center;
+    box-shadow: 0 0 0 2px #f2f5f1;
+  }
+
+  .kkbb__groesse-haupt {
+    font-size: 0.875rem;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+
+  .kkbb__groesse-neben {
+    font-size: 0.75rem;
+    color: #5c5955;
+    white-space: nowrap;
+  }
+
+  .kkbb__groesse-preis {
+    margin-block-start: 0.15rem;
+    font-size: 0.8125rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  .kkbb__groesse-preis:empty { display: none; }
+
+  /* ✅ Bestaetigungszeile unter dem Kaufknopf (14.09.2026). Sie erscheint
+     nach einem erfolgreichen Kaufklick und bleibt, bis die Auswahl geaendert
+     wird. Gruen ist hier bewusst: Es ist die einzige Stelle der Seite, die
+     „erledigt" sagt, und sie soll sich vom Kamel der Angebote abheben. */
+  .kkbb__bestaetigung {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    column-gap: 0.55rem;
+    row-gap: 0.25rem;
+    align-items: start;
+    margin: 0.6rem 0 0;
+    padding: 0.55rem 0.75rem;
+    border: 1px solid #b9d8b4;
+    border-radius: 10px;
+    background: #eef7ec;
+    color: #24502a;
+    font-size: 0.8125rem;
+    line-height: 1.4;
+  }
+
+  .kkbb__bestaetigung[hidden] { display: none; }
+
+  .kkbb__bestaetigung-haken {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    inline-size: 1.25rem;
+    block-size: 1.25rem;
+    border-radius: 50%;
+    background: #3f8a49;
+    color: #ffffff;
+    font-size: 0.75rem;
+    font-weight: 700;
+    flex: 0 0 auto;
+  }
+
+  .kkbb__bestaetigung-haken { margin-block-start: 0.05rem; }
+
+  .kkbb__bestaetigung-link {
+    grid-column: 2;
+    justify-self: start;
+    color: inherit;
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+
+  /* Seit die Farbe Bildkacheln hat (14.09.2026), bleibt die Zeile auch am
+     Desktop gestapelt: erst die Farbkacheln, dann die Groessenknoepfe, beide
+     ueber die volle Breite. Nebeneinander waeren sechs Kacheln in 540 px. */
+
+  /* Das feste Geschenkfeld. Gleiche Hoehe und gleiche Rundung wie Farb- und
+     Groessenfeld, aber ohne weissen Knopfgrund und ohne Pfeil: Es ist eine
+     Angabe, keine Auswahl. */
+  .kkbb__festfeld {
+    grid-column: 2 / -1;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-block-size: 2.75rem;
+    padding: 0.25rem 0.6rem 0.25rem 0.25rem;
+    border: 1px dashed rgb(34 32 29 / 18%);
+    border-radius: 10px;
+    background: rgb(255 255 255 / 55%);
+  }
+
+  .kkbb__festfeld-name {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: #1a1917;
+  }
+
+  .kkbb__festfeld-zusatz {
+    margin-inline-start: auto;
+    font-size: 0.8125rem;
+    color: #5c5955;
+  }
+
+  /* 🎨 Das Größenfeld trug bis 23.08.2026 die Systemdarstellung des
+     Browsers — grauer Verlauf, fremder Pfeil, andere Höhe als das Farbfeld
+     daneben („sieht aktuell noch kacke aus mit standard grau").
+     ➡️ `appearance: none` schaltet sie ab; Fläche und Pfeil kommen von hier.
+     🔑 Die Werte sind bewusst dieselben wie bei `.kkbb__farbfeld` — Rand
+     #d5e0d7, Radius 6px, Mindesthöhe 2.75rem, Hover Camel. Zwei Felder
+     nebeneinander, die verschieden aussehen, wirken wie ein Fehler.
+     ⚠️ Der Pfeil ist ein data-URI im Hintergrund, kein eigenes Element: In
+     ein <select> lässt sich kein Kind legen, das der Browser zeichnet. */
+  .kkbb__feld select {
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    inline-size: 100%;
+    box-sizing: border-box;
+    min-block-size: 2.75rem;
+    padding: 0.45rem 1.75rem 0.45rem 0.6rem;
+    border: 1px solid #d5e0d7;
+    border-radius: 6px;
+    background-color: #ffffff;
+    background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5.5 8l4.5 4.5L14.5 8' fill='none' stroke='%2322201d' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 0.5rem center;
+    background-size: 1.05rem 1.05rem;
+    color: #1a1917;
+    font: inherit;
+    font-size: 0.8125rem;
+    cursor: pointer;
+  }
+
+  .kkbb__feld select:hover { border-color: #3d7358; }
+
+  .kkbb__feld select:focus-visible {
+    outline: 2px solid #3d7358;
+    outline-offset: 1px;
+  }
+
+  /* ⚠️ Die aufgeklappte Liste zeichnet das Betriebssystem — sie lässt sich
+     nicht gestalten. Setzbar ist nur die Textfarbe der Einträge, damit sie
+     dort nicht als Systemgrau erscheinen. */
+  .kkbb__feld select option { color: #1a1917; }
+
+  /* ─── Groessenauswahl als Knopf und Dialog ────────────────────────
+     🔴 10.09.2026. Das native `<select>` ist unsichtbar, sichtbar ist dieser
+     Knopf. Grund: Die aufgeklappte Liste eines `<select>` zeichnet das
+     Betriebssystem und ist nicht gestaltbar. */
+  .kkbb__feld--breit { position: relative; }
+
+  .kkbb__feld--breit select {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    padding: 0;
+    margin: 0;
+    border: 0;
+    opacity: 0;
+    pointer-events: none;
+    clip-path: inset(50%);
+  }
+
+  /* 🔴 Die vier `!important` sind Pflicht, nicht Bequemlichkeit.
+     Sternifys `st_reset.css` liegt auf einer fremden Domain, das CSSOM gibt
+     seine Regeln nicht heraus, und es raeumt `button` mit `!important` ab.
+     Am 10.09.2026 gemessen: hier stand `flex` und `start`, angekommen ist
+     `inline-block` und `center`. Folge: der Pfeil (ein Block-Element) fiel
+     unter den Text, das Feld wurde 58 px hoch statt 44, und der Text stand
+     mittig statt links. Der Inhaber hat es im Bild gefunden.
+     ⚠️ Nur diese vier. Rand, Radius, Abstaende und Schrift kommen
+     unveraendert durch und bleiben deshalb ohne. */
+  .kkbb__groessenfeld {
+    inline-size: 100%;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 0.4rem;
+    min-block-size: 44px;
+    padding: 0.5rem 0.6rem;
+    border: 1px solid #d5e0d7;
+    border-radius: 10px;
+    background: #ffffff;
+    color: #1a1917;
+    font: inherit;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    text-align: start !important;
+    cursor: pointer;
+  }
+
+  .kkbb__groessenfeld:focus-visible {
+    outline: 2px solid #3d7358;
+    outline-offset: 2px;
+  }
+
+  .kkbb__groessenfeld-text {
+    flex: 1 1 auto;
+    min-inline-size: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .kkbb__groessenfeld-pfeil {
+    flex: 0 0 auto;
+    inline-size: 1rem;
+    block-size: 1rem;
+    color: #5c5955;
+  }
+
+  /* 🔴 Die Geschenkzeile auf der Karte. Dunkel und an der Unterkante
+     angesetzt, damit sie wie ein Etikett am Paket wirkt und nicht wie eine
+     weitere Zeile im Kasten. */
+  /* 🔴 HELL, nicht dunkel -- Inhaber 10.09.2026: „mache Farben heller von
+     dem Gratisangebot, sonst zu aehnlich mit Warenkorb Button".
+     Der Kaufknopf traegt denselben Braunton. Zwei dunkelbraune Flaechen
+     uebereinander lesen sich als ein Block, und der Knopf verliert dabei.
+     Jetzt ist der Balken heller als die Karte statt dunkler, also genau
+     andersherum als der Knopf. Kontrast gerechnet (CI A, 14.09.2026): Text und
+     Wert #2f5e48 auf #f2f5f1 = 5,1:1, ueber der AA-Schwelle. */
+  .kkbb__geschenk {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    margin: 0.7rem -0.9rem -0.85rem;
+    padding: 0.5rem 0.9rem;
+    border-radius: 0 0 11px 11px;
+    background: #f2f5f1;
+    border-block-start: 1px solid #e2c48f;
+    color: #2f5e48;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    line-height: 1.3;
+  }
+
+  .kkbb__radio:checked + .kkbb__box .kkbb__geschenk {
+    margin-inline: calc(-0.9rem + 1px);
+    margin-block-end: calc(-0.85rem + 1px);
+    /* Sie ist das unterste Stueck der Karte und muss dieselbe Kante teilen. */
+    border-end-start-radius: 0;
+    border-end-end-radius: 0;
+  }
+
+  .kkbb__geschenk-bild {
+    inline-size: 2.1rem;
+    block-size: 2.1rem;
+    flex: 0 0 auto;
+    border-radius: 7px;
+    background: #ffffff;
+    object-fit: contain;
+  }
+
+  /* 🔴 Die Farbe MUSS hier stehen, nicht nur am Balken (10.09.2026).
+     Vererben reicht nicht: Der Balken war cremefarben, die Kinder kamen als
+     `rgb(0,0,0)` an -- schwarz auf fast schwarz, Kontrast 1,29:1. Der Inhaber
+     hat es im Bild gefunden: „du musst die farbe aendern man kann das kaum
+     lesen".
+     🔑 Keine einzige lesbare Regel setzt dort Schwarz. Es kommt aus einem
+     der gesperrten Stylesheets von Sternify, deren `cssRules` das CSSOM nicht
+     herausgibt. Dieselbe Falle wie beim Pfeil im Groessenfeld eine Stunde
+     vorher, und wie bei den Groessenkarten davor.
+     ➡️ Wenn eine Regel passt und trotzdem nicht ankommt: `getComputedStyle`
+     lesen und die gesperrten Stylesheets ziehen, statt die eigene Datei zu
+     durchsuchen. Gemessen nach der Korrektur: Text 15,35:1, Wert 10,19:1. */
+  .kkbb__geschenk-text {
+    flex: 1 1 auto;
+    min-inline-size: 0;
+    color: #2f5e48 !important;
+  }
+
+  /* Der Wert steht daneben, durchgestrichen. Er ist der echte Verkaufspreis
+     der Matte, keine Fantasiezahl -- er kommt aus `compare_at_price`.
+     ⚠️ Camel statt gedaempftes Weiss: Durchgestrichen UND blass waere zweimal
+     dieselbe Aussage, und die Zahl ist hier das Argument. */
+  .kkbb__geschenk-wert {
+    flex: 0 0 auto;
+    font-weight: 500;
+    text-decoration: line-through;
+    color: #2f5e48 !important;
+    opacity: 1 !important;
+  }
+
+  .kkbb__zeile--geschenk {
+    margin-block-start: 0.15rem;
+    padding-block-start: 0.5rem;
+    border-block-start: 1px dashed #d5e0d7;
+  }
+
+  /* ⚠️ `opacity: 1` gegen die Vererbung von `.kkbb__nr`: Die Nummern der
+     Koerbe stehen bewusst halbtransparent, das Wort „Gratis" ist aber eine
+     Aussage und keine Ordnungszahl. Kontrast danach 4,60:1. */
+  .kkbb__nr--geschenk {
+    color: #8a6a3a !important;
+    opacity: 1 !important;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+  }
+
+  .kkbb__groessendialog {
+    inline-size: min(94vw, 26rem);
+    /* ⚠️ `margin: auto` ist bei <dialog> die Zentrierung. Ohne die Zeile klebt
+       er oben links in der Ecke -- am 10.09.2026 im Bild gesehen. */
+    margin: auto;
+    padding: 0;
+    border: 0;
+    border-radius: 16px;
+    background: #ffffff;
+    color: #1a1917;
+    box-shadow: 0 24px 60px -20px rgb(34 32 29 / 45%);
+  }
+
+  .kkbb__groessendialog::backdrop { background: rgb(34 32 29 / 45%); }
+
+  /* 🔴 Der Grund ist WÄRMER als die Karte (10.09.2026). Der Kontrast kommt
+     damit aus der Fläche und nicht aus einer harten Linie.
+     ⚠️ Nur unter .kkbb__groessendialog — der Kopf gehört auch dem Farbdialog,
+     und der soll cremeweiß bleiben. */
+  .kkbb__groessendialog,
+  .kkbb__groessendialog .kkbb__farbdialog-kopf {
+    background: #f2f5f1;
+  }
+
+  .kkbb__groessendialog-kopftext {
+    display: grid;
+    gap: 0.15rem;
+    min-inline-size: 0;
+  }
+
+  .kkbb__groessendialog-hinweis {
+    margin: 0;
+    font-size: 0.75rem;
+    line-height: 1.35;
+    color: #5c5955;
+  }
+
+  .kkbb__groessendialog-liste {
+    display: grid;
+    gap: 0.55rem;
+    padding: 0.9rem 1rem 1.1rem;
+  }
+
+  /* Eine Zeile je Groesse: Kuerzel gross links, Mass in der Mitte, Preis
+     rechts. Der Preis steht rechtsbuendig, damit die drei Zahlen eine Spalte
+     bilden und sich vergleichen lassen. */
+  .kkbb__groessenkarte {
+    display: grid;
+    /* Zwei Spalten seit dem 10.09.2026 — die Kuerzelspalte ist mit S, M und L
+       weggefallen. */
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 0.7rem;
+    inline-size: 100%;
+    min-block-size: 52px;
+    padding: calc(0.55rem - 0.5px) calc(0.8rem - 0.5px);
+    /* ⛔ Vorher 1px #e4dccd auf #fffdf9 — rechnerisch 1,2:1 und damit
+       unsichtbar. Genau das hat der Inhaber gemeldet. */
+    /* ⚠️ `!important` ist hier Pflicht, nicht Bequemlichkeit: Sternifys
+       `st_reset.css` liegt auf einer fremden Domain, ist fuer das CSSOM
+       gesperrt und raeumt `border` und `color` auf jedem `button` ab.
+       Ohne die Kennzeichnung meldet der Browser `border-width: 0px`, obwohl
+       die Regel nachweislich passt. */
+    border: 1.5px solid #d5e0d7 !important;
+    border-radius: 12px;
+    background: #ffffff;
+    box-shadow: 0 1px 0 rgb(34 32 29 / 5%);
+    color: #1a1917 !important;
+    font: inherit;
+    text-align: start;
+    cursor: pointer;
+    transition: border-color 0.15s ease, background 0.15s ease;
+  }
+
+  .kkbb__groessenkarte[aria-pressed='true'] {
+    border-color: #3d7358 !important;
+    border-width: 2px !important;
+    padding: calc(0.55rem - 1px) calc(0.8rem - 1px);
+    background: #e9f0ea;
+    box-shadow: 0 1px 0 rgb(61 115 88 / 18%);
+  }
+
+  .kkbb__groessenkarte-mass {
+    font-size: 0.875rem;
+    color: #5c5955;
+    line-height: 1.3;
+  }
+
+  .kkbb__groessenkarte-mass strong,
+  .kkbb__groessenfeld-text strong {
+    font-weight: 700;
+    color: #1a1917;
+  }
+
+  .kkbb__groessenkarte-preis {
+    font-size: 0.9375rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  .kkbb__groessenkarte-preis:empty { display: none; }
+
+  @media screen and (max-width: 749px) {
+    .kkbb__groessenkarte { min-block-size: 48px; }
+  }
+
+  .kkbb__fuss {
+    margin: 0.85rem 0 0;
+    font-size: 0.8125rem;
+    line-height: 1.5;
+    opacity: 0.65;
+  }
+
+  /* Handy: die Staffel steht zwischen Farbwahl und Kaufknopf und schob den
+     Knopf mit 360 px am weitesten nach unten. Enger gesetzt, nichts entfernt. */
+  @media screen and (max-width: 749px) {
+    .kkbb__head { margin-block-end: 0.5rem; }
+    .kkbb__wrap { --kkbb-abstand: 0.45rem; }
+    .kkbb__fuss { margin-block-start: 0.6rem; font-size: 0.75rem; line-height: 1.4; }
+
+    /* Farbe und Größe stehen NEBENEINANDER.
+       ⛔ Die Zeile von heute Nacht ist gelöscht: Im Feld steht seit dem
+       10.09.2026 NICHT mehr „S · bis 3,5 kg · Ø 36 cm · 59,95 €", sondern
+       nur noch die tragende Angabe, hier also „bis 3,5 kg". Durchmesser und
+       Preis stehen im Pop-up. Gesetzt wird das in `groessenKnopfZeigen()`. */
+    /* 🔑 Nach der Kuerzung braucht die GROESSE weniger Platz als die FARBE:
+       "bis 3,5 kg" misst 65 px, "Kaffeebraun" 95 px — dazu kommen beim Farbfeld
+       26 px Einzug fuer den Punkt. Das Desktop-Verhaeltnis (Groesse breiter)
+       ist hier also verkehrt herum und schnitt "Kaffeebraun" ab.
+       Gemessen am 20.08.2026 bei 360 px: Farbe brauchte 139 px, hatte 120. */
+    /* 🔴 Das Spaltenverhältnis, am 10.09.2026 Element für Element ausgerechnet
+       statt geschätzt. Die Zeile hat 314 px, und beide Felder tragen mehr als
+       ihren Text:
+         Farbe  = 28 px Bild + Name + 16 px Pfeil + 27 px Abstände
+         Größe  = Text + 27 px Abstände
+       Bei 12 px misst „Kaffeebraun" 87 px (der Name ist FETT, deshalb mehr
+       als die 74 px einer normalen Messung) und „bis 3,5 kg · Ø 36 cm" 114 px.
+       Daraus folgen 148 px für die Farbe und 141 px für die Größe — die Felder
+       sind also fast gleich breit, obwohl der Größentext länger aussieht, und
+       die FARBE braucht sogar etwas mehr.
+       ⚠️ Genau hier habe ich zweimal danebengelegen: erst nahm die Größe der
+       Farbe den Platz („Kaffee…"), dann umgekehrt. Wer den Text ändert, rechnet
+       das nach, statt am Verhältnis zu drehen. */
+    /* 🔴 WIEDER NEBENEINANDER am Handy (10.09.2026, Inhaberauftrag).
+       ⛔ Die einspaltige Fassung von heute Nacht ist damit aufgehoben.
+       🔑 Sie passt nur, weil gleichzeitig zwei Dinge kleiner geworden sind:
+       die Buchstaben S/M/L sind weg, und der Preis steht am Handy nicht mehr
+       auf dem Knopf. Wer eines davon zurueckholt, bricht die Zeile wieder. */
+    /* ⛔ Die Spaltenregeln fuer „Farbe und Groesse nebeneinander am Handy"
+       (10.09.2026) sind am 14.09.2026 entfallen: Die Zeile ist jetzt ueberall
+       unter 750 px einspaltig, die Groesse hat drei Knoepfe. Die lange
+       Herleitung der Spaltenbreiten darueber beschreibt den alten Stand. */
+    .kkbb__zeile,
+    .kkbb__auswahl[data-auswahl] .kkbb__zeile {
+      gap: 0.5rem;
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    /* Das Groessenfeld gibt es nur noch in der Geschenkzeile. */
+    .kkbb__feld--farbe .kkbb__farbknopf,
+    .kkbb__feld--breit .kkbb__groessenfeld {
+      font-size: 0.71875rem;
+      padding-inline: 0.45rem;
+      gap: 0.25rem;
+    }
+
+    .kkbb__groesse { min-block-size: 4.25rem; padding-inline: 0.2rem; }
+    .kkbb__groesse-haupt { font-size: 0.8125rem; }
+    .kkbb__groesse-neben { font-size: 0.7rem; }
+
+    /* 🔑 Der Pfeil misst 0,95 rem, der rechte Innenabstand war 1,5 rem —
+       9 px, die hier darueber entscheiden, ob „bis 3,5 kg · Ø 36 cm" (154 px)
+       in das Feld passt. Gemessen am 10.09.2026 im 375-px-Viewport. */
+    .kkbb__feld select {
+      padding-inline: 0.5rem 1.15rem;
+      background-position: right 0.28rem center;
+      background-size: 0.9rem 0.9rem;
+    }
+
+    /* 🔴 BEIDE Felder auf 12 px (10.09.2026, im Bild nachgemessen).
+       Die Rechnung: „Kaffeebraun" braucht bei 13 px 95 px plus 26 px Einzug
+       für den Farbpunkt, „bis 3,5 kg · Ø 36 cm" 154 px. Mit Innenabständen
+       sind das 328 px — die Zeile hat 314. Es fehlten 14 px, und das Farbfeld
+       hat sie sich genommen: Im Bild stand dort „Kaffee…".
+       ⛔ Nur EIN Feld zu verkleinern war der falsche Schluss: Dann schneidet
+       das andere ab. Bei 12 px braucht die Farbe rund 114, die Größe rund 142,
+       zusammen mit Abständen rund 309 — es passt, mit 5 px Reserve.
+       ⚠️ Beide gleich groß, sonst fallen zwei verschiedene Schriftgrößen
+       nebeneinander auf. */
+    .kkbb__feld select {
+      font-size: 0.75rem;
+    }
+
+    .kkbb__zeile .kkbb__feld--farbe select {
+      padding-inline-start: 1.6rem;
+    }
+
+    .kkbb__punkt {
+      inset-inline-start: 0.45rem;
+    }
+
+    .kkbb__nr {
+      font-size: 0.7rem;
+    }
+  }
+
+  @media screen and (max-width: 480px) {
+    .kkbb__notiz { display: none; }
+    .kkbb__box { padding: 0.85rem 0.9rem; }
+    .kkbb__radio:checked + .kkbb__box { padding: calc(0.85rem - 1px) calc(0.9rem - 1px); }
+  }
+  /* Marken-Camel statt Gruen (22.08.2026, Wunsch des Inhabers).
+     ⚠️ 1,175 rem sind kein Geschmack, sondern Pflicht: Weisser Text auf
+     #3d7358 hat 3,97:1 Kontrast. WCAG AA verlangt 4,5:1 fuer Fliesstext und
+     laesst 3:1 nur fuer GROSSEN Text gelten - fett zaehlt erst ab 18,66 px.
+     Der Knopf stand auf 17 px und waere damit unter der Norm gewesen.
+     ⛔ Wer die Schriftgroesse wieder senkt, muss die Farbe dunkler machen
+     (#2f5e48 = 5,59:1, seit CI A der Knopfton) - sonst ist der wichtigste Knopf der Seite nicht
+     normgerecht lesbar. */
+  .product-details .add-to-cart-button,
+  .product-details button[name="add"] {
+    background: #3d7358;
+    border-color: #3d7358;
+    color: #ffffff;
+    border-radius: 8px;
+    font-weight: 700;
+    font-size: 1.175rem;
+  }
+
+  .product-details .add-to-cart-button:hover,
+  .product-details button[name="add"]:hover {
+    background: #2f5e48;
+    border-color: #2f5e48;
+  }
+
+  /* ============================================================
+     SOLO-ANGEBOT: eine einzige Stufe, 1 + 1 gratis
+     Eingebaut 08.09.2026. Wenn nur eine Karte gerendert wird, ist sie
+     keine Auswahl mehr, sondern DAS Angebot. Der Radiokreis verschwindet,
+     die Karte traegt Camel und wird deutlich groesser.
+     ============================================================ */
+  /* Der Radiokreis verschwindet nur, wenn es gar keine Wahl gibt. Steht der
+     Einzelkorb daneben, muss er sichtbar bleiben. */
+  .kkbb__wrap--solo .kkbb__kreis {
+    display: none;
+  }
+
+  /* ============================================================
+     UPSELL-MODUS (11.09.2026). Inhaber: „bundle funktion entfernen da das
+     so wirkt wie kauf kauf kauf ... dann aber nen upsell einfuegen".
+     Die erste Karte IST das Angebot, die zweite ein Zusatz zum Dazulegen.
+     Kein Radiokreis, keine Fahne, keine drei Karten uebereinander. Die
+     zweite Karte steht gestrichelt und ruhig da, bis sie gewaehlt wird.
+     ============================================================ */
+  .kkbb__wrap--upsell .kkbb__kreis {
+    display: none;
+  }
+
+  /* ============================================================
+     UPSELL ALS POP-UP (11.09.2026). Inhaber: "es soll nicht direkt dort
+     stehen". Die zweite Karte bleibt im Baum, weil zeichnen() ihre Zahlen
+     rechnet und das Pop-up sie abliest. Sichtbar wird sie erst nach dem Ja,
+     dann traegt das Element kkbb__wrap--popup-offen.
+     🔴 `nth-of-type(2)`, NICHT `nth-child(2)` (11.09.2026 in der Vorschau
+     gemessen: die zweite Karte stand trotz Pop-up sichtbar da). Die Kinder
+     von <buybox-ladder> sind label, div.kkbb__auswahl, label, div — das
+     zweite KIND ist der Auswahlkasten, das zweite LABEL sitzt an Position 3.
+     `nth-child(2)` traf damit nie eine Karte.
+     ============================================================ */
+  .kkbb__wrap--popup:not(.kkbb__wrap--popup-offen) > .kkbb__stufe:nth-of-type(2) {
+    display: none;
+  }
+  .kkbb__wrap--popup .kkbb__kreis {
+    display: none;
+  }
+  .kkbb__upsell {
+    border: 0;
+    padding: 0;
+    background: transparent;
+    width: min(92vw, 30rem);
+    max-width: 30rem;
+    margin: auto;
+  }
+  .kkbb__upsell::backdrop {
+    background: rgba(34, 32, 29, 0.55);
+  }
+  .kkbb__upsell-karte {
+    position: relative;
+    background: #f2f5f1;
+    border: 1px solid #d5e0d7;
+    border-radius: 1.25rem;
+    padding: 1.6rem 1.4rem 1.2rem;
+    text-align: center;
+    box-shadow: 0 24px 60px rgba(34, 32, 29, 0.28);
+    color: #1a1917;
+  }
+  .kkbb__upsell-x {
+    position: absolute;
+    top: 0.5rem;
+    right: 0.7rem;
+    border: 0;
+    background: transparent;
+    font-size: 1.7rem;
+    line-height: 1;
+    color: #5c5955;
+    cursor: pointer;
+    padding: 0.2rem 0.4rem;
+  }
+  .kkbb__upsell-bilder {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    margin-bottom: 0.9rem;
+  }
+  .kkbb__upsell-bild {
+    width: 6.5rem;
+    height: 6.5rem;
+    border-radius: 1rem;
+    object-fit: cover;
+    background: #fff;
+    border: 1px solid #d5e0d7;
+  }
+  .kkbb__upsell-bild[src=""] {
+    display: none;
+  }
+  .kkbb__upsell-plus {
+    font-size: 1.7rem;
+    font-weight: 700;
+    color: #3d7358;
+  }
+  .kkbb__upsell-kicker {
+    margin: 0 0 0.3rem;
+    font-size: 0.74rem;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    font-weight: 600;
+    color: #3d7358;
+  }
+  .kkbb__upsell-kicker:empty {
+    display: none;
+  }
+  .kkbb__upsell-titel {
+    margin: 0 0 0.5rem;
+    font-size: 1.4rem;
+    line-height: 1.2;
+    font-weight: 700;
+  }
+  .kkbb__upsell-text {
+    margin: 0 0 0.8rem;
+    font-size: 0.95rem;
+    line-height: 1.5;
+    color: #5c5955;
+  }
+  .kkbb__upsell-preis {
+    margin: 0 0 0.6rem;
+    font-size: 1.35rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+  }
+  .kkbb__upsell-preis s {
+    font-weight: 400;
+    font-size: 1rem;
+    color: #5c5955;
+  }
+  .kkbb__upsell-preis s:empty,
+  .kkbb__upsell-sparen:empty {
+    display: none;
+  }
+  .kkbb__upsell-sparen {
+    padding: 0.18rem 0.6rem;
+    border-radius: 999px;
+    background: #e9f0ea;
+    color: #2f5e48;
+    font-size: 0.8rem;
+    font-weight: 600;
+  }
+  .kkbb__upsell-geschenk {
+    display: inline-block;
+    margin: 0 0 1rem;
+    padding: 0.45rem 0.8rem;
+    border-radius: 0.6rem;
+    background: #f2f5f1;
+    color: #2f5e48;
+    font-size: 0.9rem;
+    font-weight: 600;
+  }
+  .kkbb__upsell-ja {
+    display: block;
+    width: 100%;
+    border: 0;
+    border-radius: 999px;
+    background: #3d7358;
+    color: #fff;
+    font: inherit;
+    font-weight: 700;
+    font-size: 1.05rem;
+    padding: 0.95rem 1rem;
+    cursor: pointer;
+  }
+  .kkbb__upsell-ja:hover {
+    background: #2f5e48;
+  }
+  .kkbb__upsell-nein {
+    display: block;
+    width: 100%;
+    margin-top: 0.4rem;
+    border: 0;
+    background: transparent;
+    font: inherit;
+    font-size: 0.9rem;
+    color: #5c5955;
+    text-decoration: underline;
+    padding: 0.55rem;
+    cursor: pointer;
+  }
+  .kkbb__upsell-hinweis {
+    margin: 0.5rem 0 0;
+    font-size: 0.78rem;
+    color: #5c5955;
+  }
+
+  /* ============================================================
+     🎉 HERBST-SET, vorher Jubilaeums-Set (11.09.2026). Der Aufbau ist von Fellido uebernommen
+     (Band oben, zwei Kacheln mit Plus, Streifen unten), die Farben sind
+     unsere: Camel statt Gruen, Creme statt Grau. Der Streifen unten IST der
+     Auswahlkasten (.kkbb__auswahl) — er schliesst wie bei jeder Karte
+     fugenlos an, nur dass hier Farbe und Groesse drinstehen statt Versand.
+     🔴 Jeder Selektor hier traegt `.kkbb__set` davor, also (0,2,0). In der
+     Vorschau gemessen (11.09.2026): mit einer einzelnen Klasse kamen ALLE
+     Schriftgroessen als 14 px an und Kicker und Titel als Schwarz -- eine
+     Regel aus Sternifys gesperrten Stylesheets (cssRules verweigert) trifft
+     jedes <span> mit (0,1,1). Dieselbe Falle wie beim Geschenkbalken am
+     10.09.2026; dort steht deshalb !important, hier reicht die Spezifitaet.
+     ============================================================ */
+  /* Kein Innenabstand an der Set-Box: Das Band muss bis an die Kante, die
+     Kacheln bringen ihren eigenen Abstand mit. Gilt fuer BEIDE Zustaende --
+     die checked-Regel setzt sonst ihr eigenes Padding (0,2,0 gegen 0,1,0). */
+  .kkbb__box--set,
+  .kkbb__radio:checked + .kkbb__box--set {
+    padding: 0;
+    gap: 0;
+    /* Damit das Band die Rundung der Karte uebernimmt statt eckig
+       darueberzustehen. */
+    overflow: hidden;
+  }
+
+  .kkbb__set {
+    display: flex;
+    flex-direction: column;
+    inline-size: 100%;
+  }
+
+  /* Das Band. Camel mit Creme-Schrift, Kontrast 3,97:1 -- deshalb ist der
+     Titel 0,95 rem FETT (grosser Text nach WCAG ab 18,66 px fett; hier
+     traegt ihn zusaetzlich die Versalien-Sperrung). Dieselbe Rechnung wie
+     beim Kaufknopf am 22.08.2026. */
+  .kkbb__set .kkbb__set-band {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.1rem;
+    padding: 0.6rem 0.9rem 0.55rem;
+    background: #2f5e48;   /* CI A (14.09.2026): Dunkelkamel, Weiss darauf 5,59:1; Kamel trug 3,97:1 bei 11,5 px */
+    color: #ffffff;
+    text-align: center;
+  }
+
+  .kkbb__set .kkbb__set-kicker {
+    color: #ffffff;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    opacity: 0.94;
+  }
+
+  .kkbb__set .kkbb__set-titel {
+    color: #ffffff;
+    font-size: 0.95rem;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    line-height: 1.2;
+  }
+
+  .kkbb__set .kkbb__set-text {
+    display: block;
+    padding: 0.7rem 1rem 0;
+    font-size: 0.85rem;
+    line-height: 1.4;
+    color: #5c5955;   /* CI A: Nebentext */
+    text-align: center;
+  }
+
+  /* Zwei Kacheln, dazwischen das Plus. Die Kacheln teilen sich die Breite
+     gleich, das Plus nimmt nur seinen Platz. */
+  .kkbb__set .kkbb__set-kacheln {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    align-items: stretch;
+    gap: 0.45rem;
+    padding: 0.8rem 0.9rem 0.95rem;
+  }
+
+  .kkbb__set .kkbb__set-kachel {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.3rem;
+    min-inline-size: 0;
+    padding: 0.6rem 0.45rem 0.65rem;
+    border: 1px solid rgb(34 32 29 / 12%);
+    border-radius: 12px;
+    background: #ffffff;
+    text-align: center;
+  }
+
+  /* Die Geschenk-Kachel steht einen Ton waermer da, mit der GRATIS-Pille
+     ueber der oberen Kante. Camel-Pille, weil sie das Argument der Box ist;
+     die Karte selbst bleibt hell, sonst schlagen sich zwei Camel-Flaechen. */
+  .kkbb__set .kkbb__set-kachel--gratis {
+    border-color: #d5e0d7;
+    background: #ffffff;
+  }
+
+  .kkbb__set .kkbb__set-gratis {
+    position: absolute;
+    top: -0.55rem;
+    inset-inline-end: 0.45rem;
+    padding: 0.16rem 0.55rem;
+    border-radius: 999px;
+    background: #2f5e48;   /* CI A: Weiss auf Dunkelkamel */
+    color: #ffffff;
+    font-size: 0.66rem;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    line-height: 1.3;
+    box-shadow: 0 1px 0 0 #2f5e48;
+  }
+
+  .kkbb__set .kkbb__set-bildrahmen {
+    display: block;
+    inline-size: 100%;
+    max-inline-size: 7rem;
+    aspect-ratio: 1;
+    border-radius: 9px;
+    overflow: hidden;
+    /* Marken-Creme hinter den Freistellern, damit Korb und Fummelbrett auf
+       demselben Grund stehen, auch wenn ein Bild noch laedt. */
+    background: #e9f0ea;
+  }
+
+  .kkbb__set .kkbb__set-bild {
+    display: block;
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: cover;
+  }
+
+  .kkbb__set .kkbb__set-name {
+    font-size: 0.8125rem;
+    font-weight: 700;
+    line-height: 1.25;
+    color: #1a1917;
+  }
+
+  .kkbb__set .kkbb__set-preis {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: baseline;
+    gap: 0.1rem 0.4rem;
+    font-size: 0.9rem;
+    line-height: 1.2;
+  }
+
+  /* Die Summe der ersten Stufe steht hier in der Kachel, nicht rechts oben.
+     Kleiner als auf einer Karte, weil sie neben einem Bild steht und nicht
+     allein die Zeile traegt. `[data-summe]` bleibt dieselbe Zelle, die
+     zeichnen() beschreibt und der Kaufknopf abliest. */
+  .kkbb__set .kkbb__set-preis .kkbb__summe {
+    display: inline;
+    font-size: 1.05rem;
+    font-weight: 800;
+    color: #1a1917;
+    white-space: nowrap;
+  }
+
+  .kkbb__set .kkbb__set-preis .kkbb__voll:not(:empty) {
+    display: inline;
+    margin: 0;
+    font-size: 0.85rem;
+  }
+
+  .kkbb__set .kkbb__set-streich {
+    font-size: 0.85rem;
+    color: #5c5955;
+    font-weight: 500;
+    text-decoration: line-through;
+    text-decoration-thickness: 2px;
+  }
+
+  .kkbb__set .kkbb__set-null {
+    font-size: 0.9rem;
+    font-weight: 800;
+    color: #2f5e48;
+  }
+
+  .kkbb__set .kkbb__set-plus {
+    align-self: center;
+    font-size: 1.5rem;
+    font-weight: 700;
+    line-height: 1;
+    color: #3d7358;
+  }
+
+  /* Die Ersparnis-Pille der Karte hat in der Set-Box keinen Platz: Bei einem
+     Korb ist sie ohnehin leer, und mit `display: inline-flex` wuerde das
+     `hidden`-Attribut nicht greifen (dieselbe Falle wie beim Aktionsband). */
+  .kkbb__set .kkbb__sparen {
+    display: none;
+  }
+
+  /* 🎉 SPECIAL-KACHEL (14.09.2026): eine Kachel quer statt Korb + Geschenk.
+     Bild links, rechts Name und Preise, die Ersparnis als Camel-Pille ueber
+     der oberen Kante (dieselbe Stelle wie die Gratis-Pille vorher). */
+  .kkbb__set .kkbb__set-kacheln--special {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .kkbb__set .kkbb__set-kachel--special {
+    flex-direction: row;
+    align-items: center;
+    gap: 0.85rem;
+    padding: 0.75rem 0.85rem 0.75rem 0.7rem;
+    border-color: #d5e0d7;
+    background: #ffffff;
+    text-align: start;
+  }
+
+  .kkbb__set .kkbb__set-kachel--special .kkbb__set-bildrahmen {
+    flex: 0 0 5.75rem;
+    inline-size: 5.75rem;
+  }
+
+  .kkbb__set .kkbb__set-texte {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+    min-inline-size: 0;
+  }
+
+  .kkbb__set .kkbb__set-kachel--special .kkbb__set-name {
+    font-size: 0.9rem;
+  }
+
+  .kkbb__set .kkbb__set-kachel--special .kkbb__set-preis {
+    justify-content: flex-start;
+    gap: 0.1rem 0.5rem;
+  }
+
+  .kkbb__set .kkbb__set-kachel--special .kkbb__set-preis .kkbb__summe {
+    font-size: 1.35rem;
+  }
+
+  .kkbb__set .kkbb__set-kachel--special .kkbb__set-preis .kkbb__voll:not(:empty) {
+    font-size: 0.95rem;
+  }
+
+  .kkbb__set .kkbb__set-kachel--special .kkbb__sparen:not(:empty) {
+    display: inline-flex;
+    position: absolute;
+    top: -0.6rem;
+    inset-inline-end: 0.55rem;
+    margin: 0;
+    padding: 0.18rem 0.6rem;
+    border-radius: 999px;
+    background: #3d7358;
+    color: #ffffff;
+    font-size: 0.68rem;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    line-height: 1.3;
+    white-space: nowrap;
+    box-shadow: 0 1px 2px rgb(34 32 29 / 18%);
+  }
+
+  /* Die Wertaufstellung unter den Kacheln: ruhig, klein, eine Zeile. Sie ist
+     der Anker (Summe der Einzelpreise), kein zweites Rabattsignal. */
+  .kkbb__set .kkbb__set-rechnung {
+    display: block;
+    margin: -0.35rem 0.9rem 0.85rem;
+    font-size: 0.78rem;
+    line-height: 1.4;
+    color: #5c5955;
+    text-align: center;
+  }
+  .kkbb__set .kkbb__set-rechnung[hidden] {
+    display: none;
+  }
+
+  /* ============================================================
+     🎉 DIE ZEILE FUER DEN ZWEITEN KORB (11.09.2026). Eine dezente Zeile mit
+     Begruendung statt einer zweiten Karte oder eines Pop-ups. Sie liest sich
+     als Hinweis aus Sachkenntnis, nicht als Verkaufstrick: kein Rahmen in
+     Camel, keine Fahne, ein Plus im Kreis und zwei Zeilen Text.
+     ============================================================ */
+  .kkbb__wrap .kkbb__zweitkorb {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.6rem;
+    inline-size: 100%;
+    margin: 0;
+    padding: 0.7rem 0.85rem;
+    /* !important, weil Sternifys gesperrtes Reset jedem <button> Rahmen und
+       Farbe mit !important abraeumt (gemessen am 10.09.2026 am Groessendialog). */
+    border: 1px dashed rgb(61 115 88 / 45%) !important;
+    border-radius: 12px;
+    background: #f2f5f1;
+    color: #1a1917 !important;
+    text-align: left;
+    cursor: pointer;
+    font: inherit;
+    transition: border-color 0.15s ease, background 0.15s ease;
+  }
+  .kkbb__wrap .kkbb__zweitkorb:hover {
+    border-color: #3d7358 !important;
+    background: #e9f0ea;
+  }
+  .kkbb__wrap .kkbb__zweitkorb:focus-visible {
+    outline: 3px solid #3d7358;
+    outline-offset: 2px;
+  }
+  .kkbb__wrap .kkbb__zweitkorb-plus {
+    flex: 0 0 auto;
+    inline-size: 1.35rem;
+    block-size: 1.35rem;
+    margin-block-start: 0.05rem;
+    border-radius: 50%;
+    background: #3d7358;
+    color: #ffffff;
+    font-weight: 700;
+    font-size: 1rem;
+    line-height: 1.35rem;
+    text-align: center;
+  }
+  .kkbb__wrap .kkbb__zweitkorb-text {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+    min-inline-size: 0;
+  }
+  .kkbb__wrap .kkbb__zweitkorb-titel {
+    font-size: 0.9rem;
+    font-weight: 700;
+    line-height: 1.3;
+    color: #1a1917;
+  }
+  .kkbb__wrap .kkbb__zweitkorb-grund {
+    font-size: 0.8rem;
+    line-height: 1.4;
+    color: #5c5955;
+  }
+  /* Nach dem Klick steht die zweite Karte da, die Zeile hat ihren Dienst getan. */
+  .kkbb__wrap--popup-offen .kkbb__zweitkorb {
+    display: none;
+  }
+
+  /* Ungewaehlt (Stufe 2 angenommen): Band und Pille werden ruhiger, damit
+     die gewaehlte Upsell-Karte darunter die lautere ist. */
+  .kkbb__radio:not(:checked) + .kkbb__box--set .kkbb__set-band,
+  .kkbb__radio:not(:checked) + .kkbb__box--set .kkbb__set-gratis,
+  .kkbb__radio:not(:checked) + .kkbb__box--set .kkbb__set-kachel--special .kkbb__sparen:not(:empty) {
+    background: rgb(61 115 88 / 60%);
+  }
+
+  @media (max-width: 400px) {
+    .kkbb__set .kkbb__set-kacheln {
+      gap: 0.35rem;
+      padding-inline: 0.7rem;
+    }
+    .kkbb__set .kkbb__set-kachel {
+      padding-inline: 0.35rem;
+    }
+    .kkbb__set .kkbb__set-name {
+      font-size: 0.76rem;
+    }
+    .kkbb__set .kkbb__set-preis .kkbb__summe {
+      font-size: 0.98rem;
+    }
+  }
+
+  /* Die zweite Karte: gestrichelt, leicht eingerueckt, mit einem Plus vor
+     dem Titel. Sie liest sich als Angebot ZUM Korb, nicht als Konkurrenz. */
+  .kkbb__wrap--upsell .kkbb__stufe:nth-child(n+2) .kkbb__box {
+    border: 1.5px dashed rgb(61 115 88 / 45%);
+    background: #f2f5f1;
+  }
+
+  .kkbb__wrap--upsell .kkbb__stufe:nth-child(n+2) .kkbb__titel::before {
+    content: '+';
+    display: inline-block;
+    inline-size: 1.25rem;
+    block-size: 1.25rem;
+    margin-inline-end: 0.45rem;
+    border-radius: 50%;
+    background: #3d7358;
+    color: #ffffff;
+    font-weight: 700;
+    font-size: 0.95rem;
+    line-height: 1.25rem;
+    text-align: center;
+    vertical-align: -0.1rem;
+  }
+
+  /* Gewaehlt: der Strich wird zur Linie, das Plus zum Haken. */
+  .kkbb__wrap--upsell .kkbb__stufe:nth-child(n+2) .kkbb__radio:checked + .kkbb__box {
+    border-style: solid;
+    border-color: #3d7358;
+    background: #e9f0ea;
+  }
+
+  .kkbb__wrap--upsell .kkbb__stufe:nth-child(n+2) .kkbb__radio:checked + .kkbb__box .kkbb__titel::before {
+    content: '\2713';
+  }
+
+  /* Die Aufpreis-Zahl ist etwas kleiner als eine Gesamtsumme -- sie ist ein
+     Zusatz, keine Hauptzahl. */
+  .kkbb__wrap--upsell .kkbb__stufe:nth-child(n+2) .kkbb__summe {
+    font-size: 1.2rem;
+  }
+
+  /* 🔴 Die Karte traegt eine warme Flaeche, die Fahne dagegen TINTE.
+     Camel gehoert dem Kaufknopf. Zwei Camel-Flaechen uebereinander nehmen
+     sich gegenseitig die Wirkung - dieselbe Ueberlegung wie am 06.09.2026
+     bei der Empfehlungsfahne, die deshalb von Camel auf Tinte ging.
+     Die Karte hebt sich jetzt ueber die FLAECHE, nicht ueber die Farbe. */
+  /* ═══ Auffaelligkeit und Auswahlzustand sind ZWEI Dinge ═══════════════
+     🔴 Bis zum 08.09.2026 waren sie eines, und das war ein Bedienfehler.
+     Hier standen BEIDE Selektoren nebeneinander — die Karte trug ihr volles
+     Camel also auch dann, wenn sie NICHT gewaehlt war.
+
+     Gemessen, nachdem der Inhaber es gemeldet hat („man sieht keinen
+     unterschied ob man das angebot ausgewaehlt hat oder nicht"): Bei
+     gewaehlter Einzelkarte stand die Gratis-Karte auf `2px rgb(166,118,63)`
+     plus Schattenkante, die tatsaechlich gewaehlte Karte dagegen auf
+     `2px rgba(166,118,63,0.24)` ohne Schatten.
+     ⛔ Der Zustand war also nicht unsichtbar, sondern UMGEKEHRT. Wer
+     „1 Korb" antippte, sah weiterhin die andere Karte als die aktive.
+
+     🔑 Der alte Kommentar an dieser Stelle hatte den Doppelselektor mit
+     Spezifitaet begruendet: `.kkbb__radio:checked + .kkbb__box` wiegt 0,3,0
+     und schlaegt eine 0,2,0-Regel. Das stimmt — nur war die Schlussfolgerung
+     falsch. Dass die checked-Regel gewinnt, ist genau richtig; sie SOLL
+     gewinnen, wenn die Karte gewaehlt ist. Der Fehler war, ihr Aussehen auf
+     den ungewaehlten Zustand mit zu kopieren.
+
+     ➡️ Die Trennung, die das loest:
+     • Ihre SONDERROLLE traegt die Karte ueber Dinge ohne Bezug zur Auswahl —
+       Fahne „Beliebt!", groesserer Titel, Streichpreis, Sparen-Pille.
+     • Den AUSWAHLZUSTAND tragen Rahmen, Flaeche und Ring, und die gehoeren
+       ausschliesslich an `:checked`.
+     Eine Karte darf herausstechen, ohne ausgewaehlt auszusehen. */
+  .kkbb__stufe--gratis .kkbb__box {
+    border: 1px solid rgb(61 115 88 / 38%);
+    background: #ffffff;
+    padding-block: 1rem;
+    box-shadow: none;
+  }
+
+
+  /* 🔴 Der Vorschub der Karte — beim Umbau auf die Eckfahne einmal komplett
+     verlorengegangen, weil ein ganzer Regelblock am Stueck ersetzt wurde und
+     diese Regel mit darin lag. Gefunden nur, weil danach die Regelliste
+     gegengelesen wurde.
+     ➡️ Wer einen Bereich zwischen zwei Ankern ersetzt, liest vorher, WAS
+     dazwischen steht. Ein Anker sagt nichts ueber den Inhalt.
+
+  /* Tinte auf Creme: 15,8:1 Kontrast, gemessen. Die Fahne ist damit das
+     dunkelste Element der Kaufbox und wird zuerst gelesen. */
+  /* ═══ Die Fahne sitzt in der ECKE, nicht mittig ═══════════════════════
+     🔴 Dritte Fassung an einem Tag, und die zweite war die falsche Richtung.
+     Erst rechts klein, dann mittig und 20 px gross („zu RIESENGROSS"), jetzt
+     als Ecke mit Faltung. Vorbild ist ein Shop, den der Inhaber am 08.09.2026
+     geschickt hat.
+
+     🔑 Warum die Ecke funktioniert, wo die Mittelfahne stoerte: Sie liegt
+     ausserhalb der Textspalten. Der Titel steht links, der Preis rechts, die
+     Fahne darueber — sie nimmt keiner Angabe Platz weg und ueberdeckt nichts.
+     Eine mittige Fahne steht dagegen im Weg und muss sich ihren Raum
+     erzwingen.
+
+     🔴 Am 09.09.2026 auf ROT umgestellt. Inhaber: „mache angebot etc in rot
+     damit es auffaelliger ist". 🔴 Am selben Tag abends widerrufen:
+     „und mache die beliebt banner schwarz". Seitdem #1a1917, die Tinte
+     der Marke. Die frueher hier stehende Begruendung fuer Rot ist damit
+     aufgehoben. `#c8102e` kennt das Theme schon — es war bis
+     zum 22.08.2026 die Farbe des Sale-Preises.
+     ⛔ Die frueher hier stehende Begruendung fuer Tinte ist aufgehoben, nicht
+     danebengestellt. Was von ihr GILT: Camel traegt der Kaufknopf, und die
+     Fahne darf ihn nicht doppeln. Rot erfuellt das genauso wie Tinte. Im Vorbild sind Fahne
+     und Knopf dasselbe Rot — das traegt dort, weil die Fahne winzig und der
+     Knopf riesig ist. Hier steht der Camel-Rahmen der Karte dazwischen.
+
+     ⚠️ „Beliebt!" behauptet Verkaufszahlen. Das ist seit der Freigabe vom
+     06.09.2026 ausdruecklich erlaubt; der fruehere Einwand aus dem
+     23.08.2026 ist aufgehoben und wird nicht wiederholt. */
+    /* Die Gratis-Stufe traegt dieselbe Fahne, nur in Tinte statt Rot -- damit
+     zwei Fahnen nebeneinander unterscheidbar bleiben. Geometrie und Groesse
+     kommen aus der Grundregel und werden hier NICHT wiederholt: zwei Quellen
+     fuer dieselbe Groesse waren schon einmal der Grund fuer einen Fehler. */
+  .kkbb__stufe--gratis .kkbb__badge {
+    background: #1a1917;
+  }
+
+  /* Die Faltung unter der rechten Ecke. Sie macht aus einem Etikett eine
+     Fahne, die an der Karte haengt — derselbe Griff wie im Vorbild. */
+    .kkbb__stufe--gratis .kkbb__badge::after {
+    border-block-start-color: #0f0e0d;
+  }
+
+  .kkbb__stufe--gratis .kkbb__titel {
+    font-size: 1.25rem;
+    font-weight: 800;
+  }
+
+  .kkbb__stufe--gratis .kkbb__summe {
+    font-size: 1.7rem;
+    font-weight: 800;
+    color: #1a1917;
+  }
+
+  /* Streichpreis: die Summe der Einzelpreise ohne Angebot.
+     🔴 Am 10.09.2026 auf JEDE Karte geholt, Inhaber: „schreibe im banner dann den
+     strichpreis". Er stand vorher nur an Gratis-Stufen. Der Platz dafuer ist frei
+     geworden, weil der Stueckpreis am selben Tag entfallen ist -- es bleiben also
+     zwei Zahlen rechts, nicht drei.
+     ⚠️ `:not(:empty)` ist Pflicht: bei einem einzelnen Korb bleibt das Element
+     leer, und ein leerer Block riesse eine Luecke unter den Preis. */
+  .kkbb__voll {
+    display: none;
+  }
+
+  .kkbb__voll:not(:empty) {
+    display: block;
+    margin-block-start: 0.05rem;
+    font-size: 1rem;
+    color: #5c5955;
+    text-decoration: line-through;
+    text-decoration-thickness: 2px;
+    line-height: 1.2;
+  }
+
+  .kkbb__stufe--gratis .kkbb__voll:not(:empty) {
+    display: block;
+    font-size: 1rem;
+    color: #5c5955;
+    text-decoration: line-through;
+    text-decoration-thickness: 2px;
+    line-height: 1.2;
+  }
+
+  /* 🔴 Am 08.09.2026 zurueckgenommen. Inhaber: „der preisbanner ist zu
+     aufdringlich". Sie stand als volle Tinte-Flaeche unter dem Preis und war
+     nach der Karte selbst das lauteste Element der Kaufbox.
+     🔑 Sie traegt jetzt dieselbe ruhige Creme wie auf jeder anderen Karte. Die
+     Karte hebt sich ueber Rahmen und Flaeche ab, nicht ueber ein zweites
+     Signal — zwei laute Elemente uebereinander nehmen sich gegenseitig die
+     Wirkung, dieselbe Ueberlegung wie bei Camel und Kaufknopf. */
+  /* 🔴 In Farbe, aber nicht als Balken. Inhaber am 08.09.2026 zweimal:
+     erst „der preisbanner ist zu aufdringlich" (die Tinte-Flaeche ueber die
+     ganze Karte), dann „maybe in farbe das +1 angebot".
+     ✅ Der Mittelweg ist eine warme Flaeche mit eigener Kante: kraeftiger als
+     das Creme der Nachbarkarten, aber nur so breit wie ihr Text.
+     🔑 Kontrast #2f5e48 auf #f2f5f1 = 5,1:1 (CI A), gerechnet nicht geschaetzt. */
+  .kkbb__stufe--gratis .kkbb__sparen {
+    background: #f2f5f1;
+    border: 1px solid #d5e0d7;
+    color: #2f5e48;
+    font-weight: 700;
+    font-size: 0.875rem;
+    padding: 0.24rem 0.68rem;
+    border-radius: 999px;
+    display: inline-flex;
+    /* 🔴 `align-self` ist hier die entscheidende Zeile, nicht `display`.
+       `.kkbb__box` ist eine Flexbox mit `flex-direction: column`, und deren
+       Vorgabe `align-items: stretch` zieht JEDES Kind auf die volle Breite —
+       auch ein `inline-flex`. Gemessen am 08.09.2026: Text auf ein Drittel
+       gekuerzt, Pille trotzdem unveraendert 465 px breit, also 86 Prozent der
+       Karte. Die Breite kam nie vom Text.
+       🔑 Dieselbe Mechanik wie am 08.08.2026 beim Cookie-Banner: In einer
+       Spalten-Flexbox wirken die Flex-Eigenschaften auf die andere Achse, als
+       man erwartet. Wer dort etwas schmal haben will, braucht `align-self`. */
+    align-self: flex-start;
+  }
+
+  /* 🔴 Die Handygroessen stehen NICHT hier, sondern im Kompaktblock in
+     layout/theme.liquid. Grund: Dort gilt das Chip-Layout, und dort gewinnen
+     die Regeln, weil theme.liquid nach dem kompilierten Block-CSS laedt.
+     Zwei Quellen fuer dieselbe Groesse waren am 08.09.2026 genau der Grund,
+     warum am Handy ein 23-px-Preis in einem 180-px-Chip stand. */
+/* Anker-Sprung vom Garantie-Knopf: Auswahl nicht unter dem festen Kopf verstecken */
+#kk-staffel{scroll-margin-top:5.5rem}
+
+  /* ============================================================
+     MEHRERE KOERBE IM ALTEN BUNDLE-DESIGN (24.09.2026, v34).
+     Inhaber: „bundle eigenes design das wir auch hatten … wirklich das
+     design dass vor dem neuen redesign war". Die Datei darueber ist die
+     v29-Fassung vom 17.09. unveraendert. Dazu kommt nur, was die Funktionen
+     vom 18.09. brauchen (Snippet und kk-staffel.js sind die neue Fassung):
+     Stand-Zeile, Korb 1 / Korb 2, zugeklappte Zeilen mit „Ändern", Zeile
+     fuer den dritten Korb, „Doch nur einen Korb". Die Stufenkarten 2 und 3
+     bleiben im Baum (zeichnen() rechnet dort), die Stand-Zeile ersetzt sie.
+     ============================================================ */
+  .kkbb__wrap--zeile .kkbb__stufe:nth-of-type(n+2),
+  .kkbb__wrap--zeile.kkbb__wrap--popup-offen .kkbb__stufe:nth-of-type(n+2) {
+    display: none;
+  }
+
+  .kkbb__wrap .kkbb__stand {
+    margin: 0.35rem 0 0.25rem;
+    padding: 0.6rem 0.85rem;
+    border-radius: 12px;
+    background: #e9f0ea;
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: #1a1917;
+  }
+
+  .kkbb__wrap .kkbb__stand:empty { display: none; }
+
+  .kkbb__wrap .kkbb__zeile[data-zeile-nr] {
+    position: relative;
+    scroll-margin-top: 6rem;
+    border-radius: 10px;
+    transition: background 0.4s ease, box-shadow 0.4s ease;
+  }
+
+  .kkbb__wrap .kkbb__zeile--neu {
+    background: #e9f0ea;
+    box-shadow: 0 0 0 8px #e9f0ea;
+  }
+
+  .kkbb__wrap .kkbb__zeile[data-zeile-nr] .kkbb__nr {
+    opacity: 1;
+    color: #2f5e48;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+
+  .kkbb__wrap .kkbb__zeile--zu .kkbb__feld { display: none; }
+
+  .kkbb__wrap .kkbb__zeile-summe {
+    display: flex !important;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    inline-size: 100%;
+    margin: 0.2rem 0 0;
+    padding: 0.6rem 0.85rem;
+    border: 1px solid #d5e0d7 !important;
+    border-radius: 12px;
+    background: #ffffff;
+    color: #1a1917 !important;
+    font: inherit;
+    font-size: 0.9rem;
+    text-align: start;
+    cursor: pointer;
+  }
+
+  .kkbb__wrap .kkbb__zeile-summe:hover { border-color: #3d7358 !important; }
+  .kkbb__wrap .kkbb__zeile-summe[hidden] { display: none !important; }
+
+  .kkbb__wrap .kkbb__zeile-aendern {
+    flex: 0 0 auto;
+    font-size: 0.8125rem;
+    font-weight: 700;
+    color: #2f5e48;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .kkbb__wrap .kkbb__zweitkorb--dritt { margin-block-start: 0.35rem; }
+
+  /* Die Regel darueber versteckt jede .kkbb__zweitkorb, sobald Stufe 2 offen ist;
+     die Zeile fuer den dritten Korb lebt genau dann. */
+  .kkbb__wrap--popup-offen .kkbb__zweitkorb--dritt { display: flex; }
+
+  .kkbb__wrap .kkbb__zurueck {
+    align-self: flex-start;
+    margin: 0.2rem 0 0;
+    padding: 0.2rem 0;
+    border: 0 !important;
+    background: transparent;
+    color: #5c5955 !important;
+    font: inherit;
+    font-size: 0.8125rem;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    cursor: pointer;
+  }
+
+  /* v35 (24.09.2026), Inhaber: „ich mag auch nicht wie es jetzt aussieht mit dem angebot und preis mach
+     wieder wie davor aber bisschen schöner und attraktiver". Der Preis steht wieder in der Preiszeile der
+     Seite (wie v34), die Set-Box ist aus. Stufe 1 bleibt im Baum (Radio 1 und [data-summe] braucht
+     zeichnen(), der Kaufknopf liest data-gesamt), ist aber keine Tippflaeche mehr: Genau dort ging der
+     Weg „2 Koerbe, zurueck auf 1" am Merker vorbei. Der Auswahlkasten steht fuer sich, mit eigener Kante. */
+  .kkbb__wrap--set .kkbb__stufe--set { display: none; }
+  .kkbb__wrap--set .kkbb__auswahl:not([hidden]) {
+    margin-block-start: 0.35rem;
+    border: 1px solid rgb(34 32 29 / 12%);
+    border-radius: 14px;
+    padding: 0.85rem 0.9rem 0.9rem;
+    background: #f2f5f1;
+  }

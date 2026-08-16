@@ -1,0 +1,33 @@
+{%- liquid
+  assign aus = section.settings.ausblenden | remove: ' ' | split: ','
+  assign zeigen = true
+  if template.suffix != blank and aus contains template.suffix
+    assign zeigen = false
+  endif
+-%}
+{%- if section.blocks.size > 0 and zeigen -%}
+<div class="ok-ank" data-ok-ank>
+  <div class="ok-ank__innen">
+    {%- for block in section.blocks -%}
+      <p class="ok-ank__text" {{ block.shopify_attributes }}{% unless forloop.first %} aria-hidden="true"{% endunless %}>{{ block.settings.text }}</p>
+    {%- endfor -%}
+  </div>
+</div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Ordvik Ankündigung",
+  "tag": "div",
+  "enabled_on": { "groups": ["header"] },
+  "max_blocks": 4,
+  "blocks": [
+    { "type": "text", "name": "Zeile", "settings": [ { "type": "inline_richtext", "id": "text", "label": "Text" } ] }
+  ],
+  "settings": [
+    { "type": "paragraph", "content": "Mehrere Zeilen wechseln sich alle 4,5 Sekunden ab." },
+    { "type": "text", "id": "ausblenden", "label": "Auf diesen Vorlagen ausblenden", "info": "Endungen der Vorlagen mit Komma, zum Beispiel lp-angebot" }
+  ],
+  "presets": [{ "name": "Ordvik Ankündigung" }]
+}
+{% endschema %}

@@ -1,0 +1,45 @@
+{%- assign s = section.settings -%}
+<section class="ok-sec ok-ton-{{ s.ton }}" {% render 'ordvik-abstand', oben: s.oben, unten: s.unten %}>
+  <div class="ok-wrap" style="max-width: 980px;">
+    {%- if s.auge != blank -%}<p class="ok-auge">{{ s.auge }}</p>{%- endif -%}
+    <h2 class="ok-d2">{{ s.titel }}{% if s.titel_akzent != blank %} <span class="ok-akzent ok-block">{{ s.titel_akzent }}</span>{% endif %}</h2>
+    {%- if s.text != blank -%}<p class="ok-lead">{{ s.text }}</p>{%- endif -%}
+    <div class="ok-faq">
+      {%- for block in section.blocks -%}
+        <details {{ block.shopify_attributes }}{% if forloop.first and s.erste_offen %} open{% endif %}>
+          <summary>{{ block.settings.frage }}</summary>
+          <div class="ok-faq__antwort">{{ block.settings.antwort }}</div>
+        </details>
+      {%- endfor -%}
+    </div>
+    {%- if s.link_text != blank -%}<div class="ok-aktionen"><a class="ok-link" href="{{ s.link_link | default: '#' }}">{{ s.link_text }}</a></div>{%- endif -%}
+  </div>
+</section>
+{%- if section.blocks.size > 0 and s.strukturdaten -%}
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{%- for block in section.blocks -%}{"@type":"Question","name":{{ block.settings.frage | json }},"acceptedAnswer":{"@type":"Answer","text":{{ block.settings.antwort | strip_html | json }}}}{%- unless forloop.last -%},{%- endunless -%}{%- endfor -%}]}</script>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Ordvik Fragen",
+  "max_blocks": 16,
+  "blocks": [ { "type": "frage", "name": "Frage", "settings": [
+    { "type": "text", "id": "frage", "label": "Frage" },
+    { "type": "richtext", "id": "antwort", "label": "Antwort" } ] } ],
+  "settings": [
+    { "type": "select", "id": "ton", "label": "Farbe", "default": "creme", "options": [
+      { "value": "creme", "label": "Creme" }, { "value": "papier", "label": "Papier" }, { "value": "sand", "label": "Sand" } ] },
+    { "type": "text", "id": "auge", "label": "Kleine Zeile oben" },
+    { "type": "text", "id": "titel", "label": "Überschrift, groß", "default": "Gute Fragen." },
+    { "type": "text", "id": "titel_akzent", "label": "Überschrift, kursiv", "default": "Klare Antworten." },
+    { "type": "textarea", "id": "text", "label": "Text" },
+    { "type": "checkbox", "id": "erste_offen", "label": "Erste Frage offen", "default": false },
+    { "type": "checkbox", "id": "strukturdaten", "label": "Als FAQ für Suchmaschinen auszeichnen", "default": false },
+    { "type": "text", "id": "link_text", "label": "Link darunter" },
+    { "type": "url", "id": "link_link", "label": "Linkziel" },
+    { "type": "range", "id": "oben", "label": "Abstand oben", "min": 0, "max": 160, "step": 8, "unit": "px", "default": 112 },
+    { "type": "range", "id": "unten", "label": "Abstand unten", "min": 0, "max": 160, "step": 8, "unit": "px", "default": 112 }
+  ],
+  "presets": [{ "name": "Ordvik Fragen" }]
+}
+{% endschema %}

@@ -1,0 +1,55 @@
+{%- comment -%}
+  Ordvik Passwortseite: was Besucher sehen, solange der Shop geschlossen ist.
+  Kein Newsletter-Formular, damit vor dem Start keine Daten gesammelt werden.
+{%- endcomment -%}
+{%- assign s = section.settings -%}
+<section class="ok-pw ok-ton-dunkel">
+  <div class="ok-pw__innen">
+    <p class="ok-pw__marke">ORDVIK</p>
+    <div>
+      {%- if s.auge != blank -%}<p class="ok-auge">{{ s.auge }}</p>{%- endif -%}
+      <h1 class="ok-d1">{{ s.titel }}{%- if s.titel_akzent != blank -%}<br><span class="ok-akzent">{{ s.titel_akzent }}</span>{%- endif -%}</h1>
+      {%- if s.text != blank -%}<p class="ok-lead">{{ s.text }}</p>{%- endif -%}
+      {%- if s.mail != blank -%}<p class="ok-pw__mail">Fragen vorab: <a href="mailto:{{ s.mail }}">{{ s.mail }}</a></p>{%- endif -%}
+    </div>
+    {%- form 'storefront_password', class: 'ok-pw__form' -%}
+      <details class="ok-pw__zugang"{% if form.errors %} open{% endif %}>
+        <summary>Zugang mit Passwort</summary>
+        <label for="ok-pw-feld" class="ok-pw__label">Passwort</label>
+        <div class="ok-pw__reihe">
+          <input type="password" name="password" id="ok-pw-feld" class="ok-feld" autocomplete="current-password"{% if form.errors %} aria-invalid="true" aria-describedby="ok-pw-fehler"{% endif %}>
+          <button type="submit" class="ok-btn ok-btn--hell">Öffnen</button>
+        </div>
+        {%- if form.errors -%}<p id="ok-pw-fehler" class="ok-pw__fehler">Das Passwort stimmt nicht.</p>{%- endif -%}
+      </details>
+    {%- endform -%}
+  </div>
+</section>
+
+<style>
+  .ok-pw { min-height: 100vh; min-height: 100svh; display: flex; }
+  .ok-pw__innen { width: 100%; max-width: var(--ok-max); margin-inline: auto; padding: 32px 20px 40px; display: flex; flex-direction: column; justify-content: space-between; gap: 48px; }
+  .ok-pw__marke { font-weight: 800; letter-spacing: .32em; font-size: 15px; }
+  .ok-pw__mail { margin-top: 28px; font-size: 15px; opacity: .8; }
+  .ok-pw__mail a { color: inherit; text-underline-offset: 3px; }
+  .ok-pw__zugang summary { cursor: pointer; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; opacity: .7; list-style: none; }
+  .ok-pw__zugang summary::-webkit-details-marker { display: none; }
+  .ok-pw__form { max-width: 420px; }
+  .ok-pw__label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .ok-pw__reihe { display: flex; gap: 10px; margin-top: 14px; }
+  .ok-pw__reihe .ok-feld { color: var(--ok-espresso); }
+  .ok-pw__fehler { margin-top: 10px; font-size: 14px; color: var(--ok-gold); }
+</style>
+
+{% schema %}
+{
+  "name": "Ordvik Passwortseite",
+  "settings": [
+    { "type": "text", "id": "auge", "label": "Kleine Zeile oben", "default": "Bald" },
+    { "type": "text", "id": "titel", "label": "Überschrift, groß", "default": "Der Griff bleibt." },
+    { "type": "text", "id": "titel_akzent", "label": "Überschrift, kursiv", "default": "Das Nikotin nicht." },
+    { "type": "textarea", "id": "text", "label": "Text" },
+    { "type": "text", "id": "mail", "label": "Mailadresse für Fragen" }
+  ]
+}
+{% endschema %}

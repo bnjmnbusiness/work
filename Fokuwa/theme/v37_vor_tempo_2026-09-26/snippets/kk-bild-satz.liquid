@@ -1,0 +1,49 @@
+{% doc %}
+  Bild aus einer rohen Shopify-CDN-Adresse mit srcset (v30b, 18.09.2026, „Optimiere auf Schnelligkeit").
+  Die eigenen Sections tragen ihre Bilder als Adresse (`bild_url`); ein nacktes <img src="…?width=2000">
+  liefert am Handy 2000 px fuer 412 px Breite. Hier bekommt jedes Bild ein srcset aus den Breiten und
+  eine `sizes`-Angabe, der Browser holt die passende Stufe (am Handy meist 800 oder 900 statt 2000).
+  Anders als `kk-bild` (steht in FARB_DATEIEN des Bauskripts und wird bei jedem Lauf neu erzeugt) wird ein
+  vorhandenes `width=` in der Adresse entfernt, statt es zu verdoppeln.
+
+  @param {string} url - Rohe CDN-Adresse, mit oder ohne Query
+  @param {string} [alt]
+  @param {string} [klasse]
+  @param {string} [sizes] - Vorgabe 100vw
+  @param {string} [widths] - Kommaliste, Vorgabe 400,600,800,1000,1200,1600,2000
+  @param {number} [max] - groesste Stufe, Vorgabe 1600
+  @param {number} [width] / [height] - Attribute fuer das Seitenverhaeltnis
+  @param {boolean} [eager] - LCP-Bild: sofort und mit hoher Prioritaet
+{% enddoc %}
+{%- liquid
+  assign quelle = url | split: '?' | first
+  assign anhang = ''
+  if url contains '?'
+    assign teile = url | split: '?' | last | split: '&'
+    for t in teile
+      unless t contains 'width=' or t contains 'height=' or t contains 'crop='
+        assign anhang = anhang | append: '&' | append: t
+      endunless
+    endfor
+  endif
+  # Tempo 24.09.2026: quality=70 halbiert die Bytes (Korb-Titelbild 800 px: 128 -> 67 KB WebP)
+  unless anhang contains 'quality='
+    assign anhang = anhang | append: '&quality=70'
+  endunless
+  assign breiten = widths | default: '400,600,800,1000,1200,1600,2000' | split: ','
+  assign grenze = max | default: 1600
+  assign satz = ''
+  for b in breiten
+    assign zahl = b | strip | times: 1
+    if zahl <= grenze
+      assign eintrag = quelle | append: '?width=' | append: zahl | append: anhang | append: ' ' | append: zahl | append: 'w'
+      if satz == ''
+        assign satz = eintrag
+      else
+        assign satz = satz | append: ', ' | append: eintrag
+      endif
+    endif
+  endfor
+  assign standard = quelle | append: '?width=' | append: grenze | append: anhang
+-%}
+<img src="{{ standard }}" srcset="{{ satz }}" sizes="{{ sizes | default: '100vw' }}" alt="{{ alt | escape }}"{% if klasse %} class="{{ klasse }}"{% endif %}{% if width %} width="{{ width }}"{% endif %}{% if height %} height="{{ height }}"{% endif %}{% if eager %} loading="eager" fetchpriority="high"{% else %} loading="lazy" decoding="async"{% endif %}>

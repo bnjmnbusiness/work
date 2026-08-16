@@ -1,0 +1,301 @@
+{
+  "sections": {
+    "hero": {
+      "type": "ordvik-hero",
+      "settings": {
+        "ton": "dunkel",
+        "auge": "Der Aroma-Stick",
+        "titel": "Der Griff bleibt.",
+        "titel_akzent": "Das Nikotin nicht.",
+        "text": "Holz in der Hand, ein Mundstück aus Metall und fünf Aromen zum Wechseln. Für den Moment, in dem die Hand nach der Zigarette sucht.",
+        "haken": "",
+        "knopf_text": "Zum Aroma-Stick",
+        "knopf_link": "shopify://products/ordvik-aroma-stick",
+        "link_text": "So funktioniert's",
+        "link_link": "shopify://pages/so-funktionierts",
+        "zusatz": "",
+        "produkt": "ordvik-aroma-stick",
+        "bild_nr": 1,
+        "format": "4 / 3",
+        "bild_links": false,
+        "siegel": "",
+        "oben": 88,
+        "unten": 104
+      }
+    },
+    "ohne": {
+      "type": "ordvik-ohne",
+      "blocks": {
+        "o1": {
+          "type": "punkt",
+          "settings": {
+            "icon": "blatt-aus",
+            "titel": "Kein Nikotin",
+            "text": "Weder im Stick noch in den Aromakernen."
+          }
+        },
+        "o2": {
+          "type": "punkt",
+          "settings": {
+            "icon": "rauch-aus",
+            "titel": "Kein Rauch, kein Dampf",
+            "text": "Nichts wird verbrannt, nichts verdampft. Du ziehst nur Luft durch einen Aromakern."
+          }
+        },
+        "o3": {
+          "type": "punkt",
+          "settings": {
+            "icon": "akku-aus",
+            "titel": "Kein Akku",
+            "text": "Kein Laden, kein Kabel, kein Knopf. Der Stick ist einfach da, wenn du ihn brauchst."
+          }
+        }
+      },
+      "block_order": [
+        "o1",
+        "o2",
+        "o3"
+      ],
+      "settings": {
+        "ton": "creme",
+        "auge": "Was bleibt, was geht",
+        "titel": "Die Gewohnheit bleibt.",
+        "titel_akzent": "Der Rest geht.",
+        "text": "Alles, was an der Zigarette stört, fällt weg. Was bleibt, ist die Bewegung, die du kennst.",
+        "oben": 112,
+        "unten": 104
+      }
+    },
+    "geraet": {
+      "type": "ordvik-split",
+      "blocks": {
+        "g1": {
+          "type": "punkt",
+          "settings": {
+            "text": "Zwei Hölzer: hell mit silbernem, dunkel mit schwarzem Mundstück"
+          }
+        },
+        "g2": {
+          "type": "punkt",
+          "settings": {
+            "text": "Aromakern wechseln in Sekunden, der Stick bleibt"
+          }
+        },
+        "g3": {
+          "type": "punkt",
+          "settings": {
+            "text": "Kein Verbrauch außer den Kernen"
+          }
+        }
+      },
+      "block_order": [
+        "g1",
+        "g2",
+        "g3"
+      ],
+      "settings": {
+        "ton": "sand",
+        "auge": "Der Aroma-Stick",
+        "titel": "Holz, das warm wird.",
+        "titel_akzent": "Metall, das Gewicht hat.",
+        "text": "<p>Die Hand merkt den Unterschied zu Plastik sofort. Der Stick liegt ruhig zwischen den Fingern und sieht auf dem Tisch nicht nach Ersatz aus.</p>",
+        "knopf_text": "Holz wählen",
+        "knopf_link": "shopify://products/ordvik-aroma-stick",
+        "produkt": "ordvik-aroma-stick",
+        "bild_nr": 2,
+        "format": "4 / 3",
+        "bild_rechts": false,
+        "oben": 112,
+        "unten": 112
+      }
+    },
+    "sorten": {
+      "type": "ordvik-geschmaecker",
+      "settings": {
+        "produkt": "ordvik-aromakerne",
+        "ton": "creme",
+        "auge": "Die Kerne",
+        "titel": "Fünf Geschmäcker.",
+        "titel_akzent": "Einer wird deiner.",
+        "text": "Jeder Beutel enthält drei Kerne. Einzeln oder im Set.",
+        "knopf_text": "Alle Kerne",
+        "knopf_link": "shopify://collections/kerne",
+        "oben": 112,
+        "unten": 104
+      }
+    },
+    "schritte": {
+      "type": "ordvik-schritte",
+      "blocks": {
+        "s1": {
+          "type": "schritt",
+          "settings": {
+            "titel": "Kern einsetzen",
+            "text": "Mundstück abziehen, Aromakern hineinlegen, Mundstück wieder aufsetzen."
+          }
+        },
+        "s2": {
+          "type": "schritt",
+          "settings": {
+            "titel": "Ziehen",
+            "text": "Luft durch den Stick ziehen, wie du es kennst. Das ist alles."
+          }
+        },
+        "s3": {
+          "type": "schritt",
+          "settings": {
+            "titel": "Kern wechseln",
+            "text": "Wenn das Aroma nachlässt, kommt der nächste Kern rein. Der Stick bleibt."
+          }
+        }
+      },
+      "block_order": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "settings": {
+        "ton": "papier",
+        "mitte": false,
+        "auge": "So geht's",
+        "titel": "Drei Handgriffe.",
+        "titel_akzent": "Mehr nicht.",
+        "text": "",
+        "oben": 112,
+        "unten": 112
+      }
+    },
+    "produkte": {
+      "type": "ordvik-produkte",
+      "settings": {
+        "produkte": [
+          "ordvik-aroma-stick",
+          "ordvik-aroma-stick-2er-set",
+          "ordvik-aromakerne-3er-set",
+          "ordvik-aromakerne-5er-set"
+        ],
+        "spalten": 4,
+        "ton": "creme",
+        "auge": "Der Einstieg",
+        "titel": "Wähle deinen",
+        "titel_akzent": "Anfang.",
+        "text": "Den Stick kaufst du einmal. Die Kerne wechselst du, wenn sie leer sind.",
+        "link_text": "Alle Kerne",
+        "link_link": "shopify://collections/kerne",
+        "oben": 112,
+        "unten": 112
+      }
+    },
+    "garantie": {
+      "type": "ordvik-garantie",
+      "settings": {
+        "ton": "dunkel",
+        "zahl": "30",
+        "wort": "Tage",
+        "auge": "Unser Versprechen",
+        "titel": "Erst testen.",
+        "titel_akzent": "Dann entscheiden.",
+        "text": "<p>Probier den Stick in Ruhe aus. Passt er nicht zu dir, schreib uns, und du bekommst den Kaufpreis zurück. Zusätzlich zu deinem gesetzlichen Widerrufsrecht.</p>",
+        "link_text": "Bedingungen lesen",
+        "link_link": "shopify://pages/garantie",
+        "oben": 104,
+        "unten": 104
+      }
+    },
+    "fragen": {
+      "type": "ordvik-faq",
+      "blocks": {
+        "f1": {
+          "type": "frage",
+          "settings": {
+            "frage": "Wie lange hält ein Kern?",
+            "antwort": "<p>Das hängt davon ab, wie oft du ziehst. Sobald das Aroma schwächer wird, ist es Zeit für den nächsten Kern.</p>"
+          }
+        },
+        "f2": {
+          "type": "frage",
+          "settings": {
+            "frage": "Kann ich Geschmäcker mischen?",
+            "antwort": "<p>Ja. Im 3er-Set wählst du frei aus allen lieferbaren Geschmäckern, auch dreimal denselben. Im 5er-Set ist jeder einmal dabei.</p>"
+          }
+        },
+        "f3": {
+          "type": "frage",
+          "settings": {
+            "frage": "Welches Holz soll ich nehmen?",
+            "antwort": "<p>Reine Geschmackssache. Hell hat ein silbernes Mundstück, Dunkel ein schwarzes mit sichtbarer Maserung. Funktion und Preis sind gleich.</p>"
+          }
+        },
+        "f4": {
+          "type": "frage",
+          "settings": {
+            "frage": "Was ist im Karton?",
+            "antwort": "<p>Der Aroma-Stick im gewählten Holz, ein Beutel Aromakerne zum Start, ein Reinigungstuch und eine Geschenkbox.</p>"
+          }
+        },
+        "f5": {
+          "type": "frage",
+          "settings": {
+            "frage": "Muss ich Kerne gleich mitbestellen?",
+            "antwort": "<p>Nein. Ein Beutel liegt jedem Stick bei. Wenn du gleich mehr Auswahl willst, nimm drei oder alle fünf Geschmäcker dazu.</p>"
+          }
+        },
+        "f6": {
+          "type": "frage",
+          "settings": {
+            "frage": "Wie stark ist der Geschmack?",
+            "antwort": "<p>Dezent. Eher wie ein Tee als wie eine Limonade. Wer vom Dampfen kommt, ist kräftigere Aromen gewohnt und empfindet ihn am Anfang oft als leicht.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "f1",
+        "f6",
+        "f2",
+        "f3",
+        "f4",
+        "f5"
+      ],
+      "settings": {
+        "ton": "creme",
+        "auge": "Fragen",
+        "titel": "Gute Fragen.",
+        "titel_akzent": "Klare Antworten.",
+        "text": "",
+        "erste_offen": false,
+        "strukturdaten": true,
+        "link_text": "Alle Fragen",
+        "link_link": "shopify://pages/faq",
+        "oben": 112,
+        "unten": 112
+      }
+    },
+    "schluss": {
+      "type": "ordvik-text",
+      "settings": {
+        "ton": "walnuss",
+        "mitte": true,
+        "breite": "860",
+        "auge": "Ordvik",
+        "titel": "Die Hand hört",
+        "titel_akzent": "als Letztes auf.",
+        "text": "<p>Gib ihr etwas, das sich gut anfühlt.</p>",
+        "knopf_text": "Zum Aroma-Stick",
+        "knopf_link": "shopify://products/ordvik-aroma-stick",
+        "oben": 120,
+        "unten": 120
+      }
+    }
+  },
+  "order": [
+    "hero",
+    "ohne",
+    "geraet",
+    "sorten",
+    "schritte",
+    "produkte",
+    "garantie",
+    "fragen",
+    "schluss"
+  ]
+}

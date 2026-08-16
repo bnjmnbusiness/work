@@ -1,0 +1,614 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "kk_produkt": {
+      "type": "kk-produkt",
+      "settings": {
+        "vertrauen_text": "<p>Über <strong>100 Katzenhalter</strong> vertrauen auf Fokuwa</p>",
+        "tag": "",
+        "custom_title": "Instinkt Fummelbrett: Die [Jagd] für Wohnungskatzen",
+        "bewertung_note": "4,9",
+        "bewertung_anzahl": "31",
+        "bewertung_anker": "#bewertungen",
+        "preis_zusatz": "",
+        "vorteile_titel": "",
+        "lager_text": "Auf Lager",
+        "lager_zusatz": "in 5 bis 8 Tagen bei dir",
+        "atc_text": "In den Warenkorb",
+        "show_price_in_button": true,
+        "stimmen_titel": "",
+        "galerie_muster": "3cd64c56\nfummelbrett-foto"
+      },
+      "blocks": {
+        "v1": {
+          "type": "vorteil",
+          "settings": {
+            "text": "Die Krallen werden kürzer, ohne Schere"
+          }
+        },
+        "v2": {
+          "type": "vorteil",
+          "settings": {
+            "text": "Zehn bis dreißig Minuten am Abend beschäftigt"
+          }
+        },
+        "v3": {
+          "type": "vorteil",
+          "settings": {
+            "text": "Massives Holz, für Trockenfutter und Leckerlis"
+          }
+        },
+        "kk_staffel": {
+          "type": "kk_staffel",
+          "settings": {
+            "punkte": "",
+            "heading": "",
+            "deal_text": "",
+            "deal_countdown": false,
+            "preselect": 1,
+            "jubi_modus": true,
+            "jubi_kicker": "Nur bis zum 30. September",
+            "jubi_titel": "Herbst-Sale",
+            "jubi_rechnung": "",
+            "jubi_ende": "2026-10-01T00:00:00+02:00",
+            "jubi_stufe_danach": "0",
+            "jubi_knopf_danach": "In den Warenkorb",
+            "geschenk2_handle": "",
+            "geschenk2_stufe": "0",
+            "jubi_produkt": "Instinkt Fummelbrett",
+            "jubi_text": "Das Fummelbrett ist 20 € günstiger.",
+            "tier1_title": "1 Fummelbrett",
+            "tier1_unter": "",
+            "tier1_note": "",
+            "tier2_title": "Zweites Fummelbrett dazulegen",
+            "tier2_unter": "Für zwei Katzen, dann hat jede ihres und es gibt keinen Streit.",
+            "tier2_menge": 2,
+            "tier2_bonus": "",
+            "tier2_badge": "",
+            "tier2_gratis": 0,
+            "tier3_gratis": 0,
+            "tier2_prozent": 10,
+            "tier2_note": "",
+            "tier3_title": "Drittes Brett dazulegen",
+            "tier3_unter": "",
+            "tier3_menge": 3,
+            "tier3_bonus": "",
+            "tier3_badge": "",
+            "tier3_prozent": 20,
+            "tier3_note": "",
+            "each_label": "pro Brett",
+            "save_label": "Du sparst",
+            "footnote": "",
+            "uvp": "",
+            "auswahl_kopf": "",
+            "farbbilder": "",
+            "farbdialog_titel": "Farbe wählen",
+            "groessendialog_titel": "Größe wählen",
+            "groessendialog_hinweis": "",
+            "geschenk_stufe": "0",
+            "geschenk_handle": "",
+            "geschenk_titel": "Instinkt Matte gratis dazu",
+            "geschenk_bild": "https://cdn.shopify.com/s/files/1/1063/3058/7473/files/matte-farbe-karamell-v2.jpg?width=160",
+            "geschenk_kopf": "Farbe deiner Instinkt Matte",
+            "geschenk_farbbilder": "Anthrazit::https://cdn.shopify.com/s/files/1/1063/3058/7473/files/matte-farbe-anthrazit-v2.jpg?width=220\nKaramell::https://cdn.shopify.com/s/files/1/1063/3058/7473/files/matte-farbe-karamell-v2.jpg?width=220\nHimmelblau::https://cdn.shopify.com/s/files/1/1063/3058/7473/files/matte-farbe-himmelblau-v2.jpg?width=220\nSilbergrau::https://cdn.shopify.com/s/files/1/1063/3058/7473/files/matte-farbe-silbergrau-v2.jpg?width=220\nFlieder::https://cdn.shopify.com/s/files/1/1063/3058/7473/files/matte-farbe-flieder-v2.jpg?width=220\nSchleierkraut::https://cdn.shopify.com/s/files/1/1063/3058/7473/files/matte-farbe-schleierkraut-v2.jpg?width=220\nLimette::https://cdn.shopify.com/s/files/1/1063/3058/7473/files/matte-farbe-limette-v2.jpg?width=220\nOlivgrün::https://cdn.shopify.com/s/files/1/1063/3058/7473/files/matte-farbe-olivgruen-v2.jpg?width=220",
+            "geschenk_anzahl2": 1,
+            "geschenk_anzahl3": 2,
+            "geschenk_titel_mehrzahl": "Instinkt Matten gratis dazu",
+            "upsell_modus": true,
+            "einheit": "Brett",
+            "zeile3_titel": "Noch eine Katze? Drittes Brett für {aufpreis} statt {voll}",
+            "zurueck2": "Doch nur ein Brett",
+            "zurueck3": "Doch nur zwei Bretter",
+            "zeile_text": ""
+          }
+        },
+        "i1": {
+          "type": "info",
+          "settings": {
+            "symbol": "lieferwagen",
+            "text": "Versand gratis nach DE, AT und CH"
+          }
+        },
+        "i2": {
+          "type": "info",
+          "settings": {
+            "symbol": "schild",
+            "text": "14 Tage gesetzliches Widerrufsrecht"
+          }
+        },
+        "i3": {
+          "type": "info",
+          "settings": {
+            "symbol": "karte",
+            "text": "PayPal, Klarna, Kreditkarte, Apple Pay, Google Pay"
+          }
+        },
+        "k1": {
+          "type": "klapp",
+          "settings": {
+            "titel": "Highlights",
+            "inhalt": "<ul><li>Die Krallen werden kürzer, ohne dass du die Schere brauchst</li><li>Zehn bis dreißig Minuten am Abend, in denen sie beschäftigt ist</li><li>Massives Holz, das ihr ganzes Gewicht aushält</li></ul>",
+            "offen": false,
+            "beschreibung": false
+          }
+        },
+        "k2": {
+          "type": "klapp",
+          "settings": {
+            "titel": "Beschreibung",
+            "inhalt": "<p>Krallenschneiden mag fast keine Katze, und deshalb machen es die meisten zu zweit oder eben gar nicht. Hier passiert es nebenbei und ohne Schere. Du legst abends eine Handvoll Futter unter die Holzplatte und gibst ihr das Brett für zehn bis dreißig Minuten, und danach räumst du es wieder weg.</p><p>Und in der Zeit arbeitet sie wirklich. Sie kommt nur mit der Pfote durch die Löcher heran, sie tastet und angelt und zieht, und bei jedem Griff gehen die Krallenspitzen über die raue Fläche darunter. Nach und nach, je öfter sie das macht, wird die äußere Schicht der Kralle dünner, und festhalten musst du sie dafür nie.</p>",
+            "offen": false,
+            "beschreibung": false
+          }
+        },
+        "k3": {
+          "type": "klapp",
+          "settings": {
+            "titel": "Details & Pflege",
+            "inhalt": "<p><strong>Maße:</strong> 35 × 25,8 cm, 4 cm hoch. Es liegt flach auf dem Boden, deine Katze kann sich mit ihrem ganzen Gewicht daraufstellen.</p><p><strong>Material:</strong> massives Holz, sonst nichts. Es riecht auch nach Wochen noch nach nichts.</p><p><strong>Was hineinkommt:</strong> Trockenfutter und Leckerlis, und wenn du magst ein kleines Spielzeug. Alles, was trocken ist und durch die Löcher passt. Kein Nassfutter und nichts Feuchtes, denn das Holz saugt es auf.</p><p><strong>Herstellerangaben nach GPSR:</strong> Benjamin Nino Zänker, Hindenburgdamm 135, 12203 Berlin, Deutschland, support@fokuwa.de. Produktart: Fummelbrett aus Holz für Katzen mit rauer Innenfläche. Modellbezeichnung: FB01-NATUR. Herstellungsland: China. Das Brett wird dort in unserem Auftrag gefertigt und von uns unter dem Namen Fokuwa in den Verkehr gebracht.</p><p><strong>Pflege:</strong> Umdrehen und ausklopfen, dann absaugen. Krümel fallen von allein durch die Löcher. Nicht ins Wasser und nicht in die Spülmaschine. Bei Flecken ein leicht feuchtes Tuch und danach an der Luft trocknen lassen.</p>",
+            "offen": false,
+            "beschreibung": false
+          }
+        },
+        "k4": {
+          "type": "klapp",
+          "settings": {
+            "titel": "Versand & Rückgabe",
+            "inhalt": "<p>Versand nach Deutschland, Österreich und in die Schweiz ist kostenlos. Die Lieferung dauert 5 bis 8 Tage.</p><p>Für das Fummelbrett gilt das gesetzliche Widerrufsrecht von 14 Tagen ab Erhalt. Die Rückgabe meldest du unter <a href=\"/pages/widerruf\">Rückgabe anmelden</a> an.</p>",
+            "offen": false,
+            "beschreibung": false
+          }
+        },
+        "k5": {
+          "type": "klapp",
+          "settings": {
+            "titel": "FAQ",
+            "inhalt": "<p><strong>Was kommt da hinein?</strong></p><p>Trockenfutter und Leckerlis, und wenn du magst auch ein kleines Spielzeug.</p><p>Kein Nassfutter und nichts Feuchtes, denn das Holz saugt es auf.</p><p><strong>Was, wenn sie es nicht kapiert?</strong></p><p>Am Anfang legst du das Futter offen auf die Platte, sodass sie es sieht und frisst. Am nächsten Tag legst du es halb in die Löcher, danach ganz hinein.</p><p>Die meisten Katzen brauchen zwei bis drei Tage. Ein paar haben es nach zehn Minuten raus.</p><p><strong>Feilt das wirklich die Krallen?</strong></p><p>Die Fläche unter der Platte ist rau. Jedes Mal, wenn sie mit ausgefahrenen Krallen hineingreift und etwas herauszieht, zieht sie die Spitzen darüber.</p><p>Das ersetzt keine Krallenschere. Es nimmt die scharfen Spitzen, und zwar ohne dass du deine Katze dafür festhalten musst.</p><p><strong>Wie mache ich es sauber?</strong></p><p>Umdrehen und ausklopfen, dann absaugen. Krümel fallen von allein durch die Löcher.</p><p>Nicht ins Wasser und nicht in die Spülmaschine. Bei Flecken ein leicht feuchtes Tuch und danach an der Luft trocknen lassen.</p><p><strong>Reicht eins für zwei Katzen?</strong></p><p>Zum Spielen ja. Sie können von zwei Seiten gleichzeitig arbeiten, und die Löcher sind auf allen Seiten.</p><p>Wenn eine von beiden beim Futter keinen Spaß versteht, nimm zwei. Dann hat jede ihres, und es gibt keinen Streit.</p><p><strong>Wie groß ist das Brett?</strong></p><p>35 × 25,8 cm, 4 cm hoch. Es liegt flach auf dem Boden, deine Katze kann sich mit ihrem ganzen Gewicht daraufstellen, und nach dem Abend räumst du es in ein Regal oder unter das Sofa.</p><p>Die Platte ist aus massivem Holz und hält auch zwei Katzen aus, die von zwei Seiten gleichzeitig arbeiten.</p>",
+            "offen": false,
+            "beschreibung": false
+          }
+        }
+      },
+      "block_order": [
+        "v1",
+        "v2",
+        "v3",
+        "kk_staffel",
+        "i1",
+        "i2",
+        "i3",
+        "k1",
+        "k2",
+        "k3",
+        "k4",
+        "k5"
+      ]
+    },
+    "kk_bewertungen": {
+      "type": "kk-bewertungen",
+      "settings": {
+        "titel": "Kundenbewertungen zum Instinkt Fummelbrett",
+        "zeile": "aus 31 Bewertungen",
+        "hintergrund": "grau",
+        "layout": "reihe",
+        "laufen": true,
+        "zusammenfassung": true,
+        "note": "4,9",
+        "anzahl": "31",
+        "verteilung": "28|3|0|0|0"
+      },
+      "blocks": {
+        "t1": {
+          "type": "bewertung",
+          "settings": {
+            "bild_url": "https://cdn.shopify.com/s/files/1/1063/3058/7473/files/hf_20260910_110447_68f1c662-77c6-4c80-87ab-f63d276c5ebc.png?width=600",
+            "name": "Miriam T.",
+            "sterne": 5,
+            "text": "Erst hat sie das Ding ignoriert. Dann hat sie gemerkt, dass da Futter drin liegt. Jetzt sitzt sie jeden Tag davor.",
+            "datum": "14.09.2026"
+          }
+        },
+        "t2": {
+          "type": "bewertung",
+          "settings": {
+            "bild_url": "https://cdn.shopify.com/s/files/1/1063/3058/7473/files/hf_20260910_110446_27962106-d2d2-483f-9da4-9bb960617548.png?width=600",
+            "name": "Kevin S.",
+            "sterne": 5,
+            "text": "Ich mache abends eine Handvoll rein, und sie ist eine Viertelstunde beschäftigt. Vorher war das meine Viertelstunde auf der Couch.",
+            "datum": "09.09.2026"
+          }
+        },
+        "t4": {
+          "type": "bewertung",
+          "settings": {
+            "bild_url": "https://cdn.shopify.com/s/files/1/1063/3058/7473/files/hf_20260910_110447_367a2047-a850-47a7-9ddc-a2e4864af015.png?width=600",
+            "name": "Julia N.",
+            "sterne": 5,
+            "text": "Der Kleine setzt sich mitten drauf und angelt von oben. Sieht albern aus und klappt trotzdem.",
+            "datum": "02.09.2026"
+          }
+        },
+        "t6": {
+          "type": "bewertung",
+          "settings": {
+            "bild_url": "https://cdn.shopify.com/s/files/1/1063/3058/7473/files/hf_20260910_110447_33e2b13e-e33f-44d6-b2a9-d37fde690370.png?width=600",
+            "name": "Torben L.",
+            "sterne": 5,
+            "text": "Das Holz ist massiv und die Fläche darunter ist richtig rau. Sie zieht da bei jedem Griff drüber, und ich musste seitdem kein einziges Mal die Schere holen.",
+            "datum": "28.08.2026"
+          }
+        },
+        "t7": {
+          "type": "bewertung",
+          "settings": {
+            "bild_url": "https://cdn.shopify.com/s/files/1/1063/3058/7473/files/hf_20260910_110446_cca3d66b-1df7-474e-a10f-00a2f4ab84e5.png?width=600",
+            "name": "Heike D.",
+            "sterne": 5,
+            "text": "Sie legt sich daneben und angelt im Liegen, und das kann sie eine halbe Stunde machen. Die Krallen sind dabei von allein kürzer geworden.",
+            "datum": "21.08.2026"
+          }
+        }
+      },
+      "block_order": [
+        "t1",
+        "t2",
+        "t4",
+        "t6",
+        "t7"
+      ]
+    },
+    "kk_vorteile_diagramm": {
+      "type": "kk-vorteile-diagramm",
+      "settings": {
+        "titel": "Die Vorteile vom [Instinkt Fummelbrett]",
+        "intro": "Zehn bis dreißig Minuten am Abend, in denen sie fummelt, angelt und die Krallen feilt.",
+        "bild_url": "https://cdn.shopify.com/s/files/1/1063/3058/7473/files/hf_20260910_143357_63424d61-af4f-4024-9bea-4996ab8d766a.png?width=900",
+        "bild_alt": "Instinkt Fummelbrett aus hellem Holz, freigestellt",
+        "rechts_titel": "Sie [arbeitet] für ihr Futter, wie draußen",
+        "rechts_text": "<p>Draußen muss sie sich jedes Stück Futter erst holen. Drinnen steht der Napf voll da, und Pfoten und Kopf haben nichts zu tun. Mit dem Brett fummelt sie sich jedes Stück selbst heraus, mit der Pfote durch die Löcher, und zieht dabei die Krallen über die raue Innenfläche.</p>"
+      },
+      "blocks": {
+        "d1": {
+          "type": "punkt",
+          "settings": {
+            "fett": "Krallen werden kürzer,",
+            "text": "ohne dass du die Schere brauchst."
+          }
+        },
+        "d2": {
+          "type": "punkt",
+          "settings": {
+            "fett": "Massives Holz,",
+            "text": "das ihr ganzes Gewicht aushält."
+          }
+        },
+        "d3": {
+          "type": "punkt",
+          "settings": {
+            "fett": "Löcher in mehreren Größen,",
+            "text": "oben und an den Seiten."
+          }
+        },
+        "d4": {
+          "type": "punkt",
+          "settings": {
+            "fett": "Für Trockenfutter",
+            "text": "und Leckerlis."
+          }
+        }
+      },
+      "block_order": [
+        "d1",
+        "d2",
+        "d3",
+        "d4"
+      ],
+      "disabled": true
+    },
+    "kk_warum": {
+      "type": "kk-bild-text",
+      "settings": {},
+      "blocks": {
+        "p2": {
+          "type": "paar",
+          "settings": {
+            "bild_url": "https://cdn.shopify.com/s/files/1/1063/3058/7473/files/hf_20260910_143357_17470eb2-d741-4909-a373-2780d108608f.png?width=1200",
+            "alt": "45 Tage lang darf deine Katze das Fummelbrett testen",
+            "seite": "links",
+            "kasten": true,
+            "kicker": "45 Tage Geld-zurück-Garantie",
+            "titel": "45 Tage lang darf deine Katze das [Fummelbrett] testen",
+            "text": "<p>Du legst abends eine Handvoll Futter unter die Platte und gibst ihr das Brett für zehn bis dreißig Minuten, und danach räumst du es wieder weg. Manche Katzen haben es nach einer Stunde raus und andere brauchen zwei Wochen, und wenn sie es nach 45 Tagen immer noch nicht anrührt, schickst du es zurück.</p>",
+            "haken": "45 Tage Geld zurück\nVersand in DE, AT und CH kostenlos\nRückversand zahlen wir",
+            "knopf": "Jetzt aussuchen",
+            "knopf_link": "#kk-staffel"
+          }
+        }
+      },
+      "block_order": [
+        "p2"
+      ],
+      "disabled": true
+    },
+    "kk_passt": {
+      "type": "kk-produktreihe",
+      "settings": {
+        "namen": "katzenkorb-naturgeflecht::Instinkt Korb\ninstinkt-matte-baumwollseil::Instinkt Matte\ninstinkt-fummelbrett-holz::Instinkt Fummelbrett",
+        "marken": "",
+        "pillen": "katzenkorb-naturgeflecht::Schlafen & Kratzen|Nimmt Geruch auf\ninstinkt-matte-baumwollseil::Flach & offen|Acht Farben\ninstinkt-fummelbrett-holz::Krallen ohne Schere|Massives Holz",
+        "bewertungen": "katzenkorb-naturgeflecht::4,8::47\ninstinkt-matte-baumwollseil::4,6::38\ninstinkt-fummelbrett-holz::4,9::31",
+        "kollektion": "shop",
+        "limit": 8,
+        "hover_bild": true,
+        "titel": "Das passt dazu",
+        "titel_gross": false,
+        "text": "Entdecke, was andere Katzen noch gern haben.",
+        "layout": "reihe",
+        "hintergrund": "grau",
+        "ohne_aktuelles": true,
+        "link_text": "Alle Produkte",
+        "link": "/collections/shop"
+      },
+      "disabled": true
+    },
+    "kk_ueber": {
+      "type": "kk-gruender",
+      "settings": {
+        "bild_url": "https://cdn.shopify.com/s/files/1/1063/3058/7473/files/fokuwa-korb-sofa-gruen.jpg?width=1200",
+        "bild_alt": "Weiße Katze schläft im grünen Instinkt Korb neben dem Sofa",
+        "kicker": "Wer dahintersteckt",
+        "titel": "Angefangen hat es mit einer Katze, die an der Couch kratzt",
+        "text": "<p>Wir haben selbst eine Wohnungskatze. Alles im Shop hat sie zuerst ausprobiert, dann erst du.</p>",
+        "cta_label": "Unsere Geschichte",
+        "cta_link": "/pages/ueber-uns"
+      }
+    },
+    "kk_popup": {
+      "type": "email-capture",
+      "settings": {
+        "eyebrow": "Willkommen bei Fokuwa",
+        "heading": "10 % auf deine erste Bestellung 🎁",
+        "text": "Trag dich ein und sichere dir deinen persönlichen Willkommenscode.",
+        "field_label": "E-Mail",
+        "placeholder": "deine@email.de",
+        "button_label": "Jetzt Rabatt sichern",
+        "success_text": "Danke, du bist dabei. Dein 10-%-Code ist unterwegs und landet in den nächsten Minuten in deinem Postfach.",
+        "decline_label": "Vielleicht später",
+        "close_label": "Schließen",
+        "legal": "Kein Spam. Nur Neuheiten und Aktionen, jederzeit abbestellbar.",
+        "delay": 10,
+        "scroll_tiefe": 40,
+        "suppress_days": 7,
+        "storage_key": "v2",
+        "background_color": "#ffffff",
+        "text_color": "#1a1917",
+        "accent_color": "#2f5e48"
+      }
+    },
+    "kk_mitohne": {
+      "type": "kk-mitohne",
+      "settings": {
+        "kicker": "",
+        "titel": "Mit oder ohne [Fummelbrett]?",
+        "zeile": "Fressen muss sie sowieso. Die Frage ist nur, wie.",
+        "mit_titel": "Mit dem Fummelbrett",
+        "mit_asset": "kk-mitohne-fummel-mit.webp",
+        "mit_url": "",
+        "mit_alt": "Graue getigerte Katze angelt mit der Pfote Futter aus dem Instinkt Fummelbrett",
+        "ohne_titel": "Nur mit dem Napf",
+        "ohne_asset": "kk-mitohne-fummel-ohne.webp",
+        "ohne_url": "",
+        "ohne_alt": "Graue getigerte Katze frisst aus einem weißen Napf",
+        "hintergrund": "grau"
+      },
+      "blocks": {
+        "z1": {
+          "type": "zeile",
+          "settings": {
+            "mit": "Sie angelt ihr Futter heraus",
+            "ohne": "Das Futter liegt einfach im Napf"
+          }
+        },
+        "z2": {
+          "type": "zeile",
+          "settings": {
+            "mit": "Tasten, angeln, ziehen, wie draußen",
+            "ohne": "Kopf und Pfoten haben nichts zu tun"
+          }
+        },
+        "z3": {
+          "type": "zeile",
+          "settings": {
+            "mit": "Die Krallen werden kürzer, ohne Schere",
+            "ohne": "Krallenschneiden mag fast keine Katze"
+          }
+        },
+        "z4": {
+          "type": "zeile",
+          "settings": {
+            "mit": "Ein fester Moment am Abend",
+            "ohne": "Futter nebenbei, zwischendurch"
+          }
+        }
+      },
+      "block_order": [
+        "z1",
+        "z2",
+        "z3",
+        "z4"
+      ]
+    },
+    "kk_material": {
+      "type": "kk-material",
+      "settings": {
+        "bild_asset": "",
+        "bild_url": "https://cdn.shopify.com/s/files/1/1063/3058/7473/files/hf_20260910_105647_691bcde6-b032-4d3c-bec9-8e2b0524afe7.png",
+        "bild_alt": "Getigerte Pfote greift in ein Loch des Instinkt Fummelbretts, darin ein Stück Trockenfutter",
+        "lupe": "Nahaufnahme",
+        "seite": "links",
+        "kicker": "Das Material",
+        "titel": "Sie [arbeitet] für ihr Futter, wie draußen",
+        "text": "<p>Draußen muss sie sich jedes Stück Futter erst holen. Drinnen steht der Napf voll da, und Pfoten und Kopf haben nichts zu tun. Mit dem Brett fummelt sie sich jedes Stück selbst heraus, mit der Pfote durch die Löcher, und zieht dabei die Krallen über die raue Innenfläche.</p>"
+      },
+      "blocks": {
+        "m1": {
+          "type": "merkmal",
+          "settings": {
+            "titel": "Massives Holz, sonst nichts",
+            "text": "Es riecht auch nach Wochen noch nach nichts."
+          }
+        },
+        "m2": {
+          "type": "merkmal",
+          "settings": {
+            "titel": "Raue Fläche unter der Deckplatte",
+            "text": "Beim Herausziehen gehen die Krallenspitzen darüber und werden nach und nach dünner."
+          }
+        },
+        "m3": {
+          "type": "merkmal",
+          "settings": {
+            "titel": "Hält ihr ganzes Gewicht aus",
+            "text": "Auch wenn sie sich draufstellt. Die Löcher sind ringsherum, zwei Katzen können gleichzeitig ran."
+          }
+        },
+        "m4": {
+          "type": "merkmal",
+          "settings": {
+            "titel": "Pflege",
+            "text": "Umdrehen, ausklopfen, absaugen. Nichts Feuchtes hinein, nicht ins Wasser."
+          }
+        }
+      },
+      "block_order": [
+        "m1",
+        "m2",
+        "m3",
+        "m4"
+      ]
+    },
+    "kk_zeitstrahl": {
+      "type": "kk-zeitstrahl",
+      "settings": {
+        "titel": "Deine ersten [30 Tage]",
+        "zeile": "So gewöhnt sie sich an das Brett. Ein paar Katzen haben es nach zehn Minuten raus."
+      },
+      "blocks": {
+        "e1": {
+          "type": "etappe",
+          "settings": {
+            "marke": "Tag 1",
+            "satz": "Das Futter liegt offen auf der Deckplatte. Sie sieht es und frisst.",
+            "punkte": "Gib ihr das Brett abends für zehn bis dreißig Minuten\nDanach räumst du es wieder weg"
+          }
+        },
+        "e2": {
+          "type": "etappe",
+          "settings": {
+            "marke": "Tag 2",
+            "satz": "Das Futter liegt halb in den Löchern. Sie tastet mit der Pfote danach.",
+            "punkte": "Trockenfutter und Leckerlis, nichts Feuchtes"
+          }
+        },
+        "e3": {
+          "type": "etappe",
+          "settings": {
+            "marke": "Ab Tag 3",
+            "satz": "Das Futter kommt ganz hinein. Sie tastet, angelt und zieht es heraus.",
+            "punkte": "Die meisten Katzen brauchen zwei bis drei Tage\nVorsichtige Katzen: jeden Abend zur selben Zeit"
+          }
+        },
+        "e4": {
+          "type": "etappe",
+          "settings": {
+            "marke": "Woche 2 bis 4",
+            "satz": "Das Brett wird ihr Moment am Abend. Irgendwann wartet sie schon darauf.",
+            "punkte": "Die Krallenspitzen werden nach und nach dünner\nOhne Schere und ohne Festhalten"
+          }
+        }
+      },
+      "block_order": [
+        "e1",
+        "e2",
+        "e3",
+        "e4"
+      ]
+    },
+    "kk_garantie": {
+      "type": "kk-garantie",
+      "settings": {
+        "kicker": "14 Tage gesetzliches Widerrufsrecht",
+        "titel": "Deine Katze probiert das [Fummelbrett] in Ruhe aus",
+        "text": "<p>Du legst abends eine Handvoll Futter unter die Platte und gibst ihr das Brett für zehn bis dreißig Minuten, und danach räumst du es wieder weg. Die meisten Katzen haben es nach zwei bis drei Tagen raus, und ein paar schon nach zehn Minuten.</p><p>Für das Fummelbrett gilt das gesetzliche Widerrufsrecht von 14 Tagen ab Erhalt.</p>",
+        "haken": "Versand in DE, AT und CH kostenlos\nLieferung in 5 bis 8 Tagen",
+        "knopf": "Jetzt aussuchen",
+        "knopf_link": "#kk-staffel",
+        "bild1_url": "https://cdn.shopify.com/s/files/1/1063/3058/7473/files/hf_20260910_143357_63424d61-af4f-4024-9bea-4996ab8d766a.png",
+        "bild1_alt": "Instinkt Fummelbrett aus hellem Holz, Leckerlis auf der Deckplatte",
+        "bild2_url": "https://cdn.shopify.com/s/files/1/1063/3058/7473/files/hf_20260910_143357_1f98bfd2-e982-4a43-9ca0-7715b3715ea1.png",
+        "bild2_alt": "Futter fällt aus einer Hand auf das Fummelbrett, eine graue Katze schaut zu",
+        "bild3_url": "https://cdn.shopify.com/s/files/1/1063/3058/7473/files/hf_20260910_143357_17470eb2-d741-4909-a373-2780d108608f.png",
+        "bild3_alt": "Zwei Katzen angeln gleichzeitig Futter aus dem Fummelbrett",
+        "bild4_url": "https://cdn.shopify.com/s/files/1/1063/3058/7473/files/hf_20260910_143357_95391e25-4809-42f5-99dd-ba086c711492.png",
+        "bild4_alt": "Rote Katze liegt neben dem Fummelbrett und angelt Futter heraus"
+      }
+    },
+    "kk_passt_raster": {
+      "type": "shop-raster",
+      "settings": {
+        "eyebrow": "",
+        "heading": "Das passt dazu",
+        "als_h1": false,
+        "intro": "Entdecke, was andere Katzen noch gern haben.",
+        "ohne_aktuelles": true,
+        "kollektion": "shop",
+        "limit": 8,
+        "zeile": "",
+        "zeilen": "katzenkorb-naturgeflecht::Aus gewickeltem Baumwollseil, das ihren Geruch aufnimmt. Zum Schlafen und Kratzen.\ninstinkt-matte-baumwollseil::Flach aus demselben Baumwollseil. Zum Schlafen und Kratzen.\ninstinkt-fummelbrett-holz::Futter unter der Holzplatte. Sie muss es herausangeln und feilt dabei ihre Krallen.",
+        "badges": "katzenkorb-naturgeflecht::Unser Bestseller",
+        "ab_label": "",
+        "bewertungen": "katzenkorb-naturgeflecht::4,8::47 Bewertungen\ninstinkt-matte-baumwollseil::4,6::38 Bewertungen\ninstinkt-fummelbrett-holz::4,9::31 Bewertungen",
+        "bewertung_note": "",
+        "bewertung_text": "",
+        "preis_zusatz": "",
+        "angebot": "",
+        "cta_label": "Ansehen",
+        "hover_bild": true,
+        "fussnote": "",
+        "banner_bild": "",
+        "banner_alt": "",
+        "banner_kicker": "",
+        "banner_titel": "",
+        "banner_text": "",
+        "banner_knopf": "",
+        "banner_link": "",
+        "banner_position": "vorn",
+        "background_color": "#eff3ee",
+        "text_color": "#1a1917",
+        "accent_color": "#2f5e48"
+      }
+    }
+  },
+  "order": [
+    "kk_produkt",
+    "kk_bewertungen",
+    "kk_mitohne",
+    "kk_material",
+    "kk_zeitstrahl",
+    "kk_garantie",
+    "kk_passt_raster",
+    "kk_ueber",
+    "kk_popup",
+    "kk_vorteile_diagramm",
+    "kk_warum",
+    "kk_passt"
+  ]
+}

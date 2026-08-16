@@ -1,0 +1,682 @@
+<!doctype html>
+<html
+  {% if request.design_mode %}
+    class="shopify-design-mode"
+  {% endif %}
+  lang="{{ request.locale.iso_code }}"
+>
+  <head>
+    {%- render 'meta-tags' -%}
+    {%- comment -%}
+      Einblenden beim Scrollen (24.09.2026). Der Schalter kommt vor dem ersten Bild, damit nichts
+      aufblitzt; ohne IntersectionObserver, bei reduzierter Bewegung und im Theme-Editor bleibt er aus.
+    {%- endcomment -%}
+    {%- unless request.design_mode -%}
+      <script>try{if('IntersectionObserver'in window&&!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches))document.documentElement.classList.add('kk-bewegt')}catch(e){}</script>
+    {%- endunless -%}
+
+    {%- comment -%}
+      ═══ FOKUWA HELL, v30 (17.09.2026) ═══════════════════════════════════════
+      Diese Datei ist neu geschrieben. Was frueher hier lag und wohin es gewandert ist:
+      - Warenkorb-Tempo (KKCartTempo), Sternify-Bruecken, Schubladen-CSS, Marken-
+        Umschreiber: gestrichen. Es gibt keine Sternify-Schublade mehr; Horizons
+        eigene Schublade uebernimmt und oeffnet sich beim Hinzufuegen selbst.
+      - Wache fuer Zugaben (GESCHENKE) und Zugaben-Karten (ANGEBOTE):
+        assets/kk-warenkorb.js und snippets/kk-warenkorb-zugaben.liquid.
+      - Set-Box-Nachbesserungen (Zeile 1 → Formular, grosser Preis) und die
+        Kaufleiste am unteren Rand: assets/kk-produkt.js, Markup in sections/kk-produkt.liquid.
+      - Menue-Kachel in Horizons Schublade: gestrichen (die Kategorien-Kacheln
+        auf der Startseite uebernehmen das).
+      - Cookie-Banner und alle Farben: assets/kk-hell.css.
+      ⛔ Nicht entfernen: die Google-Bestaetigung unten (Search-Console-Property).
+    {%- endcomment -%}
+    <meta name="google-site-verification" content="Sh6N4mJ6o9XswzCEFCrWAUqNUczW1Dl7jYGwtXoKFBo">
+
+    {%- if settings.favicon != blank -%}
+      <link rel="icon" type="image/png" href="{{ settings.favicon | image_url: width: 32, height: 32 }}">
+      <link rel="apple-touch-icon" href="{{ settings.favicon | image_url: width: 180, height: 180 }}">
+    {%- endif -%}
+
+    {% if settings.transition_to_main_product or settings.page_transition_enabled %}
+      {% style %}
+        @media (prefers-reduced-motion: no-preference) {
+          @view-transition {
+            navigation: auto;
+          }
+        }
+      {% endstyle %}
+      <link rel="expect" href="#MainContent" blocking="render" id="view-transition-render-blocker">
+    {% endif %}
+
+    <link rel="preconnect" href="https://cdn.shopify.com" crossorigin>
+    {%- if template.name == 'product' -%}
+      {%- comment -%}
+        Swiper 8.4.7 selbst gehostet, nur die Produktseite braucht ihn (Galerie in
+        sections/kk-produkt.liquid). `defer`: kk-produkt.js wartet auf window.Swiper.
+      {%- endcomment -%}
+      {{ 'swiper-bundle.min.css' | asset_url | stylesheet_tag }}
+      <script src="{{ 'swiper-bundle.min.js' | asset_url }}" defer></script>
+    {%- endif -%}
+
+    {%- if request.page_type == 'product' and product -%}
+      <script type="application/ld+json">
+        {{ product | structured_data }}
+      </script>
+    {%- endif -%}
+
+    {%- render 'stylesheets' -%}
+    {%- render 'fonts' -%}
+    {%- render 'scripts' -%}
+    {%- render 'theme-styles-variables' -%}
+    {%- render 'color-palette' -%}
+
+    {% if request.design_mode %}
+      {%- render 'theme-editor' -%}
+    {% endif %}
+
+    {{ content_for_header }}
+
+    {%- comment -%}
+      Das Gestaltungssystem kommt NACH Horizons Stylesheets und nach content_for_header,
+      damit es bei gleicher Spezifitaet gewinnt (theme.liquid ist die letzte Instanz).
+    {%- endcomment -%}
+    {{ 'kk-hell.css' | asset_url | stylesheet_tag }}
+    {{ 'kk-warenkorb-marke.css' | asset_url | stylesheet_tag }}
+
+    {%- comment -%}
+      Altes Bundle-Design (v29, 17.09.2026), nur auf Produktseiten. Stand in v29 genau hier im Kopf,
+      vor dem Link auf kk-staffel.css (der kommt aus dem Snippet im Body und gewinnt deshalb bei
+      gleicher Spezifitaet). In Gruen umgefaerbt, der cremefarbene Seitengrund ist raus.
+    {%- endcomment -%}
+    {%- if template.name == 'product' -%}
+      <style id="kk-variante-c">
+      /* ═══ VARIANTE C — „WARM" ═══════════════════════════════════════════
+         Ziel: hochwertiger und ruhiger wirken, ohne etwas zu entfernen.
+
+         Drei Mittel: cremefarbener Seitengrund statt Weiß, eine Stufe größere
+         Typografie, runde Formen. Die Struktur ist identisch mit A.
+         ⚠️ Reines CSS. */
+
+      .product-details h1,
+      .product-details h1 * {
+        font-size: 1.5625rem !important;
+        line-height: 1.18 !important;
+        letter-spacing: -0.015em;
+      }
+
+      .kkkopf__jetzt { font-size: 1.9375rem; }
+      .kkkopf__preishinweis { font-size: 0.9375rem; }
+
+      .kkbb__head { opacity: 0.7; letter-spacing: 0.16em; }
+
+      /* 🔴 Am 08.09.2026 UMGEDREHT. Inhaber: „man sieht keinen unterschied ob
+         man das angebot ausgewaehlt hat oder nicht".
+         Variante C hatte den Kontrast verkehrt herum: ungewaehlt `#f4eee2`
+         (dunkler), gewaehlt `#fffdf9` (heller, fast weiss). Die gewaehlte
+         Karte wurde also BLASSER als die ungewaehlte und verschwand ins
+         Weiss — der Zustand war nicht nur schwach, er war invertiert.
+         ✅ Jetzt: ungewaehlt hell und neutral, gewaehlt warm und Camel.
+         🔑 Diese beiden Regeln sind die LETZTE Instanz. theme.liquid laedt
+         nach dem kompilierten Block-CSS, also schlaegt hier bei gleicher
+         Spezifitaet alles, was im Block steht. Wer den Auswahlzustand
+         aendern will, aendert ihn HIER — sonst kommt die Aenderung nicht an.
+         Genau daran sind heute zwei Anlaeufe im Block gescheitert. */
+      .kkbb__box {
+        background: #ffffff;
+        border-color: rgb(34 32 29 / 16%);
+        border-radius: 16px;
+        padding: 1.1rem 1.2rem;
+      }
+
+      /* Vier Signale fuer „ausgewaehlt": warme Flaeche, volles Camel im
+         Rahmen, ein Ring nach aussen und eine Schattenkante unten. Vorher
+         war es genau eines, und das zeigte in die falsche Richtung. */
+      /* 🔴 Am 09.09.2026 auf Sternifys Ton gezogen (Inhaber: „design so wie
+         bei sternify bitte machen auch wenns unser eigenes ist"). Deren
+         aktive Bundle-Karte lief auf #e9f0ea, unsere auf #fdf3e3 (seit CI A #e9f0ea). Beide sind
+         warm, aber nebeneinander sieht man den Unterschied sofort.
+         Gemessen an der Live-Seite, nicht geschaetzt. */
+      .kkbb__radio:checked + .kkbb__box {
+        background: #e9f0ea;
+        border-color: #3d7358;
+        box-shadow: 0 0 0 4px rgb(61 115 88 / 22%), 0 2px 0 0 #2f5e48;
+        padding: calc(1.1rem - 1px) calc(1.2rem - 1px);
+      }
+
+      .kkbb__titel { font-size: 1.125rem; }
+      .kkbb__summe { font-size: 1.625rem; }
+      .kkbb__sparen { font-size: 0.875rem; padding: 0.28rem 0.7rem; }
+      /* 🔴 Die Fahne am Handy (10.09.2026). Inhaber: „mache die kleinen
+         banner … kleiner und so als fahne ran".
+         ⛔ Die frühere Zeile hier setzte `border-radius: 999px` — die Pillenform,
+         die es seit heute nicht mehr gibt. Sie ist ersetzt, nicht ergänzt.
+         🔑 Und die Größe steht AUSDRÜCKLICH hier: Im Snippet kam sie am Handy
+         nicht an, obwohl sie im ausgelieferten Stylesheet nachweislich steht.
+         Die Ursache ist nicht abschließend geklärt; hier wirkt sie, gemessen
+         im echten 375-px-Viewport. */
+      .kkbb__badge {
+        border-radius: 3px 0 0 3px;
+        padding: 0.14rem 0.42rem;
+        /* ⚠️ `!important` ist hier gemessen, nicht bequem: Ohne den Zusatz
+           kam die Schriftgroesse weder aus dem Snippet noch von hier an --
+           Position, Rundung und Innenabstand dagegen schon. Ein Inline-Style
+           mit `!important` setzte sich sofort durch, also entscheidet die
+           Kaskade, nicht der Browser. */
+        font-size: 0.6875rem !important;
+        letter-spacing: 0.04em;
+      }
+
+      .kkbb__auswahl { border-radius: 0 0 14px 14px; background: #f2f5f1; }
+      .kkbb__feld select { border-radius: 9px; padding-block: 0.55rem; }
+
+      .product-details .add-to-cart-button,
+      .product-details button[name="add"] {
+        border-radius: 999px;
+        min-block-size: 3.4rem;
+      }
+
+      .kkzahl__zusagen li { font-size: 1rem; }
+
+      .kkdet__kopf { font-size: 1rem; min-block-size: 3.4rem; }
+      .kkdet__inhalt { font-size: 0.9375rem; }
+
+      .kkvoices__card { border-radius: 14px; }
+      .kkvoices__quote { font-size: 1.0625rem; line-height: 1.6; }
+      .kkvoices__knopf { border-radius: 999px; }
+
+      @media screen and (max-width: 749px) {
+        .product-details h1,
+        .product-details h1 * { font-size: 1.4375rem !important; }
+        .kkkopf__jetzt { font-size: 1.6875rem; }
+        .kkbb__box { padding: 0.95rem 1rem; }
+        .kkbb__radio:checked + .kkbb__box { padding: calc(0.95rem - 1px) calc(1rem - 1px); }
+      }
+    </style>
+
+      <style id="kk-mengenwahl-kompakt">
+      /* ═══ Kompakte Mengenwahl — NUR AUF DEM HANDY ═══════════════════════
+         Zurueckgeholt am 24.08.2026 auf Wunsch des Inhabers: die drei Stufen
+         als Chips NEBENEINANDER, darunter klappt die Farb- und Groessenwahl
+         ueber die volle Breite auf.
+
+         Herkunft: Variante B („KURZ"). Veroeffentlicht ist Variante C
+         („WARM") — beides zusammen geht, weil B nur die Mengenwahl regelt.
+
+         🔑 Warum nur bis 749 px: Auf dem Handy zaehlt der Weg zum Kaufknopf,
+         drei Chips sparen dort rund 200 px, ohne dass eine Angabe wegfaellt.
+         Auf dem Desktop ist die Seite kurz genug, und dort traegt die
+         grosszuegige WARM-Optik.
+
+         ⚠️ Dieser Block steht NACH `kk-variante-c`. Bei gleicher Spezifitaet
+         gewinnt die spaetere Regel — nur deshalb schlagen die kompakten Masse
+         die von C. Wer die Reihenfolge dreht, bekommt wieder die grossen
+         Karten auf dem Handy. */
+      @media screen and (max-width: 749px) {
+        /* 🔴 Am 08.09.2026 vom Chip-Layout auf GESTAPELT umgestellt.
+           Inhaber: „ich will die kaufbanner untereinander haben".
+
+           ⛔ Damit ist der Chip-Aufsatz vom 24.08.2026 aufgehoben, nicht
+           danebengestellt. Er war fuer DREI Stufen gebaut und hatte einen
+           echten Grund: drei Karten untereinander kosteten rund 200 px Weg
+           zum Kaufknopf. Bei ZWEI Stufen traegt die Rechnung nicht mehr -
+           gespart werden noch rund 90 px, bezahlt mit einem 17-px-Preis in
+           einem 175-px-Chip.
+
+           🔑 Was daraus folgt, gilt fuer den ganzen Block: Untereinander hat
+           jede Karte die volle Breite. Jede Verkleinerung, die es hier gab,
+           war eine Folge der Chipbreite - also faellt sie mit. Was bleibt,
+           sind engere Abstaende, damit der Kaufknopf nicht wandert. */
+        .kkbb__wrap {
+          grid-auto-flow: row;
+          grid-template-columns: 1fr;
+          grid-auto-columns: auto;
+          gap: 0.7rem;
+          align-items: stretch;
+        }
+
+        .kkbb__box {
+          padding: 0.95rem 0.9rem;
+          gap: 0.4rem;
+          text-align: start;
+          border-radius: 12px;
+        }
+
+        .kkbb__radio:checked + .kkbb__box {
+          padding: calc(0.95rem - 1px) calc(0.9rem - 1px);
+        }
+
+        /* Der Auswahlring kommt zurueck. Er war nur weg, weil er die halbe
+           Chipbreite kostete - bei voller Breite ist er das eindeutigste
+           Signal dafuer, dass hier etwas zu waehlen ist. */
+        .kkbb__kreis { display: block; }
+
+        .kkbb__oben {
+          flex-direction: row;
+          align-items: flex-start;
+          gap: 0.7rem;
+        }
+
+        .kkbb__mitte { flex: 1 1 auto; text-align: start; }
+        .kkbb__rechts { text-align: end; flex: 0 0 auto; }
+
+        /* Ein Tick kleiner als am Desktop, mehr nicht. */
+        .kkbb__titel { font-size: 1rem; line-height: 1.25; }
+        .kkbb__summe { font-size: 1.375rem; }
+
+        .kkbb__sparen {
+          display: inline-flex;
+          align-self: flex-start;
+          margin-block-start: 0.15rem;
+          margin-inline-start: 1.95rem;
+          padding: 0.22rem 0.6rem;
+          font-size: 0.75rem;
+          font-weight: 700;
+          line-height: 1.3;
+          border-radius: 999px;
+        }
+
+        .kkbb__auswahl {
+          margin: 0.15rem 0 0.2rem;
+          border-block-start: 1px solid rgb(34 32 29 / 10%);
+          border-radius: 10px;
+        }
+
+        /* ═══ Die Gratis-Karte, gestapelt ═══════════════════════════════
+           Sie darf jetzt gross sein. Die Regeln, die sie im Chip klein
+           hielten, sind GELOESCHT und nicht ueberschrieben - zwei Quellen
+           fuer dieselbe Groesse waren am selben Tag schon einmal der Grund
+           fuer einen Fehler. */
+        .kkbb__stufe--gratis .kkbb__titel { font-size: 1.1875rem; line-height: 1.2; }
+        .kkbb__stufe--gratis .kkbb__summe { font-size: 1.5rem; }
+        .kkbb__voll:not(:empty) { font-size: 0.9375rem; }
+
+        /* Die Eckfahne liegt AUSSERHALB der Textspalten und braucht keinen
+           Kopfraum in der Karte — anders als die mittige Fassung, die sich
+           1,5 rem erzwingen musste. */
+        /* Beide Zustaende gleich hoch — der Unterschied laeuft ueber Farbe
+           und Rahmen, nicht ueber die Kartengroesse. Sonst springt das
+           Layout beim Antippen. */
+        .kkbb__stufe--gratis .kkbb__box {
+          padding: 0.95rem 0.9rem;
+        }
+
+        .kkbb__stufe--gratis .kkbb__radio:checked + .kkbb__box {
+          padding: calc(0.95rem - 1px) calc(0.9rem - 1px);
+        }
+
+        /* Die Ersparnis laeuft ueber die volle Kartenbreite - untereinander
+           ist dafuer Platz, und sie ist nach der Fahne das zweitwichtigste
+           Element der Karte. */
+        /* 🔴 Kein vollbreites Band. `display: block` plus zentrierter Text
+           machte aus der Ersparnis einen Balken ueber die ganze Karte — vom
+           Inhaber am 08.09.2026 als „zu aufdringlich" gemeldet.
+           ✅ `inline-flex` laesst sie genau so breit werden wie ihr Text. */
+        .kkbb__stufe--gratis .kkbb__sparen {
+          display: inline-flex;
+          align-self: flex-start;
+          margin-inline-start: 1.95rem;
+          padding: 0.24rem 0.62rem;
+          font-size: 0.78125rem;
+          text-align: start;
+        }
+
+        .kkbb__vorteile { display: none; }
+
+        /* Das Zugabe-Kaestchen BLEIBT auch am Handy — es ist der Grund fuer
+           diese Stufe, nicht Beiwerk. Nur der Einzug faellt weg, sonst bliebe
+           auf 320 px zu wenig Textbreite. */
+        .kkbb__zugabe {
+          margin-inline-start: 0;
+          padding: 0.55rem 0.65rem;
+          font-size: 0.78125rem;
+        }
+      }
+
+      @media screen and (max-width: 359px) {
+        /* Nur noch eine Stufe kleiner, nicht mehr die Chip-Notmasse.
+           Gestapelt hat auch ein 320-px-Geraet volle Kartenbreite. */
+        .kkbb__titel { font-size: 0.9375rem; }
+        .kkbb__summe { font-size: 1.25rem; }
+        .kkbb__stufe--gratis .kkbb__titel { font-size: 1.0625rem; }
+        .kkbb__stufe--gratis .kkbb__summe { font-size: 1.375rem; }
+      }
+    </style>
+    {%- endif -%}
+    {%- comment -%}
+      Tempo Handy (26.09.2026): kk-staffel.css stand bisher als <link> mitten im Body (Snippet kk-staffel).
+      Der Browser zeichnete die Galerie vorher schon einmal, dann rutschte beim Eintreffen alles an seinen
+      Platz: Layout-Verschiebung 0,855 auf der Mattenseite (Lighthouse Handy). Hier, am Ende des Kopfs,
+      steht die Datei in der Kaskade an derselben Stelle relativ zu kk-hell.css und den Inline-Stilen.
+    {%- endcomment -%}
+    {%- if template.name == 'product' -%}
+      <link rel="stylesheet" href="{{ 'kk-staffel.css' | asset_url }}" data-kk-staffel>
+    {%- endif -%}
+  </head>
+
+  <body class="page-width-{{ settings.page_width }} card-hover-effect-{{ settings.card_hover_effect }}">
+    {% render 'skip-to-content-link', href: '#MainContent', text: 'accessibility.skip_to_text' %}
+
+    {% render 'chat-drawer' %}
+
+    <div class="page-wrapper">
+      <div id="header-group">
+        {% sections 'header-group' %}
+      </div>
+
+      <script>
+        // Inline header height and menu style calculations to prevent layout shift
+        // Note: Updates in calculateHeaderGroupHeight(), updateTransparentHeaderOffset() and setHeaderMenuStyle() utilities.js should be kept in sync with this function
+        (function setHeaderHeighCustomProperties() {
+          const header = document.querySelector('header-component');
+          const headerGroup = document.querySelector('#header-group');
+          const hasHeaderSection = headerGroup?.querySelector('.header-section');
+
+          if (!header || !headerGroup) return;
+
+          const headerTopRow = header.querySelector('.header__row--top');
+          const headerHeight = header.offsetHeight;
+
+          let headerGroupHeight = 0;
+          const children = headerGroup.children;
+          for (let i = 0; i < children.length; i++) {
+            const element = children[i];
+            if (element === header || !(element instanceof HTMLElement)) continue;
+            headerGroupHeight += element.offsetHeight;
+          }
+
+          if (header.hasAttribute('transparent') && header.parentElement?.nextElementSibling) {
+            headerGroupHeight += headerHeight;
+          }
+
+          document.body.style.setProperty('--header-height', `${headerHeight}px`);
+          document.body.style.setProperty('--header-group-height', `${headerGroupHeight}px`);
+
+          if (headerTopRow) {
+            window.requestAnimationFrame(function () {
+              document.body.style.setProperty('--top-row-height', `${headerTopRow.offsetHeight}px`);
+            });
+          }
+
+          if (!hasHeaderSection || !header?.hasAttribute('transparent')) {
+            document.body.style.setProperty('--transparent-header-offset-boolean', '0');
+            return;
+          }
+
+          const hasImmediateSection = hasHeaderSection.nextElementSibling?.classList.contains('shopify-section');
+          const shouldApplyOffset = !hasImmediateSection ? '1' : '0';
+          document.body.style.setProperty('--transparent-header-offset-boolean', shouldApplyOffset);
+        })();
+
+        (function setHeaderMenuStyle() {
+          const headerComponent = document.querySelector('#header-component');
+          if (headerComponent) {
+            const isTouchDevice = 'ontouchstart' in window && navigator.maxTouchPoints > 0;
+            const overflowList = headerComponent?.querySelector('overflow-list');
+            const hasReachedMinimum = overflowList && overflowList.hasAttribute('minimum-reached');
+            headerComponent.dataset.menuStyle = isTouchDevice || hasReachedMinimum ? 'drawer' : 'menu';
+          }
+        })();
+      </script>
+
+      <main
+        id="MainContent"
+        class="content-for-layout"
+        role="main"
+        data-page-transition-enabled="{{ settings.page_transition_enabled }}"
+        data-product-transition="{{ settings.transition_to_main_product }}"
+        data-template="{{ template }}"
+      >
+        {%- liquid
+          # 12.09.2026: Nach dem Bestaetigen der E-Mail-Anmeldung landet der Kunde auf
+          # /account/subscribe?token=… ohne Vorlage. Eigenes Snippet, der Shopify-Text
+          # geht als `original` mit, damit der Abmelden-Link mit Token erhalten bleibt.
+          assign kk_abo_seite = false
+          if request.path contains '/account/subscribe'
+            assign kk_abo_seite = true
+          elsif request.path contains '/account/' and content_for_layout contains 'Mailingliste angemeldet'
+            assign kk_abo_seite = true
+          endif
+        -%}
+        {%- if kk_abo_seite -%}
+          {%- render 'kk-abo-bestaetigt', original: content_for_layout -%}
+        {%- else -%}
+          {{ content_for_layout }}
+        {%- endif -%}
+      </main>
+
+      <footer>
+        {% sections 'footer-group' %}
+      </footer>
+    </div>
+
+    {% render 'cart-drawer', render_wrapper: true %}
+    {% render 'theme-drawer' %}
+
+    {% render 'search-modal' %}
+
+    {% if settings.quick_add or settings.mobile_quick_add %}
+      {% render 'quick-add-modal' %}
+    {% endif %}
+
+    {%- comment -%}
+      ✨ EINBLENDEN BEIM SCROLLEN (24.09.2026, v34). Inhaber: „mach die ganze zeit reaktiver animierter
+      schöner moderner damit es der zeit angepasst ist halt so beim scrollen bestimmte animationen von
+      sachen". Ueberschriften, Karten, Bilder, Aufklapper und Knoepfe gleiten nacheinander herein, sobald
+      sie ins Bild kommen. Nur was beim Laden UNTER dem ersten Bildschirm liegt, wird versteckt; was schon
+      zu sehen ist, blinkt nie. Nicht angefasst: Kaufzone der Produktseite (.kkp), Hero, Aktionsleiste,
+      laufende Reihen, Galerien, Dialoge. Stile in assets/kk-hell.css (.kk-rein, .kk-da).
+      Tempo: keine Layout-Abfrage beim Start; die Lage jedes Elements kommt aus dem ersten Bericht des
+      IntersectionObservers (PageSpeed zaehlte sonst einen erzwungenen Reflow).
+      Der Schalter `kk-bewegt` kommt aus dem Kopf; ohne ihn tut dieses Skript nichts.
+    {%- endcomment -%}
+    <script>
+      (function () {
+        'use strict';
+        var html = document.documentElement;
+        if (!html.classList.contains('kk-bewegt') || !('IntersectionObserver' in window)) return;
+        var main = document.getElementById('MainContent');
+        if (!main) return;
+        var SEL = 'h2, .kk-titel-gross, .kk-titel, .kk-untertitel, .kkpk, .kk-klapp, .kk-haken > li, .kk-knopf, '
+          + '[class*="__karte"], [class*="__kachel"], [class*="__punkt"], [class*="__paar"], [class*="__bild"], picture, '
+          + '.kkmo__zelle, .kkzs__etappe, .kkma__merkmal';
+        var AUS = '.kkp, .kkhero, .kkhl, .kkbw__lauf, .kkbw__spur, .swiper, dialog, buybox-ladder, [data-kk-ohne-einblenden]';
+        var alle = main.querySelectorAll(SEL);
+        var menge = new Set();
+        var zaehler = new Map();
+        var gesehen = new WeakSet();
+        var io = new IntersectionObserver(function (eintraege) {
+          eintraege.forEach(function (e) {
+            var el = e.target;
+            if (!gesehen.has(el)) {
+              // Erster Bericht: im oder ueber dem Bild bleibt es, wie es ist
+              gesehen.add(el);
+              if (e.isIntersecting || e.boundingClientRect.top < window.innerHeight) {
+                io.unobserve(el);
+                return;
+              }
+              var eltern = el.parentElement;
+              var n = zaehler.get(eltern) || 0;
+              zaehler.set(eltern, n + 1);
+              if (n) el.style.setProperty('--kk-i', Math.min(n, 5));
+              el.classList.add('kk-rein', 'kk-beobachtet');
+              if (el.tagName === 'PICTURE' || /__bild\b/.test(el.className)) el.classList.add('kk-rein--bild');
+              return;
+            }
+            if (!e.isIntersecting) return;
+            el.classList.add('kk-da');
+            io.unobserve(el);
+            // Danach die Klassen wieder weg, damit Hover-Effekte (Karte hebt sich) frei sind
+            var warte = 1300 + (parseInt(el.style.getPropertyValue('--kk-i'), 10) || 0) * 90;
+            setTimeout(function () {
+              el.classList.remove('kk-rein', 'kk-rein--bild', 'kk-beobachtet', 'kk-da');
+              el.style.removeProperty('--kk-i');
+            }, warte);
+          });
+        }, { rootMargin: '0px 0px -6% 0px', threshold: 0.12 });
+        for (var i = 0; i < alle.length; i++) {
+          var el = alle[i];
+          if (el.closest(AUS)) continue;
+          var p = el.parentElement, drin = false;
+          while (p && p !== main) { if (menge.has(p)) { drin = true; break; } p = p.parentElement; }
+          if (drin) continue;
+          menge.add(el);
+          io.observe(el);
+        }
+      })();
+    </script>
+    {%- if template.name == 'product' -%}
+      <style id="kk-staffel-nachbesserung-css">
+      /* ═══ Zwei Nachbesserungen an der Staffel, 09.09.2026 ══════════════
+         Sie stehen HIER und nicht im Snippet, weil Pushes auf
+         `snippets/kk-staffel.liquid` reproduzierbar zurueckgesetzt wurden:
+         Datei mit korrekter Pruefsumme hochgeladen, Minuten spaeter wieder
+         die alte Fassung auf dem Server. Dieser Block liegt am Ende des
+         Body und kommt damit NACH dem Snippet-CSS, gewinnt also.
+
+         1. Farbfeld-Layout. Gemeldet: Bild, Name und Pfeil standen
+            untereinander, das Feld war 78 px hoch statt 44.
+            Ursache: Sternifys Stylesheet setzt auf `button` ein
+            `display: inline-block`. `align-items`, `gap` und
+            `flex-direction` wirken nur an einem Flex-Container. */
+      .kkbb__farbfeld {
+        display: inline-flex !important;
+        align-items: center !important;
+        gap: 0.45rem !important;
+        inline-size: 100% !important;
+        min-block-size: 2.75rem !important;
+        text-align: start !important;
+        padding-block: 0.35rem !important;
+      }
+
+      /* 🔴 RUND, nicht eckig (10.09.2026, Inhaberanweisung mit Bild:
+            „mach die kasten wieder so"). Hier stand seit dem 09.09. ein
+            `border-radius: 6px`, das den Kreis zum abgerundeten Quadrat
+            gemacht hat.
+         ⚠️ Das `!important` muss bleiben: Sternifys `st_reset.css` ist im
+            CSSOM gesperrt und ueberschreibt sonst. Gemessen am 10.09.2026:
+            ohne `!important` kommt die Regel des Snippets nicht an. */
+      .kkbb__farbfeld-bild {
+        flex: 0 0 auto !important;
+        inline-size: 1.75rem !important;
+        block-size: 1.75rem !important;
+        border-radius: 50% !important;
+        object-fit: cover !important;
+      }
+
+      .kkbb__farbfeld-name {
+        flex: 1 1 auto !important;
+        text-align: start !important;
+        white-space: nowrap !important;
+        overflow: hidden !important;
+        text-overflow: ellipsis !important;
+      }
+
+      .kkbb__farbfeld-pfeil {
+        flex: 0 0 auto !important;
+        inline-size: 1rem !important;
+        block-size: 1rem !important;
+      }
+
+      /* 3. Der Farbdialog am Handy. Gemeldet am 09.09.2026 mit Screenshot:
+            riesige Karten, der Farbname unter dem Bild statt daneben, das
+            Fenster fast bildschirmfuellend.
+            🔑 Dieselbe Ursache wie oben — `.kkbb__farbkarte` ist AUCH ein
+            <button>, also greift Sternifys `display: inline-block` und der
+            Flex-Aufbau der Karte faellt aus. Bild und Name werden dadurch
+            zu Inline-Kaesten und brechen um; die Button-Vorgabe zentriert
+            den Namen zusaetzlich.
+            ⚠️ Die Bilder bleiben gross genug, um Kaffeebraun von Grau zu
+            unterscheiden — genau darum ging es am 08.09. Nur nicht mehr
+            5,5 rem, sondern 4. */
+      .kkbb__farbdialog {
+        inline-size: min(90vw, 23rem) !important;
+        border-radius: 16px !important;
+      }
+
+      .kkbb__farbdialog-liste {
+        gap: 0.5rem !important;
+        padding: 0 0.9rem 1rem !important;
+      }
+
+      .kkbb__farbkarte {
+        display: flex !important;
+        align-items: center !important;
+        gap: 0.85rem !important;
+        inline-size: 100% !important;
+        box-sizing: border-box !important;
+        padding: 0.5rem !important;
+        text-align: start !important;
+        min-block-size: 0 !important;
+      }
+
+      .kkbb__farbkarte[aria-pressed='true'] {
+        padding: calc(0.5rem - 0.5px) !important;
+      }
+
+      .kkbb__farbkarte img {
+        flex: 0 0 auto !important;
+        inline-size: 4rem !important;
+        block-size: 4rem !important;
+        border-radius: 10px !important;
+        object-fit: cover !important;
+        display: block !important;
+      }
+
+      .kkbb__farbkarte-name {
+        flex: 1 1 auto !important;
+        text-align: start !important;
+        font-size: 1rem !important;
+        font-weight: 600 !important;
+        line-height: 1.2 !important;
+      }
+
+      /* 4a. Der Farbdialog steht MITTIG. Gemeldet am 09.09.2026.
+             Ein <dialog> mit showModal() zentriert sich von selbst — es sei
+             denn, eine Regel setzt margin oder inset. Deshalb beides hier
+             ausdruecklich, und zwar mit !important, weil Sternifys Bundle
+             spaeter laedt. */
+      .kkbb__farbdialog {
+        position: fixed !important;
+        inset: 0 !important;
+        margin: auto !important;
+        max-block-size: min(80svh, 40rem) !important;
+      }
+    </style>
+    {%- endif -%}
+    {%- comment -%}
+      Tempo Handy (26.09.2026): Bilder mit data-kk-spaet (Abschnitte unter dem ersten Bildschirm) bekommen ihre
+      Adresse erst nach dem Seitenaufbau, sobald sie bis auf 900 px an den Bildschirm herankommen. PageSpeed rechnet
+      das Handy-Ergebnis aus allem hoch, was vor dem groessten Bild startet. Hover-Bilder (data-kk-hover) laden nur
+      mit Maus oder bei Tastaturfokus auf ihrer Karte. Gesetzt in snippets/kk-bild-satz, kk-bild-quelle, shop-raster.
+    {%- endcomment -%}
+    <script>
+      (function () {
+        'use strict';
+        var maus = !!(window.matchMedia && window.matchMedia('(hover: hover)').matches);
+        function laden(img) {
+          if (!img.hasAttribute('data-kk-spaet')) return;
+          if (img.dataset.srcset) { img.setAttribute('srcset', img.dataset.srcset); img.removeAttribute('data-srcset'); }
+          if (img.dataset.src) { img.setAttribute('src', img.dataset.src); img.removeAttribute('data-src'); }
+          img.removeAttribute('data-kk-spaet');
+        }
+        function start() {
+          var alle = document.querySelectorAll('img[data-kk-spaet]');
+          var io = 'IntersectionObserver' in window ? new IntersectionObserver(function (eintraege) {
+            eintraege.forEach(function (e) { if (e.isIntersecting) { io.unobserve(e.target); laden(e.target); } });
+          }, { rootMargin: '900px 900px' }) : null;
+          for (var i = 0; i < alle.length; i++) {
+            var img = alle[i];
+            if (img.hasAttribute('data-kk-hover') && !maus) {
+              var karte = img.closest('a, [tabindex]');
+              if (karte) karte.addEventListener('focusin', laden.bind(null, img), { once: true });
+              continue;
+            }
+            if (io) io.observe(img); else laden(img);
+          }
+        }
+        if (document.readyState === 'complete') start();
+        else window.addEventListener('load', function () { setTimeout(start, 0); }, { once: true });
+      })();
+    </script>
+  </body>
+</html>

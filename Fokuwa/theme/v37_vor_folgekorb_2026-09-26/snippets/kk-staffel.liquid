@@ -1,0 +1,1111 @@
+{%- comment -%}
+  Mengenstaffel der Kaufbox. Portiert am 09.09.2026 aus
+  `blocks/buybox-ladder.liquid`, weil Sternifys `st_product-information`
+  keine Theme-Bloecke annimmt, sondern nur `@app` und ihre zehn eigenen
+  Typen.
+
+  🔑 Aufgerufen wird sie mit `{% render 'kk-staffel', block: block, product: product %}`.
+  `block` MUSS mitgegeben werden, sonst sind alle Einstellungen leer.
+  ⚠️ Frueher stand hier `closest.product`. Das gibt es nur in Bloecken.
+{%- endcomment -%}
+{%- liquid
+  assign p = product
+  assign v = p.selected_or_first_available_variant
+  assign basis = v.price
+  # Farbe -> freigestelltes Bild. Format je Zeile: `Farbwert::Bild-URL`.
+  # Bewusst eine Einstellung und keine Ableitung aus dem Dateinamen: Die
+  # Galerie leitet ihre Farbe schon aus dem Namen ab, und genau dort ist am
+  # 22.08.2026 ein grauer Korb in der Braun-Galerie gelandet.
+  assign kk_fbzeilen = block.settings.farbbilder | newline_to_br | split: '<br />'
+
+  # 🔴 Hat das Produkt ueberhaupt etwas zu waehlen? (10.09.2026, fuer das
+  #    Fummelbrett mit nur einer Ausfuehrung.) Nur dann werden die
+  #    Auswahlzeilen gerendert. Ein leerer Auswahlkasten waere seit dem
+  #    Kamelrahmen vom selben Tag ein sichtbarer Fehler.
+  assign kk_wahl = false
+  if p.variants.size > 1
+    assign kk_wahl = true
+  endif
+
+  # Geschenk zur Bestellung. Das Produkt wird ueber seinen Handle geholt, damit
+  # Groessen, Farben und Varianten-IDs aus der Quelle kommen und nie in einer
+  # Einstellung veralten koennen.
+  assign g_stufe = block.settings.geschenk_stufe | plus: 0
+  assign g_prod = all_products[block.settings.geschenk_handle]
+  assign g_an = false
+  if g_stufe > 0 and g_prod.id and g_prod.available
+    assign g_an = true
+  endif
+  assign g_fbzeilen = block.settings.geschenk_farbbilder | newline_to_br | split: '<br />'
+
+  # 🔴 EIN ZWEITES Geschenk (10.09.2026, Inhaber: „mach beim 3 koerbe bundle
+  #    nicht 2 matten sondern eine matte und ein so nen spielzeug ding").
+  # ⚠️ Bewusst nur fuer Produkte mit EINER Ausfuehrung. Es gibt nichts
+  #    auszusuchen, also auch keine zweite Auswahlzeile. Ein zweites Geschenk
+  #    mit Farben und Groessen waere eine eigene Aufgabe.
+  assign g2_stufe = block.settings.geschenk2_stufe | plus: 0
+  assign g2_prod = all_products[block.settings.geschenk2_handle]
+  assign g2_an = false
+  if g2_stufe > 0 and g2_prod.id and g2_prod.available and g2_prod.variants.size == 1
+    assign g2_an = true
+  endif
+
+  # 🎉 JUBILAEUMS-SET, EIN JAHR FOKUWA (Stand 12.09.2026). Der Anlass ist eine
+  #    Einstellung, kein Code: am 11.09. als "3 Jahre Jubilaeum" gebaut, abends in
+  #    "Herbst-Special" umbenannt, kurz nach Mitternacht zurueck auf Jubilaeum mit
+  #    EINEM Jahr (Inhaber: "lass uns nur 1 jahr feiern ... jubilaeums special endet
+  #    am 1. oktober 0 uhr"). Ende: jubi_ende, siehe unten.
+  #    Urspruenglicher Auftrag, mit zwei Fellido-Bildern:
+  #    „lass uns mal auch so nen jubilaeums set anbieten / 3 jahre jubilaeum /
+  #    ich mag das design / wir schenken das spielzeug dazu / und da machen wir
+  #    dann die farbauswahl hin da wo grade 0 EUR versand und 30 tage testen
+  #    steht".
+  #    Die ERSTE Stufe wird dann nicht als Karte „1 Korb" gerendert, sondern
+  #    als Set-Box: Band oben, zwei Kacheln (Hauptprodukt + Geschenk 2 mit
+  #    Streichpreis und GRATIS-Pille), und der Auswahlkasten darunter traegt
+  #    Farbe und Groesse — genau dort, wo Fellido den Versandstreifen hat.
+  # 🔑 Nur mit dem ZWEITEN Geschenk AB STUFE 1. Die Kachel verspricht ein
+  #    Geschenk; steht `geschenk2_stufe` auf 2 oder 3, kaeme bei einem Korb
+  #    keins in den Warenkorb, und die Box waere eine Luege. Deshalb ist der
+  #    Schalter allein nicht genug.
+  # 🍂 ENDE DES SPECIALS (11.09.2026, spaet): `jubi_ende` ist ein Zeitpunkt mit
+  #    Zeitzone. Ab dann rendert die erste Stufe wieder als normale Karte, und
+  #    das zweite Geschenk faellt auf `jubi_stufe_danach` (Vorgabe 3) zurueck,
+  #    wie vor dem Special. Laesst sich das Datum nicht lesen, ist ende_ts 0 und
+  #    nichts laeuft ab; die Wache in theme.liquid traegt dasselbe Datum (`bis`).
+  assign jubi_ende_ts = 0
+  if block.settings.jubi_ende != blank
+    assign jubi_ende_ts = block.settings.jubi_ende | date: '%s' | plus: 0
+  endif
+  assign jetzt_ts = 'now' | date: '%s' | plus: 0
+  assign jubi_abgelaufen = false
+  if jubi_ende_ts > 0 and jetzt_ts >= jubi_ende_ts
+    assign jubi_abgelaufen = true
+    assign g2_stufe = block.settings.jubi_stufe_danach | default: '3' | plus: 0
+    assign g2_an = false
+    if g2_stufe > 0 and g2_prod.id and g2_prod.available and g2_prod.variants.size == 1
+      assign g2_an = true
+    endif
+  endif
+
+  assign jubi = false
+  assign jubi_special = false
+  if block.settings.jubi_modus and jubi_abgelaufen == false
+    if g2_an and g2_stufe == 1
+      assign jubi = true
+    elsif g2_an == false
+      # 🎉 JUBILAEUMS-SPECIAL OHNE GESCHENK (14.09.2026, Inhaber: „Entferne das
+      #    gratis produkt, gebe dafuer einen rabatt ... als jubilaeums special").
+      #    Der Nachlass steckt im Variantenpreis: `price` ist der Aktionspreis,
+      #    `compare_at_price` der regulaere. Die Box zeigt eine Korb-Kachel mit
+      #    Preis, Streichpreis und der Ersparnis als Pille; zeichnen() rechnet
+      #    `voll` aus den Vergleichspreisen (siehe kk-staffel.js).
+      assign jubi = true
+      assign jubi_special = true
+    endif
+  endif
+  assign jubi_geschenk_bild = block.settings.jubi_geschenk_bild
+  if jubi_geschenk_bild == blank
+    assign jubi_geschenk_bild = block.settings.geschenk2_bild
+  endif
+
+  # ⛔ KEINE Matte in der Set-Box (Inhaber, 11.09.2026, zweite Runde: „nur die
+  #    matte als upsell als post purchase wenn man korb kauft, das spielzeug
+  #    macht keinen sinn jetzt, da es das ja gratis dazu gibt"). Die Box traegt
+  #    zwei Kacheln, Korb und Fummelbrett. Die Matte ist Sache der Danke-Seite,
+  #    nicht der Kaufbox. Ab zwei Koerben bleibt sie das Geschenk der zweiten
+  #    Karte (Entscheidung vom 10.09.2026).
+-%}
+
+<div class="kkbb" id="kk-staffel"{% if jubi_abgelaufen %} data-kauf-vorsilbe="{{ block.settings.jubi_knopf_danach | default: 'In den Warenkorb' | escape }}"{% endif %}>
+  {%- if block.settings.punkte != blank -%}
+    <ul class="kkbb__punkte">
+      {%- assign zeilen = block.settings.punkte | newline_to_br | split: '<br />' -%}
+      {%- for zeile in zeilen -%}
+        {%- assign sauber = zeile | strip -%}
+        {%- if sauber != blank -%}
+          <li>
+            <svg class="kkbb__haken" viewBox="0 0 20 20" aria-hidden="true">
+              <circle cx="10" cy="10" r="10" fill="currentColor"/>
+              <path d="M5.8 10.3 8.6 13.1 14.2 7" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span>{{ sauber }}</span>
+          </li>
+        {%- endif -%}
+      {%- endfor -%}
+    </ul>
+  {%- endif -%}
+
+  {%- comment -%}
+    Das Deal-Band steht UEBER der Ueberschrift und ist bewusst ein eigenes
+    Element: Die Ueberschrift stellt eine Frage („Wie viele Koerbe?"), das Band
+    nennt den Anlass. Zwei Aufgaben, zwei Zeilen.
+    Leeres Feld = kein Band. Es rendert dann gar nicht, statt eine leere Zeile
+    stehen zu lassen.
+  {%- endcomment -%}
+  {%- if block.settings.deal_text != blank -%}
+    <p class="kkbb__deal"
+       {% if block.settings.deal_countdown %}data-kkdeal{% endif %}>
+      <span class="kkbb__deal-text">{{ block.settings.deal_text }}</span>
+      {%- if block.settings.deal_countdown -%}
+        <span class="kkbb__deal-uhr" data-kkdeal-uhr aria-live="off"></span>
+      {%- endif -%}
+    </p>
+  {%- endif -%}
+
+  {%- if block.settings.heading != blank -%}
+    <p class="kkbb__head"><span>{{ block.settings.heading }}</span></p>
+  {%- endif -%}
+
+  {%- comment -%}
+    Wie viele Stufen tragen ueberhaupt einen Titel? Eine Stufe ohne Titel wird
+    unten uebersprungen. Bei genau einer bleibt keine Auswahl uebrig, sondern
+    EIN Angebot, und die Karte wird ueber .kkbb__wrap--solo gross gesetzt.
+    🔴 Der Zaehler MUSS vor dem Tag stehen, das ihn benutzt. Stand er
+    darunter, war er in der class-Zuweisung noch leer und die Klasse fehlte.
+  {%- endcomment -%}
+  {%- liquid
+    assign aktive = 0
+    if block.settings.tier1_title != blank
+      assign aktive = aktive | plus: 1
+    endif
+    if block.settings.tier2_title != blank
+      assign aktive = aktive | plus: 1
+    endif
+    if block.settings.tier3_title != blank
+      assign aktive = aktive | plus: 1
+    endif
+  -%}
+
+  <buybox-ladder
+    class="kkbb__wrap{% if aktive == 1 %} kkbb__wrap--solo{% endif %}{% if block.settings.upsell_modus %} kkbb__wrap--upsell{% endif %}{% if block.settings.upsell_popup or block.settings.upsell_zeile %} kkbb__wrap--popup{% endif %}{% if block.settings.upsell_zeile %} kkbb__wrap--zeile{% endif %}{% if jubi %} kkbb__wrap--set{% endif %}"
+    {%- if block.settings.upsell_modus %} data-upsell="1"{% endif %}
+    {%- comment -%}
+      Upsell als POP-UP (11.09.2026). Inhaber: "mach mal so dass da nen pop up
+      auftaucht wenn man farbe und groesse ausgewaehlt hat ... es soll nicht
+      direkt dort stehen". Die zweite Karte bleibt im Baum (zeichnen() rechnet
+      sie weiter), ist aber unsichtbar, bis das Pop-up mit Ja beantwortet ist.
+      Die Texte haengen hier als Attribute, weil der Skriptblock kein Liquid
+      tragen darf. {aufpreis}, {voll} und {sparen} ersetzt das Skript.
+    {%- endcomment -%}
+    {%- if block.settings.upsell_popup %} data-upsell-popup="1" data-popup-text="{{ block.settings.popup_text | escape }}"{% endif %}
+    {%- unless kk_wahl %} data-einzelvariante="{{ p.variants[0].id }}"{% endunless %}
+    {%- if g2_an %} data-geschenk2-id="{{ g2_prod.variants.first.id }}" data-geschenk2-ab="{{ g2_stufe }}"{% endif %}
+    {%- comment -%}
+      🎉 Set-Rechnung (11.09.2026): `data-g2-voll` ist der Streichpreis des
+      Gratis-Fummelbretts in Cent. zeichnen() hebt damit den Anker der
+      Wertaufstellung („Einzeln 99,90 EUR · Im Herbst-Set 64,95 EUR").
+    {%- endcomment -%}
+    {%- if jubi %} data-jubi="1" data-g2-voll="{{ g2_prod.variants.first.compare_at_price | default: 0 }}"{% endif %}
+    {%- if jubi_special %} data-special="1"{% endif %}
+    data-basis="{{ basis }}"
+    data-uvp="{{ block.settings.uvp | escape }}"
+    data-p2="{{ block.settings.tier2_prozent }}"
+    data-p3="{{ block.settings.tier3_prozent }}"
+    data-g2="{{ block.settings.tier2_gratis }}"
+    data-g3="{{ block.settings.tier3_gratis }}"
+    {%- comment -%}
+      Die Mengen je Stufe. `prozent` und `gratis` werden im JS ueber die MENGE
+      indiziert, nicht ueber die Stufennummer — sonst faende `this.gratis[4]`
+      nichts, sobald eine Stufe vier Koerbe umfasst.
+    {%- endcomment -%}
+    data-m2="{% if block.settings.tier2_menge > 0 %}{{ block.settings.tier2_menge }}{% else %}2{% endif %}"
+    data-m3="{% if block.settings.tier3_menge > 0 %}{{ block.settings.tier3_menge }}{% else %}3{% endif %}"
+    data-je="{{ block.settings.each_label }}"
+    data-sparen="{{ block.settings.save_label }}"
+  >
+    {%- for i in (1..3) -%}
+      {%- liquid
+        case i
+          when 1
+            assign titel = block.settings.tier1_title
+            assign notiz = block.settings.tier1_note
+            assign badge = blank
+          when 2
+            assign titel = block.settings.tier2_title
+            assign notiz = block.settings.tier2_note
+            assign badge = block.settings.tier2_badge
+          when 3
+            assign titel = block.settings.tier3_title
+            assign notiz = block.settings.tier3_note
+            assign badge = block.settings.tier3_badge
+        endcase
+        assign ist_vor = false
+        if i == block.settings.preselect
+          assign ist_vor = true
+        endif
+        comment
+          Eine Stufe ohne Titel wird gar nicht erst gerendert. So laesst sich das
+          Angebot auf eine einzige Karte reduzieren, ohne den Block umzubauen.
+          Bei genau einer Karte ist sie keine Auswahl mehr, sondern das Angebot
+          selbst, und wird ueber .kkbb__wrap--solo entsprechend gross gesetzt.
+        endcomment
+        if titel == blank
+          continue
+        endif
+        comment
+          Traegt DIESE Stufe einen geschenkten Korb? Danach richtet sich die
+          Gestaltung. Sie haengt bewusst an der Eigenschaft der Karte und nicht
+          mehr daran, wie viele Karten es insgesamt gibt.
+        endcomment
+        assign gratis_hier = 0
+        if i == 2
+          assign gratis_hier = block.settings.tier2_gratis
+        elsif i == 3
+          assign gratis_hier = block.settings.tier3_gratis
+        endif
+        comment
+          Traegt DIESE Stufe eine Zugabe? Das Kaestchen steht damit IN der
+          Karte, nicht darunter fuer alle — es ist die Belohnung dieser Stufe,
+          keine allgemeine Beigabe.
+        endcomment
+        assign bonus_hier = ''
+        if i == 2
+          assign bonus_hier = block.settings.tier2_bonus
+        elsif i == 3
+          assign bonus_hier = block.settings.tier3_bonus
+        endif
+        comment
+          🔴 WIE VIELE Koerbe diese Stufe umfasst. Bis zum 09.09.2026 war das
+          immer die Stufennummer — Stufe 3 hiess drei Koerbe. Bei einem Angebot
+          wie „2 + 2 gratis" sind es aber VIER, und daran ist die Karte
+          zerbrochen: Sie rechnete 3 x 69,95 minus zwei geschenkte = 69,95,
+          waehrend die Kasse fuer vier Koerbe 139,90 nimmt. Dazu erschienen
+          drei Farb- und Groessenzeilen statt vier.
+          🔑 Die Menge steht jetzt in einem eigenen Feld. Ohne Eintrag bleibt
+          es bei der Stufennummer, das alte Verhalten aendert sich also nicht.
+          ⚠️ Der RADIO-WERT traegt die Menge, nicht die Stufennummer. Genau
+          davon leben `zeichnen()`, `zeilenIds()` und `anwenden()` — sie lesen
+          alle `radio.value` als Anzahl. Wer hier die Stufennummer einsetzt,
+          bekommt den Fehler von oben zurueck.
+        endcomment
+        comment
+          🔴 WIE VIELE Geschenke diese Stufe traegt (10.09.2026, Inhaber:
+          „beim 3er instinkt korb bundle 2 matten gratis dazu").
+          ⚠️ An der STUFENNUMMER, nicht an der Korbmenge. Eine Stufe kann vier
+          Koerbe umfassen, dann waere jede Rechnung ueber die Menge falsch --
+          derselbe Grund wie bei `menge_hier` weiter unten.
+        endcomment
+        assign g2_dabei = false
+        if g2_an and i >= g2_stufe
+          assign g2_dabei = true
+        endif
+        comment
+          🎉 Im Set steht das Fummelbrett als Kachel in der ERSTEN Karte und
+          gilt einmal je Bestellung; dort wuerden Balken und feste Zeile es ein
+          zweites und drittes Mal nennen, deshalb traegt `g2_dabei` in Karte 1
+          nicht. In Karte 2 („Zweiten Korb dazulegen") MUSS es stehen: Ohne
+          Balken sah die zweite Karte aus, als verliere man das Geschenk mit
+          dem zweiten Korb (Inhaber, 12.09.2026: „das sorgt sonst fuer
+          verwirrung"). In den Warenkorb legt es geschenkIds() ueber
+          data-geschenk2-ab in beiden Faellen.
+        endcomment
+        if jubi and i == 1
+          assign g2_dabei = false
+        endif
+        comment
+          12.09.2026, zweite Runde (Inhaber, mit Markierung: „Das markierte aus dem
+          preisbanner entfernen"): Der Balken IM Preiskasten bleibt im Set-Modus ueberall
+          weg; das Geschenk nennt in Karte 2 nur noch die feste Zeile im Auswahlkasten
+          („Gratis · Instinkt Fummelbrett · Natur"), die nach dem Klick aufgeht.
+        endcomment
+        assign g2_balken = g2_dabei
+        if jubi
+          assign g2_balken = false
+        endif
+        assign g_anzahl = 0
+        if g_an and i >= g_stufe
+          assign g_anzahl = 1
+          if i == 2 and block.settings.geschenk_anzahl2 > 0
+            assign g_anzahl = block.settings.geschenk_anzahl2
+          elsif i == 3 and block.settings.geschenk_anzahl3 > 0
+            assign g_anzahl = block.settings.geschenk_anzahl3
+          endif
+        endif
+        assign menge_hier = i
+        if i == 2 and block.settings.tier2_menge > 0
+          assign menge_hier = block.settings.tier2_menge
+        elsif i == 3 and block.settings.tier3_menge > 0
+          assign menge_hier = block.settings.tier3_menge
+        endif
+        assign unter_hier = ''
+        if i == 1
+          assign unter_hier = block.settings.tier1_unter
+        elsif i == 2
+          assign unter_hier = block.settings.tier2_unter
+        elsif i == 3
+          assign unter_hier = block.settings.tier3_unter
+        endif
+      -%}
+      {%- liquid
+        # Die Set-Box gilt nur fuer die erste Stufe. Stufe 2 bleibt die
+        # Upsell-Karte „Zweiten Korb dazulegen" mit ihrem eigenen Geschenkbalken.
+        assign set_hier = false
+        if jubi and i == 1
+          assign set_hier = true
+        endif
+      -%}
+      <label class="kkbb__stufe{% if gratis_hier > 0 %} kkbb__stufe--gratis{% endif %}{% if set_hier %} kkbb__stufe--set{% endif %}">
+        <input
+          class="kkbb__radio"
+          type="radio"
+          name="kkbb-menge"
+          value="{{ menge_hier }}"
+          {% if ist_vor %}checked{% endif %}
+        >
+        <span class="kkbb__box{% if set_hier %} kkbb__box--set{% endif %}">
+          {%- if badge != blank -%}
+            <span class="kkbb__badge">{{ badge }}</span>
+          {%- endif -%}
+
+          {%- if set_hier -%}
+            {%- comment -%}
+              🎉 DIE SET-BOX (11.09.2026), nach dem Fellido-Vorbild:
+                ┌────────────────────────────────────────┐
+                │ 🍂 UNSER HERBST-SET         ← Band, Camel, volle Breite
+                │ Herbst-Special. Fuer die langen Abende ...  ← ein Satz
+                │ [Korb-Kachel]  +  [Fummelbrett-Kachel GRATIS]
+                └────────────────────────────────────────┘
+                │ Farbe · Groesse   ← der Auswahlkasten darunter, unveraendert
+              ⚠️ `[data-summe]` und `[data-voll]` MUESSEN bleiben: zeichnen()
+                 schreibt sie, der Kaufknopf liest `data-gesamt` daran, und
+                 das Upsell-Pop-up rechnet den Aufpreis gegen diese Stufe.
+              ⚠️ Kein `.kkbb__geschenk`-Balken hier: Das Geschenk IST die
+                 zweite Kachel. Zweimal dasselbe Geschenk auf einer Karte
+                 waere dieselbe Dopplung, die am 10.09. beim Stueckpreis weg
+                 musste.
+              🔑 Das Korbbild kommt aus `farbbilder` ueber `punkteFaerben()`,
+                 also aus derselben Quelle wie das Farbfeld darunter. Wechselt
+                 die Farbe, wechselt die Kachel mit.
+            {%- endcomment -%}
+            <span class="kkbb__set">
+              <span class="kkbb__set-band">
+                {%- if block.settings.jubi_kicker != blank -%}
+                  <span class="kkbb__set-kicker">{{ block.settings.jubi_kicker }}</span>
+                {%- endif -%}
+                <span class="kkbb__set-titel">{{ block.settings.jubi_titel | default: 'Unser Jubiläums-Set' }}</span>
+              </span>
+              {%- if block.settings.jubi_text != blank -%}
+                <span class="kkbb__set-text">{{ block.settings.jubi_text }}</span>
+              {%- endif -%}
+              {%- if jubi_special -%}
+              {%- comment -%}
+                🔑 Startbild der Kachel ist das Titelbild des Produkts (17.09.2026): punkteFaerben()
+                   ersetzt es bei Korb und Matte durch das Farbbild aus `farbbilder`; das Fummelbrett
+                   hat keine Farbwahl, und ohne Startwert bliebe `src=""` (leerer Rahmen).
+                🎉 SPECIAL-KACHEL (14.09.2026): eine Kachel quer, Bild links, rechts
+                Name, Aktionspreis, Streichpreis. Die Ersparnis steht als Pille
+                oben rechts in `[data-sparen]`, das zeichnen() im Special-Modus
+                mit „Du sparst 15,00 €" fuellt. Ein Rabattsignal je Bildschirm.
+              {%- endcomment -%}
+              <span class="kkbb__set-kacheln kkbb__set-kacheln--special">
+                <span class="kkbb__set-kachel kkbb__set-kachel--special">
+                  <span class="kkbb__sparen" data-sparen></span>
+                  <span class="kkbb__set-bildrahmen">
+                    <img class="kkbb__set-bild" data-set-korb src="{% if p.featured_image %}{{ p.featured_image | image_url: width: 240 }}{% endif %}" alt="" width="240" height="240" loading="eager" decoding="async">
+                  </span>
+                  <span class="kkbb__set-texte">
+                    <span class="kkbb__set-name">{{ block.settings.jubi_produkt | default: 'Instinkt Korb' }}</span>
+                    <span class="kkbb__set-preis">
+                      <span class="kkbb__summe" data-summe></span>
+                      <span class="kkbb__voll" data-voll></span>
+                    </span>
+                  </span>
+                </span>
+              </span>
+              {%- else -%}
+              <span class="kkbb__set-kacheln">
+                <span class="kkbb__set-kachel">
+                  <span class="kkbb__set-bildrahmen">
+                    <img class="kkbb__set-bild" data-set-korb src="{% if p.featured_image %}{{ p.featured_image | image_url: width: 240 }}{% endif %}" alt="" width="240" height="240" loading="eager" decoding="async">
+                  </span>
+                  <span class="kkbb__set-name">{{ block.settings.jubi_produkt | default: 'Instinkt Korb' }}</span>
+                  <span class="kkbb__set-preis">
+                    <span class="kkbb__summe" data-summe></span>
+                    <span class="kkbb__voll" data-voll></span>
+                  </span>
+                </span>
+                <span class="kkbb__set-plus" aria-hidden="true">+</span>
+                <span class="kkbb__set-kachel kkbb__set-kachel--gratis">
+                  <span class="kkbb__set-gratis">{{ block.settings.jubi_gratis | default: 'Gratis' }}</span>
+                  <span class="kkbb__set-bildrahmen">
+                    {%- if jubi_geschenk_bild != blank -%}
+                      <img class="kkbb__set-bild" src="{{ jubi_geschenk_bild }}" alt="" width="240" height="240" loading="eager" decoding="async">
+                    {%- elsif g2_prod.featured_image -%}
+                      <img class="kkbb__set-bild" src="{{ g2_prod.featured_image | image_url: width: 240 }}" alt="" width="240" height="240" loading="eager" decoding="async">
+                    {%- endif -%}
+                  </span>
+                  <span class="kkbb__set-name">{{ block.settings.jubi_geschenk | default: 'Instinkt Fummelbrett' }}</span>
+                  <span class="kkbb__set-preis">
+                    {%- comment -%}
+                      Der Streichpreis ist der echte Verkaufspreis des
+                      Fummelbretts, keine Fantasiezahl: `compare_at_price` der
+                      Geschenkvariante, gepflegt am Produkt. Daneben 0,00 als
+                      Wort, nicht als Zahl — „Gratis" liest jeder, „0,00 €"
+                      sieht nach Fehler aus.
+                    {%- endcomment -%}
+                    <s class="kkbb__set-streich">{{ g2_prod.variants.first.compare_at_price | money }}</s>
+                    <span class="kkbb__set-null">{{ block.settings.jubi_gratis | default: 'Gratis' }}</span>
+                  </span>
+                </span>
+              </span>
+              {%- endif -%}
+              {%- comment -%}
+                🎉 Die Wertaufstellung (11.09.2026). Der Anker ist keine
+                erfundene UVP, sondern die Summe der heute geltenden
+                Einzelpreise: Korb + Matte + Fummelbrett. Das ist nachpruefbar
+                und kein Fall des § 11 PAngV. zeichnen() schreibt die drei
+                Zahlen in den Satz aus `jubi_rechnung` ({voll}, {summe}).
+                ⚠️ Bewusst KEINE zweite „Du sparst"-Pille: ein Rabattsignal je
+                Bildschirm, und das ist die Gratis-Pille am Fummelbrett.
+              {%- endcomment -%}
+              {%- comment -%}
+                ⛔ Die Vorgabe steht in einem assign-Tag, nicht im Ausgabe-Tag:
+                Ein einzelnes } in {{ }} beendet Liquids Ausgabe (gemessen
+                11.09.2026: „was not properly terminated"). In {% %} ist es harmlos.
+              {%- endcomment -%}
+              {%- assign set_vorlage = block.settings.jubi_rechnung -%}
+              {%- if set_vorlage == blank and jubi_special == false -%}
+                {%- assign set_vorlage = 'Einzeln {voll} · Im Jubiläums-Set {summe}' -%}
+              {%- endif -%}
+              {%- if set_vorlage != blank -%}
+              <span class="kkbb__set-rechnung" data-set-rechnung hidden
+                    data-vorlage="{{ set_vorlage | escape }}"></span>
+              {%- endif -%}
+              {%- unless jubi_special -%}
+              <span class="kkbb__sparen" data-sparen hidden></span>
+              {%- endunless -%}
+            </span>
+          {%- else -%}
+
+          {%- comment -%}
+            Kartenaufbau seit 10.09.2026 — drei Angaben, in dieser Reihenfolge:
+
+              „2 Körbe"        ← Titel, links
+              „110,42 €"       ← Gesamtpreis, rechts groß
+              „169,90 €"       ← Streichpreis darunter, durchgestrichen
+              „Du sparst 15 %" ← eigene Zeile darunter
+
+            🔴 Der Stückpreis ist an diesem Tag entfallen (Inhaber: „entferne den
+            'preis pro korb' aus allen preisbannern"), und an seiner Stelle steht
+            wieder der Streichpreis. Rechts stehen damit weiter genau ZWEI Zahlen,
+            nie drei — daran war die Karte schon einmal zerbrochen.
+
+            🔑 Die Ersparnis trägt nur noch den Prozentsatz. Der Eurobetrag wäre
+            neben dem Streichpreis dieselbe Aussage zum zweiten Mal, und die lange
+            Fassung brach auf 375 px zweizeilig um und füllte die halbe Karte.
+          {%- endcomment -%}
+          <span class="kkbb__oben">
+            <span class="kkbb__kreis" aria-hidden="true"></span>
+            <span class="kkbb__mitte">
+              <span class="kkbb__titel">{{ titel }}</span>
+              {%- comment -%}
+                Untertitel direkt unter dem Titel, eingebaut 09.09.2026 auf
+                Wunsch des Inhabers. Er sagt in einer Zeile, wofuer die zwei
+                Koerbe da sind — die frueher hier stehende Haekchenzeile stand
+                weiter unten und wurde ueberlesen.
+              {%- endcomment -%}
+              {%- if unter_hier != blank -%}
+                <span class="kkbb__unter">{{ unter_hier }}</span>
+              {%- endif -%}
+            </span>
+            <span class="kkbb__rechts">
+              <span class="kkbb__summe" data-summe></span>
+              {%- comment -%}
+                Streichpreis der Karte. Er ist KEIN frueherer Preis, sondern die
+                Summe der heute geltenden Einzelpreise ohne das Angebot, also
+                2 x 79,95. Damit ist er belegbar und kein Fall des Paragrafen 11
+                PAngV. Bei genau einem Korb bleibt er leer, dort gibt es nichts
+                durchzustreichen.
+              {%- endcomment -%}
+              <span class="kkbb__voll" data-voll></span>
+            </span>
+          </span>
+
+          <span class="kkbb__sparen" data-sparen></span>
+
+          {%- comment -%}
+            🔴 Die Geschenkzeile (10.09.2026). Sie sitzt am unteren Ende der
+            Karte und ist bewusst dunkel: Sie soll wie ein angehaengtes Etikett
+            wirken, nicht wie eine weitere Zeile im Kasten.
+            ⚠️ Kein Formularfeld. Wer die Stufe waehlt, bekommt das Geschenk --
+            es gibt nichts anzuklicken und nichts abzuwaehlen. Ausgesucht wird
+            nur Farbe und Groesse, und das eine Zeile tiefer.
+          {%- endcomment -%}
+          {%- if g_anzahl > 0 or g2_balken -%}
+            {%- comment -%}
+              ⚠️ Der Balken traegt IMMER den Gesamtwert aller Zugaben dieser
+              Stufe. „Instinkt Matte gratis dazu" waere bei einer Matte plus
+              einem Fummelbrett die Haelfte der Wahrheit.
+            {%- endcomment -%}
+            {%- assign g_wert = 0 -%}
+            {%- if g_anzahl > 0 -%}
+              {%- assign g_wert = g_prod.variants.first.compare_at_price | times: g_anzahl -%}
+            {%- endif -%}
+            {%- if g2_balken -%}
+              {%- assign g_wert = g_wert | plus: g2_prod.variants.first.compare_at_price -%}
+            {%- endif -%}
+            <span class="kkbb__geschenk">
+              {%- comment -%}
+                Bei der Dreierstufe liegen ZWEI Zugaben drin. Ein Bild waere
+                die halbe Wahrheit, deshalb steht das zweite daneben, sobald
+                `g2_dabei` gilt. Ohne hinterlegte URL rendert es gar nicht.
+              {%- endcomment -%}
+              {%- if block.settings.geschenk_bild != blank and g_anzahl > 0 -%}
+                <img class="kkbb__geschenk-bild" src="{{ block.settings.geschenk_bild }}"
+                     alt="" width="72" height="72" loading="lazy" decoding="async">
+              {%- endif -%}
+              {%- if g2_balken and block.settings.geschenk2_bild != blank -%}
+                <img class="kkbb__geschenk-bild" src="{{ block.settings.geschenk2_bild }}"
+                     alt="" width="72" height="72" loading="lazy" decoding="async">
+              {%- endif -%}
+              <span class="kkbb__geschenk-text">
+                {%- if g_anzahl > 0 and g2_balken -%}
+                  {{ block.settings.geschenk_titel_kombi | default: 'Matte und Fummelbrett gratis dazu' }}
+                {%- elsif g2_balken -%}
+                  {{ block.settings.geschenk2_titel | default: 'Instinkt Fummelbrett gratis dazu' }}
+                {%- elsif g_anzahl > 1 -%}
+                  {{ g_anzahl }}&nbsp;{{ block.settings.geschenk_titel_mehrzahl | default: 'Instinkt Matten gratis dazu' }}
+                {%- else -%}
+                  {{ block.settings.geschenk_titel | default: 'Instinkt Matte gratis dazu' }}
+                {%- endif -%}
+              </span>
+              <span class="kkbb__geschenk-wert">{{ g_wert | money }}</span>
+            </span>
+          {%- endif -%}
+
+          {%- comment -%}
+            🔴 Das Zugabe-Kaestchen. Es sieht aus wie ein bereits gesetztes
+            Haekchen, weil es genau das ist: Wer diese Stufe waehlt, bekommt
+            die Zugabe automatisch. Es ist bewusst KEIN echtes Formularfeld —
+            es gibt nichts anzuklicken und nichts abzuwaehlen.
+            ⚠️ Der volle Buchtitel steht hier ungekuerzt. Ein halber Titel
+            verkauft nichts, und die Regel dazu steht seit dem 06.09.2026 in
+            der Marken-Datei.
+          {%- endcomment -%}
+          {%- if bonus_hier != blank -%}
+            <span class="kkbb__zugabe">
+              <svg class="kkbb__zugabe-haken" viewBox="0 0 20 20" aria-hidden="true">
+                <path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <span class="kkbb__zugabe-text">{{ bonus_hier }}</span>
+            </span>
+          {%- endif -%}
+
+          {%- comment -%}
+            Vorteile je Paket als Häkchenliste IN der Karte. Getrennt mit „|".
+            So unterscheiden sich die Pakete sichtbar, statt nur im Preis.
+          {%- endcomment -%}
+          {%- if notiz != blank -%}
+            <ul class="kkbb__vorteile">
+              {%- assign vorteile = notiz | split: '|' -%}
+              {%- for vorteil in vorteile -%}
+                {%- assign v_sauber = vorteil | strip -%}
+                {%- if v_sauber != blank -%}
+                  <li>
+                    <svg viewBox="0 0 20 20" aria-hidden="true">
+                      <path d="M4.5 10.5 8 14l7.5-8" fill="none" stroke="currentColor"
+                            stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    <span>{{ v_sauber }}</span>
+                  </li>
+                {%- endif -%}
+              {%- endfor -%}
+            </ul>
+          {%- endif -%}
+          {%- endif -%}
+        </span>
+      </label>
+
+      {%- comment -%}
+        Je Korb eine eigene Zeile mit Farbe und Größe. Wer zwei Katzen hat, will
+        selten zweimal dieselbe Farbe — und es kostet uns nichts, weil alle
+        neun Varianten denselben Einkaufspreis haben.
+
+        🔴 Seit 17.08.2026 gibt es die Zeile auch bei EINEM Korb. Vorher stand hier
+        `if i > 1`, und die Auswahl für den Einzelkauf lag im separaten Größenwähler
+        darüber — zwei Stellen für dieselbe Entscheidung, und der Kaufknopf rutschte
+        dadurch weiter nach unten. Wunsch des Inhabers: „dann direkt die pakete und
+        farbauswahl in den paketen".
+        ⛔ Der Größenwähler bleibt im Baum (nur per CSS ausgeblendet) — die Staffel
+        bedient ihn per Klick, und Galerie und Preis hängen daran. Wer ihn entfernt,
+        nimmt der Seite die Variantenumschaltung.
+      {%- endcomment -%}
+        {%- comment -%}
+          🔴 Gar keinen Kasten rendern, wenn es nichts zu waehlen gibt
+          (10.09.2026, fuer das Fummelbrett mit einer Ausfuehrung).
+          ⚠️ Seit demselben Tag traegt der offene Kasten einen Kamelrahmen und
+          einen Ring. Ein leerer Kasten waere damit ein SICHTBARER Fehler:
+          28 px hoch, mit Rahmen und Innenabstand, ohne einen einzigen Inhalt.
+          Genau so am 10.09.2026 in der Vorschau gemessen.
+        {%- endcomment -%}
+        {%- if kk_wahl or g_an or g2_an -%}
+        <div class="kkbb__auswahl" data-auswahl="{{ menge_hier }}" hidden>
+          {%- if kk_wahl and menge_hier > 1 and block.settings.auswahl_kopf != blank -%}
+            <p class="kkbb__auswahl-kopf">{{ block.settings.auswahl_kopf }}</p>
+          {%- endif -%}
+          {%- if kk_wahl -%}
+          {%- comment -%}
+            🔴 GROESSE ALS DREI KNOEPFE DIREKT AUF DER SEITE (14.09.2026).
+            Kaeuferauswertung, vom Inhaber weitergegeben: Vier Kaeufer haben den
+            Groessen-Dialog mehrfach geoeffnet, die Darstellung „verwirrend"
+            genannt und nicht gewusst, ob ihre Wahl angekommen ist. Empfehlung
+            woertlich: Groessen und Katzengewicht „als klar beschriftete Knoepfe
+            direkt auf der Produktseite, ohne separates Modal".
+            ⛔ Der Groessen-Dialog fuer das HAUPTPRODUKT ist damit weg (er stand
+            hier vom 10.09. bis zum 14.09.2026). Die Geschenkzeile behaelt ihren.
+            🔑 Das <select> bleibt im Baum, nur unsichtbar. Daran haengt die
+            gesamte Varianten-, Preis- und Warenkorblogik; die Knoepfe setzen
+            nur seinen Wert und feuern `change`, genau wie vorher die Karten.
+            🔑 Die Beschriftungen ueber den Feldern („Farbe", „Katzengewicht &
+            Korbgroesse") sind die Optionsnamen des Produkts, damit Seite,
+            Warenkorb und Kasse dasselbe Wort benutzen. Die Groessenzeile laesst
+            sich im Block ueberschreiben (`groessendialog_titel`), der Hinweis
+            darunter ist `groessendialog_hinweis` (nur der Korb traegt ihn).
+            ⚠️ Der Optionswert wird am ersten „ · " geteilt: davor die tragende
+            Angabe (Korb: Gewicht, Matte: Mass), danach der Rest. Der Preis
+            kommt aus `groessenBeschriften()`, nie aus dem Liquid.
+          {%- endcomment -%}
+          {%- comment -%}
+            🔑 MEHRERE KOERBE (18.09.2026, Inhaber: „Wenn man 2. Korb dazulegt soll man direkt auch bei
+            der farbauswahl landen und dann auch die möglichkeit auf einen 3. noch und das praktisch
+            designen"): ueber den Zeilen eine Stand-Zeile („2 Körbe · 101,92 € statt 179,90 €"), die
+            Zeilen heissen „Korb 1", „Korb 2" (Einstellung `einheit`), die fertigen Zeilen klappen zu
+            einer Zusammenfassung mit „Ändern" zusammen (JS), die neue Zeile steht offen und wird
+            angescrollt. Unter Stufe 2 die Zeile fuer den dritten Korb, darunter „Doch nur einen Korb".
+          {%- endcomment -%}
+          {%- if menge_hier > 1 -%}
+            <p class="kkbb__stand" data-stand="{{ menge_hier }}" aria-live="polite"></p>
+          {%- endif -%}
+          {%- for n in (1..menge_hier) -%}
+            <div class="kkbb__zeile" data-zeile-nr="{{ n }}">
+              {%- if menge_hier > 1 -%}
+                <span class="kkbb__nr">{{ block.settings.einheit | default: 'Korb' }} {{ n }}</span>
+                <button type="button" class="kkbb__zeile-summe" data-zeile-summe hidden><span data-zeile-summe-text></span><span class="kkbb__zeile-aendern">Ändern</span></button>
+              {%- endif -%}
+              {%- comment -%}
+                🔴 FARBE ALS BILDKACHELN DIREKT IN DER AUSWAHL (14.09.2026, Inhaber:
+                „wenn die Größenauswahl passt, dann müsste die Farbauswahl aber
+                eigentlich auch so erleichtert werden"). Vorher (23.08. bis 14.09.)
+                ein Feld mit Bild und Name, dahinter ein Pop-up mit grossen
+                Bildern. Jetzt je Farbe eine Kachel mit Bild und Name, dieselbe
+                Optik wie die Groessenknoepfe darunter.
+                🔑 Die Bilder bleiben gross genug, um Kaffeebraun von Grau zu
+                unterscheiden (23.08.: „viel zu klein" waren 38 px): Korb rund
+                80 px in drei Kacheln; ab sieben Farben (Matte, 15) kompakt in
+                fuenf Spalten mit rund 54 px, Name darunter, gewaehlte Farbe
+                zusaetzlich oben in der Beschriftung.
+                ⛔ Das <select> bleibt im Baum, nur unsichtbar. Daran haengt die
+                ganze Logik (`hauptAusZeileEins()`, `zeilenAusHaupt()`,
+                `zeilenIds()`, Preisrechnung, Galerie); die Kacheln setzen nur
+                `value` und loesen `change` aus.
+                ⚠️ <div> statt <label>: Ein <button> ist ein „labelable
+                element", und ein Label darf nur genau eines davon enthalten.
+                Die Beschriftung sitzt deshalb als `aria-label` am <select>.
+                ⚠️ Bilder in Stufe 1 `eager`, in Stufe 2 und 3 `lazy`, und
+                `auswahlZeigen()` stellt sie beim Einblenden auf eager. Ein Bild
+                in einem versteckten Kasten laedt sonst erst, wenn der Browser
+                will (23.08.2026 am Dialog gemessen: nie).
+              {%- endcomment -%}
+              <div class="kkbb__feld kkbb__feld--farbe">
+                <span class="kkbb__feldname" aria-hidden="true">
+                  {{- p.options[1] -}}
+                  <span class="kkbb__feldname-wahl" data-farbe-name></span>
+                </span>
+                <span class="kkbb__punkt" aria-hidden="true"></span>
+                <select data-teil="farbe" data-zeile="{{ n }}"
+                        aria-label="{{ p.options[1] }} {{ n }}">
+                  {%- for wert in p.options_with_values[1].values -%}
+                    <option value="{{ wert | escape }}">{{ wert }}</option>
+                  {%- endfor -%}
+                </select>
+                {%- if block.settings.farbbilder != blank -%}
+                  {%- assign kk_farben_anzahl = p.options_with_values[1].values | size -%}
+                  <div class="kkbb__farben{% if kk_farben_anzahl > 8 %} kkbb__farben--kompakt{% elsif kk_farben_anzahl > 3 %} kkbb__farben--vier{% endif %}" role="group" aria-label="{{ p.options[1] | escape }} {{ n }}">
+                    {%- for wert in p.options_with_values[1].values -%}
+                      {%- assign kf_bild = '' -%}
+                      {%- for zeile in kk_fbzeilen -%}
+                        {%- assign zt = zeile | strip | split: '::' -%}
+                        {%- assign zn = zt[0] | strip -%}
+                        {%- if zn == wert -%}{%- assign kf_bild = zt[1] | strip -%}{%- endif -%}
+                      {%- endfor -%}
+                      <button type="button" class="kkbb__farbe" data-farbe="{{ wert | escape }}" aria-pressed="false">
+                        {%- if kf_bild != blank -%}
+                          <img class="kkbb__farbe-bild" src="{{ kf_bild }}" alt="" width="80" height="80" loading="{% if i == 1 %}eager{% else %}lazy{% endif %}" decoding="async">
+                        {%- endif -%}
+                        <span class="kkbb__farbe-name">{{ wert }}</span>
+                      </button>
+                    {%- endfor -%}
+                  </div>
+                {%- endif -%}
+              </div>
+              <div class="kkbb__feld kkbb__feld--groessen">
+                <span class="kkbb__feldname" aria-hidden="true">
+                  {{- block.settings.groessendialog_titel | default: p.options[0] -}}
+                  {%- if block.settings.groessendialog_hinweis != blank -%}
+                    <span class="kkbb__feldname-hinweis">{{ block.settings.groessendialog_hinweis }}</span>
+                  {%- endif -%}
+                </span>
+                <label class="visually-hidden" for="kkbb-groesse-{{ n }}-{{ block.id }}">
+                  {{ p.options[0] }} {{ n }}
+                </label>
+                <select id="kkbb-groesse-{{ n }}-{{ block.id }}" data-teil="groesse" data-zeile="{{ n }}">
+                  {%- for wert in p.options_with_values[0].values -%}
+                    <option value="{{ wert | escape }}">{{ wert }}</option>
+                  {%- endfor -%}
+                </select>
+                <div class="kkbb__groessen" role="group" aria-label="{{ p.options[0] | escape }} {{ n }}">
+                  {%- for wert in p.options_with_values[0].values -%}
+                    {%- assign kk_teile = wert | split: ' · ' -%}
+                    <button type="button" class="kkbb__groesse" data-groesse="{{ wert | escape }}" aria-pressed="false">
+                      <span class="kkbb__groesse-haupt">{{ kk_teile[0] }}</span>
+                      {%- if kk_teile.size > 1 -%}
+                        <span class="kkbb__groesse-neben">{{ kk_teile | slice: 1, 4 | join: ' · ' }}</span>
+                      {%- endif -%}
+                      <span class="kkbb__groesse-preis" data-groesse-preis></span>
+                    </button>
+                  {%- endfor -%}
+                </div>
+              </div>
+            </div>
+          {%- endfor -%}
+          {%- if block.settings.upsell_zeile and i == 2 and block.settings.tier3_title != blank -%}
+            {%- assign zeile3_vorlage = block.settings.zeile3_titel -%}
+            {%- if zeile3_vorlage == blank -%}{%- assign zeile3_vorlage = 'Noch eine Katze? Dritter Korb für {aufpreis} statt {voll}' -%}{%- endif -%}
+            <button type="button" class="kkbb__zweitkorb kkbb__zweitkorb--dritt" data-drittkorb>
+              <span class="kkbb__zweitkorb-plus" aria-hidden="true">+</span>
+              <span class="kkbb__zweitkorb-text"><span class="kkbb__zweitkorb-titel" data-drittkorb-titel data-vorlage="{{ zeile3_vorlage | escape }}"></span></span>
+            </button>
+          {%- endif -%}
+          {%- if menge_hier > 1 -%}
+            {%- assign zurueck_text = block.settings.zurueck2 | default: 'Doch nur einen Korb' -%}
+            {%- if menge_hier > 2 -%}{%- assign zurueck_text = block.settings.zurueck3 | default: 'Doch nur zwei Körbe' -%}{%- endif -%}
+            <button type="button" class="kkbb__zurueck" data-zurueck="{{ menge_hier | minus: 1 }}">{{ zurueck_text }}</button>
+          {%- endif -%}
+          {%- endif -%}
+
+          {%- comment -%}
+            🔴 Farbe und Groesse des Geschenks. Dieselben Layout-Klassen wie
+            die Zeilen darueber, aber `data-teil="g-farbe"` und `g-groesse`:
+            Damit greift keine der bestehenden Funktionen darauf zu, die nach
+            `farbe` und `groesse` suchen.
+          {%- endcomment -%}
+          {%- for gz in (1..g_anzahl) -%}
+            <div class="kkbb__zeile kkbb__zeile--geschenk" data-geschenk-zeile="{{ gz }}">
+              {%- assign g_zeile = block.settings.geschenk_zeile | default: 'Gratis' -%}
+              <span class="kkbb__nr kkbb__nr--geschenk">
+                {%- if g_anzahl > 1 -%}{{ g_zeile }}&nbsp;{{ gz }}{%- else -%}{{ g_zeile }}{%- endif -%}
+              </span>
+              <div class="kkbb__feld kkbb__feld--farbe">
+                <select data-teil="g-farbe" data-stufe="{{ menge_hier }}" data-gzeile="{{ gz }}"
+                        aria-label="Farbe des Geschenks {{ gz }}">
+                  {%- for wert in g_prod.options_with_values[1].values -%}
+                    <option value="{{ wert | escape }}">{{ wert }}</option>
+                  {%- endfor -%}
+                </select>
+                <button type="button" class="kkbb__farbfeld" data-geschenkwahl
+                        aria-haspopup="dialog">
+                  <img class="kkbb__farbfeld-bild" src="" alt="" width="56" height="56"
+                       loading="lazy" decoding="async">
+                  <span class="kkbb__farbfeld-name"></span>
+                  <svg class="kkbb__groessenfeld-pfeil" viewBox="0 0 20 20" aria-hidden="true">
+                    <path d="M5.5 8l4.5 4.5L14.5 8" fill="none" stroke="currentColor"
+                          stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </button>
+              </div>
+              <div class="kkbb__feld kkbb__feld--breit">
+                <select data-teil="g-groesse" data-stufe="{{ menge_hier }}" data-gzeile="{{ gz }}"
+                        aria-label="Groesse des Geschenks {{ gz }}">
+                  {%- for wert in g_prod.options_with_values[0].values -%}
+                    <option value="{{ wert | escape }}">{{ wert }}</option>
+                  {%- endfor -%}
+                </select>
+                <button type="button" class="kkbb__groessenfeld" data-geschenk-groessenwahl
+                        aria-haspopup="dialog">
+                  <span class="kkbb__groessenfeld-text"></span>
+                  <svg class="kkbb__groessenfeld-pfeil" viewBox="0 0 20 20" aria-hidden="true">
+                    <path d="M5.5 8l4.5 4.5L14.5 8" fill="none" stroke="currentColor"
+                          stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </button>
+              </div>
+            </div>
+          {%- endfor -%}
+
+          {%- comment -%}
+            🔴 Das zweite Geschenk in der Auswahl sichtbar machen (10.09.2026,
+            Inhaber: „bei dem 3er Bundle zeige nochmal das fummelbrett in der
+            auswahl an"). Vorher stand es nur im dunklen Etikett am Kartenende,
+            und wer die Stufe aufklappte, sah dort nur Matten.
+            ⚠️ Bewusst OHNE Auswahlfeld. Das Fummelbrett hat genau eine
+            Ausfuehrung, `g2_an` verlangt das sogar ausdruecklich
+            (`variants.size == 1`). Ein Knopf mit Pfeil wuerde eine Wahl
+            versprechen, die es nicht gibt, und beim Antippen passiert nichts.
+            Deshalb dieselbe Zeilenform, aber flach und ohne Pfeil.
+            ⚠️ In der Set-Box NICHT: Dort steht das Fummelbrett schon als
+               Kachel direkt ueber dem Kasten. Die Zeile waere die dritte
+               Nennung desselben Geschenks auf einem Bildschirm.
+          {%- endcomment -%}
+          {%- if g2_dabei -%}
+            <div class="kkbb__zeile kkbb__zeile--geschenk">
+              <span class="kkbb__nr kkbb__nr--geschenk">Gratis</span>
+              <div class="kkbb__feld kkbb__festfeld">
+                {%- if g2_prod.featured_image -%}
+                  <img class="kkbb__farbfeld-bild"
+                       src="{{ g2_prod.featured_image | image_url: width: 112 }}"
+                       alt="" width="56" height="56" loading="lazy" decoding="async">
+                {%- endif -%}
+                <span class="kkbb__festfeld-name">Instinkt Fummelbrett</span>
+                <span class="kkbb__festfeld-zusatz">Natur</span>
+              </div>
+            </div>
+          {%- endif -%}
+        </div>
+        {%- endif -%}
+
+      {%- comment -%}
+        🎉 DIE DEZENTE ZEILE FUER DEN ZWEITEN KORB (11.09.2026). Inhaber, mit
+        dem Aufbau eines Beraters: „Deine Mengenstaffel rettest du trotzdem,
+        aber nicht als Preisarchitektur, sondern als eine dezente Zeile mit
+        echter Begruendung: Mehrere Katzen? Zweiter Korb ..., ergaenzt um den
+        Hinweis, dass Katzen in Mehrkatzenhaushalten getrennte Rueckzugsorte
+        brauchen."
+        Sie steht unter dem Set-Streifen und ersetzt das Pop-up vom Vormittag.
+        Ein Klick oeffnet die zweite Karte (dieselbe Mechanik wie das Ja im
+        Pop-up: kkbb__wrap--popup-offen plus Radio 2), danach verschwindet die
+        Zeile. {aufpreis} und {voll} schreibt zeichnen() aus der zweiten Karte.
+      {%- endcomment -%}
+      {%- if block.settings.upsell_zeile and i == 1 and block.settings.tier2_title != blank -%}
+        <button type="button" class="kkbb__zweitkorb" data-zweitkorb>
+          <span class="kkbb__zweitkorb-plus" aria-hidden="true">+</span>
+          <span class="kkbb__zweitkorb-text">
+            {%- assign zeile_vorlage = block.settings.zeile_titel -%}
+            {%- if zeile_vorlage == blank -%}
+              {%- assign zeile_vorlage = 'Mehrere Katzen? Zweiter Korb für {aufpreis} statt {voll}' -%}
+            {%- endif -%}
+            <span class="kkbb__zweitkorb-titel" data-zweitkorb-titel
+                  data-vorlage="{{ zeile_vorlage | escape }}"></span>
+            {%- if block.settings.zeile_text != blank -%}
+              <span class="kkbb__zweitkorb-grund">{{ block.settings.zeile_text }}</span>
+            {%- endif -%}
+          </span>
+        </button>
+      {%- endif -%}
+    {%- endfor -%}
+  </buybox-ladder>
+
+  {%- if block.settings.upsell_popup -%}
+    {%- comment -%}
+      Das Upsell-Pop-up. Rendert hier im Block, wird beim ersten Zeigen aber
+      an <body> gehaengt (siehe upsellZeigen()), damit ein Neuaufbau der
+      Kaufbox das offene Fenster nicht mitreisst. Bild des Korbs kommt aus
+      dem Farbfeld der ersten Karte, Zahlen aus der versteckten zweiten.
+    {%- endcomment -%}
+    <dialog class="kkbb__upsell" data-upsell-dialog aria-labelledby="kkbb-upsell-titel">
+      <form method="dialog" class="kkbb__upsell-karte">
+        <button type="submit" value="nein" class="kkbb__upsell-x" aria-label="Schließen">&times;</button>
+        <div class="kkbb__upsell-bilder">
+          <img class="kkbb__upsell-bild" data-upsell-korb src="" alt="" width="104" height="104" loading="eager" decoding="async">
+          {%- if g_an and block.settings.geschenk_bild != blank -%}
+            <span class="kkbb__upsell-plus" aria-hidden="true">+</span>
+            <img class="kkbb__upsell-bild" src="{{ block.settings.geschenk_bild }}" alt="" width="104" height="104" loading="eager" decoding="async">
+          {%- endif -%}
+        </div>
+        <p class="kkbb__upsell-kicker">{{ block.settings.popup_kicker }}</p>
+        <h3 class="kkbb__upsell-titel" id="kkbb-upsell-titel">{{ block.settings.popup_titel }}</h3>
+        <p class="kkbb__upsell-text" data-upsell-text></p>
+        <p class="kkbb__upsell-preis"><span data-upsell-aufpreis></span><s data-upsell-voll></s><span class="kkbb__upsell-sparen" data-upsell-sparen></span></p>
+        {%- if g_an -%}
+          <p class="kkbb__upsell-geschenk">{{ block.settings.geschenk_titel | default: 'Instinkt Matte gratis dazu' }}</p>
+        {%- endif -%}
+        <button type="submit" value="ja" class="kkbb__upsell-ja">{{ block.settings.popup_ja }}</button>
+        <button type="submit" value="nein" class="kkbb__upsell-nein">{{ block.settings.popup_nein }}</button>
+        {%- if block.settings.popup_hinweis != blank -%}
+          <p class="kkbb__upsell-hinweis">{{ block.settings.popup_hinweis }}</p>
+        {%- endif -%}
+      </form>
+    </dialog>
+  {%- endif -%}
+
+  {%- if g_an -%}
+    {%- comment -%}
+      Nachschlagewerk fuer das Geschenk, getrennt von dem des Hauptprodukts.
+    {%- endcomment -%}
+    {%- comment -%}
+      Seit dem 11.09.2026 traegt jeder Eintrag auch Preis und Streichpreis in
+      Cent (`p`, `c`). Die Set-Matte kostet je Groesse verschieden (Ø 60 cm
+      45,00 statt 54,95), und zeichnen() rechnet die gewaehlte Variante in die
+      Set-Summe ein. Beim Gratis-Geschenk stehen dort 0 und der Streichpreis.
+    {%- endcomment -%}
+    <script type="application/json" data-kk-geschenk>
+      {
+        {%- for var in g_prod.variants -%}
+          "{{ var.option1 | escape }}||{{ var.option2 | escape }}": {"id": {{ var.id }}, "p": {{ var.price | default: 0 }}, "c": {{ var.compare_at_price | default: var.price | default: 0 }}}{% unless forloop.last %},{% endunless %}
+        {%- endfor -%}
+      }
+    </script>
+
+    {%- comment -%}
+      🔴 ZWEI Pop-ups, nicht eines (10.09.2026, Inhaberanweisung: „designe so
+         wie beim korb / 2 einzelne so pop ups nicht beides in einem!").
+      🔑 Damit sieht das Geschenk genauso aus wie das Hauptprodukt direkt
+         darueber: ein Fenster fuer die Farbe, eins fuer die Groesse.
+      🔑 `data-geschenkdialog` behaelt seinen Namen, obwohl er nur noch die
+         Farbe zeigt — `geschenkZeigen()` holt das Bild fuer das kleine
+         Farbfeld aus genau diesem Dialog.
+    {%- endcomment -%}
+    <dialog class="kkbb__farbdialog" data-geschenkdialog
+            aria-label="Farbe des Geschenks waehlen">
+      <div class="kkbb__farbdialog-kopf">
+        <p class="kkbb__farbdialog-titel">
+          {{ block.settings.geschenk_kopf | default: 'Farbe deiner Instinkt Matte' }}
+        </p>
+        <button type="button" class="kkbb__farbdialog-x" data-geschenkdialog-zu aria-label="Schließen">
+          <svg viewBox="0 0 20 20" aria-hidden="true">
+            <path d="M5 5l10 10M15 5L5 15" fill="none" stroke="currentColor"
+                  stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="kkbb__farbdialog-liste">
+        {%- for wert in g_prod.options_with_values[1].values -%}
+          {%- assign gg_bild = '' -%}
+          {%- for zeile in g_fbzeilen -%}
+            {%- assign zt = zeile | strip | split: '::' -%}
+            {%- assign zn = zt[0] | strip -%}
+            {%- if zn == wert -%}
+              {%- assign gg_bild = zt[1] | strip -%}
+            {%- endif -%}
+          {%- endfor -%}
+          <button type="button" class="kkbb__farbkarte" data-g-farbe="{{ wert | escape }}">
+            {%- if gg_bild != blank -%}
+              {%- comment -%}
+                ⛔ Kein `loading="lazy"`. Ein Bild in einem geschlossenen <dialog>
+                liegt fuer den Browser ausserhalb jedes Sichtbereichs, und er
+                holt den Abruf beim Oeffnen NICHT nach. Am 23.08.2026 am
+                Farbdialog gemessen: drei leere Flaechen.
+              {%- endcomment -%}
+              <img src="{{ gg_bild }}" alt="" width="320" height="320" loading="eager" decoding="async">
+            {%- endif -%}
+            <span>{{ wert }}</span>
+          </button>
+        {%- endfor -%}
+      </div>
+
+    </dialog>
+
+    <dialog class="kkbb__groessendialog" data-geschenk-groessendialog
+            aria-label="Groesse des Geschenks waehlen">
+      <div class="kkbb__farbdialog-kopf">
+        <div class="kkbb__groessendialog-kopftext">
+          {%- comment -%}
+            Fest im Snippet, keine Einstellung. Hier stand bis zum 11.09.2026
+            die Behauptung, eine 52. Einstellung im Block lasse `themeCreate`
+            die Vorlagen still fallen. Das war eine Fehldiagnose: Der Block
+            traegt inzwischen ueber 70 Einstellungen und baut sauber. Was die
+            Vorlagen wirklich still fallen laesst, ist ein LABEL mit mehr als
+            70 Zeichen (am 11.09.2026 ueber themeFilesUpsert im Klartext
+            gemessen: „label ist zu lang (maximal 70 Zeichen)"). Prueft
+            `tools/theme/werte_pruefen.py` seitdem vor jedem Bau.
+          {%- endcomment -%}
+          <p class="kkbb__farbdialog-titel">Größe deiner Instinkt Matte</p>
+        </div>
+        <button type="button" class="kkbb__farbdialog-x" data-geschenk-groessendialog-zu
+                aria-label="Schließen">
+          <svg viewBox="0 0 20 20" aria-hidden="true">
+            <path d="M5 5l10 10M15 5L5 15" fill="none" stroke="currentColor"
+                  stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="kkbb__groessendialog-liste">
+        {%- for wert in g_prod.options_with_values[0].values -%}
+          <button type="button" class="kkbb__groessenkarte" data-g-groesse="{{ wert | escape }}">
+            <span class="kkbb__groessenkarte-mass">{{ wert }}</span>
+          </button>
+        {%- endfor -%}
+      </div>
+    </dialog>
+  {%- endif -%}
+
+  {%- comment -%}
+    Nachschlagewerk Größe + Farbe → Varianten-ID. Ohne das müsste jede Zeile
+    einzeln über die Storefront-API aufgelöst werden.
+  {%- endcomment -%}
+  <script type="application/json" data-kk-varianten>
+    {
+      {%- for var in p.variants -%}
+        "{{ var.option1 | escape }}||{{ var.option2 | escape }}": {{ var.id }}{% unless forloop.last %},{% endunless %}
+      {%- endfor -%}
+    }
+  </script>
+
+  {%- comment -%}
+    Varianten-ID → Preis in Cent. Seit die Größen unterschiedlich kosten
+    (S 59,95 · M 64,95 · L 69,95) muss die Staffel den Preis der GEWÄHLTEN
+    Variante rechnen — ein fester Startwert stimmt dann nur noch für S.
+  {%- endcomment -%}
+  <script type="application/json" data-kk-preise>
+    {
+      {%- for var in p.variants -%}
+        "{{ var.id }}": [{{ var.price }}, {{ var.compare_at_price | default: 0 }}]{% unless forloop.last %},{% endunless %}
+      {%- endfor -%}
+    }
+  </script>
+
+  {%- if block.settings.footnote != blank -%}
+    <p class="kkbb__fuss">{{ block.settings.footnote }}</p>
+  {%- endif -%}
+
+  {%- comment -%}
+    ⛔ Hier standen bis zum 14.09.2026 die beiden Dialoge des Hauptprodukts:
+    der Farb-Dialog (seit 23.08.) und der Groessen-Dialog (10.09. bis 14.09.).
+    Beides wird seitdem direkt in der Auswahl gewaehlt: Groesse mit drei
+    Knoepfen, Farbe mit Bildkacheln. Die Geschenkzeile behaelt ihre Dialoge.
+  {%- endcomment -%}
+</div>
+
+
+    {%- comment -%}
+      ⚡ Die Mengenstaffel (47 KB) am 01.09.2026 nach unten in den
+      den javascript-Block-Block verschoben, aus Geschwindigkeitsgruenden.
+
+      Gemessen vorher auf der Produktseite: 480 KB rohes HTML, davon 176 KB
+      inline <script>. Dieser Block allein war 47 KB und wurde bei JEDEM
+      Seitenaufruf neu mitgeschickt, weil er im HTML steht.
+
+      Shopify buendelt den javascript-Block in `compiled_assets/block-scripts.js`
+      bzw. `scripts.js`. Die Datei laedt der Browser einmal und nimmt sie
+      danach aus dem Cache.
+
+      🔑 Verschoben werden durfte er nur, weil er **kein einziges Liquid**
+      enthaelt. Geprueft mit einer Suche nach {{ }} und {% %} im Rumpf:
+      null Treffer. Die Daten kommen weiter aus den kleinen
+      <script type="application/json">-Baustellen daneben, die bleiben, wo
+      sie sind.
+    {%- endcomment -%}
+
+<script type="application/json" data-kk-preise>
+  {
+    {%- for variante in product.variants -%}
+      "{{ variante.id }}": [{{ variante.price }}, {{ variante.compare_at_price | default: 0 }}]{% unless forloop.last %},{% endunless %}
+    {%- endfor -%}
+  }
+</script>
+
+
+{%- comment -%}
+  Tempo (12.09.2026): Die 65 KB CSS der Set-Box (kein Liquid darin) liegen in
+  `assets/kk-staffel.css`; `layout/theme.liquid` laedt sie auf Produktseiten per preload vor.
+{%- endcomment -%}
+<link rel="stylesheet" href="{{ 'kk-staffel.css' | asset_url }}" data-kk-staffel>
+
+{%- comment -%}
+  Tempo (12.09.2026): Das Skript der Set-Box (104 KB, kein Liquid darin) liegt jetzt in
+  `assets/kk-staffel.js` und laedt mit `defer`: cachebar statt bei jedem Aufruf im HTML.
+  Alles, was `buybox-ladder` braucht, liest die Eigenschaften erst in Ereignissen.
+{%- endcomment -%}
+<script src="{{ 'kk-staffel.js' | asset_url }}" defer data-kk-staffel id="kk-knopfsumme-traeger" data-kk-hauptauswahl-bruecke></script>

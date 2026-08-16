@@ -1,0 +1,154 @@
+{
+  "sections": {
+    "main": {
+      "type": "ordvik-kaufbox",
+      "blocks": {
+        "a1": {
+          "type": "aufklapper",
+          "settings": {
+            "titel": "Beschreibung",
+            "beschreibung": true,
+            "offen": true,
+            "inhalt": ""
+          }
+        },
+        "a2": {
+          "type": "aufklapper",
+          "settings": {
+            "titel": "So funktioniert der Stick",
+            "beschreibung": false,
+            "offen": false,
+            "inhalt": "<p>Mundstück abziehen, Aromakern einsetzen, Mundstück wieder aufsetzen. Dann ziehst du Luft durch den Stick und schmeckst das Aroma.</p>"
+          }
+        },
+        "a3": {
+          "type": "aufklapper",
+          "settings": {
+            "titel": "Material und Pflege",
+            "beschreibung": false,
+            "offen": false,
+            "inhalt": "<p>Holz und Metall. Holz ist ein Naturmaterial: Maserung und Farbton fallen bei jedem Stick etwas anders aus. Zum Reinigen genügt ein trockenes Tuch.</p>"
+          }
+        },
+        "a4": {
+          "type": "aufklapper",
+          "settings": {
+            "titel": "Rückgabe und Garantie",
+            "beschreibung": false,
+            "offen": false,
+            "inhalt": "<p>Du kannst innerhalb von 14 Tagen ohne Angabe von Gründen widerrufen. Zusätzlich gilt unsere Garantie für beide Sticks. Alles Weitere steht auf der Seite <a href=\"/pages/garantie\">Garantie und Rückgabe</a>.</p>"
+          }
+        },
+        "t1": {
+          "type": "vertrauen",
+          "settings": {
+            "icon": "blatt-aus",
+            "text": "Ohne Nikotin"
+          }
+        },
+        "t2": {
+          "type": "vertrauen",
+          "settings": {
+            "icon": "schild",
+            "text": "30 Tage testen"
+          }
+        },
+        "t3": {
+          "type": "vertrauen",
+          "settings": {
+            "icon": "zyklus",
+            "text": "Kerne einzeln nachkaufbar"
+          }
+        }
+      },
+      "block_order": [
+        "t1",
+        "t2",
+        "t3",
+        "a1",
+        "a2",
+        "a3",
+        "a4"
+      ],
+      "settings": {
+        "modus": "standard",
+        "auge": "Zwei Sticks",
+        "unterzeile": "Einer für dich. Einer für unterwegs.",
+        "ausverkauft_zeigen": false,
+        "titel_varianten": "Hölzer wählen",
+        "titel_holz": "Holz wählen",
+        "titel_kerne": "Kerne dazu",
+        "geschenk_text": "",
+        "kerne_produkt": "ordvik-aromakerne",
+        "anzahl": 3,
+        "titel_auswahl": "[n] Geschmäcker wählen",
+        "vorschlag": "",
+        "titel_abo": "Nachschub"
+      }
+    },
+    "ohne": {
+      "type": "ordvik-ohne",
+      "blocks": {
+        "o1": {
+          "type": "punkt",
+          "settings": {
+            "icon": "blatt-aus",
+            "titel": "Kein Nikotin",
+            "text": "Weder im Stick noch in den Aromakernen."
+          }
+        },
+        "o2": {
+          "type": "punkt",
+          "settings": {
+            "icon": "rauch-aus",
+            "titel": "Kein Rauch, kein Dampf",
+            "text": "Nichts wird verbrannt, nichts verdampft. Du ziehst nur Luft durch einen Aromakern."
+          }
+        },
+        "o3": {
+          "type": "punkt",
+          "settings": {
+            "icon": "akku-aus",
+            "titel": "Kein Akku",
+            "text": "Kein Laden, kein Kabel, kein Knopf."
+          }
+        }
+      },
+      "block_order": [
+        "o1",
+        "o2",
+        "o3"
+      ],
+      "settings": {
+        "ton": "sand",
+        "auge": "Was bleibt, was geht",
+        "titel": "Die Gewohnheit bleibt.",
+        "titel_akzent": "Der Rest geht.",
+        "text": "",
+        "oben": 104,
+        "unten": 104
+      }
+    },
+    "garantie": {
+      "type": "ordvik-garantie",
+      "settings": {
+        "ton": "dunkel",
+        "zahl": "30",
+        "wort": "Tage",
+        "auge": "Unser Versprechen",
+        "titel": "Erst testen.",
+        "titel_akzent": "Dann entscheiden.",
+        "text": "<p>Probiert die Sticks in Ruhe aus. Passen sie nicht zu euch, schreib uns, und du bekommst den Kaufpreis zurück. Zusätzlich zu deinem gesetzlichen Widerrufsrecht.</p>",
+        "link_text": "Bedingungen lesen",
+        "link_link": "shopify://pages/garantie",
+        "oben": 96,
+        "unten": 96
+      }
+    }
+  },
+  "order": [
+    "main",
+    "ohne",
+    "garantie"
+  ]
+}

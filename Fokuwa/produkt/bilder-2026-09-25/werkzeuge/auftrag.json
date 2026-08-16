@@ -1,0 +1,180 @@
+[
+  {
+    "src": "gpt/k_schlafen_1.png",
+    "out": "fertig_neu/korb-foto-1-schlafen.jpg",
+    "zeilen": [
+      [
+        "Kratzen und schlafen",
+        300
+      ],
+      [
+        "an einem Platz",
+        700
+      ]
+    ],
+    "x": 128,
+    "y": 132,
+    "groesse": 104
+  },
+  {
+    "src": "gpt/k_krallen_1.png",
+    "out": "fertig_neu/korb-foto-2-krallen.jpg",
+    "zeilen": [
+      [
+        "Beim Kratzen feilt sie",
+        300
+      ],
+      [
+        "die Krallen selbst",
+        700
+      ]
+    ],
+    "ausrichtung": "right",
+    "x": 124,
+    "y": 150,
+    "groesse": 104,
+    "pfeil": {
+      "von": [
+        1640,
+        440
+      ],
+      "nach": [
+        1262,
+        872
+      ],
+      "bogen": 0.28
+    }
+  },
+  {
+    "src": "gpt/k_revier_1.png",
+    "out": "fertig_neu/korb-foto-3-revier.jpg",
+    "zeilen": [
+      [
+        "Ein eigenes Revier",
+        300
+      ],
+      [
+        "statt deiner Couch",
+        700
+      ]
+    ],
+    "x": 128,
+    "y": 104,
+    "groesse": 96
+  },
+  {
+    "src": "gpt/k_geruch_1.png",
+    "out": "fertig_neu/korb-foto-4-geruch.jpg",
+    "zeilen": [
+      [
+        "Das Baumwollseil",
+        300
+      ],
+      [
+        "nimmt den Geruch auf",
+        700
+      ]
+    ],
+    "x": 128,
+    "y": 124,
+    "groesse": 100
+  },
+  {
+    "src": "gpt/m_zusammen_1.png",
+    "out": "fertig_neu/matte-foto-1-zusammenrollen.jpg",
+    "zeilen": [
+      [
+        "Sie kratzt daran",
+        300
+      ],
+      [
+        "und rollt sich",
+        700
+      ],
+      [
+        "darauf zusammen",
+        700
+      ]
+    ],
+    "x": 120,
+    "y": 110,
+    "groesse": 96
+  },
+  {
+    "src": "gpt/m_fenster_2.png",
+    "out": "fertig_neu/matte-foto-3-fenster.jpg",
+    "zeilen": [
+      [
+        "Vor dem Sofa, im Flur",
+        300
+      ],
+      [
+        "oder am Fenster",
+        700
+      ]
+    ],
+    "ausrichtung": "right",
+    "x": 120,
+    "y": 118,
+    "groesse": 96
+  },
+  {
+    "src": "gpt/f_krallen_3.png",
+    "out": "fertig_neu/fummelbrett-foto-1-krallen.jpg",
+    "zeilen": [
+      [
+        "Die Krallen",
+        300
+      ],
+      [
+        "werden kürzer,",
+        300
+      ],
+      [
+        "ohne Schere",
+        700
+      ]
+    ],
+    "x": 120,
+    "y": 104,
+    "groesse": 92
+  },
+  {
+    "src": "gpt/f_abend_1.png",
+    "out": "fertig_neu/fummelbrett-foto-2-abend.jpg",
+    "zeilen": [
+      [
+        "Zehn bis dreißig",
+        700
+      ],
+      [
+        "Minuten am Abend",
+        400
+      ],
+      [
+        "beschäftigt",
+        400
+      ]
+    ],
+    "x": 120,
+    "y": 150,
+    "groesse": 96
+  },
+  {
+    "src": "gpt/f_obendrauf_2.png",
+    "out": "fertig_neu/fummelbrett-foto-3-gewicht.jpg",
+    "zeilen": [
+      [
+        "Hält ihr",
+        300
+      ],
+      [
+        "ganzes Gewicht aus",
+        700
+      ]
+    ],
+    "x": 300,
+    "y": 124,
+    "groesse": 100
+  }
+]

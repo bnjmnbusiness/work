@@ -1,0 +1,63 @@
+{%- liquid
+  assign s = section.settings
+  assign bild = s.bild
+  if bild == blank and s.produkt != blank
+    assign nr = s.bild_nr | minus: 1
+    assign bild = s.produkt.media[nr].preview_image | default: s.produkt.featured_image
+  endif
+  assign hell = false
+  if s.ton == 'dunkel' or s.ton == 'walnuss' or s.ton == 'bronze'
+    assign hell = true
+  endif
+-%}
+<section class="ok-sec ok-ton-{{ s.ton }}" {% render 'ordvik-abstand', oben: s.oben, unten: s.unten %}>
+  <div class="ok-wrap ok-split{% if s.bild_rechts %} ok-split--bild-rechts{% endif %}">
+    <div class="ok-split__bild" style="--ok-bildformat: {{ s.format }};">
+      {%- if bild != blank -%}
+        {{ bild | image_url: width: 1200 | image_tag: loading: 'lazy', sizes: '(min-width: 990px) 50vw, 100vw', widths: '400, 600, 800, 1000, 1200', alt: bild.alt }}
+      {%- endif -%}
+    </div>
+    <div class="ok-split__text">
+      {%- if s.auge != blank -%}<p class="ok-auge">{{ s.auge }}</p>{%- endif -%}
+      <h2 class="ok-d2">{{ s.titel }}{% if s.titel_akzent != blank %} <span class="ok-akzent ok-block">{{ s.titel_akzent }}</span>{% endif %}</h2>
+      {%- if s.text != blank -%}<div class="ok-text ok-lead">{{ s.text }}</div>{%- endif -%}
+      {%- if section.blocks.size > 0 -%}
+        <ul class="ok-liste">
+          {%- for block in section.blocks -%}<li {{ block.shopify_attributes }}>{% render 'ordvik-icon', name: 'haken', groesse: 20, strich: 2 %}<span>{{ block.settings.text }}</span></li>{%- endfor -%}
+        </ul>
+      {%- endif -%}
+      {%- if s.knopf_text != blank -%}
+        <div class="ok-aktionen"><a class="ok-btn{% if hell %} ok-btn--hell{% endif %}" href="{{ s.knopf_link | default: routes.all_products_collection_url }}">{{ s.knopf_text }}{% render 'ordvik-icon', name: 'pfeil', groesse: 18 %}</a></div>
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Ordvik Bild und Text",
+  "max_blocks": 8,
+  "blocks": [ { "type": "punkt", "name": "Listenpunkt", "settings": [ { "type": "text", "id": "text", "label": "Text" } ] } ],
+  "settings": [
+    { "type": "select", "id": "ton", "label": "Farbe", "default": "sand", "options": [
+      { "value": "creme", "label": "Creme" }, { "value": "papier", "label": "Papier" }, { "value": "sand", "label": "Sand" },
+      { "value": "dunkel", "label": "Espresso" }, { "value": "walnuss", "label": "Walnuss" } ] },
+    { "type": "text", "id": "auge", "label": "Kleine Zeile oben" },
+    { "type": "text", "id": "titel", "label": "Überschrift, groß" },
+    { "type": "text", "id": "titel_akzent", "label": "Überschrift, kursiv" },
+    { "type": "richtext", "id": "text", "label": "Text" },
+    { "type": "text", "id": "knopf_text", "label": "Knopf" },
+    { "type": "url", "id": "knopf_link", "label": "Knopfziel" },
+    { "type": "header", "content": "Bild" },
+    { "type": "image_picker", "id": "bild", "label": "Bild" },
+    { "type": "product", "id": "produkt", "label": "Ohne Bild: Bild aus diesem Produkt" },
+    { "type": "range", "id": "bild_nr", "label": "Welches Produktbild", "min": 1, "max": 6, "step": 1, "default": 1 },
+    { "type": "select", "id": "format", "label": "Bildformat", "default": "4 / 3", "options": [
+      { "value": "4 / 3", "label": "4:3" }, { "value": "1 / 1", "label": "Quadrat" }, { "value": "4 / 5", "label": "Hochformat" }, { "value": "16 / 10", "label": "Breit" } ] },
+    { "type": "checkbox", "id": "bild_rechts", "label": "Bild rechts", "default": false },
+    { "type": "range", "id": "oben", "label": "Abstand oben", "min": 0, "max": 160, "step": 8, "unit": "px", "default": 112 },
+    { "type": "range", "id": "unten", "label": "Abstand unten", "min": 0, "max": 160, "step": 8, "unit": "px", "default": 112 }
+  ],
+  "presets": [{ "name": "Ordvik Bild und Text" }]
+}
+{% endschema %}

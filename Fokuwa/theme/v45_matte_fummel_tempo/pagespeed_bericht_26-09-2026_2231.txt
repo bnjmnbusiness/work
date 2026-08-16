@@ -1,0 +1,398 @@
+es sind fakten brauchst nicht nachprüfen ob es stimmt
+
+behebe das und optimiere somit die mobile ansicht!
+
+<pasted_content id="7091">
+PageSpeed Insights logo
+PageSpeed Insights
+Datum des Berichts: 26.09.2026, 22:31:16
+https://fokuwa.de/products/katzenkorb-naturgeflecht
+Gültige URL eingeben
+
+
+smartphone
+Mobil
+
+computer
+Computer
+
+So sieht die Leistung auf der Nutzerseite aus
+Keine Daten
+
+Leistungsprobleme diagnostizieren
+66
+Leistung
+100
+Barrierefreiheit
+92
+Best Practices
+100
+SEO
+3/4
+Agentisches Browsing
+66
+FCP
++5
+LCP
++2
+TBT
++29
+CLS
++25
+SI
++6
+Leistung
+Die Werte sind geschätzt und können variieren. Die Leistungsbewertung wird direkt aus diesen Messwerten berechnet.Siehe Rechner.
+0–49
+50–89
+90–100
+Final Screenshot
+
+Messwerte
+Ansicht maximieren
+First Contentful Paint
+3,1 s
+Largest Contentful Paint
+6,8 s
+Total Blocking Time
+90 ms
+Cumulative Layout Shift
+0
+Speed Index
+5,4 s
+Captured at 26. Sept. 2026, 22:31 MESZ
+Emulation eines Moto G Power with Lighthouse 13.5.0
+Besuch einer einzigen Seite
+Erster Seitenaufbau
+Langsame 4G-Drosselung
+Using HeadlessChromium 153.0.8010.36 with lr
+Strukturkarte anzeigen
+Screenshot
+Screenshot
+Screenshot
+Screenshot
+Screenshot
+Screenshot
+Screenshot
+Screenshot
+Prüfungen anzeigen, die für folgende Messwerte relevant sind:
+
+All
+
+FCP
+
+LCP
+
+TBT
+Statistiken
+Anfragen zum Blockieren des Renderings Geschätzte Einsparung von 220 ms
+Anfragen blockieren das erste Rendering der Seite, was den LCP verzögern kann. Durch das Verschieben oder Einfügen können diese Netzwerkanfragen aus dem kritischen Pfad entfernt werden.LCPFCPNicht bewertet
+URL
+Übertragungsgröße
+Dauer
+fokuwa.de Eigene
+82,2 KiB	4.510 ms
+…assets/base.css?v=7387211…(fokuwa.de)
+8,8 KiB
+750 ms
+…compiled_assets/styles.css?v=1833151…(fokuwa.de)
+47,1 KiB
+1.050 ms
+…assets/kk-staffel.css?v=6826164…(fokuwa.de)
+6,8 KiB
+600 ms
+…assets/kk-hell.css?v=6505288…(fokuwa.de)
+7,4 KiB
+750 ms
+…assets/overflow-list.css?v=1672704…(fokuwa.de)
+1,7 KiB
+450 ms
+…assets/kk-warenkorb-marke.css?v=7238487…(fokuwa.de)
+2,3 KiB
+450 ms
+…assets/swiper-bundle.min.css?v=3963387…(fokuwa.de)
+5,3 KiB
+300 ms
+…latest/accelerated-checkout-backwards-compat.css(fokuwa.de)
+2,8 KiB
+150 ms
+Bildübermittlung verbessern Geschätzte Einsparung von 105 KiB
+Wenn du die Downloadzeit von Bildern reduzierst, kannst du die wahrgenommene Ladezeit der Seite und den LCP verbessern. Weitere Informationen zur Optimierung der BildgrößeLCPFCPNicht bewertet
+URL
+Größe der Ressource
+Geschätzte Einsparungen
+fokuwa.de Eigene
+141,9 KiB	104,8 KiB
+Grau getigerte Katze schläft eingerollt im Instinkt Korb, von oben fotografiert…
+<img class="swiper-lazy swiper-lazy-loaded" sizes="(max-width: 989px) 100vw, 660px" width="2048" height="2048" alt="Grau getigerte Katze schläft eingerollt im Instinkt Korb, von oben fotogra…" srcset="//fokuwa.de/cdn/shop/files/korb-foto-1-oben.jpg?v=1790373497&amp;width=500&amp;qua…" src="//fokuwa.de/cdn/shop/files/korb-foto-1-oben.jpg?v=1790373497&amp;width=750&amp;qua…">
+…files/korb-foto-1-oben.jpg?v=179…&width=750&quality=75(fokuwa.de)
+80,1 KiB
+60,4 KiB
+Diese Bilddatei ist für die angezeigten Abmessungen (372x372) größer als nötig (750x750). Verwende responsive Bilder, um die Bilddownloadgröße zu reduzieren.
+60,4 KiB
+Getigerte Katze liegt zusammengerollt im kaffeebraunen Instinkt Korb neben dem …
+<img src="//fokuwa.de/cdn/shop/files/fokuwa-wohnzimmer.jpg?v=1787394929&amp;width=750&amp;qu…" srcset="//fokuwa.de/cdn/shop/files/fokuwa-wohnzimmer.jpg?v=1787394929&amp;width=500&amp;qu…" sizes="(max-width: 989px) 100vw, 660px" width="2000" height="2000" alt="Getigerte Katze liegt zusammengerollt im kaffeebraunen Instinkt Korb neben…" loading="eager" fetchpriority="high">
+…files/fokuwa-wohnzimmer.jpg?v=178…&width=750&quality=75(fokuwa.de)
+33,3 KiB
+25,1 KiB
+Diese Bilddatei ist für die angezeigten Abmessungen (372x372) größer als nötig (750x750). Verwende responsive Bilder, um die Bilddownloadgröße zu reduzieren.
+25,1 KiB
+div#shopify-section-sections--32245065089361__kk_herbst_leiste > div.kkhl > picture.kkhl__bild > img
+<img src="https://fokuwa.de/cdn/shop/t/142/assets/kk-herbst-leiste-handy.webp?v=1656…" alt="" width="1920" height="320" decoding="async" fetchpriority="low" onload="this.parentNode.classList.add('kkhl__bild--da')">
+…assets/kk-herbst-leiste-handy.webp?v=1656870…(fokuwa.de)
+18,0 KiB
+13,4 KiB
+Diese Bilddatei ist für die angezeigten Abmessungen (412x69) größer als nötig (840x124). Verwende responsive Bilder, um die Bilddownloadgröße zu reduzieren.
+13,1 KiB
+Fokuwa Wortmarke mit Katze im W
+<img src="https://fokuwa.de/cdn/shop/files/wortmarke-fokuwa.png?height=68&amp;v=17881166…" alt="Fokuwa Wortmarke mit Katze im W" width="208" height="34" class="header-logo__image" srcset="//fokuwa.de/cdn/shop/files/wortmarke-fokuwa.png?height=34&amp;v=1788116655 1x,…" style="--header-logo-image-width: 208px; --header-logo-image-width-mobile: 172px;">
+…files/wortmarke-fokuwa.png?height=68&v=178…(fokuwa.de)
+10,5 KiB
+5,9 KiB
+Durch eine höhere Bildkomprimierung könnte die Downloadgröße dieses Bilds verbessert werden.
+5,9 KiB
+Erzwungener dynamischer Umbruch
+Ein erzwungener dynamischer Umbruch tritt auf, wenn JavaScript geometrische Eigenschaften (z. B. offsetWidth) abfragt, nachdem Stile durch eine Änderung des DOM-Status ungültig geworden sind. Dies kann zu einer schlechten Leistung führen. Weitere Informationen zu erzwungenen dynamischen Umbrüchen und möglichen Abhilfemaßnahmen.Nicht bewertet
+Top-Funktionsaufruf
+Gesamtzeit für dynamischen Umbruch
+/products/katzenkorb-naturgeflecht:6395:52(fokuwa.de)
+76 ms
+Quelle
+Gesamtzeit für dynamischen Umbruch
+/products/katzenkorb-naturgeflecht:2627:38(fokuwa.de)
+55 ms
+[nicht zugeordnet]
+34 ms
+…assets/swiper-bundle.min.js?v=8733048…:13:7507(fokuwa.de)
+64 ms
+…assets/swiper-bundle.min.js?v=8733048…:13:17085(fokuwa.de)
+3 ms
+…assets/swiper-bundle.min.js?v=8733048…:13:22821(fokuwa.de)
+3 ms
+/products/katzenkorb-naturgeflecht:2646:82(fokuwa.de)
+0 ms
+…assets/swiper-bundle.min.js?v=8733048…:13:17842(fokuwa.de)
+1 ms
+/products/katzenkorb-naturgeflecht:6400:72(fokuwa.de)
+76 ms
+Netzwerkabhängigkeitsbaum
+Warnungen: Es wurden mehr als vier preconnect-Links gefunden. Diese Links sollten sparsam und nur zu den wichtigsten Ursprüngen gesetzt werden.
+Vermeide die Verkettung kritischer Anfragen, indem du die Ketten verkürzt, die Downloadgröße von Ressourcen reduzierst oder das Herunterladen unnötiger Ressourcen zurückstellst, um den Seitenaufbau zu beschleunigen.LCPNicht bewertet
+Maximale Latenz für kritischen Pfad: 419 ms
+Anfangsnavigation
+/products/katzenkorb-naturgeflecht(fokuwa.de) - 236 ms, 77,72 KiB
+…assets/standard-actions-override.js?v=1713808…(fokuwa.de) - 250 ms, 1,58 KiB
+…assets/page-view-event.js?v=1282324…(fokuwa.de) - 251 ms, 1,47 KiB
+…v2/loader.init-shop-cart-sync.de.esm.js(cdn.shopify.com) - 243 ms, 1,49 KiB
+…v2/client.init-shop….de.esm.js(cdn.shopify.com) - 387 ms, 1,91 KiB
+…v2/chunk.document_DMcRsBXN.esm.js(cdn.shopify.com) - 402 ms, 1,45 KiB
+…v2/chunk.init_D4ufR3pg.esm.js(cdn.shopify.com) - 404 ms, 1,54 KiB
+…v2/chunk.register_CyWSTojb.esm.js(cdn.shopify.com) - 376 ms, 21,85 KiB
+…v2/chunk.tslib-es6_CHHZATl5.esm.js(cdn.shopify.com) - 405 ms, 1,74 KiB
+…v2/chunk.networkEr….esm.js(cdn.shopify.com) - 387 ms, 1,40 KiB
+…v2/client.shop-cart….de.esm.js(cdn.shopify.com) - 379 ms, 3,76 KiB
+…v2/chunk.defineInitFunction_CIjOjzsO.esm.js(cdn.shopify.com) - 414 ms, 1,34 KiB
+…v2/chunk.window_CAbVMZox.esm.js(cdn.shopify.com) - 403 ms, 1,67 KiB
+…v2/chunk.casing_U_9x-Om3.esm.js(cdn.shopify.com) - 415 ms, 5,73 KiB
+…v2/chunk.utils_CY1J4tRu.esm.js(cdn.shopify.com) - 419 ms, 4,16 KiB
+…v2/chunk.v4_D2VNBPfk.esm.js(cdn.shopify.com) - 411 ms, 1,70 KiB
+…v2/chunk.useUserRe….esm.js(cdn.shopify.com) - 409 ms, 1,56 KiB
+…v2/chunk.storage_DQF5v-OM.esm.js(cdn.shopify.com) - 370 ms, 1,42 KiB
+…v2/chunk.hooks_FQ60gQnj.esm.js(cdn.shopify.com) - 412 ms, 1,27 KiB
+…v2/chunk.authorize_WtTR8Xbh.esm.js(cdn.shopify.com) - 406 ms, 1,46 KiB
+…v2/chunk.useEventL….esm.js(cdn.shopify.com) - 407 ms, 1,85 KiB
+…v2/chunk.validator….esm.js(cdn.shopify.com) - 380 ms, 1,64 KiB
+…assets/header.js?v=1832104…(fokuwa.de) - 243 ms, 2,72 KiB
+/storefront/standard-actions.js(cdn.shopify.com) - 242 ms, 5,51 KiB
+Vorverbundene Ursprünge
+Mit Hinweisen zu Vorverbindungen kann der Browser schon früher beim Seitenaufbau eine Verbindung herstellen. So wird beim ersten Anfordern dieses Ursprungs Zeit gespart. Zu den folgenden Ursprüngen hat die Seite bereits eine Vorverbindung hergestellt.
+Ursprung
+Quelle
+https://cdn.shopify.com/
+head > link
+<link rel="preconnect" href="https://cdn.shopify.com" crossorigin="">
+https://shop.app/
+head > link
+<link rel="preconnect" href="https://shop.app" crossorigin="anonymous">
+head > link
+<link rel="dns-prefetch preconnect" href="https://cdn.shopify.com" crossorigin="">
+Nicht verwendete Vorverbindung. Nur preconnect für Ursprünge verwenden, die von der Seite wahrscheinlich abgefragt werden.
+https://cdn.shopify.com
+<https://cdn.shopify.com>; rel="preconnect"
+https://cdn.shopify.com
+<https://cdn.shopify.com>; rel="preconnect"; crossorigin
+Kandidaten für Vorverbindungen
+Füge deinen wichtigsten Ursprüngen Hinweise zu Vorverbindungen hinzu, verwende jedoch maximal vier.
+Keine weiteren Ursprünge eignen sich für die Vorverbindung
+Effiziente Verweildauer im Cache verwenden Geschätzte Einsparung von 5 KiB
+Eine lange Verweildauer im Cache kann wiederholte Besuche deiner Seite beschleunigen. Weitere Informationen zum CachingLCPFCPNicht bewertet
+Anfrage
+Cache-TTL
+Übertragungsgröße
+fokuwa.de Eigene
+3 KiB
+…latest/accelerated-checkout-backwards-compat.css(fokuwa.de)
+5 Min.
+3 KiB
+Shopify hosting 
+1 KiB
+…v2/loader.init-shop-cart-sync.de.esm.js(cdn.shopify.com)
+30 Min.
+1 KiB
+shop.app
+1 KiB
+…internal/preloads.js?locale=de-DE&shop_id=106…(shop.app)
+1 Min.
+1 KiB
+Veraltetes JavaScript Geschätzte Einsparung von 8 KiB
+Dank Polyfills und Transformationen können ältere Browser die neuen JavaScript-Funktionen nutzen. Bei modernen Browsern hingegen sind viele davon nicht erforderlich. Du solltest den Build-Prozess deines JavaScripts so anpassen, dass Baseline-Funktionen nicht transpiliert werden, es sei denn, du weißt, dass du ältere Browser unterstützen musst. Hier erfährst du, warum die meisten Websites ES6+ Code ohne Transpilierung bereitstellen könnenLCPFCPNicht bewertet
+URL
+Verschwendete Bytes
+Shopify hosting 
+8,2 KiB
+…assets/propel.js(cdn.shopify.com)
+8,2 KiB
+…assets/propel.js:1:181093(cdn.shopify.com)
+Array.from
+LCP-Aufschlüsselung
+Drittanbieter
+Diese Statistiken sind auch im Bereich „Leistung“ der Chrome-Entwicklertools verfügbar – wenn du detailliertere Informationen erhalten möchtest, kannst du einen Trace aufzeichnen.
+Diagnose
+Reduziere nicht verwendete CSS Geschätzte Einsparung von 43 KiB
+Du kannst ungültige Regeln in Stylesheets reduzieren und CSS-Code zurückstellen, der nicht für ohne Scrollen sichtbare Inhalte („above the fold“) verwendet wird, um den Datenverbrauch durch Netzwerkaktivität zu senken. Informationen zum Reduzieren von nicht verwendetem CSS-Code.LCPFCPNicht bewertet
+URL
+Übertragungsgröße
+Geschätzte Einsparungen
+fokuwa.de Eigene
+45,6 KiB	42,5 KiB
+…compiled_assets/styles.css?v=1833151…(fokuwa.de)
+45,6 KiB
+42,5 KiB
+Reduziere nicht verwendetes JavaScript Geschätzte Einsparung von 79 KiB
+Um den Datenverbrauch durch Netzwerkaktivität zu senken, kannst du nicht verwendetes JavaScript reduzieren und das Laden von Skripts zurückstellen, bis sie benötigt werden. Informationen zum Reduzieren von nicht verwendetem JavaScript.LCPFCPNicht bewertet
+URL
+Übertragungsgröße
+Geschätzte Einsparungen
+Shopify hosting 
+64,4 KiB	57,2 KiB
+…assets/propel.js(cdn.shopify.com)
+64,4 KiB
+57,2 KiB
+fokuwa.de Eigene
+36,3 KiB	21,4 KiB
+…assets/swiper-bundle.min.js?v=8733048…(fokuwa.de)
+36,3 KiB
+21,4 KiB
+Aufwand für Hauptthread minimieren 2,3 s
+Versuche, die Zeit für das Parsen, Kompilieren und Ausführen von JavaScript zu reduzieren. Die Bereitstellung kleinerer JS-Nutzlasten kann dabei helfen. Informationen dazu, wie sich der Aufwand für den Hauptthread minimieren lässtTBTNicht bewertet
+Kategorie
+Zeitaufwand
+Other
+764 ms
+Style & Layout
+624 ms
+Script Evaluation
+593 ms
+Script Parsing & Compilation
+152 ms
+Rendering
+126 ms
+Parse HTML & CSS
+72 ms
+CSS komprimieren Geschätzte Einsparung von 3 KiB
+Durch das Reduzieren von CSS-Dateien lassen sich Netzwerknutzlasten senken. Informationen zum Reduzieren von CSS.LCPFCPNicht bewertet
+URL
+Übertragungsgröße
+Geschätzte Einsparungen
+/* ================================================================ Shop-Raster — die Produktkart…
+5,7 KiB
+3,5 KiB
+Lange Hauptthread-Aufgaben vermeiden 5 lange Aufgaben gefunden
+Markierungen und Messungen für das Nutzertiming 2 Nutzertimings
+Weitere Informationen zur Leistung deiner App findest du hier. Diese Angaben haben keinen direkten Einfluss auf die Leistungsbewertung.
+Bestandene Prüfungen (13)
+Anzeigen
+100
+Barrierefreiheit
+Mit diesen Prüfungen wirst du auf Möglichkeiten hingewiesen, mit denen du die Barrierefreiheit deiner Web-App verbessern kannst. Durch die automatische Erkennung werden nicht alle Probleme erkannt. Auch die Barrierefreiheit deiner Web-App kann damit nicht garantiert werden, weshalb manuelle Tests empfohlen werden.
+ARIA
+ARIA-IDs sind eindeutig
+Anhand dieser Möglichkeiten kannst du die Nutzung von ARIA in deiner Anwendung verbessern, wovon Nutzer von Hilfstechnologien wie Screenreadern unter Umständen profitieren.
+Best Practices
+ARIA-Rollen werden nur für kompatible Elemente verwendet
+Hier findest du häufig genutzte Best Practices für Barrierefreiheit.
+Zusätzliche Elemente zur manuellen Überprüfung (10)
+Anzeigen
+Diese Prüfungen sind für Bereiche vorgesehen, für die automatische Testtools nicht geeignet sind. Weitere Informationen findest du in unserem Leitfaden zur Durchführung einer Prüfung auf Barrierefreiheit.
+Bestandene Prüfungen (30)
+Anzeigen
+Nicht zutreffend (31)
+Anzeigen
+92
+Best Practices
+Allgemein
+Es wurden Browserfehler in der Konsole protokolliert
+Im Issues-Bereich der Chrome-Entwicklertools wurden Probleme protokolliert
+JavaScript-Bibliotheken erkannt
+Vertrauen und Sicherheit
+Sicherstellen, dass CSP effektiv gegen XSS-Angriffe wirkt
+Wirkungsvolle HSTS-Richtlinie verwenden
+Mit COOP für die richtige Isolation des Ursprungs sorgen
+DOM-basiertes XSS-Angriffe mit vertrauenswürdigen Typen reduzieren
+Browserkompatibilität
+Grundlegende Funktionen
+Bestandene Prüfungen (11)
+Anzeigen
+Nicht zutreffend (2)
+Anzeigen
+100
+SEO
+Mit diesen Prüfungen ist gewährleistet, dass bei deiner Seite grundlegende Tipps für die Suchmaschinenoptimierung berücksichtigt werden. Es gibt viele verschiedene Faktoren, die Lighthouse hier nicht bewertet und die sich auf das Such-Ranking deiner Seite auswirken können, einschließlich der Core Web Vitals-Performance. Weitere Informationen zu Google Search Essentials
+Zusätzliche Elemente zur manuellen Überprüfung (1)
+Ausblenden
+Strukturierte Daten sind gültig
+Du kannst diese zusätzlichen Validierungen für deine Website ausführen, um weitere Best Practices für die SEO zu prüfen.
+Bestandene Prüfungen (10)
+Anzeigen
+3/4
+Agentisches Browsing
+Diese Prüfungen helfen dabei, hochwertige, durchsuchbare Websites für KI-Agenten bereitzustellen und die Richtigkeit von WebMCP-Integrationen zu bestätigen. Diese Kategorie befindet sich noch in der Entwicklungsphase und kann daher Änderungen unterliegen.
+Zugänglichkeit von KI-Agenten
+Baumansicht für Barrierefreiheit hat nicht das richtige Format
+Ein gut strukturierter Baum für Barrierefreiheit hilft KI-Agenten, auf der Seite zu navigieren und mit dieser zu interagieren.
+Fehlgeschlagene Audits
+Beschreibung
+Fehlerhaftes Element
+ARIA role should be appropriate for the element
+1 / 10
+<button type="button" class="swiper-slide kkp__mini swiper-slide-thumb-active swiper-slide-visible swip…" data-media-id="70992180838737" aria-label="1 / 10" role="group" style="margin-right: 8px;">
+Diese Prüfungen zeigen Best Practices zur Verbesserung der Zugänglichkeit von KI-Agenten auf der Website auf.
+WebMCP
+WebMCP-Formularabdeckung 4 Formulare mit fehlenden Anmerkungen
+Registrierte WebMCP-Tools
+Prüfungen zur Validierung der WebMCP-Integration.
+Bestandene Prüfungen (3)
+Anzeigen
+Nicht zutreffend (1)
+Anzeigen
+Weitere Informationen zu PageSpeed Insights
+Das ist neu
+Dokumentation
+Informationen zur Leistung im Web
+Fragen auf Stack Overflow stellen
+Mailingliste
+Weitere Informationen
+Updates
+Web Fundamentals
+Fallstudien
+Podcasts
+Kontakt
+Twitter
+YouTube
+Google Developers Logo
+Chrome
+Firebase
+Alle Produkte
+Nutzungsbedingungen und Datenschutzerklärung
+Weitere Informationen findest du in den Google Developers-Richtlinien für Websites.
+</pasted_content id="7091">

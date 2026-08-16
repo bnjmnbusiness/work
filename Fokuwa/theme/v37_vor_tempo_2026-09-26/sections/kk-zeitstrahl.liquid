@@ -1,0 +1,174 @@
+{%- comment -%}
+  ZEITSTRAHL „Deine ersten 30 Tage" (24.09.2026, v35). Inhaber, mit dem Zeitstrahl aus dem Ordvik-Shop als
+  Vorbild: „auch so etwas wie 2. screen". Die Etappen fuer Korb und Matte kommen aus der eigenen Anleitung
+  („Was in vier Wochen ungefaehr passiert": Tag 1 bis 3, Tag 4 bis 7, Woche 2, Woche 3 bis 4), fuer das
+  Fummelbrett aus den Texten der Produktseite (abends zehn bis dreissig Minuten, danach wegraeumen).
+  Desktop: Linie in der Mitte, Karten im Wechsel links und rechts, die Marke sitzt auf der Linie.
+  Handy: Linie links, alle Karten rechts daneben.
+{%- endcomment -%}
+{%- assign titel = section.settings.titel | replace: '[', '<strong>' | replace: ']', '</strong>' -%}
+<section class="kkzs">
+  <div class="kk-innen">
+    <div class="kkzs__kopf">
+      <h2 class="kk-titel-gross kkzs__titel">{{ titel }}</h2>
+      {%- if section.settings.zeile != blank -%}<p class="kkzs__zeile">{{ section.settings.zeile }}</p>{%- endif -%}
+    </div>
+    <ol class="kkzs__liste">
+      {%- for block in section.blocks -%}
+        {%- assign punkte = block.settings.punkte | newline_to_br | split: '<br />' -%}
+        <li class="kkzs__etappe kkzs__etappe--{% cycle 'links', 'rechts' %}" {{ block.shopify_attributes }}>
+          <span class="kkzs__marke">{{ block.settings.marke }}</span>
+          <div class="kkzs__karte">
+            <p class="kkzs__satz">{{ block.settings.satz }}</p>
+            {%- if block.settings.punkte != blank -%}
+              <ul class="kk-haken kkzs__punkte">
+                {%- for p in punkte -%}
+                  {%- assign p = p | strip -%}
+                  {%- if p != blank -%}<li>{{ p }}</li>{%- endif -%}
+                {%- endfor -%}
+              </ul>
+            {%- endif -%}
+          </div>
+        </li>
+      {%- endfor -%}
+    </ol>
+  </div>
+</section>
+
+<style>{% raw %}
+  .kkzs {
+    padding-block: clamp(3rem, 6vw, 5rem);
+    background: var(--kk-flaeche, #eff3ee);
+  }
+
+  .kkzs__kopf {
+    max-inline-size: 40rem;
+    margin: 0 auto clamp(2rem, 4vw, 3rem);
+    text-align: center;
+  }
+
+  .kkzs__titel { margin: 0; }
+
+  .kkzs__zeile {
+    margin: 0.6rem 0 0;
+    color: var(--kk-text-2);
+  }
+
+  .kkzs__liste {
+    position: relative;
+    list-style: none;
+    margin: 0 auto;
+    padding: 0;
+    max-inline-size: 60rem;
+    display: grid;
+    gap: 1.75rem;
+  }
+
+  /* Die Linie */
+  .kkzs__liste::before {
+    content: '';
+    position: absolute;
+    inset-block: 0.5rem 0.5rem;
+    inset-inline-start: 50%;
+    inline-size: 2px;
+    margin-inline-start: -1px;
+    border-radius: 2px;
+    background: linear-gradient(180deg, var(--kk-salbei, #8fae98), var(--kk-primaer, #2f5e48));
+  }
+
+  /* Feste Mittelspalte: sonst ist sie so breit wie die Marke („Woche 2" schmaler als „Woche 3 bis 4"),
+     und die Karten links und rechts enden in jeder Zeile an einer anderen Stelle. */
+  .kkzs__etappe {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 8.5rem minmax(0, 1fr);
+    align-items: start;
+    column-gap: 1.25rem;
+  }
+
+  .kkzs__marke {
+    grid-column: 2;
+    grid-row: 1;
+    justify-self: center;
+    z-index: 1;
+    padding: 0.45rem 1rem;
+    border-radius: var(--kk-pille, 100px);
+    background: var(--kk-primaer, #2f5e48);
+    color: #fff;
+    font-size: 0.8125rem;
+    font-weight: 700;
+    white-space: nowrap;
+    box-shadow: 0 0 0 5px var(--kk-flaeche, #eff3ee);
+  }
+
+  .kkzs__karte {
+    grid-row: 1;
+    padding: 1.25rem 1.4rem;
+    border-radius: var(--kk-radius-gross, 12px);
+    background: #fff;
+    box-shadow: 0 2px 14px rgba(26, 25, 23, 0.06);
+  }
+
+  .kkzs__etappe--links .kkzs__karte { grid-column: 1; }
+  .kkzs__etappe--rechts .kkzs__karte { grid-column: 3; margin-block-start: 2.5rem; }
+  .kkzs__etappe--links .kkzs__karte { margin-block-start: 0; }
+
+  .kkzs__satz {
+    margin: 0 0 0.8rem;
+    font-size: 1rem;
+    font-weight: 600;
+    line-height: 1.45;
+    color: var(--kk-text);
+  }
+
+  .kkzs__punkte { gap: 0.4rem; }
+  .kkzs__punkte li { font-size: 0.9rem; }
+
+  @media screen and (max-width: 749px) {
+    .kkzs__liste { gap: 1.25rem; }
+    .kkzs__liste::before { inset-inline-start: 0.95rem; }
+    .kkzs__etappe {
+      grid-template-columns: minmax(0, 1fr);
+      row-gap: 0.6rem;
+      padding-inline-start: 2.4rem;
+    }
+    .kkzs__marke {
+      grid-column: 1;
+      justify-self: start;
+      margin-inline-start: -2.4rem;
+      padding: 0.35rem 0.8rem;
+      font-size: 0.75rem;
+    }
+    .kkzs__etappe--links .kkzs__karte,
+    .kkzs__etappe--rechts .kkzs__karte {
+      grid-column: 1;
+      grid-row: 2;
+      margin-block-start: 0;
+      padding: 1rem 1.1rem;
+    }
+    .kkzs__satz { font-size: 0.95rem; }
+  }
+{% endraw %}</style>
+
+{% schema %}
+{
+  "name": "Zeitstrahl",
+  "tag": "div",
+  "settings": [
+    { "type": "text", "id": "titel", "label": "Überschrift ([fett])", "default": "Deine ersten [30 Tage]" },
+    { "type": "text", "id": "zeile", "label": "Zeile darunter", "default": "So läuft die Eingewöhnung." }
+  ],
+  "blocks": [
+    {
+      "type": "etappe",
+      "name": "Etappe",
+      "settings": [
+        { "type": "text", "id": "marke", "label": "Marke auf der Linie", "default": "Tag 1 bis 3" },
+        { "type": "text", "id": "satz", "label": "Satz" },
+        { "type": "textarea", "id": "punkte", "label": "Punkte (einer je Zeile)" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Zeitstrahl" }]
+}
+{% endschema %}
